@@ -51,11 +51,11 @@ enum NudgeNotification {
                          options: [NudgeIntervention]) -> UNNotificationCategory {
         var actions = options.dropFirst().map { option in
             UNNotificationAction(identifier: actionIdentifier(option.id),
-                                 title: option.title,
+                                 title: option.localizedTitle,
                                  options: [.foreground])
         }
         actions.append(UNNotificationAction(identifier: dismissActionIdentifier,
-                                            title: "Not now",
+                                            title: L10n.text("Not now"),
                                             options: []))
         return UNNotificationCategory(identifier: trigger.rawValue,
                                       actions: Array(actions),
@@ -69,8 +69,8 @@ enum NudgeNotification {
                         content: NudgeContent,
                         after delay: TimeInterval? = nil) -> UNNotificationRequest {
         let payload = UNMutableNotificationContent()
-        payload.title = content.title
-        payload.body = content.body
+        payload.title = content.localizedTitle
+        payload.body = content.localizedBody
         payload.categoryIdentifier = trigger.rawValue
         payload.userInfo = [triggerKey: trigger.rawValue]
         payload.sound = .default

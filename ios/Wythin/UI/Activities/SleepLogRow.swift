@@ -14,6 +14,7 @@ import SwiftUI
 /// pairing is the honest disclosure most sleep UIs quietly avoid: the gap
 /// between the two is the part of the night you were awake for.
 struct SleepLogRow: View {
+    @Environment(\.locale) private var appLocale
 
     let entry: ActivityLog
     var onEdit: () -> Void = {}
@@ -21,17 +22,18 @@ struct SleepLogRow: View {
 
     private var asleep: String {
         guard let m = entry.sleepAsleepMinutes else { return "—" }
-        return "\(m / 60)h \(String(format: "%02d", m % 60))m"
+        return L10n.format("%@h %@m", String(describing: m / 60), String(describing: String(format: "%02d", locale: L10n.locale, m % 60)))
     }
 
     private var inBed: String? {
         guard let end = entry.endedAt else { return nil }
         let m = Int(end.timeIntervalSince(entry.startedAt) / 60)
-        return "\(m / 60)h \(String(format: "%02d", m % 60))m in bed"
+        return L10n.format("%@h %@m in bed", String(describing: m / 60), String(describing: String(format: "%02d", locale: L10n.locale, m % 60)))
     }
 
     private var window: String {
         let f = DateFormatter()
+        f.locale = L10n.locale
         f.timeZone = entry.recordedCalendar.timeZone
         f.dateFormat = "HH:mm"
         guard let end = entry.endedAt else { return f.string(from: entry.startedAt) }
@@ -39,6 +41,7 @@ struct SleepLogRow: View {
     }
 
     var body: some View {
+        let _ = appLocale
         VStack(alignment: .leading, spacing: 12) {
 
             // ── header ────────────────────────────────────────────────
@@ -83,7 +86,7 @@ struct SleepLogRow: View {
             }
 
             if let stages = entry.sleepStageSummary {
-                Text(stages)
+                Text(SleepPresentation.stages(stages))
                     .font(.system(size: 12, design: .monospaced))
                     .foregroundStyle(Theme.dim)
             }
@@ -92,7 +95,7 @@ struct SleepLogRow: View {
             SessionIndexSlotGrid(slots: entry.indexSlots, absentValue: "—", doses: [])
 
             if let arithmetic = entry.sleepScoreArithmetic {
-                Text(arithmetic)
+                Text(SleepPresentation.arithmetic(arithmetic))
                     .font(.system(size: 10, design: .monospaced))
                     .foregroundStyle(Theme.dim)
                     .lineLimit(2)

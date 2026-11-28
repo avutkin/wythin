@@ -16,10 +16,10 @@ struct AutonomicCard: View {
 
     private var stateLabel: String {
         switch state {
-        case .ventralVagal: return "VENTRAL VAGAL"
-        case .sympathetic:  return "SYMPATHETIC"
-        case .dorsalVagal:  return "DORSAL VAGAL"
-        case .mixed:        return "TRANSITIONING"
+        case .ventralVagal: return L10n.text("VENTRAL VAGAL")
+        case .sympathetic:  return L10n.text("SYMPATHETIC")
+        case .dorsalVagal:  return L10n.text("DORSAL VAGAL")
+        case .mixed:        return L10n.text("TRANSITIONING")
         }
     }
 
@@ -34,14 +34,17 @@ struct AutonomicCard: View {
 
     private var tipText: String {
         switch state {
-        case .ventralVagal: return "Parasympathetic brake ON — good time to push"
-        case .sympathetic:  return "Sympathetic dominant — complete your set"
-        case .dorsalVagal:  return "HRV very low — consider stopping"
-        case .mixed:        return "Autonomic transition — extend rest"
+        case .ventralVagal: return L10n.text("Parasympathetic brake ON — good time to push")
+        case .sympathetic:  return L10n.text("Sympathetic dominant — complete your set")
+        case .dorsalVagal:  return L10n.text("HRV very low — consider stopping")
+        case .mixed:        return L10n.text("Autonomic transition — extend rest")
         }
     }
 
+    @Environment(\.locale) private var appLocale
+
     var body: some View {
+        let _ = appLocale
         VStack(alignment: .leading, spacing: 10) {
             Text("AUTONOMIC BALANCE")
                 .font(Theme.monoLabel)
@@ -86,9 +89,12 @@ struct IndexBar: View {
     let value: Float?
     let color: Color
 
+    @Environment(\.locale) private var appLocale
+
     var body: some View {
+        let _ = appLocale
         HStack(spacing: 10) {
-            Text(label)
+            Text(L10n.text(label))
                 .font(Theme.monoLabel)
                 .foregroundStyle(Theme.dim)
                 .frame(width: 30, alignment: .leading)
@@ -104,7 +110,7 @@ struct IndexBar: View {
             }
             .frame(height: 8)
 
-            Text(value.map { String(format: "%.2f", $0) } ?? "—")
+            Text(value.map { String(format: "%.2f", locale: L10n.locale, $0) } ?? "—")
                 .font(Theme.monoLabel)
                 .foregroundStyle(Theme.text)
                 .frame(width: 36, alignment: .trailing)
@@ -119,10 +125,10 @@ struct StateBanner: View {
 
     var label: String {
         switch state {
-        case .calibrating: return "CALIBRATING"
-        case .ready:       return "READY TO PUSH"
-        case .active:      return "ACTIVE"
-        case .recover:     return "RECOVERING"
+        case .calibrating: return L10n.text("CALIBRATING")
+        case .ready:       return L10n.text("READY TO PUSH")
+        case .active:      return L10n.text("ACTIVE")
+        case .recover:     return L10n.text("RECOVERING")
         }
     }
 
@@ -144,10 +150,13 @@ struct StateBanner: View {
         }
     }
 
+    @Environment(\.locale) private var appLocale
+
     var body: some View {
+        let _ = appLocale
         HStack(spacing: 10) {
             Image(systemName: icon)
-            Text(label)
+            Text(L10n.text(label))
                 .font(Theme.mono(18))
                 .fontWeight(.medium)
         }
@@ -179,7 +188,10 @@ struct HRPanel: View {
         return recent.last! > recent.first!
     }
 
+    @Environment(\.locale) private var appLocale
+
     var body: some View {
+        let _ = appLocale
         VStack(spacing: 6) {
             HStack(alignment: .firstTextBaseline, spacing: 8) {
                 Image(systemName: "heart.fill")
@@ -235,7 +247,10 @@ struct HRRecoveryChart: View {
         }
     }
 
+    @Environment(\.locale) private var appLocale
+
     var body: some View {
+        let _ = appLocale
         VStack(alignment: .leading, spacing: 8) {
             Text("HR RECOVERY  (5 MIN)")
                 .font(Theme.monoLabel)
@@ -340,7 +355,10 @@ struct RSACard: View {
         return String(repeating: "●", count: filled) + String(repeating: "○", count: empty)
     }
 
+    @Environment(\.locale) private var appLocale
+
     var body: some View {
+        let _ = appLocale
         VStack(alignment: .leading, spacing: 12) {
             Text("RSA BIOFEEDBACK")
                 .font(Theme.monoLabel)
@@ -373,7 +391,7 @@ struct RSACard: View {
                     Text("COHER")
                         .font(Theme.monoLabel)
                         .foregroundStyle(Theme.dim)
-                    Text(tick?.coherenceScore.map { String(format: "%.2f", $0) } ?? "—")
+                    Text(tick?.coherenceScore.map { String(format: "%.2f", locale: L10n.locale, $0) } ?? "—")
                         .font(Theme.monoBody)
                         .foregroundStyle(Theme.text)
                 }
@@ -387,7 +405,7 @@ struct RSACard: View {
                         .font(Theme.monoLabel)
                         .foregroundStyle(Theme.dim)
                     HStack(alignment: .firstTextBaseline, spacing: 3) {
-                        Text(tick?.breathBPM.map { String(format: "%.1f", $0) } ?? "—")
+                        Text(tick?.breathBPM.map { String(format: "%.1f", locale: L10n.locale, $0) } ?? "—")
                             .font(Theme.monoBody)
                             .foregroundStyle(Theme.text)
                         Text("/min")
@@ -426,7 +444,10 @@ struct RMSSDChart: View {
         }
     }
 
+    @Environment(\.locale) private var appLocale
+
     var body: some View {
+        let _ = appLocale
         VStack(alignment: .leading, spacing: 8) {
             Text("RMSSD  (5 MIN)")
                 .font(Theme.monoLabel)
@@ -500,7 +521,10 @@ struct CalibrationBar: View {
 
     @State private var dotCount = 1
 
+    @Environment(\.locale) private var appLocale
+
     var body: some View {
+        let _ = appLocale
         HStack(spacing: 12) {
             VStack(alignment: .leading, spacing: 4) {
                 if isCollecting {

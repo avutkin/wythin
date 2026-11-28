@@ -1,0 +1,230 @@
+{
+  "Language": {
+    "ru": "Язык",
+    "it": "Lingua"
+  },
+  "App language": {
+    "ru": "Язык приложения",
+    "it": "Lingua dell’app"
+  },
+  "System Default": {
+    "ru": "Как на устройстве",
+    "it": "Lingua di sistema"
+  },
+  "Changes apply immediately. Your recordings and saved notes stay as they are.": {
+    "ru": "Язык меняется сразу. Ваши записи и сохранённые заметки не изменятся.",
+    "it": "Le modifiche si applicano subito. Le registrazioni e le note salvate restano invariate."
+  },
+  "Samples: %lld": {
+    "ru": "Отсчёты: %lld",
+    "it": "Campioni: %lld"
+  },
+  "Opening Wythin…": {
+    "ru": "Открываем Wythin…",
+    "it": "Apertura di Wythin…"
+  },
+  "Library": {
+    "ru": "Практики",
+    "it": "Pratiche"
+  },
+  "Activities": {
+    "ru": "Занятия",
+    "it": "Attività"
+  },
+  "Track": {
+    "ru": "Динамика",
+    "it": "Andamento"
+  },
+  "Settings": {
+    "ru": "Настройки",
+    "it": "Impostazioni"
+  },
+  "Live": {
+    "ru": "Сейчас",
+    "it": "In tempo reale"
+  },
+  "TARGET REACHED": {
+    "ru": "ЦЕЛЬ ДОСТИГНУТА",
+    "it": "OBIETTIVO RAGGIUNTO"
+  },
+  "RECORDING": {
+    "ru": "ИДЁТ ЗАПИСЬ",
+    "it": "REGISTRAZIONE"
+  },
+  "· tap to open": {
+    "ru": "· нажмите, чтобы открыть",
+    "it": "· tocca per aprire"
+  },
+  "Your saved data couldn't be opened": {
+    "ru": "Не удалось открыть сохранённые данные",
+    "it": "Impossibile aprire i dati salvati"
+  },
+  "Your recordings haven't been removed. Unlock your iPhone, check that it has free storage, and try again.": {
+    "ru": "Ваши записи не удалены. Разблокируйте iPhone, проверьте свободное место и повторите попытку.",
+    "it": "Le registrazioni non sono state eliminate. Sblocca l’iPhone, verifica che ci sia spazio libero e riprova."
+  },
+  "Try again": {
+    "ru": "Попробовать снова",
+    "it": "Riprova"
+  },
+  "Archive the full Polar signal?": {
+    "ru": "Сохранять полный сигнал Polar в облаке?",
+    "it": "Archiviare il segnale Polar completo?"
+  },
+  "Wythin records every ECG, motion and heart-rate packet delivered by your strap. The full signal can be uploaded to your private cloud archive without reducing its resolution.": {
+    "ru": "Wythin записывает все пакеты ЭКГ, движения и пульса, полученные от датчика. Полный сигнал можно загружать в ваш личный облачный архив без снижения разрешения.",
+    "it": "Wythin registra ogni pacchetto di ECG, movimento e frequenza cardiaca ricevuto dalla fascia. Il segnale completo può essere caricato nel tuo archivio cloud privato senza ridurne la risoluzione."
+  },
+  "The archive has no automatic expiry and may use hundreds of MB per day. You can stop uploads or delete your cloud data in Settings. Until you choose, raw recordings stay on this device.": {
+    "ru": "Архив не удаляется автоматически и может занимать сотни МБ в день. В настройках можно остановить загрузку или удалить данные из облака. Пока вы не сделаете выбор, исходные записи останутся на этом устройстве.",
+    "it": "L’archivio non ha una scadenza automatica e può occupare centinaia di MB al giorno. Puoi interrompere i caricamenti o eliminare i dati nel cloud dalle Impostazioni. Finché non scegli, le registrazioni grezze restano su questo dispositivo."
+  },
+  "Archive full signal in cloud": {
+    "ru": "Сохранять полный сигнал в облаке",
+    "it": "Archivia il segnale completo nel cloud"
+  },
+  "Keep raw signal on this device": {
+    "ru": "Хранить исходный сигнал на устройстве",
+    "it": "Conserva il segnale grezzo sul dispositivo"
+  },
+  "Your data syncs to the cloud": {
+    "ru": "Ваши данные синхронизируются с облаком",
+    "it": "I tuoi dati si sincronizzano con il cloud"
+  },
+  "Wythin syncs your metrics — heart rate, Inner Noise, and the rest — to your private account so you can explore them from Claude Code.": {
+    "ru": "Wythin синхронизирует ваши показатели — пульс, внутренний шум и другие — с вашим личным аккаунтом, чтобы вы могли изучать их через Claude Code.",
+    "it": "Wythin sincronizza le tue metriche — frequenza cardiaca, rumore interno e le altre — con il tuo account privato, così puoi esplorarle da Claude Code."
+  },
+  "Sync also sends technical recording diagnostics to Wythin support to help find gaps in Bluetooth, saving, or uploads. These reports contain no signal recordings or metric values and are kept for up to 14 days.": {
+    "ru": "При синхронизации в поддержку Wythin также отправляется техническая диагностика записи, помогающая находить сбои Bluetooth, сохранения и загрузки. Эти отчёты не содержат записей сигнала или значений показателей и хранятся до 14 дней.",
+    "it": "La sincronizzazione invia anche la diagnostica tecnica delle registrazioni all’assistenza Wythin, per individuare interruzioni nel Bluetooth, nel salvataggio o nei caricamenti. I rapporti non contengono registrazioni del segnale né valori delle metriche e vengono conservati per un massimo di 14 giorni."
+  },
+  "You can turn sync off anytime in Settings to stop new uploads, or delete data already saved in the cloud.": {
+    "ru": "В настройках можно в любой момент отключить синхронизацию, чтобы остановить новые загрузки, или удалить уже сохранённые в облаке данные.",
+    "it": "Puoi disattivare la sincronizzazione in qualsiasi momento dalle Impostazioni per interrompere i nuovi caricamenti, oppure eliminare i dati già salvati nel cloud."
+  },
+  "Keep sync on": {
+    "ru": "Оставить синхронизацию",
+    "it": "Mantieni la sincronizzazione"
+  },
+  "Keep my data on this device only": {
+    "ru": "Хранить данные только на устройстве",
+    "it": "Conserva i miei dati solo sul dispositivo"
+  },
+  "TODAY'S POTENTIAL · WAITING FOR A STILL MOMENT": {
+    "ru": "ПОТЕНЦИАЛ СЕГОДНЯ · ЖДЁМ МОМЕНТА ПОКОЯ",
+    "it": "POTENZIALE DI OGGI · IN ATTESA DI UN MOMENTO DI QUIETE"
+  },
+  "MORNING READ · FIRST ONE LOGGED": {
+    "ru": "УТРЕННИЙ ЗАМЕР · ПЕРВЫЙ СОХРАНЁН",
+    "it": "LETTURA MATTUTINA · PRIMA REGISTRATA"
+  },
+  "LATER READ · NOT COMPARABLE TODAY": {
+    "ru": "ПОЗДНИЙ ЗАМЕР · СЕГОДНЯ НЕСОПОСТАВИМ",
+    "it": "LETTURA TARDIVA · OGGI NON CONFRONTABILE"
+  },
+  "TODAY'S POTENTIAL · %@": {
+    "ru": "ПОТЕНЦИАЛ СЕГОДНЯ · %@",
+    "it": "POTENZIALE DI OGGI · %@"
+  },
+  "%@ · EARLY DAYS": {
+    "ru": "%@ · МАЛО ДАННЫХ",
+    "it": "%@ · PRIMI GIORNI"
+  },
+  "low mood": {
+    "ru": "упадок",
+    "it": "giù"
+  },
+  "Start time": {
+    "ru": "Начало",
+    "it": "Ora di inizio"
+  },
+  "Raw archive did not acknowledge the upload": {
+    "ru": "Архив не подтвердил загрузку",
+    "it": "L’archivio non ha confermato il caricamento"
+  },
+  "Raw archive integrity check failed": {
+    "ru": "Не пройдена проверка целостности исходного архива",
+    "it": "Verifica dell’integrità dell’archivio grezzo non riuscita"
+  },
+  "Cannot save metric upload retry": {
+    "ru": "Не удалось сохранить повторную попытку загрузки показателей",
+    "it": "Impossibile salvare il nuovo tentativo di caricamento delle metriche"
+  },
+  "Cannot prepare saved metrics for upload": {
+    "ru": "Не удалось подготовить сохранённые показатели к загрузке",
+    "it": "Impossibile preparare le metriche salvate per il caricamento"
+  },
+  "Metric upload waiting to retry": {
+    "ru": "Ожидается повторная загрузка показателей",
+    "it": "Caricamento delle metriche in attesa di un nuovo tentativo"
+  },
+  "Bluetooth setup failed — reconnecting": {
+    "ru": "Не удалось настроить Bluetooth — переподключение",
+    "it": "Configurazione Bluetooth non riuscita — riconnessione in corso"
+  },
+  "Bluetooth could not start the connection. Retrying automatically…": {
+    "ru": "Bluetooth не смог начать подключение. Повторяем автоматически…",
+    "it": "Il Bluetooth non ha avviato la connessione. Nuovo tentativo automatico…"
+  },
+  "Bluetooth still cannot connect. Retrying. If this continues, restart Bluetooth in iPhone Settings.": {
+    "ru": "Bluetooth всё ещё не подключается. Повторяем попытку. Если это продолжается, перезапустите Bluetooth в настройках iPhone.",
+    "it": "Il Bluetooth non riesce ancora a connettersi. Nuovo tentativo in corso. Se il problema persiste, riavvia il Bluetooth nelle Impostazioni dell’iPhone."
+  },
+  "Excellent": {
+    "ru": "Отличный",
+    "it": "Eccellente"
+  },
+  "Good": {
+    "ru": "Хороший",
+    "it": "Buono"
+  },
+  "Fair": {
+    "ru": "Средний",
+    "it": "Discreto"
+  },
+  "Weak": {
+    "ru": "Слабый",
+    "it": "Debole"
+  },
+  "on skin": {
+    "ru": "на теле",
+    "it": "a contatto con la pelle"
+  },
+  "off-body": {
+    "ru": "снят с тела",
+    "it": "non indossato"
+  },
+  "not reported": {
+    "ru": "нет данных",
+    "it": "non rilevato"
+  },
+  "BT not initialised": {
+    "ru": "Bluetooth не инициализирован",
+    "it": "Bluetooth non inizializzato"
+  },
+  "Bluetooth ON": {
+    "ru": "Bluetooth включён",
+    "it": "Bluetooth attivo"
+  },
+  "Bluetooth OFF — check Control Centre": {
+    "ru": "Bluetooth выключен — проверьте Пункт управления",
+    "it": "Bluetooth disattivato — controlla il Centro di Controllo"
+  },
+  "Permission denied — check Settings → Privacy": {
+    "ru": "Доступ запрещён — проверьте Настройки → Конфиденциальность",
+    "it": "Accesso negato — controlla Impostazioni → Privacy"
+  },
+  "BT not supported on this device": {
+    "ru": "Bluetooth не поддерживается на этом устройстве",
+    "it": "Bluetooth non supportato su questo dispositivo"
+  },
+  "BT resetting…": {
+    "ru": "Bluetooth перезапускается…",
+    "it": "Riavvio del Bluetooth…"
+  },
+  "BT state unknown": {
+    "ru": "Состояние Bluetooth неизвестно",
+    "it": "Stato Bluetooth sconosciuto"
+  }
+}

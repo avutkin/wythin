@@ -1,6 +1,7 @@
 import SwiftUI
 
 struct MetricTile: View {
+    @Environment(\.locale) private var appLocale
     let label:           String   // consumer name
     let techLabel:       String   // technical name shown in gray
     let value:           String
@@ -41,25 +42,26 @@ struct MetricTile: View {
         guard let d = delta else { return Theme.dim }
         return (d >= 0) == higherBetter ? Theme.accent : Theme.warn
     }
-    private var deltaText: String { delta.map { String(format: "%+.1f", $0) } ?? "" }
-    private var percentText: String { percent.map { String(format: "%+.0f%%", $0) } ?? "" }
+    private var deltaText: String { delta.map { String(format: "%+.1f", locale: L10n.locale, $0) } ?? "" }
+    private var percentText: String { percent.map { String(format: "%+.0f%%", locale: L10n.locale, $0) } ?? "" }
 
     // Peak mode: benefit-signed, so positive is always good.
     private var avgColor: Color {
         guard let a = avgUpliftPct else { return Theme.dim }
         return a >= 0 ? Theme.accent : Theme.warn
     }
-    private var avgHeadline: String { avgUpliftPct.map { String(format: "%+.0f%%", $0) } ?? "—" }
+    private var avgHeadline: String { avgUpliftPct.map { String(format: "%+.0f%%", locale: L10n.locale, $0) } ?? "—" }
 
     var body: some View {
+        let _ = appLocale
         VStack(alignment: .leading, spacing: 4) {
-            Text(label)
+            Text(L10n.text(label))
                 .font(.system(size: 11, weight: .semibold, design: .monospaced))
                 .foregroundStyle(Theme.text)
                 .lineLimit(1)
                 .truncationMode(.tail)
             if !techLabel.isEmpty {
-                Text(techLabel)
+                Text(L10n.text(techLabel))
                     .font(.system(size: 9, design: .monospaced))
                     .foregroundStyle(Theme.dim)
                     .lineLimit(1)
@@ -78,7 +80,7 @@ struct MetricTile: View {
                             .font(.system(size: 11, weight: .medium, design: .monospaced))
                             .foregroundStyle(Theme.text.opacity(0.85))
                         if !unit.isEmpty {
-                            Text(unit)
+                            Text(L10n.text(unit))
                                 .font(.system(size: 8, design: .monospaced))
                                 .foregroundStyle(Theme.dim)
                         }
@@ -98,7 +100,7 @@ struct MetricTile: View {
                             .font(.system(size: 9, design: .monospaced))
                             .foregroundStyle(Theme.dim)
                         if let d = historyDeltaPct {
-                            Text(String(format: "%+.0f%%", d))
+                            Text(String(format: "%+.0f%%", locale: L10n.locale, d))
                                 .font(.system(size: 9, weight: .bold, design: .monospaced))
                                 .foregroundStyle((d >= 0 ? Theme.accent : Theme.warn).opacity(0.9))
                         }
@@ -114,7 +116,7 @@ struct MetricTile: View {
                         Text("lift")
                             .font(.system(size: 7, design: .monospaced))
                             .foregroundStyle(Theme.dim.opacity(0.6))
-                        Text(String(format: "2mo %+.0f%%", u))
+                        Text(L10n.format("2mo %+.0f%%", u))
                             .font(.system(size: 9, weight: .medium, design: .monospaced))
                             .foregroundStyle((u >= 0 ? Theme.accent : Theme.warn).opacity(0.85))
                     }
@@ -131,7 +133,7 @@ struct MetricTile: View {
                     .frame(minHeight: 28)
 
                 HStack(spacing: 4) {
-                    Text(unit.isEmpty ? " " : unit)
+                    Text(L10n.text(unit.isEmpty ? " " : unit))
                         .font(.system(size: 10, design: .monospaced))
                         .foregroundStyle(Theme.dim)
                     if hasData, percent != nil {

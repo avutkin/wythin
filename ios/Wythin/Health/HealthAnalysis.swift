@@ -1,12 +1,29 @@
 import Foundation
 
 struct HealthAnalysis: Codable, Equatable, Sendable {
-    enum Window: String, Codable, CaseIterable, Sendable { case before, during, after }
+    enum Window: String, Codable, CaseIterable, Sendable {
+        case before, during, after
+        var displayName: String {
+            switch self {
+            case .before: return L10n.text("Before")
+            case .during: return L10n.text("During")
+            case .after: return L10n.text("After")
+            }
+        }
+    }
     struct Statistic: Codable, Equatable, Identifiable, Sendable {
         var window: Window
         var metric: HealthMetric
         var source: HealthSourceInfo
         var method: String
+        var displayMethod: String {
+            switch method {
+            case "sum_of_contained_samples": return L10n.text("sum of contained samples")
+            case "time_weighted_intervals": return L10n.text("time weighted intervals")
+            case "mean_of_observations": return L10n.text("mean of observations")
+            default: return method.replacingOccurrences(of: "_", with: " ")
+            }
+        }
         var count: Int
         var mean: Double?
         var minimum: Double?

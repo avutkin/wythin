@@ -24,7 +24,10 @@ struct PacerCircleView: View {
     private var inhaleDuration:  Double { cycleDuration * Double(ieRatio) }
     private var exhaleDuration:  Double { cycleDuration * Double(1 - ieRatio) }
 
+    @Environment(\.locale) private var appLocale
+
     var body: some View {
+        let _ = appLocale
         ZStack {
             // Outer glow ring
             Circle()
@@ -59,7 +62,7 @@ struct PacerCircleView: View {
                 .animation(.easeInOut(duration: inhaleDuration), value: scale)
 
             // Phase label
-            Text(phaseLabel)
+            Text(L10n.text(phaseLabel))
                 .font(Theme.display(18))
                 .foregroundStyle(Theme.accent)
                 .tracking(4)

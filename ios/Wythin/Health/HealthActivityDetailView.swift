@@ -3,6 +3,7 @@ import SwiftData
 import Charts
 
 struct HealthActivityDetailView: View {
+    @Environment(\.locale) private var appLocale
     let activity: ActivityLog
     var body: some View {
         switch activity.measuredClass {
@@ -33,6 +34,7 @@ struct HealthActivitySourceButton: View {
 }
 
 struct HealthActivitySourceView: View {
+    @Environment(\.locale) private var appLocale
     let activity: ActivityLog
     private let externalId: String?
     @State private var health = HealthSyncCoordinator.shared
@@ -66,20 +68,21 @@ struct HealthActivitySourceView: View {
         return points.enumerated().compactMap { $0.offset % step == 0 || $0.offset == points.count - 1 ? $0.element : nil }
     }
     var body: some View {
+        let _ = appLocale
         NavigationStack {
             ScrollView {
                 if let entry {
                     VStack(alignment: .leading, spacing: 20) {
                         VStack(alignment: .leading, spacing: 5) {
-                            Text(entry.title ?? entry.workout.activityName).font(.title2.bold())
+                            Text(entry.title ?? HealthWorkoutMapping.displayName(for: entry.workout.activityCode)).font(.title2.bold())
                             Text("Apple Health · \(entry.workout.source.name)").foregroundStyle(Theme.breathe)
-                            Text(entry.workout.startedAt.formatted()).font(.subheadline).foregroundStyle(Theme.dim)
+                            Text(entry.workout.startedAt.formatted(Date.FormatStyle(date: .numeric, time: .shortened).locale(L10n.locale))).font(.subheadline).foregroundStyle(Theme.dim)
                             Text("\(Int(entry.workout.activeDurationSeconds / 60)) min active · \(Int(entry.workout.endedAt.timeIntervalSince(entry.workout.startedAt) / 60)) min elapsed")
-                            if let distance = entry.workout.distanceMeters { Text(String(format: "%.2f km", distance / 1000)) }
-                            if let energy = entry.workout.energyKcal { Text(String(format: "%.0f kcal", energy)) }
+                            if let distance = entry.workout.distanceMeters { Text(L10n.format("%.2f km", distance / 1000)) }
+                            if let energy = entry.workout.energyKcal { Text(L10n.format("%.0f kcal", energy)) }
                         }
                         Picker("Measurement", selection: $metric) {
-                            ForEach(HealthMetric.allCases, id: \.self) { Text($0.label + ($0.isCumulative && $0 != .steps && $0 != .activeEnergy ? " · \($0.rawValue.replacingOccurrences(of: "distance_", with: ""))" : "")).tag($0) }
+                            ForEach(HealthMetric.allCases, id: \.self) { Text($0.pickerLabel).tag($0) }
                         }.pickerStyle(.menu)
                         if !sources.isEmpty {
                             Picker("Source", selection: $source) { ForEach(sources, id: \.bundleIdentifier) { Text($0.name).tag($0.bundleIdentifier) } }.pickerStyle(.menu)
@@ -88,26 +91,28 @@ struct HealthActivitySourceView: View {
                             Chart {
                                 ForEach(plottedSamples) { point in
                                     if point.endedAt > point.startedAt {
-                                        RuleMark(xStart: .value("Start", point.startedAt), xEnd: .value("End", point.endedAt), y: .value(metric.label, point.value))
+                                        RuleMark(xStart: .value("Start time", point.startedAt), xEnd: .value("End", point.endedAt), y: .value(metric.label, point.value))
                                             .foregroundStyle(Theme.breathe)
                                     } else {
                                         PointMark(x: .value("Time", point.startedAt), y: .value(metric.label, point.value))
                                             .foregroundStyle(Theme.breathe).symbolSize(12)
                                     }
                                 }
-                                RuleMark(x: .value("Start", entry.workout.startedAt)).lineStyle(StrokeStyle(dash: [4])).foregroundStyle(Theme.dim)
+                                RuleMark(x: .value("Start time", entry.workout.startedAt)).lineStyle(StrokeStyle(dash: [4])).foregroundStyle(Theme.dim)
                                 RuleMark(x: .value("End", entry.workout.endedAt)).lineStyle(StrokeStyle(dash: [4])).foregroundStyle(Theme.dim)
                             }
                             .chartXScale(domain: entry.workout.startedAt.addingTimeInterval(-300)...entry.workout.endedAt.addingTimeInterval(600))
                             .frame(height: 210)
-                            Text("Observed values · \(metric.unit). Gaps are not filled.\(selectedSamples.count > 2000 ? " Chart shows a sample of observations; statistics use all data." : "")")
+                            Text(L10n.format(selectedSamples.count > 2000
+                                ? "Observed values · %@. Gaps are not filled. Chart shows a sample of observations; statistics use all data."
+                                : "Observed values · %@. Gaps are not filled.", metric.displayUnit))
                                 .font(.caption).foregroundStyle(Theme.dim)
                         }
                         ForEach(HealthAnalysis.Window.allCases, id: \.self) { window in
                             windowCard(window, entry: entry)
                         }
                         if let hrr = entry.analysis?.hrr60 {
-                            Text(String(format: "Heart rate decrease at 60 seconds: %.0f bpm", hrr))
+                            Text(L10n.format("Heart rate decrease at 60 seconds: %.0f bpm", hrr))
                             Text(entry.analysis?.hrrSource ?? "").font(.caption).foregroundStyle(Theme.dim)
                         }
                         if entry.analysis?.status == "pending" { Text("The after-window is still being collected.").foregroundStyle(Theme.dim) }
@@ -122,7 +127,7 @@ struct HealthActivitySourceView: View {
                             Button("Save annotation") {
                                 Task { await health.annotate(entry.workout.id, title: title.isEmpty ? nil : title, notes: notes.isEmpty ? nil : notes) }
                             }
-                            if let error = health.lastError { Text(error).font(.caption).foregroundStyle(Theme.warn) }
+                            if let error = health.lastError { Text(L10n.text(error)).font(.caption).foregroundStyle(Theme.warn) }
                         }.padding().background(Theme.card, in: RoundedRectangle(cornerRadius: 12))
                     }.padding().foregroundStyle(Theme.text)
                 } else { Text("This imported workout is no longer available.").padding() }
@@ -172,7 +177,7 @@ struct HealthActivitySourceView: View {
                                 Button { manualDetail = manual } label: {
                                     Text("\(manual.displayName) · \(manual.durationString)")
                                 }
-                                Text(manual.startedAt.formatted(date: .abbreviated, time: .shortened))
+                                Text(manual.startedAt.formatted(Date.FormatStyle(date: .abbreviated, time: .shortened).locale(L10n.locale)))
                                     .font(.caption).foregroundStyle(Theme.dim)
                                 Button("Link this workout") {
                                     if links.link(workout, to: linkRecord(manual)) { linkedActivityID = manual.id }
@@ -195,12 +200,12 @@ struct HealthActivitySourceView: View {
         let bounds = HealthAnalysis.bounds(window, workout: entry.workout)
         let stats = entry.analysis?.statistics.filter { $0.window == window && $0.metric == metric && $0.source.bundleIdentifier == source } ?? []
         VStack(alignment: .leading, spacing: 5) {
-            Text(window.rawValue.capitalized).font(.headline)
-            Text("\(bounds.0.formatted(date: .omitted, time: .shortened))–\(bounds.1.formatted(date: .omitted, time: .shortened))").font(.caption).foregroundStyle(Theme.dim)
+            Text(window.displayName).font(.headline)
+            Text("\(bounds.0.formatted(Date.FormatStyle(date: .omitted, time: .shortened).locale(L10n.locale)))–\(bounds.1.formatted(Date.FormatStyle(date: .omitted, time: .shortened).locale(L10n.locale)))").font(.caption).foregroundStyle(Theme.dim)
             if stats.isEmpty { Text("No measurements available").foregroundStyle(Theme.dim) }
             ForEach(stats) { stat in
-                if let value = stat.mean ?? stat.total { Text(String(format: "%.1f %@", value, metric.unit)).font(.title3.monospacedDigit()) }
-                Text("\(stat.count) observations · \(stat.method.replacingOccurrences(of: "_", with: " "))").font(.caption).foregroundStyle(Theme.dim)
+                if let value = stat.mean ?? stat.total { Text(String(format: "%.1f %@", locale: L10n.locale, value, metric.displayUnit)).font(.title3.monospacedDigit()) }
+                Text("\(stat.count) observations · \(stat.displayMethod)").font(.caption).foregroundStyle(Theme.dim)
                 if stat.boundarySamplesOmitted > 0 { Text("\(stat.boundarySamplesOmitted) measurements cross this window and cannot be split reliably.").font(.caption).foregroundStyle(Theme.dim) }
             }
         }.frame(maxWidth: .infinity, alignment: .leading).padding().background(Theme.card, in: RoundedRectangle(cornerRadius: 12))

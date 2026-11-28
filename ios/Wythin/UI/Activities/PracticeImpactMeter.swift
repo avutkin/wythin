@@ -7,6 +7,7 @@ import SwiftUI
 /// which no longer describes the value — a negative delta is a real, valid
 /// reading (a hard workout), not a low score.
 struct PracticeImpactMeter: View {
+    @Environment(\.locale) private var appLocale
     let delta:   Double     // benefit-signed percent
     let caption: String
 
@@ -26,13 +27,14 @@ struct PracticeImpactMeter: View {
     private var barColor:  Color  { isPositive ? Theme.accent : Theme.warn }
 
     var body: some View {
+        let _ = appLocale
         VStack(spacing: 12) {
             VStack(spacing: 2) {
-                Text(String(format: "%+.0f%%", delta))
+                Text(String(format: "%+.0f%%", locale: L10n.locale, delta))
                     .font(.system(size: 42, weight: .bold, design: .rounded))
                     .foregroundStyle(barColor)
                     .monospacedDigit()
-                Text(caption)
+                Text(L10n.text(caption))
                     .font(Theme.monoLabel)
                     .foregroundStyle(Theme.dim)
                 Text("avg change, before → during")

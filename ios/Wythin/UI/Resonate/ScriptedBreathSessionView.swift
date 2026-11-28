@@ -91,7 +91,10 @@ struct ScriptedBreathSessionView: View {
     private var remaining: TimeInterval { max(0, target - sessionElapsed) }
     private var progress:  Double       { target > 0 ? min(sessionElapsed / target, 1) : 0 }
 
+    @Environment(\.locale) private var appLocale
+
     var body: some View {
+        let _ = appLocale
         NavigationStack {
             ZStack {
                 Theme.bg.ignoresSafeArea()
@@ -110,7 +113,7 @@ struct ScriptedBreathSessionView: View {
                     .padding(.bottom, 18)
                 }
             }
-            .navigationTitle(practice.title.uppercased())
+            .navigationTitle(L10n.text(practice.title).uppercased())
             .navigationBarTitleDisplayMode(.inline)
             .toolbarBackground(Theme.bg, for: .navigationBar)
             .toolbarColorScheme(.dark, for: .navigationBar)
@@ -294,9 +297,9 @@ struct ScriptedBreathSessionView: View {
 
     private var effortCall: String {
         switch step.move {
-        case .topUp:      return "ALL THE WAY IN"
-        case .squeezeOut: return "ALL THE WAY OUT"
-        case .pump:       return "RIBS WIDE"
+        case .topUp:      return L10n.text("ALL THE WAY IN")
+        case .squeezeOut: return L10n.text("ALL THE WAY OUT")
+        case .pump:       return L10n.text("RIBS WIDE")
         default:          return ""
         }
     }
@@ -345,7 +348,7 @@ struct ScriptedBreathSessionView: View {
 
     private func readout(_ label: String, _ value: String) -> some View {
         VStack(spacing: 3) {
-            Text(label)
+            Text(L10n.text(label))
                 .font(Theme.monoLabel)
                 .foregroundStyle(Theme.dim)
             Text(value)
@@ -363,9 +366,9 @@ struct ScriptedBreathSessionView: View {
     // MARK: Settings
 
     private var summary: String {
-        var parts = ["\(minutes) MIN"]
-        if baseScript.hasLongHolds { parts.append("HOLD \(holdSeconds)s") }
-        parts.append("BREATH \(breathSeconds)s")
+        var parts = [L10n.format("%lld MIN", minutes)]
+        if baseScript.hasLongHolds { parts.append(L10n.format("HOLD %llds", holdSeconds)) }
+        parts.append(L10n.format("BREATH %llds", breathSeconds))
         return parts.joined(separator: " · ")
     }
 
@@ -394,13 +397,13 @@ struct ScriptedBreathSessionView: View {
 
             if showSettings {
                 Divider().background(Theme.border)
-                stepperRow(label: "TIME", value: "\(minutes) min",
+                stepperRow(label: "TIME", value: L10n.format("%lld min", minutes),
                            canLower: minutes > minuteRange.lowerBound,
                            canRaise: minutes < minuteRange.upperBound,
                            lower: { minutes -= 1 }, raise: { minutes += 1 })
                 if baseScript.hasLongHolds {
                     Divider().background(Theme.border)
-                    stepperRow(label: "HOLD", value: "\(holdSeconds)s",
+                    stepperRow(label: "HOLD", value: L10n.format("%llds", holdSeconds),
                                canLower: holdSeconds > holdRange.lowerBound,
                                canRaise: holdSeconds < holdRange.upperBound,
                                lower: { holdSeconds = max(holdRange.lowerBound, holdSeconds - holdStep) },
@@ -409,7 +412,7 @@ struct ScriptedBreathSessionView: View {
                 Divider().background(Theme.border)
                 // How long the guide waits on a natural breath before moving on
                 // by itself. A tap still ends one sooner.
-                stepperRow(label: "BREATH", value: "\(breathSeconds)s",
+                stepperRow(label: "BREATH", value: L10n.format("%llds", breathSeconds),
                            canLower: breathSeconds > breathRange.lowerBound,
                            canRaise: breathSeconds < breathRange.upperBound,
                            lower: { breathSeconds -= 1 }, raise: { breathSeconds += 1 })
@@ -426,10 +429,12 @@ struct ScriptedBreathSessionView: View {
                             lower: @escaping () -> Void,
                             raise: @escaping () -> Void) -> some View {
         HStack(spacing: 12) {
-            Text(label)
+            Text(L10n.text(label))
                 .font(Theme.monoLabel)
                 .foregroundStyle(Theme.dim)
-                .frame(width: 58, alignment: .leading)
+                .frame(width: 92, alignment: .leading)
+                .lineLimit(1)
+                .minimumScaleFactor(0.7)
             Text(value)
                 .font(Theme.mono(15))
                 .foregroundStyle(Theme.text)

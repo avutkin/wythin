@@ -9,6 +9,7 @@ struct WythinApp: App {
     @UIApplicationDelegateAdaptor(WythinAppDelegate.self) private var appDelegate
 
     @Environment(\.scenePhase) private var scenePhase
+    @AppStorage(AppLanguage.storageKey) private var languagePreference = AppLanguage.system.rawValue
     @State private var startup: AppStartup<AppEnvironment>
     @State private var showSplash = true
     @State private var sceneDelivery = StartupSceneDelivery()
@@ -48,10 +49,18 @@ struct WythinApp: App {
                 }
             }
             .preferredColorScheme(.dark)
+            .environment(\.locale, (AppLanguage(rawValue: languagePreference) ?? .system).locale())
         }
         .onChange(of: scenePhase) { _, phase in applyScenePhase(phase) }
         .onChange(of: startup.value != nil) { _, ready in
             if ready { applyScenePhase(scenePhase) }
+        }
+        .onChange(of: languagePreference) { _, _ in
+            startup.value?.checkIns.languageDidChange()
+            if let env = startup.value {
+                env.notifications.refreshCategories(disabled: env.disabledInterventions,
+                                                    pacerHoldsAvailable: false)
+            }
         }
     }
 
@@ -452,6 +461,7 @@ struct AppTabBar: View {
 }
 
 private struct TabBarButton: View {
+    @Environment(\.locale) private var appLocale
     let tab:    AppTab
     let icon:   String
     let label:  String
@@ -466,6 +476,7 @@ private struct TabBarButton: View {
     var isSelected: Bool { selected == tab }
 
     var body: some View {
+        let _ = appLocale
         Button { selected = tab } label: {
             VStack(spacing: 4) {
                 // Every symbol fitted to one box, rather than set at one point
@@ -479,8 +490,10 @@ private struct TabBarButton: View {
                     .resizable()
                     .scaledToFit()
                     .frame(width: iconBox.width, height: iconBox.height)
-                Text(label)
+                Text(L10n.text(label))
                     .font(Theme.monoLabel)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.7)
             }
             .foregroundStyle(isSelected ? Theme.accent : Theme.dim)
             .frame(maxWidth: .infinity)
@@ -525,6 +538,7 @@ enum HeartRateTrace {
 /// a label saying so. Tapping it opens Activities, where the live row holds
 /// the score and the STOP.
 private struct RunningActivityToast: View {
+    @Environment(\.locale) private var appLocale
     @Environment(AppEnvironment.self) private var env
     @Query private var entries: [ActivityLog]
 
@@ -544,6 +558,7 @@ private struct RunningActivityToast: View {
     }
 
     var body: some View {
+        let _ = appLocale
         if let entry = active.first {
             let elapsed = now.timeIntervalSince(entry.startedAt)
             let target = entry.targetMinutes.map { TimeInterval($0) * 60 }
@@ -575,7 +590,7 @@ private struct RunningActivityToast: View {
                             }
                         }
                         HStack(spacing: 4) {
-                            Text(reached ? "TARGET REACHED" : "RECORDING")
+                            Text(L10n.text(reached ? "TARGET REACHED" : "RECORDING"))
                                 .font(.system(size: 8, weight: .semibold, design: .monospaced))
                                 .tracking(0.8)
                                 .foregroundStyle(tint)

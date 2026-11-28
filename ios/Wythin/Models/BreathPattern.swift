@@ -14,10 +14,10 @@ enum BreathPhase: Int, CaseIterable, Identifiable {
 
     var label: String {
         switch self {
-        case .inhale:  return "INHALE"
-        case .exhale:  return "EXHALE"
+        case .inhale:  return L10n.text("INHALE")
+        case .exhale:  return L10n.text("EXHALE")
         case .holdIn,
-             .holdOut: return "HOLD"
+             .holdOut: return L10n.text("HOLD")
         }
     }
 
@@ -169,6 +169,6 @@ struct EvenCadence: Equatable, Hashable {
 
     /// "5.5s" or "5s" — no trailing zero on a whole number.
     var label: String {
-        isWholeSecond ? "\(halfSeconds / 2)s" : String(format: "%.1fs", seconds)
+        isWholeSecond ? L10n.format("%llds", halfSeconds / 2) : L10n.format("%.1fs", seconds)
     }
 }

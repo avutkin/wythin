@@ -9,6 +9,7 @@ import SwiftUI
 /// eye finds the dot, the two ends say what good and bad look like in the
 /// metric's own units, and the number on the right is the arithmetic.
 struct SleepPartBar: View {
+    @Environment(\.locale) private var appLocale
     let part: SleepScore.Part
 
     /// Warm at the bad end, cool at the good one, and deliberately not a
@@ -23,13 +24,14 @@ struct SleepPartBar: View {
     }
 
     var body: some View {
+        let _ = appLocale
         VStack(alignment: .leading, spacing: 5) {
             HStack(alignment: .firstTextBaseline, spacing: 6) {
-                Text(part.label)
+                Text(L10n.text(part.label))
                     .font(.system(size: 11, weight: .medium))
                     .foregroundStyle(Theme.text)
                 Spacer(minLength: 6)
-                Text(part.display)
+                Text(SleepPresentation.text(part.display))
                     .font(.system(size: 11, design: .monospaced))
                     .foregroundStyle(tint)
                 Text("\(Int(part.score.rounded()))")
@@ -60,7 +62,7 @@ struct SleepPartBar: View {
             .frame(height: 9)
 
             HStack {
-                Text(part.worstLabel)
+                Text(L10n.text(part.worstLabel))
                 Spacer()
                 // Only worth saying when the section has more than one input.
                 if part.weight < 1 {
@@ -68,10 +70,63 @@ struct SleepPartBar: View {
                         .foregroundStyle(Theme.dim.opacity(0.7))
                     Spacer()
                 }
-                Text(part.bestLabel)
+                Text(L10n.text(part.bestLabel))
             }
             .font(.system(size: 8, design: .monospaced))
             .foregroundStyle(Theme.dim.opacity(0.8))
         }
+    }
+}
+
+
+/// Presentation of Wythin-generated stored sleep copy. The record stays in its
+/// canonical source language, so switching language never rewrites a night.
+enum SleepPresentation {
+    static func text(_ source: String) -> String {
+        let patterns: [(String, String)] = [
+            (#"^([0-9]+)h ([0-9]+)m short$"#, "%@h %@m short"),
+            (#"^([0-9]+)h ([0-9]+)m$"#, "%@h %@m"),
+            (#"^±([0-9]+)m$"#, "±%@m"),
+            (#"^([0-9]+)m outside$"#, "%@m outside"),
+            (#"^([0-9]+)% of the night$"#, "%@%% of the night"),
+            (#"^([0-9]+) bpm below onset$"#, "%@ bpm below onset"),
+            (#"^([0-9]+)% through the night$"#, "%@%% through the night"),
+            (#"^([0-9.]+) ms · ([0-9]+)% of usual$"#, "%@ ms · %@%% of usual"),
+        ]
+        for (pattern, key) in patterns {
+            guard let regex = try? NSRegularExpression(pattern: pattern),
+                  let match = regex.firstMatch(in: source, range: NSRange(source.startIndex..., in: source)) else { continue }
+            let captures = (1..<match.numberOfRanges).map { index in
+                let value = Range(match.range(at: index), in: source).map { String(source[$0]) } ?? ""
+                if let dot = value.firstIndex(of: "."), let number = Double(value) {
+                    let decimals = value.distance(from: value.index(after: dot), to: value.endIndex)
+                    return String(format: "%.*f", locale: L10n.locale, decimals, number)
+                }
+                return value
+            }
+            if captures.count == 1 { return L10n.format(key, captures[0]) }
+            if captures.count == 2 { return L10n.format(key, captures[0], captures[1]) }
+        }
+        return L10n.text(source)
+    }
+
+    static func stages(_ source: String) -> String {
+        source.components(separatedBy: " · ").map { part in
+            for state in ["quiet", "active", "awake"] where part.hasSuffix(" " + state) {
+                let duration = String(part.dropLast(state.count + 1))
+                return L10n.format("%@ %@", text(duration), L10n.text(state))
+            }
+            return part
+        }.joined(separator: " · ")
+    }
+
+    static func arithmetic(_ source: String) -> String {
+        var rendered = source
+        for name in ["timing", "duration", "continuity", "autonomic"] {
+            rendered = rendered.replacingOccurrences(of: name, with: L10n.text(name.capitalized).lowercased())
+        }
+        rendered = rendered.replacingOccurrences(of: " and ", with: " " + L10n.text("and") + " ")
+        rendered = rendered.replacingOccurrences(of: "not measured — the rest are reweighted to fill it", with: L10n.text("not measured — the rest are reweighted to fill it"))
+        return rendered
     }
 }

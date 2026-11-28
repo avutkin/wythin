@@ -4,6 +4,7 @@ import SwiftData
 // MARK: - ActivityDetailView
 
 struct ActivityDetailView: View {
+    @Environment(\.locale) private var appLocale
     @Environment(\.modelContext) var ctx
     @Environment(AppEnvironment.self) var env
     @Environment(\.dismiss) var dismiss
@@ -14,6 +15,7 @@ struct ActivityDetailView: View {
 
     private var timeStr: String {
         let fmt = DateFormatter()
+        fmt.locale = L10n.locale
         fmt.timeZone = entry.recordedCalendar.timeZone
         fmt.dateStyle = .medium
         fmt.timeStyle = .short
@@ -45,6 +47,7 @@ struct ActivityDetailView: View {
     }
 
     var body: some View {
+        let _ = appLocale
         let request = ActivityDetailRequest(entry: entry, isExercise: false)
         let loadID = ActivityDetailLoadID(request: request, settledAt: entry.settledAt,
                                           historyRevision: env.historyRevision,
@@ -113,7 +116,7 @@ struct ActivityDetailView: View {
                                     VStack(spacing: 3) {
                                         if let mean = RestorativeScore.meanImprovement(during: uplifts,
                                                                                        after: afterUplifts) {
-                                            Text(String(format: "Average improvement %+.0f%% across both phases — full marks is +%.0f%% on a metric.",
+                                            Text(L10n.format("Average improvement %+.0f%% across both phases — full marks is +%.0f%% on a metric.",
                                                         mean, RestorativeScore.fullMarks))
                                                 .foregroundStyle(Theme.text.opacity(0.75))
                                         }

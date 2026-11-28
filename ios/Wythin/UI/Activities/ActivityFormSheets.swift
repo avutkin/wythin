@@ -4,6 +4,7 @@ import SwiftData
 // MARK: - StartActivitySheet
 
 struct StartActivitySheet: View {
+    @Environment(\.locale) private var appLocale
     var preselected: ActivityType? = nil
     let onStart: (ActivityType, String?, String?, Int?) -> Void
     @Environment(\.dismiss) var dismiss
@@ -20,6 +21,7 @@ struct StartActivitySheet: View {
     }
 
     var body: some View {
+        let _ = appLocale
         NavigationStack {
             ScrollView {
                 VStack(spacing: 16) {
@@ -90,6 +92,7 @@ struct StartActivitySheet: View {
 // MARK: - LogPastSheet
 
 struct LogPastSheet: View {
+    @Environment(\.locale) private var appLocale
     let onSave: (ActivityType, String?, String?, Date, Date) -> Void
     @Environment(\.dismiss) var dismiss
     @State private var selected:        ActivityType
@@ -135,6 +138,7 @@ struct LogPastSheet: View {
     }
 
     var body: some View {
+        let _ = appLocale
         NavigationStack {
             ScrollView {
                 VStack(spacing: 16) {
@@ -159,7 +163,7 @@ struct LogPastSheet: View {
 
                         VStack(alignment: .leading, spacing: 8) {
                             DurationPresetRow(minutes: presetBinding,
-                                              valueLabel: "\(Int(durationMins)) min")
+                                              valueLabel: L10n.format("%@ min", String(describing: Int(durationMins))))
                             Slider(value: $durationMins, in: 1...180, step: 1)
                                 .tint(Theme.accent)
                         }
@@ -219,6 +223,7 @@ struct LogPastSheet: View {
 /// never a mode: selection is derived purely from the bound value, so dragging
 /// a slider to a non-preset number clears the highlight with no extra state.
 struct DurationPresetRow: View {
+    @Environment(\.locale) private var appLocale
     static let presets = [5, 10, 15, 20, 30]
 
     @Binding var minutes: Double?
@@ -232,9 +237,10 @@ struct DurationPresetRow: View {
     }
 
     var body: some View {
+        let _ = appLocale
         VStack(alignment: .leading, spacing: 8) {
             HStack {
-                Text(title)
+                Text(L10n.text(title))
                     .font(Theme.monoLabel)
                     .foregroundStyle(Theme.dim)
                 Spacer()
@@ -277,6 +283,7 @@ struct DurationPresetRow: View {
 /// Log Past and Edit sheets. Owns no state — the host sheet holds it, because
 /// each sheet seeds it differently.
 struct ActivityPickerSection: View {
+    @Environment(\.locale) private var appLocale
     @Binding var selected:        ActivityType
     @Binding var selectedSubtype: String?
     @Binding var customName:      String
@@ -296,6 +303,7 @@ struct ActivityPickerSection: View {
     }
 
     var body: some View {
+        let _ = appLocale
         VStack(spacing: 16) {
             Text("SELECT ACTIVITY")
                 .font(Theme.monoLabel)
@@ -364,6 +372,7 @@ enum SubtypeMemory {
 // MARK: - SubtypePicker
 
 struct SubtypePicker: View {
+    @Environment(\.locale) private var appLocale
     let type: ActivityType
     @Binding var selected: String?
 
@@ -381,6 +390,7 @@ struct SubtypePicker: View {
     }
 
     var body: some View {
+        let _ = appLocale
         VStack(alignment: .leading, spacing: 8) {
             HStack {
                 Text("SUBTYPE")
@@ -400,13 +410,13 @@ struct SubtypePicker: View {
 
             LazyVGrid(columns: cols, spacing: 8) {
                 ForEach(type.subtypes + remembered, id: \.self) { sub in
-                    chip(label: sub, isOn: selected == sub) {
+                    chip(label: type.displaySubtype(sub), isOn: selected == sub) {
                         selected = selected == sub ? nil : sub
                         showCustomField = false
                         customSubtype = ""
                     }
                 }
-                chip(label: "+ Custom", isOn: showCustomField) {
+                chip(label: L10n.text("+ Custom"), isOn: showCustomField) {
                     showCustomField.toggle()
                     if showCustomField {
                         customSubtype = ""
@@ -456,11 +466,13 @@ struct SubtypePicker: View {
 // MARK: - ActivityTypeCell
 
 struct ActivityTypeCell: View {
+    @Environment(\.locale) private var appLocale
     let type:       ActivityType
     let isSelected: Bool
     let action:     () -> Void
 
     var body: some View {
+        let _ = appLocale
         Button(action: action) {
             VStack(spacing: 6) {
                 ZStack {
@@ -471,7 +483,7 @@ struct ActivityTypeCell: View {
                         .font(.system(size: 18))
                         .foregroundStyle(isSelected ? Theme.bg : type.color)
                 }
-                Text(type == .custom ? "Custom" : type.rawValue)
+                Text(type == .custom ? L10n.text("Custom") : type.displayName)
                     .font(Theme.monoLabel)
                     .foregroundStyle(isSelected ? Theme.text : Theme.dim)
                     .lineLimit(1)
@@ -490,6 +502,7 @@ struct ActivityTypeCell: View {
 // MARK: - EditActivitySheet
 
 struct EditActivitySheet: View {
+    @Environment(\.locale) private var appLocale
     @Bindable var entry: ActivityLog
     let onSave: (ModelContext) -> Void
 
@@ -537,6 +550,7 @@ struct EditActivitySheet: View {
     }
 
     var body: some View {
+        let _ = appLocale
         NavigationStack {
             ScrollView {
                 VStack(spacing: 16) {
@@ -559,7 +573,7 @@ struct EditActivitySheet: View {
 
                         VStack(alignment: .leading, spacing: 8) {
                             DurationPresetRow(minutes: presetBinding,
-                                              valueLabel: "\(Int(durationMins)) min")
+                                              valueLabel: L10n.format("%@ min", String(describing: Int(durationMins))))
                             Slider(value: $durationMins, in: 1...180, step: 1)
                                 .tint(Theme.accent)
                         }
@@ -590,7 +604,7 @@ struct EditActivitySheet: View {
                         dismiss()
                     }
                 } label: {
-                    Text(isSaving ? "SAVING…" : "SAVE CHANGES")
+                    Text(L10n.text(isSaving ? "SAVING…" : "SAVE CHANGES"))
                         .font(Theme.monoBody)
                         .foregroundStyle(Theme.bg)
                         .padding(.vertical, 14)

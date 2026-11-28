@@ -23,15 +23,15 @@ enum LiveState: String, CaseIterable {
     /// Canonical name, used as a fallback when the LLM omits a personal title.
     var canonicalName: String {
         switch self {
-        case .overloadedExhausted: return "Overloaded & Exhausted"
-        case .stressedActivated:   return "Stressed & Activated"
-        case .engagedPerforming:   return "Engaged & Performing"
-        case .depletedNumb:        return "Depleted & Numb"
-        case .stableNeutral:       return "Stable & Neutral"
-        case .calmAlert:           return "Calm & Alert"
-        case .shutdownBurnout:     return "Shutdown & Burnout"
-        case .recoveringResetting: return "Recovering & Resetting"
-        case .renewedThriving:     return "Renewed & Thriving"
+        case .overloadedExhausted: return L10n.text("Overloaded & Exhausted")
+        case .stressedActivated:   return L10n.text("Stressed & Activated")
+        case .engagedPerforming:   return L10n.text("Engaged & Performing")
+        case .depletedNumb:        return L10n.text("Depleted & Numb")
+        case .stableNeutral:       return L10n.text("Stable & Neutral")
+        case .calmAlert:           return L10n.text("Calm & Alert")
+        case .shutdownBurnout:     return L10n.text("Shutdown & Burnout")
+        case .recoveringResetting: return L10n.text("Recovering & Resetting")
+        case .renewedThriving:     return L10n.text("Renewed & Thriving")
         }
     }
 

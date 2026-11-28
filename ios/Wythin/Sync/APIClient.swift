@@ -543,6 +543,7 @@ struct APIClient {
 
     func generateInsight(_ payload: InsightPayload) async throws -> InsightResponse {
         var req = request(path: "/insights", method: "POST")
+        req.addValue(L10n.languageCode, forHTTPHeaderField: "X-Wythin-Language")
         req.addValue(DeviceIdentity.current, forHTTPHeaderField: "X-User-ID")
         req.httpBody = try JSONEncoder().encode(payload)
         let (data, _) = try await session.data(for: req)
@@ -550,7 +551,12 @@ struct APIClient {
     }
 
     func generateDayPotentialInsight(_ payload: DayPotentialPayload) async throws -> InsightResponse {
+        try await generateDayPotentialInsight(payload, language: L10n.languageCode)
+    }
+
+    func generateDayPotentialInsight(_ payload: DayPotentialPayload, language: String) async throws -> InsightResponse {
         var req = request(path: "/insights", method: "POST")
+        req.addValue(language, forHTTPHeaderField: "X-Wythin-Language")
         req.addValue(DeviceIdentity.current, forHTTPHeaderField: "X-User-ID")
         req.httpBody = try JSONEncoder().encode(payload)
         let (data, _) = try await session.data(for: req)
@@ -558,7 +564,12 @@ struct APIClient {
     }
 
     func generateLiveStateInsight(_ payload: LiveStateInsightPayload) async throws -> InsightResponse {
+        try await generateLiveStateInsight(payload, language: L10n.languageCode)
+    }
+
+    func generateLiveStateInsight(_ payload: LiveStateInsightPayload, language: String) async throws -> InsightResponse {
         var req = request(path: "/insights", method: "POST")
+        req.addValue(language, forHTTPHeaderField: "X-Wythin-Language")
         req.addValue(DeviceIdentity.current, forHTTPHeaderField: "X-User-ID")
         req.httpBody = try JSONEncoder().encode(payload)
         let (data, _) = try await session.data(for: req)
@@ -567,6 +578,7 @@ struct APIClient {
 
     func generateSleepInsight(_ payload: SleepInsightPayload) async throws -> InsightResponse {
         var req = request(path: "/insights", method: "POST")
+        req.addValue(L10n.languageCode, forHTTPHeaderField: "X-Wythin-Language")
         // Without this header the server cannot check consent, and a request
         // whose consent cannot be checked is refused rather than waved through.
         req.addValue(DeviceIdentity.current, forHTTPHeaderField: "X-User-ID")
@@ -576,7 +588,12 @@ struct APIClient {
     }
 
     func generateMacroTrendInsight(_ payload: MacroTrendPayload) async throws -> InsightResponse {
+        try await generateMacroTrendInsight(payload, language: L10n.languageCode)
+    }
+
+    func generateMacroTrendInsight(_ payload: MacroTrendPayload, language: String) async throws -> InsightResponse {
         var req = request(path: "/insights", method: "POST")
+        req.addValue(language, forHTTPHeaderField: "X-Wythin-Language")
         req.addValue(DeviceIdentity.current, forHTTPHeaderField: "X-User-ID")
         req.httpBody = try JSONEncoder().encode(payload)
         let (data, _) = try await session.data(for: req)

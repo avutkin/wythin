@@ -6,6 +6,7 @@ import SwiftUI
 /// points each section contributed, the five sections with their weights, and
 /// the montage.
 struct SleepDetailView: View {
+    @Environment(\.locale) private var appLocale
 
     let entry: ActivityLog
     @Environment(\.modelContext) private var ctx
@@ -34,7 +35,7 @@ struct SleepDetailView: View {
     }
 
     private func hm(_ minutes: Int) -> String {
-        "\(minutes / 60)h \(String(format: "%02d", minutes % 60))m"
+        L10n.format("%@h %@m", String(describing: minutes / 60), String(describing: String(format: "%02d", locale: L10n.locale, minutes % 60)))
     }
 
     private var asleepMinutes: Int? { entry.sleepAsleepMinutes }
@@ -45,6 +46,7 @@ struct SleepDetailView: View {
 
     private var window: String {
         let f = DateFormatter()
+        f.locale = L10n.locale
         f.timeZone = entry.recordedCalendar.timeZone
         f.dateFormat = "HH:mm"
         guard let end = entry.endedAt else { return f.string(from: entry.startedAt) }
@@ -52,6 +54,7 @@ struct SleepDetailView: View {
     }
 
     var body: some View {
+        let _ = appLocale
         ScrollView {
             VStack(alignment: .leading, spacing: 22) {
                 hero
@@ -82,7 +85,7 @@ struct SleepDetailView: View {
                     stageCaveat
                     ForEach(SleepSection.allCases, id: \.self) { section in
                         if !SleepSectionCharts.metrics(for: section).isEmpty {
-                            card(section.name.uppercased()) {
+                            card(L10n.text(section.name).uppercased()) {
                                 SleepSectionChartGroup(night: night, section: section,
                                                        startedAt: entry.startedAt,
                                                        endedAt: end,
@@ -144,9 +147,9 @@ struct SleepDetailView: View {
             }
         } else if readState == .failed {
             card("WHAT THIS NIGHT SHOWS") {
-                Text(OnboardingConsent.aiInsights()
+                Text(L10n.text(OnboardingConsent.aiInsights()
                      ? "Couldn't reach the coach. Open this night again when you're back online."
-                     : "AI guidance is off, so this night has not been read. Turn it on in Settings.")
+                     : "AI guidance is off, so this night has not been read. Turn it on in Settings."))
                     .font(.system(size: 12))
                     .foregroundStyle(Theme.dim)
                     .fixedSize(horizontal: false, vertical: true)
@@ -228,9 +231,9 @@ struct SleepDetailView: View {
                 Text("\((asleepMinutes ?? 0) / 60)")
                     .font(.system(size: 46, weight: .regular))
                 Text("h").font(.system(size: 24, weight: .regular)).foregroundStyle(Theme.dim)
-                Text(" \(String(format: "%02d", (asleepMinutes ?? 0) % 60))")
+                Text(" \(String(format: "%02d", locale: L10n.locale, (asleepMinutes ?? 0) % 60))")
                     .font(.system(size: 46, weight: .regular))
-                Text("m").font(.system(size: 24, weight: .regular)).foregroundStyle(Theme.dim)
+                Text("min").font(.system(size: 24, weight: .regular)).foregroundStyle(Theme.dim)
             }
             .foregroundStyle(Theme.text)
             // The pair, not the single number. The gap between them is the part
@@ -242,7 +245,7 @@ struct SleepDetailView: View {
                     .foregroundStyle(Theme.dim)
             }
             if let stages = entry.sleepStageSummary {
-                Text(stages)
+                Text(SleepPresentation.stages(stages))
                     .font(.system(size: 12, design: .monospaced))
                     .foregroundStyle(Theme.dim)
                     .padding(.top, 2)
@@ -279,7 +282,7 @@ struct SleepDetailView: View {
                 VStack(spacing: 9) { contributionRows }
 
                 if let line = entry.sleepScoreArithmetic {
-                    SleepNote("THE ARITHMETIC", line)
+                    SleepNote("THE ARITHMETIC", SleepPresentation.arithmetic(line))
                 }
             }
         }
@@ -291,7 +294,7 @@ struct SleepDetailView: View {
         let rows = sectionRows
         ForEach(rows, id: \.section) { row in
             HStack(spacing: 8) {
-                Text(row.section.name)
+                Text(L10n.text(row.section.name))
                     .font(.system(size: 12))
                     .foregroundStyle(Theme.dim)
                     .frame(width: 76, alignment: .leading)
@@ -318,7 +321,7 @@ struct SleepDetailView: View {
                     .frame(maxHeight: .infinity, alignment: .center)
                 }
                 .frame(height: 10)
-                Text(row.score.map { String(format: "%.1f", row.section.weight * Double($0)) } ?? "—")
+                Text(row.score.map { String(format: "%.1f", locale: L10n.locale, row.section.weight * Double($0)) } ?? "—")
                     .font(.system(size: 12, design: .monospaced))
                     .foregroundStyle(Theme.text)
                     .frame(width: 34, alignment: .trailing)
@@ -358,7 +361,7 @@ struct SleepDetailView: View {
                 HStack(alignment: .top, spacing: 10) {
                     VStack(alignment: .leading, spacing: 2) {
                         HStack(spacing: 5) {
-                            Text(slot.name)
+                            Text(L10n.text(slot.name))
                                 .font(.system(size: 13, weight: .semibold))
                                 .foregroundStyle(Theme.text)
                             Image(systemName: "chevron.down")
@@ -366,7 +369,7 @@ struct SleepDetailView: View {
                                 .foregroundStyle(Theme.dim)
                                 .rotationEffect(.degrees(open ? 180 : 0))
                         }
-                        Text(slot.index?.detail ?? slot.whenEmpty)
+                        Text(L10n.text(SleepPresentation.stages(slot.index?.detail ?? slot.whenEmpty)))
                             .font(.system(size: 11))
                             .foregroundStyle(Theme.dim)
                             .multilineTextAlignment(.leading)
@@ -377,7 +380,7 @@ struct SleepDetailView: View {
                             Text("\(index.value)")
                                 .font(.system(size: 20, weight: .semibold, design: .rounded))
                                 .foregroundStyle(Theme.text)
-                            Text(index.verdict)
+                            Text(L10n.text(index.verdict))
                                 .font(.system(size: 9))
                                 .foregroundStyle(Theme.dim)
                         }
@@ -418,11 +421,11 @@ struct SleepDetailView: View {
 
     private func explainRow(_ label: String, _ body: String) -> some View {
         VStack(alignment: .leading, spacing: 2) {
-            Text(label)
+            Text(L10n.text(label))
                 .font(.system(size: 8, weight: .semibold, design: .monospaced))
                 .tracking(0.6)
                 .foregroundStyle(Theme.dim.opacity(0.8))
-            Text(body)
+            Text(L10n.text(body))
                 .font(.system(size: 11))
                 .foregroundStyle(Theme.dim)
                 .fixedSize(horizontal: false, vertical: true)
@@ -434,16 +437,16 @@ struct SleepDetailView: View {
     }
 
     private var measurementNote: some View {
-        SleepNote("HOW THIS WAS MEASURED",
-                  "Three states, not four. The light/deep boundary is the one a cardiac signal places worst, so it is not claimed. Wake is the least reliable channel any wearable has — treat the awake minutes as approximate.\n\n"
-                  + "Breathing steadiness comes from how tightly your breath rate holds its own rhythm, measured on a rolling five-minute window. It is not an apnea index and carries no event rate.\n\n"
-                  + "Body position is read from the direction of gravity in the strap's accelerometer, and appears on nights recorded from now on. Earlier nights collapsed the three axes to a rotation-invariant magnitude before storing, so supine and on-your-side were literally identical on disk and cannot be recovered. Left versus right depends on which way round the strap was fastened; supine, prone and upright do not.")
+        SleepNote(L10n.text("HOW THIS WAS MEASURED"),
+                  L10n.text("Three states, not four. The light/deep boundary is the one a cardiac signal places worst, so it is not claimed. Wake is the least reliable channel any wearable has — treat the awake minutes as approximate.\n\n")
+                  + L10n.text("Breathing steadiness comes from how tightly your breath rate holds its own rhythm, measured on a rolling five-minute window. It is not an apnea index and carries no event rate.\n\n")
+                  + L10n.text("Body position is read from the direction of gravity in the strap's accelerometer, and appears on nights recorded from now on. Earlier nights collapsed the three axes to a rotation-invariant magnitude before storing, so supine and on-your-side were literally identical on disk and cannot be recovered. Left versus right depends on which way round the strap was fastened; supine, prone and upright do not."))
     }
 
     private func card<Content: View>(_ title: String,
                                      @ViewBuilder content: () -> Content) -> some View {
         VStack(alignment: .leading, spacing: 10) {
-            Text(title)
+            Text(L10n.text(title))
                 .font(.system(size: 9, weight: .semibold, design: .monospaced))
                 .tracking(0.8)
                 .foregroundStyle(Theme.dim)

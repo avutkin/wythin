@@ -2,7 +2,9 @@ import SwiftUI
 import UIKit
 
 struct SettingsView: View {
+    @Environment(\.locale) private var appLocale
     @Environment(AppEnvironment.self) var env
+    @AppStorage(AppLanguage.storageKey) private var languagePreference = AppLanguage.system.rawValue
 
     @State private var serverURLText: String = ""
     @State private var tokens: [TokenInfo] = []
@@ -30,13 +32,13 @@ struct SettingsView: View {
     private var restoreLabel: String {
         switch restore.phase {
         case .idle:
-            return "Restore history from cloud"
+            return L10n.text("Restore history from cloud")
         case .failed:
-            return "Resume restore from cloud"
+            return L10n.text("Resume restore from cloud")
         case .restoring(let n):
-            return "Restoring… \(n) samples — keep the app open"
+            return L10n.format("Restoring… %lld samples — keep the app open", n)
         case .done(let s, let a):
-            return "Restored \(s) samples, \(a) activities"
+            return L10n.format("Restored %lld samples, %lld activities", s, a)
         }
     }
 
@@ -72,22 +74,38 @@ struct SettingsView: View {
     /// Says why it is quiet, so a silent day reads as working rather than broken.
     private var nudgeStateLabel: String {
         switch env.lastNudgeSuppression {
-        case .strapOff:           return "waiting for the strap"
-        case .activityInProgress: return "you're mid-activity"
-        case .noBaseline:         return "still learning your range"
-        case .warmingUp:          return "warming up"
-        case .quietHours:         return "quiet hours"
-        case .budgetExhausted:    return "done for today"
-        case .none:               return "watching"
+        case .strapOff:           return L10n.text("waiting for the strap")
+        case .activityInProgress: return L10n.text("you're mid-activity")
+        case .noBaseline:         return L10n.text("still learning your range")
+        case .warmingUp:          return L10n.text("warming up")
+        case .quietHours:         return L10n.text("quiet hours")
+        case .budgetExhausted:    return L10n.text("done for today")
+        case .none:               return L10n.text("watching")
         }
     }
 
     var body: some View {
+        let _ = appLocale
         NavigationStack {
             ZStack {
                 Theme.bg.ignoresSafeArea()
 
                 List {
+                    Section {
+                        Picker("App language", selection: Binding(
+                            get: { (AppLanguage(rawValue: languagePreference) ?? .system).rawValue },
+                            set: { languagePreference = $0 }
+                        )) {
+                            ForEach(AppLanguage.allCases) { language in
+                                Text(language.displayName).tag(language.rawValue)
+                            }
+                        }
+                        .accessibilityIdentifier("settings.appLanguage")
+                    } header: {
+                        Text("Language")
+                    } footer: {
+                        Text("Changes apply immediately. Your recordings and saved notes stay as they are.")
+                    }
                     HealthSettingsSection()
                     // ── Device ────────────────────────────────────────
                     Section("POLAR H10") {
@@ -119,7 +137,7 @@ struct SettingsView: View {
                             Spacer()
                             Text([env.ble.lastECGSampleAt, env.ble.lastACCSampleAt,
                                   env.ble.lastRRIntervalAt].map {
-                                $0?.formatted(date: .omitted, time: .shortened) ?? "—"
+                                $0?.formatted(Date.FormatStyle(date: .omitted, time: .shortened).locale(L10n.locale)) ?? "—"
                             }.joined(separator: " / "))
                                 .font(Theme.monoLabel).foregroundStyle(Theme.dim)
                         }
@@ -132,7 +150,7 @@ struct SettingsView: View {
                             do {
                                 diagnosticExport = DiagnosticShareItem(url: try env.recordingDiagnostics())
                                 diagnosticError = nil
-                            } catch { diagnosticError = "Could not prepare diagnostics: \(error.localizedDescription)" }
+                            } catch { diagnosticError = error.localizedDescription }
                         } label: {
                                 HStack {
                                     Text("Share recording diagnostics")
@@ -144,7 +162,8 @@ struct SettingsView: View {
                                 }
                         }
                         if let diagnosticError {
-                            Text(diagnosticError).font(Theme.monoLabel).foregroundStyle(Theme.dim)
+                            Text(L10n.format("Could not prepare diagnostics: %@", diagnosticError))
+                                .font(Theme.monoLabel).foregroundStyle(Theme.dim)
                         }
                     }
                     .listRowBackground(Theme.card)
@@ -221,7 +240,7 @@ struct SettingsView: View {
                         } label: {
                             HStack(spacing: 6) {
                                 Image(systemName: "key.horizontal")
-                                Text(isWorking ? "Working…" : "Create Access Token")
+                                Text(L10n.text(isWorking ? "Working…" : "Create Access Token"))
                             }
                             .font(Theme.monoBody)
                             .foregroundStyle(Theme.accent)
@@ -229,17 +248,17 @@ struct SettingsView: View {
                         .disabled(isWorking)
 
                         if let accessError {
-                            Text(accessError)
+                            Text(L10n.text(accessError))
                                 .font(Theme.monoLabel)
                                 .foregroundStyle(Theme.warn)
                         }
 
                         ForEach(tokens) { token in
                             VStack(alignment: .leading, spacing: 2) {
-                                Text(token.name ?? "Access token")
+                                Text(token.name ?? L10n.text("Access token"))
                                     .font(Theme.monoBody)
                                     .foregroundStyle(Theme.text)
-                                Text("created \(shortDate(token.createdAt)) · last used \(token.lastUsedAt.map(shortDate) ?? "never")")
+                                Text("created \(shortDate(token.createdAt)) · last used \(token.lastUsedAt.map(shortDate) ?? L10n.text("never"))")
                                     .font(Theme.monoLabel)
                                     .foregroundStyle(Theme.dim)
                             }
@@ -268,11 +287,11 @@ struct SettingsView: View {
                         }
 
                         if cloudSyncEnabled, let uploaded = env.metricSync.lastUploadedAt {
-                            Text("Metrics last uploaded: \(uploaded.formatted(date: .abbreviated, time: .shortened))")
+                            Text("Metrics last uploaded: \(uploaded.formatted(Date.FormatStyle(date: .abbreviated, time: .shortened).locale(L10n.locale)))")
                                 .font(Theme.monoLabel).foregroundStyle(Theme.dim)
                         }
                         if let error = env.metricSync.lastError {
-                            Text(error).font(Theme.monoLabel).foregroundStyle(Theme.warn)
+                            Text(L10n.text(error)).font(Theme.monoLabel).foregroundStyle(Theme.warn)
                         }
 
                         if RawArchiveFeature.isAvailable {
@@ -293,21 +312,21 @@ struct SettingsView: View {
                                 Text("Raw packets waiting for upload: \(rawSync.pendingCount) chunks")
                                     .font(Theme.monoLabel).foregroundStyle(Theme.dim)
                                 if let error = rawSync.lastError {
-                                    Text("Raw upload: \(error)")
+                                    Text("Raw upload: \(L10n.text(error))")
                                         .font(Theme.monoLabel).foregroundStyle(Theme.warn)
                                 }
                             }
                         }
 
                         if let error = env.recordingError ?? env.ble.lastError {
-                            Text(error).font(Theme.monoLabel).foregroundStyle(Theme.warn)
+                            Text(L10n.text(error)).font(Theme.monoLabel).foregroundStyle(Theme.warn)
                         }
 
                         if cloudSyncEnabled {
                             Button(role: .destructive) {
                                 Task { await deleteCloudData() }
                             } label: {
-                                Text(isDeletingCloudData ? "Deleting…" : "Delete my cloud data")
+                                Text(L10n.text(isDeletingCloudData ? "Deleting…" : "Delete my cloud data"))
                                     .font(Theme.monoBody)
                                     .foregroundStyle(Theme.warn)
                             }
@@ -472,14 +491,14 @@ struct SettingsView: View {
 
     private var bleStatusLabel: String {
         switch env.ble.state {
-        case .idle:              return "IDLE"
-        case .scanning:          return "SCANNING…"
-        case .connecting(let n): return "CONNECTING \(n)"
+        case .idle:              return L10n.text("IDLE")
+        case .scanning:          return L10n.text("SCANNING…")
+        case .connecting(let n): return L10n.format("CONNECTING %@", n)
         case .connected(let n):  return n.uppercased()
-        case .disconnected(let r): return "OFF — \(r)"
-        case .standby:           return "IDLE — STRAP OFF"
-        case .unauthorized:      return "NO PERMISSION"
-        case .unsupported:       return "UNSUPPORTED"
+        case .disconnected(let r): return L10n.format("OFF — %@", L10n.sensorMessage(r))
+        case .standby:           return L10n.text("IDLE — STRAP OFF")
+        case .unauthorized:      return L10n.text("NO PERMISSION")
+        case .unsupported:       return L10n.text("UNSUPPORTED")
         }
     }
 
@@ -553,7 +572,7 @@ struct SettingsView: View {
     private func shortDate(_ iso: String) -> String {
         let f = ISO8601DateFormatter()
         guard let d = f.date(from: iso) else { return iso }
-        let out = DateFormatter(); out.dateFormat = "MMM d"
+        let out = DateFormatter(); out.locale = L10n.locale; out.setLocalizedDateFormatFromTemplate("MMM d")
         return out.string(from: d)
     }
 
@@ -567,11 +586,13 @@ struct SettingsView: View {
 // MARK: - NewTokenSheet
 
 private struct NewTokenSheet: View {
+    @Environment(\.locale) private var appLocale
     let command: String
     let token: String
     @Environment(\.dismiss) private var dismiss
 
     var body: some View {
+        let _ = appLocale
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 18) {
@@ -619,7 +640,7 @@ private struct NewTokenSheet: View {
         } label: {
             HStack(spacing: 6) {
                 Image(systemName: "doc.on.doc")
-                Text(label)
+                Text(L10n.text(label))
             }
             .font(Theme.monoBody)
             .foregroundStyle(Theme.accent)

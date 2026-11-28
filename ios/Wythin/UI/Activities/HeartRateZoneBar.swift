@@ -8,6 +8,7 @@ import SwiftUI
 /// hard the heart worked; the domains are about which physiological system was
 /// taxed.
 struct HeartRateZoneBar: View {
+    @Environment(\.locale) private var appLocale
     let split: [HeartRateZone: TimeInterval]
 
     private var segments: [(zone: HeartRateZone, seconds: Double)] {
@@ -31,6 +32,7 @@ struct HeartRateZoneBar: View {
     private func minutes(_ s: Double) -> Int { Int((s / 60).rounded()) }
 
     var body: some View {
+        let _ = appLocale
         if total > 0 {
             VStack(alignment: .leading, spacing: 7) {
                 GeometryReader { geo in
@@ -58,7 +60,7 @@ struct HeartRateZoneBar: View {
                 }
 
                 if let p = HeartRateZones.polarisation(split) {
-                    Text(String(format: "%.0f%% easy · %.0f%% tempo · %.0f%% hard. Zones are how hard your heart worked; the bar above is which system was taxed.",
+                    Text(L10n.format("%.0f%% easy · %.0f%% tempo · %.0f%% hard. Zones are how hard your heart worked; the bar above is which system was taxed.",
                                 p.easy * 100, p.middle * 100, p.hard * 100))
                         .font(.system(size: 10, design: .monospaced))
                         .foregroundStyle(Theme.dim)
@@ -67,7 +69,7 @@ struct HeartRateZoneBar: View {
             }
             .accessibilityElement(children: .ignore)
             .accessibilityLabel(segments
-                .map { "\($0.zone.shortLabel), \($0.zone.label), \(minutes($0.seconds)) minutes" }
+                .map { L10n.format("%@, %@, %@ minutes", String(describing: $0.zone.shortLabel), String(describing: L10n.text($0.zone.label)), String(describing: minutes($0.seconds))) }
                 .joined(separator: ", "))
         }
     }

@@ -3,6 +3,7 @@ import SwiftUI
 /// Scrolling ACC Z-axis (breathing) strip at 60 fps.
 /// Uses the same WaveformRenderer as ECG but with breathing-blue colour and no QRS bloom.
 struct ACCWaveformView: View {
+    @Environment(\.locale) private var appLocale
     let buffer: [Float]
 
     private static let cfg = WaveformRenderer.Config(
@@ -14,6 +15,7 @@ struct ACCWaveformView: View {
     )
 
     var body: some View {
+        let _ = appLocale
         ZStack(alignment: .topLeading) {
             if buffer.isEmpty {
                 HStack {

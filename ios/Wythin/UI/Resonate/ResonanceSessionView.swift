@@ -13,7 +13,10 @@ struct ResonanceSessionView: View {
 
     @State private var startedAt = Date.now
 
+    @Environment(\.locale) private var appLocale
+
     var body: some View {
+        let _ = appLocale
         NavigationStack {
             ResonateView()
                 .background(Theme.bg)

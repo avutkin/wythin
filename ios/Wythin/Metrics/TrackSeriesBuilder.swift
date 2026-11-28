@@ -240,7 +240,7 @@ enum TrackSeriesBuilder {
         // The chart's own reference line: the previous period's average,
         // absent entirely (not defaulted to anything) when there wasn't one.
         let referenceLines: [TrackReferenceLine] = priorAverage.map {
-            [TrackReferenceLine(value: $0, label: "prior \(range.period.priorNoun) avg")]
+            [TrackReferenceLine(value: $0, label: L10n.format("prior %@ avg", String(describing: range.period.priorNoun)))]
         } ?? []
         let chartBetterCount: Int? = priorAverage.map { prior in
             let priorBenefit = spec.def.direction.benefit(prior)
@@ -262,9 +262,9 @@ enum TrackSeriesBuilder {
     /// prior period to compare against at all, which reads differently from
     /// "0 of 7" (an actual, comparably worse period).
     private static func summary(period: TrackPeriod, better: Int?, total: Int) -> String {
-        guard total > 0 else { return "No data this period." }
-        guard let better else { return "No prior \(period.priorNoun) to compare yet." }
+        guard total > 0 else { return L10n.text("No data this period.") }
+        guard let better else { return L10n.format("No prior %@ to compare yet.", String(describing: period.priorNoun)) }
         let noun = total == 1 ? period.bucketNoun.singular : period.bucketNoun.plural
-        return "\(better) of \(total) \(noun) better than prior \(period.priorNoun)."
+        return L10n.format("%@ of %@ %@ better than prior %@.", String(describing: better), String(describing: total), String(describing: L10n.text(noun)), String(describing: period.priorNoun))
     }
 }

@@ -3,9 +3,11 @@ import SwiftUI
 // MARK: - HRVAnalysisView
 
 struct HRVAnalysisView: View {
+    @Environment(\.locale) private var appLocale
     let tick: MetricsTick?
 
     var body: some View {
+        let _ = appLocale
         VStack(spacing: 10) {
             powerSpectrumCard
             if let t = tick, t.coherenceFreqs != nil {
@@ -45,7 +47,7 @@ struct HRVAnalysisView: View {
                 Spacer()
                 if let score = t.coherenceScore {
                     let col: Color = score > 0.6 ? Theme.coh : score > 0.3 ? Theme.rsa : Theme.warn
-                    Text(String(format: "score %.2f", score))
+                    Text(L10n.format("score %.2f", score))
                         .font(Theme.monoLabel).foregroundStyle(col)
                 }
             }
@@ -65,14 +67,14 @@ struct HRVAnalysisView: View {
     private func legendDot(_ label: String, _ color: Color) -> some View {
         HStack(spacing: 3) {
             RoundedRectangle(cornerRadius: 2).fill(color.opacity(0.7)).frame(width: 10, height: 10)
-            Text(label).font(Theme.monoLabel).foregroundStyle(Theme.dim)
+            Text(L10n.text(label)).font(Theme.monoLabel).foregroundStyle(Theme.dim)
         }
     }
 
     private func noData(_ msg: String) -> some View {
         HStack {
             Spacer()
-            Text(msg).font(Theme.monoLabel).foregroundStyle(Theme.dim)
+            Text(L10n.text(msg)).font(Theme.monoLabel).foregroundStyle(Theme.dim)
             Spacer()
         }
         .frame(height: 90)
@@ -82,10 +84,12 @@ struct HRVAnalysisView: View {
 // MARK: - PSD Canvas
 
 private struct PSDCanvas: View {
+    @Environment(\.locale) private var appLocale
     struct Pt { let f: Double; let p: Double }
     let pts: [Pt]
 
     var body: some View {
+        let _ = appLocale
         Canvas { ctx, size in
             let axisH: CGFloat = 14          // bottom strip for Hz labels
             let plotH  = size.height - axisH
@@ -144,7 +148,7 @@ private struct PSDCanvas: View {
             ]
             for (f, label) in xLabels {
                 ctx.draw(
-                    Text(label).font(.system(size: 8, design: .monospaced)).foregroundStyle(Theme.dim),
+                    Text(L10n.text(label)).font(.system(size: 8, design: .monospaced)).foregroundStyle(Theme.dim),
                     at: CGPoint(x: tx(f), y: plotH + axisH / 2),
                     anchor: .center
                 )
@@ -158,7 +162,7 @@ private struct PSDCanvas: View {
             ]
             for (lo, hi, label, col) in bandLabels {
                 ctx.draw(
-                    Text(label).font(.system(size: 8, design: .monospaced)).foregroundStyle(col.opacity(0.8)),
+                    Text(L10n.text(label)).font(.system(size: 8, design: .monospaced)).foregroundStyle(col.opacity(0.8)),
                     at: CGPoint(x: (tx(lo) + tx(hi)) / 2, y: 8),
                     anchor: .center
                 )
@@ -171,10 +175,12 @@ private struct PSDCanvas: View {
 // MARK: - Coherence Canvas
 
 private struct CohCanvas: View {
+    @Environment(\.locale) private var appLocale
     struct Pt { let f: Double; let c: Double }
     let pts: [Pt]
 
     var body: some View {
+        let _ = appLocale
         Canvas { ctx, size in
             let axisH: CGFloat = 14
             let plotH  = size.height - axisH
@@ -224,7 +230,7 @@ private struct CohCanvas: View {
             // Y-axis labels (right side)
             for (cv, label) in [(1.0, "1.0"), (0.5, "0.5"), (0.0, "0.0")] {
                 ctx.draw(
-                    Text(label).font(.system(size: 7, design: .monospaced)).foregroundStyle(Theme.dim),
+                    Text(L10n.text(label)).font(.system(size: 7, design: .monospaced)).foregroundStyle(Theme.dim),
                     at: CGPoint(x: plotW - 2, y: ty(cv)),
                     anchor: .trailing
                 )
@@ -233,7 +239,7 @@ private struct CohCanvas: View {
             // X-axis labels
             for f in [0.04, 0.1, 0.2, 0.3, 0.4, 0.5] {
                 ctx.draw(
-                    Text(String(format: "%.2f", f))
+                    Text(String(format: "%.2f", locale: L10n.locale, f))
                         .font(.system(size: 8, design: .monospaced))
                         .foregroundStyle(Theme.dim),
                     at: CGPoint(x: tx(f), y: plotH + axisH / 2),

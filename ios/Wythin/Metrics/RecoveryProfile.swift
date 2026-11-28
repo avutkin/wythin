@@ -226,6 +226,6 @@ enum RecoveryExpectation {
     }
 
     static func sentence(for band: Band) -> String {
-        "typical for \(band.label): \(band.vagalHalfway)"
+        L10n.format("typical for %@: %@", String(describing: L10n.text(band.label)), String(describing: L10n.text(band.vagalHalfway)))
     }
 }

@@ -25,6 +25,7 @@ private enum ActivitySheet: Identifiable {
 }
 
 struct ActivitiesView: View {
+    @Environment(\.locale) private var appLocale
     @Environment(AppEnvironment.self) var env
     @Environment(\.modelContext) var ctx
     @Query(sort: \ActivityLog.startedAt, order: .reverse)
@@ -63,6 +64,7 @@ struct ActivitiesView: View {
                 label = "YESTERDAY"
             } else {
                 let fmt = DateFormatter()
+        fmt.locale = L10n.locale
                 fmt.timeZone = cal.timeZone
                 fmt.dateFormat = "MMM d"
                 label = fmt.string(from: day).uppercased()
@@ -80,6 +82,7 @@ struct ActivitiesView: View {
     }
 
     var body: some View {
+        let _ = appLocale
         NavigationStack {
             logSection
                 .navigationTitle("ACTIVITIES")
@@ -228,7 +231,7 @@ struct ActivitiesView: View {
                             .listRowInsets(.init(top: 4, leading: 16, bottom: 4, trailing: 16))
                     }
                 } header: {
-                    Text(group.label)
+                    Text(L10n.text(group.label))
                         .font(Theme.monoLabel)
                         .foregroundStyle(Theme.dim)
                         .textCase(nil)
@@ -354,6 +357,7 @@ private struct ActivityRecoveryTickObserver: View {
 }
 
 struct LiveActivityCard: View {
+    @Environment(\.locale) private var appLocale
     let entry: ActivityLog
     let now: Date
     let point: MetricsHistoryPoint?
@@ -362,12 +366,14 @@ struct LiveActivityCard: View {
 
     private var startTime: String {
         let format = DateFormatter()
+        format.locale = L10n.locale
         format.timeZone = entry.recordedCalendar.timeZone
         format.dateFormat = "HH:mm"
         return format.string(from: entry.startedAt)
     }
 
     var body: some View {
+        let _ = appLocale
         VStack(alignment: .leading, spacing: 18) {
             if let onOpen {
                 Button(action: onOpen) { readings }
@@ -458,9 +464,9 @@ struct LiveActivityCard: View {
                 reading("Vagal Tone", value: MetricFormat.ms(value(.dc)), unit: "ms")
             }
 
-            Text(point == nil
+            Text(L10n.text(point == nil
                  ? "Waiting for fresh sensor data. Your timer is still running."
-                 : "Live readings · updated as measurements arrive.")
+                 : "Live readings · updated as measurements arrive."))
                 .font(Theme.monoLabel)
                 .foregroundStyle(point == nil ? Theme.warn : Theme.dim)
                 .fixedSize(horizontal: false, vertical: true)
@@ -475,13 +481,13 @@ struct LiveActivityCard: View {
 
     private func reading(_ title: String, value: String, unit: String) -> some View {
         VStack(alignment: .leading, spacing: 6) {
-            Text(title).font(Theme.monoLabel).foregroundStyle(Theme.dim)
+            Text(L10n.text(title)).font(Theme.monoLabel).foregroundStyle(Theme.dim)
             HStack(alignment: .firstTextBaseline, spacing: 5) {
                 Text(value)
                     .font(Theme.mono(22))
                     .foregroundStyle(Theme.text)
                     .monospacedDigit()
-                Text(unit).font(Theme.monoLabel).foregroundStyle(Theme.dim)
+                Text(L10n.text(unit)).font(Theme.monoLabel).foregroundStyle(Theme.dim)
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -501,6 +507,7 @@ struct LiveActivityCard: View {
 /// see the recovery numbers underneath arrive rather than wondering why the
 /// row is not changing. Then it goes, and the row is an ordinary entry.
 struct LiveActivityFrame<Content: View>: View {
+    @Environment(\.locale) private var appLocale
     let entry:  ActivityLog
     let onStop: () -> Void
     @ViewBuilder var content: Content
@@ -518,6 +525,7 @@ struct LiveActivityFrame<Content: View>: View {
     }
 
     var body: some View {
+        let _ = appLocale
         VStack(spacing: 0) {
             if let phase {
                 header(phase)
@@ -563,7 +571,7 @@ struct LiveActivityFrame<Content: View>: View {
                           suffix: String? = nil) -> some View {
         HStack(spacing: 8) {
             PulsingDot(color: tint)
-            Text(title)
+            Text(L10n.text(title))
                 .font(Theme.monoLabel)
                 .foregroundStyle(tint)
             if let suffix {
@@ -627,7 +635,7 @@ struct LiveActivityFrame<Content: View>: View {
 
     private func mmss(_ seconds: TimeInterval) -> String {
         let t = Int(max(0, seconds))
-        return String(format: "%02d:%02d", t / 60, t % 60)
+        return String(format: "%02d:%02d", locale: L10n.locale, t / 60, t % 60)
     }
 }
 
@@ -639,6 +647,7 @@ enum PhaseState: Equatable {
 }
 
 private struct PhaseCell: View {
+    @Environment(\.locale) private var appLocale
     let name:   String
     let detail: String
     let state:  PhaseState
@@ -660,6 +669,7 @@ private struct PhaseCell: View {
     }
 
     var body: some View {
+        let _ = appLocale
         VStack(spacing: 3) {
             HStack(spacing: 4) {
                 switch state {
@@ -667,17 +677,17 @@ private struct PhaseCell: View {
                 case .active:  PulsingDot(color: tint)
                 case .pending: Circle().strokeBorder(tint, lineWidth: 1).frame(width: 6, height: 6)
                 }
-                Text(name)
+                Text(L10n.text(name))
                     .font(.system(size: 8, weight: .semibold, design: .monospaced))
                     .tracking(0.8)
             }
             .foregroundStyle(tint)
-            Text(caption)
+            Text(L10n.text(caption))
                 .font(.system(size: 9, design: .monospaced))
                 .foregroundStyle(state == .pending ? Theme.dim.opacity(0.6) : Theme.text.opacity(0.85))
                 .monospacedDigit()
                 .lineLimit(1)
-            Text(detail)
+            Text(L10n.text(detail))
                 .font(.system(size: 7, design: .monospaced))
                 .foregroundStyle(Theme.dim.opacity(0.7))
         }
@@ -689,10 +699,12 @@ private struct PhaseCell: View {
 
 /// A dot that breathes, so "live" reads as live without a word.
 struct PulsingDot: View {
+    @Environment(\.locale) private var appLocale
     let color: Color
     @State private var on = false
 
     var body: some View {
+        let _ = appLocale
         Circle()
             .fill(color)
             .frame(width: 6, height: 6)
@@ -711,6 +723,7 @@ struct PulsingDot: View {
 /// activity, so the only route to stopping it was finding it again in the
 /// Activities list.
 struct StillRecordingCard: View {
+    @Environment(\.locale) private var appLocale
     @Bindable var entry: ActivityLog
     let onFinish: () -> Void
 
@@ -718,6 +731,7 @@ struct StillRecordingCard: View {
     private let ticker = Timer.publish(every: 1, on: .main, in: .common).autoconnect()
 
     var body: some View {
+        let _ = appLocale
         VStack(spacing: 10) {
             HStack(spacing: 8) {
                 Circle().fill(Theme.warn).frame(width: 6, height: 6)
@@ -759,6 +773,6 @@ struct StillRecordingCard: View {
 
     private func mmss(_ seconds: TimeInterval) -> String {
         let t = Int(max(0, seconds))
-        return String(format: "%02d:%02d", t / 60, t % 60)
+        return String(format: "%02d:%02d", locale: L10n.locale, t / 60, t % 60)
     }
 }

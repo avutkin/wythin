@@ -6,6 +6,7 @@ import SwiftUI
 // with animated icons and optional BPM readout.
 
 struct BLENavButton: View {
+    @Environment(\.locale) private var appLocale
     let state:   BLEState
     let bpm:     Float?
     let quality: CombinedSignalQuality?
@@ -25,6 +26,7 @@ struct BLENavButton: View {
     }
 
     var body: some View {
+        let _ = appLocale
         Button(action: action) {
             HStack(spacing: 5) {
                 if case .connected = state, let bpm {

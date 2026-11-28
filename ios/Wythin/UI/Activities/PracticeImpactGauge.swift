@@ -7,6 +7,7 @@ import SwiftUI
 /// lower-left up over the top). The drawing is inset from the frame so the
 /// check-knob never reaches the top edge or the section title above it.
 struct PracticeImpactGauge: View {
+    @Environment(\.locale) private var appLocale
     let score: Int          // 0–100
     let caption: String
 
@@ -19,6 +20,7 @@ struct PracticeImpactGauge: View {
     private var fillTrim:  CGFloat { arcFraction * scoreFrac }
 
     var body: some View {
+        let _ = appLocale
         GeometryReader { geo in
             // Inset so the knob (which straddles the arc centre-line) stays
             // clear of the frame edges — including at the very top.
@@ -66,7 +68,7 @@ struct PracticeImpactGauge: View {
                         .font(.system(size: 42, weight: .bold, design: .rounded))
                         .foregroundStyle(Theme.text)
                         .monospacedDigit()
-                    Text(caption)
+                    Text(L10n.text(caption))
                         .font(Theme.monoLabel)
                         .foregroundStyle(Theme.dim)
                 }

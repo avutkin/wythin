@@ -54,7 +54,10 @@ struct PracticeHubView: View {
         .padding(.top, 4)
     }
 
+    @Environment(\.locale) private var appLocale
+
     var body: some View {
+        let _ = appLocale
         NavigationStack {
             ScrollView {
                 VStack(spacing: 16) {
@@ -136,9 +139,12 @@ private struct CategoryCapsule: View {
     let isSelected: Bool
     let action:     () -> Void
 
+    @Environment(\.locale) private var appLocale
+
     var body: some View {
+        let _ = appLocale
         Button(action: action) {
-            Text(label.uppercased())
+            Text(L10n.text(label).uppercased())
                 .font(Theme.monoLabel)
                 .foregroundStyle(isSelected ? Theme.bg : Theme.accent)
                 .padding(.horizontal, 14)
@@ -158,7 +164,10 @@ private struct CategoryCapsule: View {
 private struct PracticeGridTile: View {
     let practice: Practice
 
+    @Environment(\.locale) private var appLocale
+
     var body: some View {
+        let _ = appLocale
         VStack(alignment: .leading, spacing: 7) {
             practice.art.gradient
                 .aspectRatio(1, contentMode: .fit)
@@ -169,7 +178,7 @@ private struct PracticeGridTile: View {
                 .clipShape(RoundedRectangle(cornerRadius: 12))
                 .overlay(RoundedRectangle(cornerRadius: 12).strokeBorder(Theme.border, lineWidth: 0.5))
 
-            Text(practice.title)
+            Text(L10n.text(practice.title))
                 .font(.system(size: 12, weight: .medium, design: .monospaced))
                 .foregroundStyle(Theme.text)
                 // Both lines always reserved, so the duration under a one-line
@@ -221,7 +230,10 @@ private struct FeaturedPracticeCard: View {
     let practice: Practice
     let action:   () -> Void
 
+    @Environment(\.locale) private var appLocale
+
     var body: some View {
+        let _ = appLocale
         Button(action: action) {
             VStack(alignment: .leading, spacing: 0) {
                 practice.art.gradient
@@ -244,10 +256,10 @@ private struct FeaturedPracticeCard: View {
                     .clipped()
 
                 VStack(alignment: .leading, spacing: 4) {
-                    Text(practice.title)
+                    Text(L10n.text(practice.title))
                         .font(Theme.mono(18))
                         .foregroundStyle(Theme.text)
-                    Text(practice.subtitle)
+                    Text(L10n.text(practice.subtitle))
                         .font(Theme.monoBody)
                         .foregroundStyle(Theme.dim)
                 }

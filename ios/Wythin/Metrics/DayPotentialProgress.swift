@@ -34,10 +34,10 @@ struct CrownToken: Equatable {
         /// site and forgetting the other.
         var word: String {
             switch self {
-            case .white:  return "white"
-            case .yellow: return "yellow"
-            case .red:    return "red"
-            case .green:  return "green"
+            case .white:  return L10n.text("white")
+            case .yellow: return L10n.text("yellow")
+            case .red:    return L10n.text("red")
+            case .green:  return L10n.text("green")
             }
         }
     }
@@ -284,11 +284,11 @@ enum DayPotentialCrownCopy {
     /// about the user's own data the first time a day is skipped.
     static func countLabel(current: Int, total: Int) -> String? {
         guard total > 0 else { return nil }
-        guard total > 1 else { return "1 day of measurement" }
+        guard total > 1 else { return L10n.text("1 day of measurement") }
         if current == total {
-            return "\(total) consecutive days of measurement"
+            return L10n.format("%@ consecutive days of measurement", String(describing: total))
         }
-        return "\(total) days of measurement"
+        return L10n.format("%@ days of measurement", String(describing: total))
     }
 
     /// The line beneath the progress bar. Points at the next crown rather
@@ -305,12 +305,13 @@ enum DayPotentialCrownCopy {
     /// in prose next to a red outline.
     static func nudgeText(forMorningCount mornings: Int) -> String {
         guard mornings > 0 else {
-            return "Record a morning to start your first crown."
+            return L10n.text("Record a morning to start your first crown.")
         }
         let remainder = mornings % 7
         let toNext = remainder == 0 ? 7 : 7 - remainder
-        let noun = toNext == 1 ? "day" : "days"
         let colorWord = CrownLadder.nextCrownColor(forMorningCount: mornings).word
-        return "\(toNext) \(noun) to your next \(colorWord) crown"
+        return toNext == 1
+            ? L10n.format("1 day to your next %@ crown", colorWord)
+            : L10n.format("%lld days to your next %@ crown", toNext, colorWord)
     }
 }

@@ -16,14 +16,17 @@ struct NudgeCardView: View {
     private var primary: NudgeIntervention? { nudge.content.options.first }
     private var alternates: [NudgeIntervention] { Array(nudge.content.options.dropFirst()) }
 
+    @Environment(\.locale) private var appLocale
+
     var body: some View {
+        let _ = appLocale
         VStack(alignment: .leading, spacing: 12) {
 
-            Text(nudge.content.title.uppercased())
+            Text(nudge.content.localizedTitle.uppercased())
                 .font(Theme.monoLabel)
                 .foregroundStyle(Theme.accent)
 
-            Text(nudge.content.body)
+            Text(nudge.content.localizedBody)
                 .font(Theme.monoBody)
                 .foregroundStyle(Theme.text)
                 .fixedSize(horizontal: false, vertical: true)
@@ -32,7 +35,7 @@ struct NudgeCardView: View {
                 Button { onPick(primary.id) } label: {
                     HStack(spacing: 6) {
                         Image(systemName: "arrow.right.circle")
-                        Text(primary.actionLabel)
+                        Text(primary.localizedActionLabel)
                         Spacer()
                         Text("\(primary.minutes) min")
                             .foregroundStyle(Theme.dim)
@@ -46,7 +49,7 @@ struct NudgeCardView: View {
                 ForEach(alternates, id: \.id) { option in
                     Button { onPick(option.id) } label: {
                         HStack(spacing: 6) {
-                            Text(option.title)
+                            Text(option.localizedTitle)
                             Spacer()
                             Text("\(option.minutes) min")
                                 .foregroundStyle(Theme.dim)
@@ -59,7 +62,7 @@ struct NudgeCardView: View {
 
             HStack(spacing: 20) {
                 if !alternates.isEmpty {
-                    Button(showingAlternates ? "Fewer" : "Something else") {
+                    Button(L10n.text(showingAlternates ? "Fewer" : "Something else")) {
                         withAnimation { showingAlternates.toggle() }
                     }
                     .font(Theme.monoLabel)

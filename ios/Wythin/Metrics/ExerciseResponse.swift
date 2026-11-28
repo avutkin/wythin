@@ -51,7 +51,7 @@ struct ExerciseResponse {
         guard let slope else { return .unavailable(reason: "no fit") }
         guard let score = percentileScore(value: slope, history: history,
                                           lowerIsBetter: false) else {
-            return .unavailable(reason: "\(history.count + 1) of \(minimumHistory)")
+            return .unavailable(reason: L10n.format("%@ of %@", String(describing: history.count + 1), String(describing: minimumHistory)))
         }
         return .score(score, word: word(for: score))
     }
@@ -73,7 +73,7 @@ struct ExerciseResponse {
         }
         guard let score = percentileScore(value: slope, history: history,
                                           lowerIsBetter: false) else {
-            return .unavailable(reason: "\(history.count + 1) of \(minimumHistory)")
+            return .unavailable(reason: L10n.format("%@ of %@", String(describing: history.count + 1), String(describing: minimumHistory)))
         }
         return .score(score, word: word(for: score))
     }
