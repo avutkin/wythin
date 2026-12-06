@@ -8,6 +8,8 @@ struct MetricsTick {
 
     // Time-domain HRV
     let meanBPM: Float?
+    /// Mean pulse from the same cleaned RR window as RMSSD.
+    var hrvMeanBPM: Float? = nil
     let sdnn:    Float?
     let rmssd:   Float?
     let pnn50:   Float?
@@ -190,6 +192,7 @@ enum MetricsEngine {
         return MetricsTick(
             timestamp:      snapshot.lastValidRRAt ?? Date(),
             meanBPM:        robustBPM,
+            hrvMeanBPM:     hrv?.meanBPM,
             sdnn:           hrv?.sdnn,
             rmssd:          hrv?.rmssd,
             pnn50:          hrv?.pnn50,

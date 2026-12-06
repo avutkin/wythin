@@ -246,3 +246,40 @@ async def test_metric_upload_records_first_server_receipt_time():
         assert retry.status_code == 200
         page = await c.get("/v1/metrics/export", headers={"X-User-ID": device})
         assert page.json()["samples"][0]["received_at"] == first.isoformat()
+
+
+def test_hrv_window_reference_survives_wire_validation():
+    from server.models import MetricSample
+    sample = MetricSample(ts="2026-12-06T16:07:51Z", mean_bpm=158,
+                          rmssd=124, hrv_mean_bpm=75)
+    assert sample.model_dump().get("hrv_mean_bpm") == 75
+
+
+def test_legacy_sample_has_no_invented_hrv_reference():
+    from server.models import MetricSample
+    sample = MetricSample(ts="2026-12-06T16:07:51Z", mean_bpm=158)
+    assert sample.model_dump().get("hrv_mean_bpm") is None
+
+
+@pytest.mark.asyncio
+async def test_hrv_reference_roundtrip_and_retry_preserves_original_readings():
+    import uuid
+    device = f"hrv-reference-{uuid.uuid4()}"
+    headers = {"X-User-ID": device}
+    async with _client() as c:
+        sample = {"ts": _ts(0), "mean_bpm": 158, "rmssd": 124, "sdnn": 100}
+        assert (await c.post("/v1/metrics", headers=headers,
+                             json={"samples": [sample]})).status_code == 200
+        # Enrich an older acknowledged observation without rewriting its readings.
+        sample.update(hrv_mean_bpm=75, mean_bpm=99)
+        assert (await c.post("/v1/metrics", headers=headers,
+                             json={"samples": [sample]})).status_code == 200
+        sample["hrv_mean_bpm"] = 80
+        await c.post("/v1/metrics", headers=headers, json={"samples": [sample]})
+        rows = (await c.get("/v1/metrics/export", headers=headers)).json()["samples"]
+        assert len(rows) == 1
+        assert rows[0]["hrv_mean_bpm"] == 75
+        assert rows[0]["mean_bpm"] == 158
+        empty = await c.post("/v1/metrics", headers=headers,
+                             json={"samples": [{"ts": _ts(1), "hrv_mean_bpm": 75}]})
+        assert empty.json() == {"stored": 0, "skipped": 1}

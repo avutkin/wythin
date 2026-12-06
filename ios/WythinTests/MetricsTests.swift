@@ -1,9 +1,36 @@
 import XCTest
+import SwiftData
 @testable import Wythin
 
 /// Unit tests for MetricsEngine accuracy vs known reference outputs.
 /// Reference values produced by running metrics.py with the same inputs.
 final class MetricsTests: XCTestCase {
+    @MainActor
+    func testHRVWindowReferenceSurvivesPersistenceAndCloudEncoding() throws {
+        let rr = (0..<300).map { $0.isMultiple(of: 2) ? 720 : 880 }
+        let tick = MetricsEngine.compute(from: DataSnapshot(ecg: [], accZ: [], accXYZ: [], rr: rr, bpm: [158]))
+        let sample = HRVSample(from: tick)
+        let container = try ModelContainer(for: HRVSession.self, HRVSample.self,
+            configurations: ModelConfiguration(isStoredInMemoryOnly: true))
+        container.mainContext.insert(sample)
+        try container.mainContext.save()
+        let restored = try XCTUnwrap(ModelContext(container).fetch(FetchDescriptor<HRVSample>()).first)
+        XCTAssertEqual(restored.hrvMeanBPM, sample.hrvMeanBPM)
+        XCTAssertTrue(MetricsQualityFilter.isValid(MetricsHistoryPoint(from: sample)))
+        let wire = MetricSamplePayload(from: sample)
+        let exported = try JSONDecoder().decode(MetricExportSample.self, from: JSONEncoder().encode(wire))
+        XCTAssertEqual(try XCTUnwrap(exported.hrv_mean_bpm), 75, accuracy: 0.1)
+    }
+
+    func testQualityGateUsesTheRRWindowInsteadOfCurrentSensorPulse() throws {
+        // A resting RR window remains valid when the independent live BPM jumps.
+        let rr = (0..<300).map { $0.isMultiple(of: 2) ? 720 : 880 }
+        let snapshot = DataSnapshot(ecg: [], accZ: [], accXYZ: [], rr: rr, bpm: [158])
+        let tick = MetricsEngine.compute(from: snapshot)
+        XCTAssertEqual(try XCTUnwrap(tick.meanBPM), 158, accuracy: 0.1)
+        XCTAssertTrue(MetricsQualityFilter.isValid(MetricsHistoryPoint(from: tick)))
+    }
+
     func testSensorScheduleUsesMonotonicElapsedTimeAcrossClockChange() {
         var schedule = MetricTriggerPolicy(minInterval: 2)
         XCTAssertTrue(schedule.acceptSensorFrame(at: Date(timeIntervalSince1970: 5000), hasRR: true, uptime: 100))

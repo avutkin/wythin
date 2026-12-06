@@ -214,6 +214,7 @@ CREATE INDEX IF NOT EXISTS recording_diagnostics_receipt ON recording_diagnostic
 -- and the profiling tools in tools/ were structurally unable to reproduce what
 -- the device did. See tools/nights.sql.
 ALTER TABLE metric_samples ADD COLUMN IF NOT EXISTS motion REAL;
+ALTER TABLE metric_samples ADD COLUMN IF NOT EXISTS hrv_mean_bpm REAL;
 ALTER TABLE metric_samples ADD COLUMN IF NOT EXISTS timezone TEXT;
 ALTER TABLE metric_samples ADD COLUMN IF NOT EXISTS stress_balance REAL;
 ALTER TABLE hrv_samples ADD COLUMN IF NOT EXISTS stress_balance REAL;

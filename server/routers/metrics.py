@@ -14,7 +14,7 @@ router = APIRouter(prefix="/v1/metrics", tags=["metrics"])
 _MAX_BATCH = 5000
 _COLS = ["mean_bpm","rmssd","sdnn","pnn50","lf_hf","rsa_ms","coherence","cbi",
          "breath_bpm","dfa1","rcmse","pip","dc","vti","motion",
-         "signal_quality","rr_invalid_rate","ecg_quality_tier","stress_balance"]
+         "signal_quality","rr_invalid_rate","ecg_quality_tier","stress_balance","hrv_mean_bpm"]
 
 
 def _dt(s: str) -> datetime:
@@ -86,7 +86,7 @@ async def upload_metrics(body: MetricsUpload, x_user_id: str = Header(..., alias
     rows = []
     for s in body.samples:
         values = [getattr(s, c) for c in _COLS]
-        if any(v is not None for v in values):
+        if any(getattr(s, c) is not None for c in _COLS if c != "hrv_mean_bpm"):
             rows.append(tuple([user_id, _dt(s.ts)] + values + [s.timezone]))
     skipped = len(body.samples) - len(rows)
     if not rows:
@@ -105,8 +105,10 @@ async def upload_metrics(body: MetricsUpload, x_user_id: str = Header(..., alias
         f"INSERT INTO metric_samples (user_id, ts, {', '.join(_COLS)}, timezone) "
         f"VALUES ({placeholders}) ON CONFLICT (user_id, ts) DO UPDATE "
         "SET timezone = COALESCE(metric_samples.timezone, EXCLUDED.timezone), "
+        "hrv_mean_bpm = COALESCE(metric_samples.hrv_mean_bpm, EXCLUDED.hrv_mean_bpm), "
         f"stress_balance = COALESCE(metric_samples.stress_balance, {missing_stress}) "
         "WHERE (metric_samples.timezone IS NULL AND EXCLUDED.timezone IS NOT NULL) "
+        "OR (metric_samples.hrv_mean_bpm IS NULL AND EXCLUDED.hrv_mean_bpm IS NOT NULL) "
         f"OR (metric_samples.stress_balance IS NULL AND {missing_stress} IS NOT NULL)"
     )
     async with get_pool().acquire() as conn:

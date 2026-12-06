@@ -5,6 +5,29 @@ import CoreBluetooth
 
 /// BLE packet parser tests — run on simulator or device.
 final class BLETests: XCTestCase {
+    func testRRReceiptGapStartsANewWindowAndDropsTheBoundaryInterval() async {
+        let buffer = DataBuffer()
+        await buffer.appendRR([800, 810, 790], uptime: 100)
+        await buffer.appendBPM(75)
+        // ECG may keep flowing while RR disappears. The first resumed interval
+        // may span the outage even though it passes the 300...2000 ms gate.
+        await buffer.appendRR([1800, 820, 830], uptime: 108)
+        let snapshot = await buffer.snapshot()
+        XCTAssertEqual(snapshot.rr, [820, 830])
+        XCTAssertTrue(snapshot.bpm.isEmpty)
+    }
+
+    func testSingleBeatAfterRRGapIsWarmupRatherThanACompleteWindow() async {
+        let buffer = DataBuffer()
+        await buffer.appendRR([800, 810, 790], uptime: 100)
+        let first = await buffer.appendRR([1800], uptime: 108)
+        XCTAssertFalse(first)
+        let next = await buffer.appendRR([820], uptime: 109)
+        XCTAssertTrue(next)
+        let snapshot = await buffer.snapshot()
+        XCTAssertEqual(snapshot.rr, [820])
+    }
+
     func testGarminCannotBeIdentifiedFromAdvertisedCachedOrVerifiedName() {
         for name in ["HRM-Pro Plus", "Garmin HRM-Pro Plus", "HRM-Pro Plus:123456",
                      "HRM-Pro+ 123456", " hrm-pro plus ", "HRM-Pro Plus 12AB34"] {

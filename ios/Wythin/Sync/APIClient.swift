@@ -312,6 +312,7 @@ struct MetricSamplePayload: Codable {
     let ecg_quality_tier: Int?
     var timezone: String? = nil
     var stress_balance: Float? = nil
+    var hrv_mean_bpm: Float? = nil
 }
 extension MetricSamplePayload {
     var hasStoredValue: Bool {
@@ -337,6 +338,7 @@ struct MetricExportSample: Codable {
     let ecg_quality_tier: Int?
     var timezone: String? = nil
     var stress_balance: Float? = nil
+    var hrv_mean_bpm: Float? = nil
 }
 
 struct MetricExportPage: Codable {
@@ -1546,7 +1548,8 @@ extension MetricSamplePayload {
                   dfa1: s.dfa1, rcmse: s.rcmse, pip: s.pip, dc: s.dc, vti: s.vti,
                   motion: s.motion, signal_quality: s.signalQuality,
                   rr_invalid_rate: s.rrInvalidRate, ecg_quality_tier: s.ecgQualityTier,
-                  timezone: s.timezone, stress_balance: s.stressBalanceValue)
+                  timezone: s.timezone, stress_balance: s.stressBalanceValue,
+                  hrv_mean_bpm: s.hrvMeanBPM)
     }
 }
 

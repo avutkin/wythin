@@ -365,7 +365,7 @@ private struct DayScrollView: View {
                 }
 
                 // ── Historical metric charts ────────────────────────
-                if let history, !history.filtered.isEmpty {
+                if let history, !history.raw.isEmpty {
                     VStack(alignment: .leading, spacing: 6) {
                         Text("METRICS HISTORY")
                             .font(Theme.monoLabel)

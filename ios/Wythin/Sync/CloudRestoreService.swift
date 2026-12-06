@@ -144,6 +144,7 @@ final class CloudRestoreService {
                 // this device. Never replace a known recording zone or its UTC instant.
                 if existing.timezone == nil { existing.timezone = s.timezone }
                 if existing.stressBalance == nil { existing.stressBalance = s.stress_balance }
+                if existing.hrvMeanBPM == nil { existing.hrvMeanBPM = s.hrv_mean_bpm }
                 continue
             }
             let sample = HRVSample(
@@ -153,7 +154,7 @@ final class CloudRestoreService {
                 breathBPM: s.breath_bpm, dfa1: s.dfa1, rcmse: s.rcmse, pip: s.pip,
                 dc: s.dc, vti: s.vti, motion: s.motion,
                 signalQuality: s.signal_quality, rrInvalidRate: s.rr_invalid_rate,
-                ecgQualityTier: s.ecg_quality_tier, timezone: s.timezone, stressBalance: s.stress_balance)
+                ecgQualityTier: s.ecg_quality_tier, timezone: s.timezone, stressBalance: s.stress_balance, hrvMeanBPM: s.hrv_mean_bpm)
             context.insert(sample)
             existingBySecond[second, default: []].append(sample)
             inserted += 1

@@ -28,6 +28,7 @@ final class HRVSample {
     /// New rows are identified independently of wall-clock timestamp ordering.
     var cloudUploadState: Int?
     var meanBPM:        Float?
+    var hrvMeanBPM:     Float? // optional for additive SwiftData migration
     var rmssd:          Float?
     var sdnn:           Float?
     var pnn50:          Float?
@@ -85,6 +86,7 @@ final class HRVSample {
         self.cloudUploadState = 0
         self.timestamp  = tick.timestamp
         self.meanBPM    = tick.meanBPM
+        self.hrvMeanBPM = tick.hrvMeanBPM
         self.rmssd      = tick.rmssd
         self.sdnn       = tick.sdnn
         self.pnn50      = tick.pnn50
@@ -135,11 +137,12 @@ final class HRVSample {
          lfHF: Float?, rsaMs: Float?, coherence: Float?, cbi: Float?,
          breathBPM: Float?, dfa1: Float?, rcmse: Float?, pip: Float?,
          dc: Float?, vti: Float?, motion: Float? = nil,
-         signalQuality: Float? = nil, rrInvalidRate: Float? = nil, ecgQualityTier: Int? = nil, timezone: String? = nil, stressBalance: Float? = nil) {
+         signalQuality: Float? = nil, rrInvalidRate: Float? = nil, ecgQualityTier: Int? = nil, timezone: String? = nil, stressBalance: Float? = nil, hrvMeanBPM: Float? = nil) {
         self.timezone = timezone
         self.cloudUploadState = 1
         self.timestamp = cloudTs
         self.meanBPM   = meanBPM
+        self.hrvMeanBPM = hrvMeanBPM
         self.rmssd     = rmssd
         self.sdnn      = sdnn
         self.pnn50     = pnn50

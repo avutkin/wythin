@@ -85,6 +85,7 @@ class ActivitySchema(BaseModel):
 
 
 class MetricSample(BaseModel):
+    hrv_mean_bpm: Optional[float] = Field(default=None, ge=30, le=240, allow_inf_nan=False)
     ts: str
     # Snapshot at measurement time, never inferred from the current profile.
     timezone: Optional[str] = None

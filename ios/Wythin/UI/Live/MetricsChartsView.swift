@@ -1091,14 +1091,14 @@ struct MetricsChartsView: View, Equatable {
             dynamicY: true,
             info: MetricInfo(
                 "Your heart rate — how many times your heart beats per minute, averaged over the time window you're viewing.",
-                calculation: "60,000 divided by the average RR interval (in ms) across the current window, recomputed every ~2 seconds.",
+                calculation: "Median of the recent sensor pulse readings, with recent RR intervals as a fallback.",
                 physical:    "Each beat pushes blood around your body. At rest, a lower number usually means your heart is working efficiently.",
                 physiology:  "Your heart speeds up under stress, caffeine, or effort, and slows when you're calm and rested. Over time, a lower resting pulse is a good sign of fitness and recovery.",
                 training:    "Check it first thing after waking as a recovery gauge. If it's 5+ beats above your usual, your body may still be recovering, run-down, or fighting something off. Regular cardio lowers it over weeks.",
                 sensitivity: "Changes within seconds — posture, stress, caffeine, a warm room, or a big breath all move it. For a clean baseline, measure at rest.",
                 levels:      "Very fit: under 50 bpm\nExcellent: 50–60 bpm\nGood: 60–70 bpm\nAverage: 70–80 bpm\nHigh for rest: over 80 bpm (measured fully at rest)"
             ),
-            history: history, rawHistory: rawHistory, date: date, liveDay: day
+            history: MetricsQualityFilter.heartRateHistory(rawHistory.isEmpty ? history : rawHistory), rawHistory: rawHistory, date: date, liveDay: day
         ) { $0.meanBPM.map(Double.init) }
     }
 

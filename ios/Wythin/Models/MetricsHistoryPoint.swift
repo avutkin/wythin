@@ -8,25 +8,10 @@ import Foundation
 /// plausibility test, gate each tick.
 enum MetricsQualityFilter {
 
-    /// Ceiling on RMSSD as a fraction of the concurrent mean RR interval
-    /// (`60_000 / meanBPM`, in ms). Successive-beat variability is bounded by
-    /// how far apart beats are in the first place, so RMSSD cannot run away
-    /// from the mean interval without the interval itself being wrong.
-    ///
-    /// 0.30 is deliberately permissive — roughly double the highest fraction
-    /// plausible even in extreme resonance-breathing HRV at rest — because
-    /// this gate runs at all ten `MetricsQualityFilter` call sites across the
-    /// app, and a false rejection here doesn't just skip a chart point, it
-    /// silently deletes real data from averages, morning anchors, and
-    /// activity impact. Erring toward letting a rare true edge case through
-    /// is far cheaper than erring toward dropping real physiology.
-    ///
-    /// Confirmed against production data: dropped/duplicated beats on the
-    /// chest strap produced RMSSD ~150 ms at HR ~165 bpm (ratio 0.41, mean RR
-    /// ~364 ms) for seven straight hours on 2026-07-28, and RMSSD 137 at HR
-    /// 165.5 (ratio 0.38) on 2026-07-25 — both pass every check below in
-    /// isolation (150 > 3, 165 is within 35...210), because none of them
-    /// relate RMSSD to the heart rate it was measured alongside.
+    /// Compare variability and mean RR over the SAME cleaned beat window.
+    /// A recent sensor pulse responds in seconds; HRV spans up to 1200 beats.
+    /// Mixing those windows falsely rejected exercise transitions (Dec 6).
+    /// Legacy rows have no aligned reference, so retain their previous rule.
     static let maxRMSSDFraction: Double = 0.30
 
     static func isValid(_ pt: MetricsHistoryPoint) -> Bool {
@@ -35,15 +20,20 @@ enum MetricsQualityFilter {
         guard let bpm   = pt.meanBPM, bpm  >= 35.0,
               bpm <= 210.0                          else { return false }
 
-        // Cross-field plausibility: at HR 165 the mean RR interval is only
-        // ~364 ms, so an RMSSD of 150 ms means adjacent beats routinely
-        // differ by 41% of that interval — impossible in sinus rhythm, but
-        // invisible to the three checks above, each of which looks at a
-        // single field alone. This is what actually catches the artifact.
-        let meanRR = 60_000.0 / Double(bpm)
+        let referenceBPM = pt.hrvMeanBPM ?? bpm
+        guard referenceBPM.isFinite, (30...240).contains(referenceBPM) else { return false }
+        let meanRR = 60_000.0 / Double(referenceBPM)
         guard Double(rmssd) <= maxRMSSDFraction * meanRR else { return false }
 
         return true
+    }
+
+    /// Pulse is independently measured; missing or rejected HRV cannot erase it.
+    static func heartRateHistory(_ pts: [MetricsHistoryPoint]) -> [MetricsHistoryPoint] {
+        pts.filter { pt in
+            guard let bpm = pt.meanBPM else { return false }
+            return bpm.isFinite && (35...210).contains(bpm)
+        }
     }
 
     static func filter(_ pts: [MetricsHistoryPoint]) -> [MetricsHistoryPoint] {
@@ -83,7 +73,8 @@ struct MetricsHistoryPoint {
     let coherence:  Float?   // 0–1
     let cbi:        Float?   // 0–1
     let breathBPM:  Float?   // br/min
-    let meanBPM:    Float?   // bpm
+    let meanBPM:    Float?   // current sensor pulse
+    var hrvMeanBPM: Float? = nil // same RR window as RMSSD; nil on legacy rows
     let dfa1:          Float?
     let signalQuality: Float?
     let rrInvalidRate:   Float?   // fraction of RR dropped as implausible
@@ -124,6 +115,7 @@ struct MetricsHistoryPoint {
         cbi        = tick.cbi
         breathBPM  = tick.breathBPM
         meanBPM    = tick.meanBPM
+        hrvMeanBPM = tick.hrvMeanBPM
         dfa1          = tick.dfa1
         signalQuality = tick.signalQuality
         rrInvalidRate   = tick.rrInvalidRate
@@ -161,6 +153,7 @@ struct MetricsHistoryPoint {
         cbi        = sample.cbi
         breathBPM  = sample.breathBPM
         meanBPM    = sample.meanBPM
+        hrvMeanBPM = sample.hrvMeanBPM
         dfa1          = sample.dfa1
         signalQuality = sample.signalQuality
         rrInvalidRate   = sample.rrInvalidRate

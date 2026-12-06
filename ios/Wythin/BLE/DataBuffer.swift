@@ -382,6 +382,7 @@ actor DataBuffer {
     private var recordingGeneration: UInt64 = 0
     private var lastValidRRAt: Date?
     private var lastValidRRUptime: TimeInterval?
+    private var lastRRReceiptUptime: TimeInterval?
     private var lastECGUptime: TimeInterval?
     private var lastACCUptime: TimeInterval?
 
@@ -434,9 +435,23 @@ actor DataBuffer {
     @discardableResult
     func appendRR(_ intervals: [Int], generation: UInt64? = nil, at: Date = Date(),
                   uptime: TimeInterval = ProcessInfo.processInfo.systemUptime) -> Bool {
-        guard acceptGeneration(generation),
-              lastValidRRUptime.map({ uptime >= $0 }) ?? true else { return false }
-        let accepted = intervals.filter(RRSignalValidity.isValid)
+        guard uptime.isFinite, acceptGeneration(generation),
+              lastRRReceiptUptime.map({ uptime >= $0 }) ?? true else { return false }
+        var accepted = intervals.filter(RRSignalValidity.isValid)
+        guard !accepted.isEmpty else { return false }
+        if let previous = lastRRReceiptUptime, uptime - previous > 5 {
+            rrBuf.clear()
+            bpmBuf.clear()
+            lastValidRRAt = nil
+            lastValidRRUptime = nil
+            // The first resumed interval crosses an unobserved boundary.
+            // Keep any later intervals from the notification, which are consecutive.
+            accepted.removeFirst()
+            BLEDiag.log("RR continuity reset after \(uptime - previous)s; boundary interval excluded")
+        }
+        // Advance even when the single boundary interval was excluded, so the
+        // next good beat can start a window rather than being dropped forever.
+        lastRRReceiptUptime = uptime
         guard !accepted.isEmpty else { return false }
         for rr in accepted {
             rrBuf.append(rr)
@@ -513,6 +528,7 @@ actor DataBuffer {
         bpmBuf.clear()
         lastValidRRAt = nil
         lastValidRRUptime = nil
+        lastRRReceiptUptime = nil
         lastECGUptime = nil
         lastACCUptime = nil
     }

@@ -7,6 +7,28 @@ import XCTest
 /// the chest strap produced RMSSD ~150 ms at HR ~165 bpm, which every
 /// pre-existing per-field check let through.
 final class MetricsQualityFilterTests: XCTestCase {
+    func testAlignedWindowStillRejectsTheKnownArtifact() {
+        var sample = point(rmssd: 150, meanBPM: 165)
+        sample.hrvMeanBPM = 165
+        XCTAssertFalse(MetricsQualityFilter.isValid(sample))
+    }
+
+    func testInvalidReferenceCannotBypassTheQualityGate() {
+        for reference in [Float.nan, Float.infinity, 0, -1] {
+            var sample = point(rmssd: 124, meanBPM: 158)
+            sample.hrvMeanBPM = reference
+            XCTAssertFalse(MetricsQualityFilter.isValid(sample))
+        }
+    }
+
+    func testPulseSurvivesMissingOrRejectedHRVButRejectsInvalidPulse() {
+        let samples = [point(sdnn: nil, rmssd: nil, meanBPM: 88),
+                       point(rmssd: 300, meanBPM: 158),
+                       point(rmssd: 30, meanBPM: .nan),
+                       point(rmssd: 30, meanBPM: nil)]
+        XCTAssertEqual(MetricsQualityFilter.heartRateHistory(samples).compactMap(\.meanBPM), [88, 158])
+    }
+
 
     private func point(sdnn: Float? = 50, rmssd: Float?, meanBPM: Float?) -> MetricsHistoryPoint {
         MetricsHistoryPoint(timestamp: Date(), meanBPM: meanBPM, rmssd: rmssd, sdnn: sdnn)
