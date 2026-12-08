@@ -711,6 +711,7 @@ final class AppEnvironment {
     /// and run the launch warm-up again as if this were a fresh start. The
     /// `historyRevision` bump tells open views their fetches are stale.
     func rewarmAfterRestore() {
+        activityWindowMaintenance.request(refreshHealthWindows: true)
         historyLoader.invalidate()
         hasLoadedHistory = false
         tickHistory = []
@@ -1129,6 +1130,7 @@ final class AppEnvironment {
         ble.captureAudit?.recordMetricSave(success: true)
         diagnosticReporter?.saved(sampleAt: tick.timestamp)
         metricSync.savedMetricsDidChange()
+        activityWindowMaintenance.recordedSamplesDidChange(at: tick.timestamp)
         recordingError = nil
     }
 

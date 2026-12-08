@@ -119,6 +119,7 @@ struct ExerciseDetailView: View {
                         StillRecordingCard(entry: entry) { finish() }
                     }
                     header
+                    if entry.isHealthImported { HealthActivitySourceButton(activity: entry) }
                     overallCard
                     // The session as five questions in the order they happened,
                     // above the raw metric cards rather than replacing them.
@@ -154,6 +155,9 @@ struct ExerciseDetailView: View {
             .onAppear { loadChartPoints(); loadRecoveryPoints(); loadReserveSpan() }
             .onChange(of: entry.startedAt) { loadChartPoints(); loadRecoveryPoints(); loadReserveSpan() }
             .onChange(of: entry.endedAt)   { loadChartPoints(); loadRecoveryPoints(); loadReserveSpan() }
+            .onChange(of: entry.settledAt) { loadChartPoints(); loadRecoveryPoints(); loadReserveSpan() }
+            .onChange(of: env.historyRevision) { loadChartPoints(); loadRecoveryPoints(); loadReserveSpan() }
+            .onChange(of: env.activityWindowMaintenance.revision) { loadChartPoints(); loadRecoveryPoints(); loadReserveSpan() }
         }
     }
 

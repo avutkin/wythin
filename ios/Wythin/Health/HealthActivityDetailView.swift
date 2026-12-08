@@ -4,6 +4,36 @@ import Charts
 
 struct HealthActivityDetailView: View {
     let activity: ActivityLog
+    var body: some View {
+        switch activity.measuredClass {
+        case .activating: ExerciseDetailView(entry: activity)
+        case .restorative: ActivityDetailView(entry: activity)
+        }
+    }
+}
+
+/// Imported workouts use the same Polar analysis as native activities. Source
+/// observations and annotations remain available without mixing measurements.
+struct HealthActivitySourceButton: View {
+    let activity: ActivityLog
+    @State private var showingSource = false
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Text("Polar H10 · Before / During / After").font(Theme.monoLabel)
+            Text("Only recorded measurements are shown. Missing windows stay empty.")
+                .font(.caption).foregroundStyle(Theme.dim)
+            Button { showingSource = true } label: {
+                Label("Apple Health source & notes", systemImage: "heart.text.clipboard")
+            }.foregroundStyle(Theme.breathe)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .sheet(isPresented: $showingSource) { HealthActivitySourceView(activity: activity) }
+    }
+}
+
+struct HealthActivitySourceView: View {
+    let activity: ActivityLog
     private let externalId: String?
     @State private var health = HealthSyncCoordinator.shared
     @State private var samples: [HealthSample] = []
@@ -11,7 +41,6 @@ struct HealthActivityDetailView: View {
     @State private var source = ""
     @State private var title = ""
     @State private var notes = ""
-    @State private var showPolar = false
     @State private var linkedActivityID: UUID?
     @State private var manualDetail: ActivityLog?
     @Query(sort: \ActivityLog.startedAt, order: .reverse) private var activities: [ActivityLog]
@@ -85,9 +114,6 @@ struct HealthActivityDetailView: View {
                         if entry.analysis?.stale == true { Text("These saved statistics are waiting for updated measurements.").foregroundStyle(Theme.warn) }
                         if !entry.contextPending.isEmpty { Text("Historical measurements are still importing.").foregroundStyle(Theme.dim) }
                         Text("SDNN is shown as recorded by Health. Other HRV metrics require their own measurements.").font(.caption).foregroundStyle(Theme.dim)
-                        if activity.beforeHR != nil || activity.duringHR != nil || activity.afterHR != nil {
-                            Button("View separately recorded Polar measurements") { showPolar = true }
-                        }
                         linkedActivityCard(entry.workout)
                         VStack(alignment: .leading) {
                             Text("Your annotation").font(.headline)
@@ -101,7 +127,7 @@ struct HealthActivityDetailView: View {
                     }.padding().foregroundStyle(Theme.text)
                 } else { Text("This imported workout is no longer available.").padding() }
             }
-            .background(Theme.bg).navigationTitle("ACTIVITY").navigationBarTitleDisplayMode(.inline)
+            .background(Theme.bg).navigationTitle("APPLE HEALTH SOURCE").navigationBarTitleDisplayMode(.inline)
             .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } } }
             .task(id: entry?.analysis?.computedAt) {
                 guard let entry else { return }
@@ -114,7 +140,6 @@ struct HealthActivityDetailView: View {
                 source = sources.first?.bundleIdentifier ?? ""
             }
             .onChange(of: metric) { _, _ in source = sources.first?.bundleIdentifier ?? "" }
-            .sheet(isPresented: $showPolar) { ExerciseDetailView(entry: activity) }
             .sheet(item: $manualDetail) { ExerciseDetailView(entry: $0) }
         }
     }

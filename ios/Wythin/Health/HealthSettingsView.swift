@@ -8,7 +8,7 @@ struct HealthSettingsSection: View {
     var body: some View {
         Section("APPLE HEALTH") {
             Label("Workouts from Apple Watch and Health", systemImage: "heart.text.clipboard")
-            Text("Import saved workouts and available heart rate, HRV SDNN, energy, distance and steps. Compare measurements before, during and after each activity.")
+            Text("Add Health workouts to Activities only when Wythin recorded Polar H10 heart rate during them. Compare Wythin measurements before, during and after. Health source details remain available separately.")
                 .font(.footnote).foregroundStyle(Theme.dim)
             if health.available {
                 if health.enabled {
@@ -63,8 +63,21 @@ struct HealthActivityRow: View {
                 Spacer()
                 Text(entry.durationString).font(Theme.monoLabel).foregroundStyle(Theme.dim)
             }
-            Label("Apple Health", systemImage: "heart.fill").font(.caption).foregroundStyle(Theme.breathe)
+            Label("Apple Health · Polar H10", systemImage: "heart.fill").font(.caption).foregroundStyle(Theme.breathe)
+            HStack {
+                pulseWindow("BEFORE", value: entry.beforeHR)
+                pulseWindow("DURING", value: entry.duringHR)
+                pulseWindow("AFTER", value: entry.afterHR)
+            }
             Text(entry.startedAt.formatted(date: .omitted, time: .shortened)).font(.caption).foregroundStyle(Theme.dim)
         }.padding(.vertical, 8).foregroundStyle(Theme.text)
+    }
+
+    private func pulseWindow(_ label: String, value: Float?) -> some View {
+        VStack(alignment: .leading, spacing: 2) {
+            Text(label).font(.caption2).foregroundStyle(Theme.dim)
+            Text(value.map { String(format: "%.0f bpm", $0) } ?? "—")
+                .font(Theme.monoLabel)
+        }.frame(maxWidth: .infinity, alignment: .leading)
     }
 }

@@ -1,5 +1,6 @@
 import XCTest
 import SwiftData
+import Observation
 @testable import Wythin
 
 @MainActor
@@ -164,6 +165,8 @@ final class ActivityWindowMaintenanceTests: XCTestCase {
                 startedAt: Date(timeIntervalSince1970: 10000), endedAt: Date(timeIntervalSince1970: 10600),
                 activeDurationSeconds: 600, source: HealthSourceInfo(bundleIdentifier: "test", name: "Watch"), timezone: "UTC")
             let entry = HealthEntry(workout: workout, activityId: UUID())
+            store.mainContext.insert(HRVSample(anchorTestTimestamp: workout.startedAt, meanBPM: 80))
+            try store.mainContext.save()
             let worker = ActivityWindowMaintenance(container: store) { _ in
                 if gate.next() == 1 {
                     gate.entered.signal()
@@ -182,6 +185,113 @@ final class ActivityWindowMaintenanceTests: XCTestCase {
             XCTAssertEqual(try ModelContext(store).fetchCount(FetchDescriptor<ActivityLog>()), 0,
                            "An older waiting snapshot must never resurrect a newly deleted imported workout")
         }
+    }
+
+    func testMaintenanceRechecksHealthAfterLatePolarRestoreAndComputesThreeWindows() async throws {
+        let store = try container()
+        let start = Date(timeIntervalSince1970: 10000)
+        let workout = HealthWorkout(id: UUID(), activityCode: 52, activityName: "Hiking",
+            startedAt: start, endedAt: start.addingTimeInterval(600), activeDurationSeconds: 600,
+            source: HealthSourceInfo(bundleIdentifier: "watch", name: "Watch"), timezone: "UTC")
+        let worker = ActivityWindowMaintenance(container: store) { container in
+            let context = ModelContext(container)
+            for row in try context.fetch(FetchDescriptor<ActivityLog>()) where row.needsWindowRefresh() {
+                row.computeHRVWindows(context: context)
+            }
+            try context.save()
+        }
+        try await worker.projectHealthActivities([HealthEntry(workout: workout, activityId: UUID())])
+        await worker.request().value
+        XCTAssertEqual(try ModelContext(store).fetchCount(FetchDescriptor<ActivityLog>()), 0)
+        let writer = ModelContext(store)
+        for (offset, hr) in [(-120.0, Float(60)), (300.0, Float(100)), (720.0, Float(70))] {
+            writer.insert(HRVSample(anchorTestTimestamp: start.addingTimeInterval(offset), meanBPM: hr,
+                                    rmssd: 30, sdnn: 40))
+        }
+        try writer.save()
+        await worker.request().value
+        let row = try XCTUnwrap(try ModelContext(store).fetch(FetchDescriptor<ActivityLog>()).first)
+        XCTAssertEqual(row.beforeHR, 60)
+        XCTAssertEqual(row.duringHR, 100)
+        XCTAssertEqual(row.afterHR, 70)
+        XCTAssertNotNil(row.settledAt)
+
+        // A settled activity must still pick up a delayed recovery measurement.
+        let late = ModelContext(store)
+        late.insert(HRVSample(anchorTestTimestamp: start.addingTimeInterval(750), meanBPM: 90,
+                              rmssd: 30, sdnn: 40))
+        try late.save()
+        worker.recordedSamplesDidChange(at: start.addingTimeInterval(750))
+        await worker.request().value
+        let updated = try XCTUnwrap(try ModelContext(store).fetch(FetchDescriptor<ActivityLog>()).first)
+        XCTAssertEqual(updated.afterHR, 80)
+
+        // Cloud restore does not replay the BLE callback, so it has its own
+        // explicit invalidation, including historical settled entries.
+        late.insert(HRVSample(anchorTestTimestamp: start.addingTimeInterval(-60), meanBPM: 80,
+                              rmssd: 30, sdnn: 40))
+        try late.save()
+        await worker.request(refreshHealthWindows: true).value
+        let restored = try XCTUnwrap(try ModelContext(store).fetch(FetchDescriptor<ActivityLog>()).first)
+        XCTAssertEqual(restored.beforeHR, 70)
+    }
+
+    func testOpenDetailIsNotifiedOfNewRecoveryDataBeforeWindowSettles() async throws {
+        let store = try container(), now = Date()
+        let workout = HealthWorkout(id: UUID(), activityCode: 52, activityName: "Hiking",
+            startedAt: now.addingTimeInterval(-660), endedAt: now.addingTimeInterval(-60), activeDurationSeconds: 600,
+            source: HealthSourceInfo(bundleIdentifier: "watch", name: "Watch"), timezone: "UTC")
+        let context = ModelContext(store)
+        context.insert(HRVSample(anchorTestTimestamp: now.addingTimeInterval(-300), meanBPM: 100, rmssd: 30, sdnn: 40))
+        try context.save()
+        let worker = ActivityWindowMaintenance(container: store) { container in
+            let ctx = ModelContext(container)
+            for row in try ctx.fetch(FetchDescriptor<ActivityLog>()) where row.needsWindowRefresh() {
+                row.computeHRVWindows(context: ctx)
+            }
+            try ctx.save()
+        }
+        try await worker.projectHealthActivities([HealthEntry(workout: workout, activityId: UUID())])
+        await worker.request().value
+        let previous = worker.revision
+        let refreshed = expectation(description: "Open chart observes finished maintenance")
+        withObservationTracking { _ = worker.revision } onChange: { refreshed.fulfill() }
+        context.insert(HRVSample(anchorTestTimestamp: now.addingTimeInterval(-20), meanBPM: 70, rmssd: 30, sdnn: 40))
+        try context.save()
+        worker.recordedSamplesDidChange(at: now.addingTimeInterval(-20))
+        await worker.request().value
+        await fulfillment(of: [refreshed], timeout: 0.2)
+        XCTAssertGreaterThan(worker.revision, previous)
+        let row = try XCTUnwrap(try ModelContext(store).fetch(FetchDescriptor<ActivityLog>()).first)
+        XCTAssertEqual(row.afterHR, 70)
+        XCTAssertNil(row.settledAt, "Charts must refresh before the ten-minute window finishes")
+    }
+
+    func testRestoreInvalidationWaitsForHealthSnapshotToLoad() async throws {
+        let store = try container(), context = ModelContext(store)
+        let start = Date(timeIntervalSince1970: 10000)
+        let workout = HealthWorkout(id: UUID(), activityCode: 52, activityName: "Hiking", startedAt: start,
+            endedAt: start.addingTimeInterval(600), activeDurationSeconds: 600,
+            source: HealthSourceInfo(bundleIdentifier: "watch", name: "Watch"), timezone: "UTC")
+        let row = ActivityLog(activityType: "Exercise", startedAt: start, endedAt: workout.endedAt)
+        row.origin = "apple_health"; row.externalWorkoutID = workout.id.uuidString
+        row.duringHR = 60; row.settledAt = Date()
+        let id = row.id
+        context.insert(row)
+        context.insert(HRVSample(anchorTestTimestamp: start, meanBPM: 100, rmssd: 30, sdnn: 40))
+        try context.save()
+        let worker = ActivityWindowMaintenance(container: store) { container in
+            let ctx = ModelContext(container)
+            for row in try ctx.fetch(FetchDescriptor<ActivityLog>()) where row.needsWindowRefresh() {
+                row.computeHRVWindows(context: ctx)
+            }
+            try ctx.save()
+        }
+        await worker.request(refreshHealthWindows: true).value
+        try await worker.projectHealthActivities([HealthEntry(workout: workout, activityId: id)])
+        await worker.request().value
+        let saved = try XCTUnwrap(try ModelContext(store).fetch(FetchDescriptor<ActivityLog>()).first)
+        XCTAssertEqual(saved.duringHR, 100, "Restored metrics must not leave summaries from before restore")
     }
 
     func testFailedMigrationSliceDoesNotAdvanceCursorAndRetryCompletesRemainingRows() throws {

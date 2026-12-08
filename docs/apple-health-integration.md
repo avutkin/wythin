@@ -11,11 +11,13 @@ uploads to Wythin. Apple Watch workouts arrive through Health on that iPhone.
 
 1. Open **Settings → Apple Health → Connect Apple Health** on a signed iPhone build.
 2. Choose the Health data Wythin can read in Apple's permission sheet. Wythin
-   imports every accessible saved workout type and resumes historical imports.
-3. Open an imported journal entry to see its source, active/elapsed duration,
-   measurements, and statistics for **5 minutes before**, **during**, and
-   **10 minutes after**. Available metrics include heart rate, SDNN, steps,
-   active energy, and walking/running/cycling/swimming distance.
+   reads saved workout history. A workout enters the Activities journal only
+   when Wythin has recorded Polar heart rate during its actual time interval.
+3. Open an imported journal entry for the same Polar analysis as a native
+   activity: **5 minutes before**, **during**, and **10 minutes after**, plus
+   the existing longer recovery view. **Apple Health source & notes** opens
+   the original source, active/elapsed duration, annotations and separate Health
+   observations (heart rate, SDNN, steps, energy and distance).
 4. Cloud storage requires the separate Health cloud confirmation and the
    app-wide cloud switch. The confirmation names the configured server.
 
@@ -24,6 +26,22 @@ indistinguishable from inaccessible data for some HealthKit reads. Source
 series remain separate; sparse observations do not become continuous coverage.
 SDNN is never converted into Polar RMSSD or written into Polar sample tables.
 Heart-rate recovery is shown only with close supporting observations.
+
+### Journal selection (December 7 revision)
+
+Admission requires a saved Wythin pulse sample within `[start, end)`, using the
+existing plausible pulse range of 35–210 bpm. A BLE connection alone, Health's
+own measurements, and Wythin samples only before or after do not qualify.
+Partial recording is sufficient; missing baseline or recovery is shown empty.
+Metrics still follow the native activity quality rules.
+
+Existing journal projections are reconciled by this same rule, so unrecorded
+Health hikes disappear from Activities. The separate Health snapshots and
+annotations remain available for a later Polar restore; no records are deleted
+from Apple Health. Foreground maintenance and cloud restore recheck eligibility,
+and newly saved relevant Polar measurements schedule a coalesced refresh.
+The separately consented Health cloud archive retains its existing scope;
+journal membership does not delete archived source records or manual entries.
 
 An overlapping completed manual exercise can be explicitly linked from the
 imported detail screen. Both entries and notes remain intact. These ID-only

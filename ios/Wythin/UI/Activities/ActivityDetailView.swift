@@ -113,6 +113,8 @@ struct ActivityDetailView: View {
                             Spacer()
                         }
 
+                        if entry.isHealthImported { HealthActivitySourceButton(activity: entry) }
+
                         // Compute peak/uplift/recovery once per metric, shared
                         // by the gauge, the rows and the recommendations so
                         // they can't drift.
@@ -253,6 +255,9 @@ struct ActivityDetailView: View {
             // charts and stats follow the new window (not just on next reopen).
             .onChange(of: entry.startedAt) { loadChartPoints(); loadTwoMonthAverages() }
             .onChange(of: entry.endedAt)   { loadChartPoints(); loadTwoMonthAverages() }
+            .onChange(of: entry.settledAt) { loadChartPoints(); loadTwoMonthAverages() }
+            .onChange(of: env.historyRevision) { loadChartPoints(); loadTwoMonthAverages() }
+            .onChange(of: env.activityWindowMaintenance.revision) { loadChartPoints(); loadTwoMonthAverages() }
         }
     }
 
