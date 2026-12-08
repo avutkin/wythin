@@ -66,5 +66,11 @@ sleep activities unchanged. Actual device data is not needed for unit tests.
   opt-in skips**, **0 failures**, including the background transport tests
   (`/tmp/wythin-health-polar-full-final.log`). Its disk benchmark took **0.018 s**.
 - Independent review findings were addressed with the reproduced regressions;
-  no deferred review findings. Build number is **168**. Device installation
-  follows publication through `tools/ship.sh phone`.
+  no deferred review findings. Published as **8bde7e1**, build **168**.
+- `tools/ship.sh phone` repeated the full suite from main: **2,056 executed,
+  2 existing skips, 0 failures**, then built and installed build 168 on the
+  paired iPhone at **2026-12-07 19:32:23 America/Los_Angeles**. Build output and
+  ship log confirm the artifact version and commit.
+- Automatic launch was refused by the iPhone (the script suggests it may be
+  locked). The user must open Wythin manually for startup reconciliation. Actual
+  journal contents on the physical phone were not inspected in this session.
