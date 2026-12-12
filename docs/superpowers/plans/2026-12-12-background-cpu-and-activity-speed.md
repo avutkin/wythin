@@ -40,9 +40,9 @@ Files: activity detail views, ActivitiesView/ActivityLogging, narrow reserveSpan
 
 ### Task 4: Integration and release (root)
 - [x] Independent review; resolve findings with regressions.
-- [x] Full WythinTests and git diff checks; Release archive validation follows in ship.sh.
-- [ ] Fetch/reconcile origin/main, commit/push verified changes, tools/ship.sh testflight and phone.
-- [ ] Verify actual build/version, processing, phone state; report remaining endurance limitations.
+- [x] Full WythinTests, git diff checks and successful Release archive validation through ship.sh.
+- [x] Fetch/reconcile origin/main, commit/push verified changes, tools/ship.sh testflight and phone.
+- [x] Verify actual build/version, processing, phone state; record endurance limitations.
 
 ## Evidence ledger
 Base 9bc4e57, branch codex/background-lifecycle-audit. Device evidence under /private/tmp/wythin-lifecycle-evidence. Build166 HealthRepository.entries/HealthCoding.decoder; build168 HealthActivityProjector.recordedWorkoutIDs. Fifteen recording launches in 09:12–09:25 on December12. User explicitly authorized fixes and release; no repeated approval needed for integration and internal release. External tester assignment excluded unless separately authorized.
@@ -60,3 +60,14 @@ Integration snapshot: full suite passed 2,085 tests with 2 intentional skips and
 
 
 Final reviewed tree: full WythinTests passed 2,089 tests with 2 opt-in skips and 0 failures (72.1s test time), /private/tmp/wythin-lifecycle-release-full.log. The skips are RecordingBackgroundSmokeTests, requiring a loopback receiver and external app-background action; they were not claimed as run. Final paused-transport edit regression and sleep persistence: 23 tests / 0 failures, /private/tmp/wythin-watermark-edit-green.log. Disk-reopen, automatic retry and insight transport gates passed. Independent review reports no remaining blockers. No physical-device latency or long-duration background endurance claim is made from simulator tests.
+
+
+## Release verification — December 12, 2026
+
+- Fix commit: `0d163db`; monotonic build-number commit: `c9a9db7` on origin/main.
+- `tools/ship.sh testflight` and `tools/ship.sh phone` both completed successfully, each running the full suite again without failures. Version is **1.1 (169)**.
+- App Store Connect build `7f5b8cc6-9f8e-414b-b071-8f9023d51003`: `processingState=VALID`, `usesNonExemptEncryption=false`, `internalBuildState=IN_BETA_TESTING`, `autoNotifyEnabled=true`. External beta state remains `READY_FOR_BETA_SUBMISSION`; no external tester assignment was performed.
+- Release archive `/tmp/wythin-ship-169.xcarchive` succeeded; arm64 dSYM UUID `7605FB6A-1669-38D0-93BC-3219845D60F9`.
+- Device inventory independently confirmed bundle `com.alexutkin.wythin`, version `1.1`, build `169`. Process inventory confirmed Wythin running (PID 4963 at verification).
+- Shipping logs: `/private/tmp/wythin-lifecycle-testflight.log` and `/private/tmp/wythin-lifecycle-phone.log`.
+- Simulator performance/regressions, installation and launch are verified. Physical tap latency and long-duration locked-screen recording have not been measured in this release session.
