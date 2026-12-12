@@ -54,7 +54,7 @@ enum RecordingTimeZone {
 
 /// Lightweight snapshot of scalar metrics from one compute tick (every ~2 s).
 /// Strips array fields (PSD, breathPhases.filtered) so 24 h of history ≈ 4 MB.
-struct MetricsHistoryPoint {
+struct MetricsHistoryPoint: Sendable {
     let timezone: String?
     let timestamp:  Date
 

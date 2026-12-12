@@ -113,7 +113,7 @@ struct MetricsTick {
 }
 
 /// Which channel a breathing-rate reading came from.
-enum BreathSource: Int, Codable {
+enum BreathSource: Int, Codable, Sendable {
     case accelerometer = 0   // measured — chest expansion via ACC
     case heart         = 1   // estimated — ECG-derived respiration (EDR)
 }

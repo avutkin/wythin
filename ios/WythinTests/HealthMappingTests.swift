@@ -163,4 +163,47 @@ final class HealthMappingTests: XCTestCase {
         DispatchQueue.concurrentPerform(iterations: 20) { _ in delivery.finish() }
         wait(for: [completion], timeout: 1)
     }
+    func testLargeHealthDateHistoryDoesNotRecreateExpensiveFormatters() throws {
+        struct Dates: Codable { let dates: [Date] }
+        let expected = (0..<4000).map { Date(timeIntervalSince1970: 1_700_000_000 + Double($0) * 0.125) }
+        let fixture = Dates(dates: expected)
+        let clock = ContinuousClock.now
+        let encoded = try HealthCoding.encode(fixture)
+        let decoded = try HealthCoding.decode(Dates.self, from: encoded)
+        let elapsed = clock.duration(to: .now)
+        XCTAssertEqual(decoded.dates, expected)
+        XCTAssertLessThan(elapsed, .milliseconds(500), "4000 dates must not consume a background CPU allowance")
+    }
+
+    func testHealthDateCodingPreservesExistingWireFormatsAndRejectsInvalidDates() throws {
+        struct Stamp: Codable { let date: Date }
+        let fixtures: [(String, Double)] = [
+            ("2023-11-14T22:13:20Z", 1_700_000_000),
+            ("2023-11-14T22:13:20.125Z", 1_700_000_000.125),
+            ("2023-11-15T09:13:20.125+11:00", 1_700_000_000.125)
+        ]
+        for (text, expected) in fixtures {
+            let data = try JSONSerialization.data(withJSONObject: ["date": text])
+            let decoded = try HealthCoding.decode(Stamp.self, from: data)
+            XCTAssertEqual(decoded.date.timeIntervalSince1970, expected, accuracy: 0.001)
+        }
+        let encoded = try HealthCoding.encode(Stamp(date: Date(timeIntervalSince1970: 1_700_000_000.125)))
+        XCTAssertEqual(try JSONSerialization.jsonObject(with: encoded) as? [String: String], ["date": "2023-11-14T22:13:20.125Z"])
+        XCTAssertThrowsError(try HealthCoding.decode(Stamp.self, from: Data(#"{"date":"invalid"}"#.utf8)))
+    }
+
+    func testHealthDatesKeepLegacyMillisecondRoundingAndParsing() throws {
+        struct Stamp: Codable { let date: Date }
+        let legacy = ISO8601DateFormatter()
+        legacy.formatOptions = [.withInternetDateTime, .withFractionalSeconds]
+        for fraction in [0.149, 0.5126, 0.9999] {
+            let date = Date(timeIntervalSince1970: 1_700_000_000 + fraction)
+            let encoded = try JSONSerialization.jsonObject(with: HealthCoding.encode(Stamp(date: date))) as? [String: String]
+            XCTAssertEqual(encoded?["date"], legacy.string(from: date), "Existing payload bytes must stay stable on reimport")
+        }
+        let precise = "2023-11-14T22:13:20.123456Z"
+        let data = try JSONSerialization.data(withJSONObject: ["date": precise])
+        XCTAssertEqual(try HealthCoding.decode(Stamp.self, from: data).date, legacy.date(from: precise))
+    }
+
 }

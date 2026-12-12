@@ -14,64 +14,50 @@ import SwiftUI
 /// slid past each other arbitrarily, which would make the gap — the whole
 /// point of the chart — meaningless.
 struct SessionTimelineChart: View {
-    let points:    [MetricsHistoryPoint]
-    let startedAt: Date
-    let endedAt:   Date
-    let restingHR: Float
-    let ceiling:   Float
-    /// Pre-session DC, the reference for "how much vagal tone is withdrawn".
-    let dcPre:     Float?
-
-    /// Built once per render. Previously a computed property that
-    /// `hasVagalTrace` re-evaluated, bucketing up to 10,000 samples twice on
-    /// every pass.
-    private var samples: [TimelinePoint] {
-        SessionTimelineSeries.build(
-            samples: points.map { (date: $0.timestamp, hr: $0.meanBPM, dc: $0.dc) },
-            startedAt: startedAt, endedAt: endedAt,
-            restingHR: restingHR, ceiling: ceiling, dcPre: dcPre)
-    }
+    let samples: [TimelinePoint]
 
     var body: some View {
-        let samples = self.samples
         let hasVagalTrace = samples.contains { $0.withdrawn != nil }
         VStack(alignment: .leading, spacing: 8) {
             Chart {
                 // The cost band, drawn first so the lines sit on top of it.
                 if hasVagalTrace {
                     ForEach(samples) { s in
-                        if let w = s.withdrawn {
-                            // Keyed by segment for the same reason as the
-                            // lines: without it the fill sweeps across a
-                            // dropout as one continuous wedge, which is the
-                            // same false claim the broken stroke avoids.
+                        if let w = s.withdrawn, let segment = s.vagalSegment {
+                            // The fill requires both channels, so it also
+                            // breaks where DC alone was unavailable.
                             AreaMark(x: .value("Time", s.date),
                                      yStart: .value("HR", s.hrr),
                                      yEnd: .value("Vagal", w),
-                                     series: .value("Series", "cost-\(s.segment)"))
+                                     series: .value("Series", "cost-\(segment)"))
                                 .foregroundStyle(Theme.hrv.opacity(0.16))
                         }
                     }
                 }
 
-                // Optional y-values: a nil at a coverage gap breaks the stroke
-                // instead of drawing a straight, confident line across minutes
-                // the strap never recorded.
                 ForEach(samples) { s in
                     LineMark(x: .value("Time", s.date),
                              y: .value("% used", s.hrr),
                              series: .value("Series", "hr-\(s.segment)"))
                         .foregroundStyle(Theme.rsa)
                         .lineStyle(StrokeStyle(lineWidth: 2, lineJoin: .round))
+                    if s.isolatedHR {
+                        PointMark(x: .value("Time", s.date), y: .value("% used", s.hrr))
+                            .foregroundStyle(Theme.rsa)
+                    }
                 }
 
                 ForEach(samples) { s in
-                    if let w = s.withdrawn {
+                    if let w = s.withdrawn, let segment = s.vagalSegment {
                         LineMark(x: .value("Time", s.date),
                                  y: .value("% used", w),
-                                 series: .value("Series", "vagal-\(s.segment)"))
+                                 series: .value("Series", "vagal-\(segment)"))
                             .foregroundStyle(Theme.hrv)
                             .lineStyle(StrokeStyle(lineWidth: 2, lineJoin: .round))
+                        if s.isolatedVagal {
+                            PointMark(x: .value("Time", s.date), y: .value("% used", w))
+                                .foregroundStyle(Theme.hrv)
+                        }
                     }
                 }
             }

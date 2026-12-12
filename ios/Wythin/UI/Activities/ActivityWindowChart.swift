@@ -9,38 +9,13 @@ import SwiftUI
 struct ActivityWindowChart: View {
     let def:       ActivityMetricDef
     let color:     Color
-    let points:    [MetricsHistoryPoint]
+    let series:    [PreparedActivityDetail.Metric.Point]
     let startedAt: Date
     let endedAt:   Date
+    let windowEnd: Date
     let stats:     ActivityMetricStats
 
-    private struct Pt: Identifiable {
-        let id:   Int
-        let date: Date
-        let val:  Double
-    }
-
     private var windowStart: Date { startedAt.addingTimeInterval(-300) }
-    private var windowEnd:   Date { endedAt.addingTimeInterval(600) }
-
-    /// Buckets to ~120 points regardless of activity length.
-    private var bucketed: [Pt] {
-        let span = windowEnd.timeIntervalSince(windowStart)
-        guard span > 0 else { return [] }
-        let bucketSeconds = max(span / 120, 1)
-        var sums:   [Int: Double] = [:]
-        var counts: [Int: Int]    = [:]
-        for pt in points {
-            guard let v = def.extract(pt) else { continue }
-            let key = Int(pt.timestamp.timeIntervalSince(windowStart) / bucketSeconds)
-            sums[key]   = (sums[key]   ?? 0) + v
-            counts[key] = (counts[key] ?? 0) + 1
-        }
-        return sums.keys.sorted().map { key in
-            let date = windowStart.addingTimeInterval(Double(key) * bucketSeconds + bucketSeconds / 2)
-            return Pt(id: key, date: date, val: sums[key]! / Double(counts[key]!))
-        }
-    }
 
     /// Label drawn on a phase-average line: the average value (formatted per
     /// metric) plus, when given, a bold benefit-signed % vs the before average
@@ -83,7 +58,7 @@ struct ActivityWindowChart: View {
                 }
             }
 
-            let pts = bucketed
+            let pts = series
             if pts.isEmpty {
                 HStack {
                     Spacer()
@@ -141,10 +116,17 @@ struct ActivityWindowChart: View {
 
                     // The line
                     ForEach(pts) { pt in
-                        LineMark(x: .value("time", pt.date), y: .value(def.label, pt.val))
-                            .foregroundStyle(color)
-                            .interpolationMethod(.catmullRom)
-                            .lineStyle(StrokeStyle(lineWidth: 1.5))
+                        if pt.isolated {
+                            PointMark(x: .value("time", pt.date), y: .value(def.label, pt.val))
+                                .foregroundStyle(color)
+                                .symbolSize(9)
+                        } else {
+                            LineMark(x: .value("time", pt.date), y: .value(def.label, pt.val),
+                                     series: .value("Recording segment", pt.segment))
+                                .foregroundStyle(color)
+                                .interpolationMethod(.catmullRom)
+                                .lineStyle(StrokeStyle(lineWidth: 1.5))
+                        }
                     }
 
                     // Peak dot (halo + point) with uplift annotation — snapped

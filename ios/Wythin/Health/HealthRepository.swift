@@ -52,6 +52,8 @@ struct HealthLocalState: Codable, Sendable {
     var nextSequence = 1
     var nextOrdinal = 1
     var anchors: [String: Data] = [:]
+    // Scheduling cursor only; HealthKit source anchors advance with committed pages.
+    var importTaskCursor: Int? = nil
     var historyComplete = false
     var restoreCursor: String?
     var lastSuccess: Date?
@@ -65,6 +67,7 @@ struct HealthLocalState: Codable, Sendable {
     var rebuildCloudSnapshot: Bool? = nil
     var purgeKeptLocal: Bool? = nil
     var localGeneration: UUID? = nil
+    var deferredAckWatermark: Int? = nil
 }
 
 struct HealthEntry: Codable, Sendable {
@@ -80,6 +83,14 @@ struct HealthEntry: Codable, Sendable {
 
 enum HealthStoreError: Error { case invalidWorkout, oversizedChange, connectionMissing, staleAcknowledgement, annotationTooLong }
 
+struct HealthWorkBudget: Sendable {
+    let deadline: ContinuousClock.Instant
+    func check() throws {
+        try Task.checkCancellation()
+        if ContinuousClock.now >= deadline { throw CancellationError() }
+    }
+}
+
 /// Enqueue must never wait for a busy Core Data context on the caller's thread.
 /// DefaultSerialModelExecutor can do that from MainActor (build 165 watchdog).
 /// Keep both context creation and actor jobs on our own serial background queue.
@@ -93,9 +104,9 @@ private final class HealthRepositoryExecutor: SerialModelExecutor, @unchecked Se
         self.modelContext = try queue.sync {
             let context = ModelContext(container)
             context.autosaveEnabled = false
-            for row in try context.fetch(FetchDescriptor<HealthStoredObject>(predicate: #Predicate { $0.kind == "restore" })) {
-                context.delete(row)
-            }
+            // Unpublished staging rows are disposable after an interrupted load.
+            // Delete in SQLite rather than materializing the abandoned archive.
+            try context.delete(model: HealthStoredObject.self, where: #Predicate { $0.kind == "restore" })
             try context.save()
             return context
         }
@@ -148,7 +159,13 @@ private final class HealthRepositoryExecutor: SerialModelExecutor, @unchecked Se
         try saveState(s)
         }
     }
-    func completeCloudPause() throws { var s = try state(); s.pausePending = false; try updateState(s) }
+    func completeCloudPause() throws {
+        try transaction(cancellationIndependent: true) {
+            var s = try state()
+            s.pausePending = false
+            try saveState(s)
+        }
+    }
     func blockCloudAuthentication() throws { var s = try state(); s.cloudAuthBlocked = true; try updateState(s) }
     func adoptWriterStream(_ id: UUID) throws {
         var s = try state()
@@ -162,13 +179,25 @@ private final class HealthRepositoryExecutor: SerialModelExecutor, @unchecked Se
         if s.frozenBatch == nil { s.nextSequence = expectedSequence }
         try updateState(s)
     }
+    func reserveImportTask(count: Int) throws -> Int {
+        try transaction {
+            var s = try state()
+            let index = max(0, s.importTaskCursor ?? 0) % count
+            s.importTaskCursor = (index + 1) % count
+            try saveState(s)
+            return index
+        }
+    }
     func markSynced() throws { var s = try state(); s.lastSuccess = .now; try updateState(s) }
     func scheduleRetry(after seconds: Double) throws {
         var s = try state(); s.retryCount += 1; s.retryAfter = Date.now.addingTimeInterval(seconds); try updateState(s)
     }
     func pendingCount() throws -> Int { try modelContext.fetchCount(FetchDescriptor<HealthQueueRecord>()) }
-    func entries() throws -> [HealthEntry] {
-        try workoutRows().map { row in
+    func entries(budget: HealthWorkBudget? = nil) throws -> [HealthEntry] {
+        try budget?.check()
+        return try workoutRows().map { row in
+            try Task.checkCancellation()
+            try budget?.check()
             var entry = try HealthCoding.decode(HealthEntry.self, from: row.payload); entry.deleted = row.tombstoned; return entry
         }
     }
@@ -176,19 +205,26 @@ private final class HealthRepositoryExecutor: SerialModelExecutor, @unchecked Se
         guard let row = try object("workout", id) else { return nil }
         var entry = try HealthCoding.decode(HealthEntry.self, from: row.payload); entry.deleted = row.tombstoned; return entry
     }
-    func samples(for workout: HealthWorkout) throws -> [HealthSample] {
+    func samples(for workout: HealthWorkout, budget: HealthWorkBudget? = nil) throws -> [HealthSample] {
+        try budget?.check()
         let lower = workout.startedAt.addingTimeInterval(-300), upper = workout.endedAt.addingTimeInterval(600)
         let query = FetchDescriptor<HealthStoredObject>(predicate: #Predicate {
             $0.kind == "sample" && !$0.tombstoned && $0.startedAt <= upper && $0.endedAt >= lower
         }, sortBy: [SortDescriptor(\.startedAt)])
-        return try modelContext.fetch(query).map { try HealthCoding.decode(HealthSample.self, from: $0.payload) }
+        return try modelContext.fetch(query).map {
+            try Task.checkCancellation()
+            try budget?.check()
+            return try HealthCoding.decode(HealthSample.self, from: $0.payload)
+        }
     }
 
-    func applyWorkouts(_ page: HealthWorkoutPage, expectedEpoch: Int? = nil) throws {
-        try transaction {
+    func applyWorkouts(_ page: HealthWorkoutPage, expectedEpoch: Int? = nil, budget: HealthWorkBudget? = nil) throws {
+        try transaction(budget: budget) {
             var state = try state()
             guard !state.pendingPurge, expectedEpoch == nil || (state.enabled && expectedEpoch == state.connectionEpoch) else { return }
             for workout in page.workouts {
+                try budget?.check()
+                try Task.checkCancellation()
                 guard workout.endedAt >= workout.startedAt, workout.activeDurationSeconds.isFinite,
                       workout.activeDurationSeconds >= 0 else { throw HealthStoreError.invalidWorkout }
                 let existing = try object("workout", workout.id)
@@ -205,21 +241,31 @@ private final class HealthRepositoryExecutor: SerialModelExecutor, @unchecked Se
                 var payload = try dictionary(workout); payload.removeValue(forKey: "id")
                 try enqueue("upsert_workout", id: workout.id, row: row, field: "workout", payload: payload, state: &state)
             }
-            try deleteWorkouts(page.deletedIDs, state: &state)
+            try deleteWorkouts(page.deletedIDs, state: &state, budget: budget)
             if let anchor = page.nextAnchor { state.anchors["workouts"] = anchor }
             state.historyComplete = !page.hasMore
             try saveState(state)
         }
     }
 
-    func applySamples(_ page: HealthSamplePage, metric: HealthMetric, updateAnchor: Bool = true, expectedEpoch: Int? = nil) throws {
-        try transaction {
+    func applySamples(_ page: HealthSamplePage, metric: HealthMetric, updateAnchor: Bool = true, expectedEpoch: Int? = nil, completingContext: UUID? = nil, budget: HealthWorkBudget? = nil) throws {
+        try transaction(budget: budget) {
             var state = try state()
             guard !state.pendingPurge, expectedEpoch == nil || (state.enabled && expectedEpoch == state.connectionEpoch) else { return }
-            let workouts = try workoutRows().filter { !$0.tombstoned }
+            // Empty/deletion-only deltas need no workout archive. For additions,
+            // fetch only candidates whose context windows intersect this page.
+            let workouts: [HealthStoredObject]
+            if let first = page.samples.map(\.startedAt).min(), let last = page.samples.map(\.endedAt).max() {
+                let lower = first.addingTimeInterval(-600), upper = last.addingTimeInterval(300)
+                workouts = try modelContext.fetch(FetchDescriptor<HealthStoredObject>(predicate: #Predicate {
+                    $0.kind == "workout" && !$0.tombstoned && $0.startedAt <= upper && $0.endedAt >= lower
+                }))
+            } else { workouts = [] }
             var affected = Set<UUID>()
             var changedSeries = Set<UUID>()
             for var sample in page.samples {
+                try budget?.check()
+                try Task.checkCancellation()
                 guard sample.value.isFinite, sample.value >= 0 else { continue }
                 let relevant = workouts.filter {
                     HealthAnalysis.overlaps(sample, bounds: ($0.startedAt.addingTimeInterval(-300), $0.endedAt.addingTimeInterval(600)))
@@ -237,10 +283,14 @@ private final class HealthRepositoryExecutor: SerialModelExecutor, @unchecked Se
                 if sample.parent != sample.id { changedSeries.insert(sample.parent) }
                 else { try enqueue("upsert_sample", id: sample.id, row: row, field: "sample", payload: payload, state: &state) }
             }
-            for parent in changedSeries { try enqueueSeries(parent, state: &state) }
+            for parent in changedSeries { try enqueueSeries(parent, state: &state, budget: budget) }
             for parent in page.deletedIDs {
+                try budget?.check()
+                try Task.checkCancellation()
                 let rows = try modelContext.fetch(FetchDescriptor<HealthStoredObject>(predicate: #Predicate { $0.kind == "sample" && $0.parentId == parent }))
                 for row in rows {
+                    try budget?.check()
+                    try Task.checkCancellation()
                     let sample = try HealthCoding.decode(HealthSample.self, from: row.payload)
                     affected.formUnion(sample.workoutIds); row.tombstoned = true; row.revision += 1
                     try enqueue("delete_sample", id: row.externalId, row: row, state: &state)
@@ -251,36 +301,44 @@ private final class HealthRepositoryExecutor: SerialModelExecutor, @unchecked Se
                     try enqueue("delete_sample", id: parent, row: marker, state: &state)
                 }
             }
-            for id in affected { try markAnalysisDirty(id) }
+            for id in affected {
+                try budget?.check()
+                try markAnalysisDirty(id)
+            }
+            if let completingContext { try completeContext(workout: completingContext, metric: metric) }
             if updateAnchor, let anchor = page.nextAnchor { state.anchors[metric.rawValue] = anchor }
             try saveState(state)
         }
     }
 
-    func finishContext(workout id: UUID, metric: HealthMetric) throws {
-        try transaction {
-            guard let row = try object("workout", id), !row.tombstoned else { return }
-            var entry = try HealthCoding.decode(HealthEntry.self, from: row.payload)
-            entry.contextPending.removeAll { $0 == metric }
-            // An empty HealthKit read may mean denied access. It must not erase a restored analysis.
-            if entry.analysis == nil { entry.needsAnalysis = true }
-            row.payload = try HealthCoding.encode(entry)
-        }
+    private func completeContext(workout id: UUID, metric: HealthMetric) throws {
+        guard let row = try object("workout", id), !row.tombstoned else { return }
+        var entry = try HealthCoding.decode(HealthEntry.self, from: row.payload)
+        entry.contextPending.removeAll { $0 == metric }
+        // An empty HealthKit read may mean denied access. It must not erase a restored analysis.
+        if entry.analysis == nil { entry.needsAnalysis = true }
+        row.payload = try HealthCoding.encode(entry)
     }
 
-    func refreshAnalyses(now: Date = .now, limit: Int = 20) throws {
-        try transaction {
-            var state = try state(), remaining = limit
-            for row in try workoutRows() where !row.tombstoned && remaining > 0 {
+    /// Returns whether another eligible analysis remains after this bounded batch.
+    @discardableResult
+    func refreshAnalyses(now: Date = .now, limit: Int = 20, budget: HealthWorkBudget? = nil) throws -> Bool {
+        try transaction(budget: budget) {
+            var state = try state(), remaining = limit, moreWork = false
+            for row in try workoutRows() where !row.tombstoned {
+                try Task.checkCancellation()
+                try budget?.check()
                 var entry = try HealthCoding.decode(HealthEntry.self, from: row.payload)
                 guard entry.needsAnalysis || (!row.analysisFromCloud && entry.analysis?.status == "pending" && now >= entry.workout.endedAt.addingTimeInterval(600)) else { continue }
-                let analysis = HealthAnalysis.compute(workout: entry.workout, samples: try samples(for: entry.workout), now: now)
+                guard remaining > 0 else { moreWork = true; break }
+                let analysis = HealthAnalysis.compute(workout: entry.workout, samples: try samples(for: entry.workout, budget: budget), now: now)
                 entry.analysis = analysis; entry.needsAnalysis = false; remaining -= 1
                 row.payload = try HealthCoding.encode(entry); row.revision += 1
                 var payload = try dictionary(analysis); payload["input_revision"] = row.revision
                 try enqueue("upsert_analysis", id: row.externalId, row: row, field: "analysis", payload: payload, state: &state)
             }
             try saveState(state)
+            return moreWork
         }
     }
 
@@ -301,6 +359,7 @@ private final class HealthRepositoryExecutor: SerialModelExecutor, @unchecked Se
 
     /// Freeze exact bytes before sending. A retry never regenerates operation IDs or sequence.
     func prepareBatch() throws -> Data? {
+        try Task.checkCancellation()
         var state = try state()
         guard state.enabled, state.cloudConsent, !state.pendingPurge else { return nil }
         if let data = state.frozenBatch { return data }
@@ -309,6 +368,7 @@ private final class HealthRepositoryExecutor: SerialModelExecutor, @unchecked Se
         let queued = try modelContext.fetch(descriptor); guard !queued.isEmpty else { return nil }
         var selected: [HealthQueueRecord] = [], changes: [[String: Any]] = [], bytes = 0
         for row in queued {
+            try Task.checkCancellation()
             if bytes + row.payload.count > 1_900_000 { break }
             changes.append(try JSONSerialization.jsonObject(with: row.payload) as! [String: Any]); selected.append(row); bytes += row.payload.count
         }
@@ -322,13 +382,16 @@ private final class HealthRepositoryExecutor: SerialModelExecutor, @unchecked Se
     }
 
     func acknowledge(batchId: UUID, sequence: Int, epoch: Int, serverRevision: Int) throws {
-        try transaction {
+        // Once the server has accepted a batch, finish committing its receipt.
+        // Reconciliation of separately restored items can wait for foreground.
+        try transaction(cancellationIndependent: true) {
             var state = try state()
             guard !state.pendingPurge, epoch == state.connectionEpoch, let frozen = state.frozenBatch,
                   let body = try JSONSerialization.jsonObject(with: frozen) as? [String: Any],
                   (body["batch_id"] as? String)?.lowercased() == batchId.uuidString.lowercased(), sequence == state.nextSequence else { throw HealthStoreError.staleAcknowledgement }
-            let ids = Set(state.frozenQueueIds)
-            for row in try modelContext.fetch(FetchDescriptor<HealthQueueRecord>()) where ids.contains(row.id) {
+            let ids = state.frozenQueueIds
+            let selected = FetchDescriptor<HealthQueueRecord>(predicate: #Predicate { ids.contains($0.id) })
+            for row in try modelContext.fetch(selected) {
                 if let object = try object(key: row.objectKey) {
                     object.ackedRevision = max(object.ackedRevision, row.objectRevision)
                     let change = try JSONSerialization.jsonObject(with: row.payload) as? [String: Any]
@@ -342,12 +405,27 @@ private final class HealthRepositoryExecutor: SerialModelExecutor, @unchecked Se
                 modelContext.delete(row)
             }
             state.nextSequence += 1; state.frozenBatch = nil; state.frozenQueueIds = []
-            state.retryCount = 0; state.retryAfter = nil; try saveState(state)
-            for deferred in try modelContext.fetch(FetchDescriptor<HealthStoredObject>(predicate: #Predicate { $0.kind == "deferred_workout" })) {
+            state.retryCount = 0; state.retryAfter = nil
+            state.deferredAckWatermark = max(state.deferredAckWatermark ?? serverRevision, serverRevision)
+            try saveState(state)
+        }
+        if !Task.isCancelled { try reconcileDeferredWorkouts() }
+    }
+
+    func reconcileDeferredWorkouts() throws {
+        try Task.checkCancellation()
+        guard let watermark = try state().deferredAckWatermark else { return }
+        try transaction {
+            let deferredWorkouts = FetchDescriptor<HealthStoredObject>(predicate: #Predicate { $0.kind == "deferred_workout" })
+            for deferred in try modelContext.fetch(deferredWorkouts) {
+                try Task.checkCancellation()
                 let body = try JSONSerialization.jsonObject(with: deferred.payload) as? [String: Any]
-                if (body?["server_revision"] as? Int ?? 0) <= serverRevision { modelContext.delete(deferred) }
+                if (body?["server_revision"] as? Int ?? 0) <= watermark { modelContext.delete(deferred) }
                 else if try mergeRestoredItem(deferred.payload) { modelContext.delete(deferred) }
             }
+            var state = try self.state()
+            state.deferredAckWatermark = nil
+            try saveState(state)
         }
     }
 
@@ -357,7 +435,7 @@ private final class HealthRepositoryExecutor: SerialModelExecutor, @unchecked Se
             state.purgeKeptLocal = retainingLocal; state.rebuildCloudSnapshot = retainingLocal
             if !retainingLocal { state.enabled = false; state.anchors = [:] }
             state.frozenBatch = nil; state.frozenQueueIds = []; state.restoreCursor = nil
-            state.pausePending = false
+            state.pausePending = false; state.deferredAckWatermark = nil
             for row in try modelContext.fetch(FetchDescriptor<HealthQueueRecord>()) { modelContext.delete(row) }
             for row in try modelContext.fetch(FetchDescriptor<HealthStoredObject>()) {
                 if !retainingLocal || ["deferred_workout", "restore"].contains(row.kind) { modelContext.delete(row) }
@@ -367,11 +445,13 @@ private final class HealthRepositoryExecutor: SerialModelExecutor, @unchecked Se
         }
     }
     func finishPurge(epoch: Int) throws {
-        var state = try state(); state.pendingPurge = false; state.connectionEpoch = epoch
-        state.connectionId = nil; state.streamId = UUID(); state.nextSequence = 1; state.nextOrdinal = 1
-        if state.purgeKeptLocal != true { state.historyComplete = false }
-        state.purgeKeptLocal = nil; state.retryAfter = nil; state.retryCount = 0; state.cloudAuthBlocked = false
-        try updateState(state)
+        try transaction(cancellationIndependent: true) {
+            var state = try state(); state.pendingPurge = false; state.connectionEpoch = epoch
+            state.connectionId = nil; state.streamId = UUID(); state.nextSequence = 1; state.nextOrdinal = 1
+            if state.purgeKeptLocal != true { state.historyComplete = false }
+            state.purgeKeptLocal = nil; state.retryAfter = nil; state.retryCount = 0; state.cloudAuthBlocked = false
+            try saveState(state)
+        }
     }
 
     private func enqueueSnapshot(state: inout HealthLocalState) throws {
@@ -408,6 +488,7 @@ private final class HealthRepositoryExecutor: SerialModelExecutor, @unchecked Se
             let state = try state()
             guard !state.pendingPurge, expectedEpoch == nil || (state.enabled && state.cloudConsent && state.connectionEpoch == expectedEpoch) else { return }
             for data in items {
+                try Task.checkCancellation()
                 if try !mergeRestoredItem(data),
                    let body = try JSONSerialization.jsonObject(with: data) as? [String: Any],
                    let raw = body["external_id"] as? String, let id = UUID(uuidString: raw) {
@@ -452,14 +533,21 @@ private final class HealthRepositoryExecutor: SerialModelExecutor, @unchecked Se
                 if let existing, existing.revision > existing.ackedRevision {
                     var local = try HealthCoding.decode(HealthEntry.self, from: existing.payload)
                     local.activityId = canonical
-                    let queued = try modelContext.fetch(FetchDescriptor<HealthQueueRecord>()).filter { $0.objectKey == existing.key }
-                    let hasLocalAnnotation = try queued.contains { (try JSONSerialization.jsonObject(with: $0.payload) as? [String: Any])?["operation"] as? String == "update_annotation" }
+                    let key = existing.key
+                    let queued = try modelContext.fetch(FetchDescriptor<HealthQueueRecord>(predicate: #Predicate { $0.objectKey == key }))
+                    let hasLocalAnnotation = try queued.contains {
+                        try Task.checkCancellation()
+                        return (try JSONSerialization.jsonObject(with: $0.payload) as? [String: Any])?["operation"] as? String == "update_annotation"
+                    }
                     if !hasLocalAnnotation && existing.annotationServerRevision <= revision { local.title = entry.title; local.notes = entry.notes }
                     // A new installation may read no metrics because permission was denied.
                     // Restore its saved analysis before freezing an empty replacement upload.
                     if (existing.analysisFromCloud || (existing.serverRevision == 0 && local.analysis?.statistics.isEmpty != false)), revision > existing.restoredAnalysisRevision, let saved = entry.analysis {
                         let frozen = Set(try state().frozenQueueIds)
-                        let analyses = try queued.filter { (try JSONSerialization.jsonObject(with: $0.payload) as? [String: Any])?["operation"] as? String == "upsert_analysis" }
+                        let analyses = try queued.filter {
+                            try Task.checkCancellation()
+                            return (try JSONSerialization.jsonObject(with: $0.payload) as? [String: Any])?["operation"] as? String == "upsert_analysis"
+                        }
                         if !analyses.contains(where: { frozen.contains($0.id) }) {
                             analyses.forEach { modelContext.delete($0) }
                             local.analysis = saved; local.needsAnalysis = false
@@ -486,6 +574,7 @@ private final class HealthRepositoryExecutor: SerialModelExecutor, @unchecked Se
         try transaction {
             var complete = true
             for data in items {
+                try Task.checkCancellation()
                 var body = try JSONSerialization.jsonObject(with: data) as! [String: Any]
                 if body["stale"] as? Bool == true { complete = false; continue }
                 guard let external = body["external_id"] as? String, let id = UUID(uuidString: external) else { continue }
@@ -498,8 +587,8 @@ private final class HealthRepositoryExecutor: SerialModelExecutor, @unchecked Se
         }
     }
     func discardCloudSamples(job: UUID) throws {
-        try transaction {
-            for row in try modelContext.fetch(FetchDescriptor<HealthStoredObject>(predicate: #Predicate { $0.kind == "restore" && $0.parentId == job })) { modelContext.delete(row) }
+        try transaction(cancellationIndependent: true) {
+            try modelContext.delete(model: HealthStoredObject.self, where: #Predicate { $0.kind == "restore" && $0.parentId == job })
         }
     }
     func publishCloudSamples(job: UUID, workoutId: UUID, epoch: Int, generation: UUID? = nil, connectionId: UUID? = nil) throws {
@@ -511,7 +600,9 @@ private final class HealthRepositoryExecutor: SerialModelExecutor, @unchecked Se
                   workout.revision == workout.ackedRevision else { return }
             let staged = try modelContext.fetch(FetchDescriptor<HealthStoredObject>(predicate: #Predicate { $0.kind == "restore" && $0.parentId == job }))
             let incomingIds = Set(staged.map(\.externalId))
-            for old in try modelContext.fetch(FetchDescriptor<HealthStoredObject>(predicate: #Predicate { $0.kind == "sample" && !$0.tombstoned })) where !incomingIds.contains(old.externalId) && old.revision == old.ackedRevision {
+            for old in try modelContext.fetch(FetchDescriptor<HealthStoredObject>(predicate: #Predicate { $0.kind == "sample" && !$0.tombstoned })) {
+                try Task.checkCancellation()
+                guard !incomingIds.contains(old.externalId), old.revision == old.ackedRevision else { continue }
                 var sample = try HealthCoding.decode(HealthSample.self, from: old.payload)
                 guard sample.workoutIds.contains(workoutId) else { continue }
                 sample.workoutIds.removeAll { $0 == workoutId }
@@ -519,6 +610,7 @@ private final class HealthRepositoryExecutor: SerialModelExecutor, @unchecked Se
                 else { old.payload = try HealthCoding.encode(sample) }
             }
             for stagedRow in staged {
+                try Task.checkCancellation()
                 let sample = try HealthCoding.decode(HealthSample.self, from: stagedRow.payload)
                 if try object("sample_tombstone", sample.parent) != nil { continue }
                 let existing = try object("sample", sample.id)
@@ -534,21 +626,23 @@ private final class HealthRepositoryExecutor: SerialModelExecutor, @unchecked Se
     private func deleteWorkout(_ id: UUID, state: inout HealthLocalState) throws {
         try deleteWorkouts([id], state: &state)
     }
-    private func deleteWorkouts(_ ids: [UUID], state: inout HealthLocalState) throws {
+    private func deleteWorkouts(_ ids: [UUID], state: inout HealthLocalState, budget: HealthWorkBudget? = nil) throws {
         var removed = Set<UUID>()
         for id in ids where removed.insert(id).inserted {
+            try Task.checkCancellation()
+            try budget?.check()
             if try object("workout_tombstone", id) == nil {
                 let marker = HealthStoredObject(kind: "workout_tombstone", id: id, payload: Data()); marker.tombstoned = true; marker.revision = 1
                 modelContext.insert(marker)
                 try enqueue("delete_workout", id: id, row: marker, state: &state)
             }
         }
-        try removeWorkoutData(removed)
+        try removeWorkoutData(removed, budget: budget)
     }
     private func removeWorkoutData(_ id: UUID) throws {
         try removeWorkoutData(Set([id]))
     }
-    private func removeWorkoutData(_ ids: Set<UUID>) throws {
+    private func removeWorkoutData(_ ids: Set<UUID>, budget: HealthWorkBudget? = nil) throws {
         guard !ids.isEmpty else { return }
         for id in ids {
             if let row = try object("workout", id) { modelContext.delete(row) }
@@ -561,6 +655,8 @@ private final class HealthRepositoryExecutor: SerialModelExecutor, @unchecked Se
         decoder.keyDecodingStrategy = .convertFromSnakeCase
         var cursor = ""
         while true {
+            try Task.checkCancellation()
+            try budget?.check()
             let after = cursor
             var query = FetchDescriptor<HealthStoredObject>(predicate: #Predicate {
                 $0.kind == "sample" && $0.key > after
@@ -570,6 +666,8 @@ private final class HealthRepositoryExecutor: SerialModelExecutor, @unchecked Se
             guard let last = rows.last else { break }
             cursor = last.key
             for row in rows {
+                try Task.checkCancellation()
+                try budget?.check()
                 let links = try decoder.decode(Membership.self, from: row.payload)
                 guard !ids.isDisjoint(with: links.workoutIds) else { continue }
                 var sample = try HealthCoding.decode(HealthSample.self, from: row.payload)
@@ -586,7 +684,8 @@ private final class HealthRepositoryExecutor: SerialModelExecutor, @unchecked Se
         row.analysisFromCloud = false
         row.payload = try HealthCoding.encode(entry)
     }
-    private func enqueueSeries(_ parent: UUID, state: inout HealthLocalState) throws {
+    private func enqueueSeries(_ parent: UUID, state: inout HealthLocalState, budget: HealthWorkBudget? = nil) throws {
+        try budget?.check()
         let rows = try modelContext.fetch(FetchDescriptor<HealthStoredObject>(predicate: #Predicate {
             $0.kind == "sample" && $0.parentId == parent && !$0.tombstoned
         }, sortBy: [SortDescriptor(\.startedAt), SortDescriptor(\.key)]))
@@ -602,6 +701,8 @@ private final class HealthRepositoryExecutor: SerialModelExecutor, @unchecked Se
         try enqueue("begin_series", id: parent, row: record, field: "series",
                     payload: ["generation": generation, "expected_parts": count, "digest": digest], state: &state)
         for part in 0..<count {
+            try Task.checkCancellation()
+            try budget?.check()
             let selected = rows[(part * partSize)..<min(rows.count, (part + 1) * partSize)]
             let samples = try selected.map { row -> [String: Any] in
                 let sample = try HealthCoding.decode(HealthSample.self, from: row.payload)
@@ -642,8 +743,18 @@ private final class HealthRepositoryExecutor: SerialModelExecutor, @unchecked Se
         state.nextOrdinal += 1
         return record
     }
-    private func transaction<T>(_ block: () throws -> T) throws -> T {
-        do { let result = try block(); try modelContext.save(); return result }
+    private func transaction<T>(
+        budget: HealthWorkBudget? = nil, cancellationIndependent: Bool = false, _ block: () throws -> T
+    ) throws -> T {
+        do {
+            if !cancellationIndependent { try Task.checkCancellation() }
+            try budget?.check()
+            let result = try block()
+            if !cancellationIndependent { try Task.checkCancellation() }
+            try budget?.check()
+            try modelContext.save()
+            return result
+        }
         catch { modelContext.rollback(); throw error }
     }
 }

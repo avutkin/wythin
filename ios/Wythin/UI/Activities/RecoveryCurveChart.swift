@@ -2,7 +2,7 @@ import Charts
 import SwiftUI
 
 /// The whole arc of the vagal brake across the three windows the app measures:
-/// the five minutes before, the session itself, and the ten minutes after.
+/// the five minutes before, the session itself, and the observed recovery.
 ///
 /// The x-axis is anchored to the session, not to the clock: 0 is when you
 /// started, so the session occupies 0 → duration and recovery runs on from
@@ -16,7 +16,7 @@ struct RecoveryCurveChart: View {
     /// the same question asked of two signals that answer it at different
     /// speeds — and the gap between those speeds is the finding the recovery
     /// section exists to show.
-    enum Channel {
+    enum Channel: Sendable {
         /// Deceleration Capacity, the vagal brake. Recovery is a climb.
         case vagalBrake
         /// Heart rate. Recovery is a fall.
@@ -79,72 +79,45 @@ struct RecoveryCurveChart: View {
         func formatted(_ v: Double) -> String { "\(format(v)) \(unit)" }
     }
 
-    let points:    [MetricsHistoryPoint]
-    let startedAt: Date
-    let endedAt:   Date
-    let channel:   Channel
-    /// When the signal was back inside its resting band — where the curve
-    /// stops.
-    ///
-    /// Passed in rather than re-derived here, from the same samples the card's
-    /// time row is computed from. This view used to run its own crossing rule
-    /// over its own slice of samples while the number beside it came from
-    /// another window, so the caption could contradict the headline. One rule,
-    /// one window, one answer.
-    ///
-    /// A recovery chart that runs on for three hours after the return has
-    /// happened shows an hour of the interesting part squeezed into a fifth of
-    /// the width and two hours of flat line. The picture is of a signal going
-    /// home, so the drawing ends shortly after it gets there. When it never
-    /// gets there, the whole recording stays, because "still not home" is then
-    /// the finding.
-    let returned:  RecoveryTiming.Outcome
+    let plot: Plot
+    let channel: Channel
+    let returned: RecoveryTiming.Outcome
 
-    /// Pre-session level — what is being returned to.
-    let dcPre:     Float?
-    /// Where it bottomed out (DC) or peaked (heart rate) during the session.
-    ///
-    /// **Required, and its absence was a bug.** The dashed "halfway back" line
-    /// used to be drawn at `pre * targetFraction` — half of the RESTING level —
-    /// while `RecoveryTiming` scores against `trough + (pre - trough) / 2`,
-    /// halfway out of the hole. `RecoveryTiming`'s own doc comment calls
-    /// half-of-resting "the first attempt and is wrong"; the chart went on
-    /// drawing it. The drawn line sits lower than the scored one, so a session
-    /// could clear the line on screen while failing the bar being scored —
-    /// which is exactly what a reader would call the number broken.
-    let extreme:   Float?
+    enum Phase: String, Sendable { case before, during, after }
 
-    /// Which window a sample belongs to. Each is its own series, because a
-    /// per-point foregroundStyle on one series does not repaint the segments —
-    /// the whole line took a single colour, so "after" was drawn as "during".
-    private enum Phase: String { case before, during, after }
-
-    private struct Dot: Identifiable {
+    struct Dot: Identifiable, Sendable {
         let id: Int
-        let minutes: Double      // from session start
-        let dc: Double
-        let phase: Phase
+        let minutes: Double
+        let value: Double
+        let series: Int
     }
 
-    private var sessionMinutes: Double { endedAt.timeIntervalSince(startedAt) / 60 }
+    struct Run: Identifiable, Sendable {
+        let id: Int
+        let phase: Phase
+        var points: [Dot]
+    }
 
-    private func measure(_ p: MetricsHistoryPoint) -> Float? {
-        switch channel {
-        case .vagalBrake: return p.dc
-        case .heartRate:  return p.meanBPM
-        }
+    struct Plot: Sendable {
+        let pre: Double
+        let halfway: Double?
+        let sessionMinutes: Double
+        let lastAfter: Double
+        let firstMinute: Double
+        let domain: ClosedRange<Double>
+        let runs: [Run]
     }
 
     /// Minutes past the return the curve keeps drawing, so the landing reads
     /// as a landing rather than as the edge of the frame. A quarter of the
     /// return time, and never less than two minutes.
-    static let landingMargin: Double = 0.25
-    static let minimumLandingMinutes: Double = 2
+    nonisolated static let landingMargin: Double = 0.25
+    nonisolated static let minimumLandingMinutes: Double = 2
 
     /// The last minute (from session start) the curve is drawn to.
     ///
     /// - Parameter lastAfter: minutes of recording after the session ended.
-    static func visibleEnd(sessionMinutes: Double,
+    nonisolated static func visibleEnd(sessionMinutes: Double,
                            returned: RecoveryTiming.Outcome,
                            lastAfter: Double) -> Double {
         let full = sessionMinutes + max(lastAfter, 1)
@@ -153,204 +126,195 @@ struct RecoveryCurveChart: View {
         return min(sessionMinutes + minutes + margin, full)
     }
 
-    private var allDots: [Dot] {
-        points
-            .filter { measure($0) != nil }
-            .sorted { $0.timestamp < $1.timestamp }
-            .enumerated()
-            .map { i, p in
-                let m = p.timestamp.timeIntervalSince(startedAt) / 60
-                let phase: Phase = m < 0 ? .before : (m <= sessionMinutes ? .during : .after)
-                return Dot(id: i, minutes: m, dc: Double(measure(p)!), phase: phase)
-            }
-    }
-
-    /// The samples the curve actually draws: everything up to the visible end.
-    private var dots: [Dot] {
-        let all = allDots
-        let recorded = (all.filter { $0.phase == .after }.map(\.minutes).max() ?? sessionMinutes)
-            - sessionMinutes
-        let end = Self.visibleEnd(sessionMinutes: sessionMinutes,
-                                  returned: returned, lastAfter: recorded)
-        return all.filter { $0.minutes <= end + 0.001 }
-    }
-
-    private var direction: RecoveryTiming.Direction {
-        channel.recoversUpward ? .upward : .downward
-    }
-
-    /// The bar being climbed to (or fallen back to) — the SAME one the score
-    /// uses, from the same function, so the line on the chart and the number
-    /// beside it cannot disagree.
-    private func targetLevel(pre: Double) -> Double? {
-        guard let extreme = extreme.map(Double.init) else { return nil }
-        return direction.target(pre: pre, extreme: extreme)
-    }
-
-    /// Each phase is its own series so the colours repaint per segment — but a
-    /// series that merely starts where the last one ended leaves a gap at every
-    /// boundary, which is the break visible where blue meets red and red meets
-    /// green. Each segment therefore opens with the previous segment's final
-    /// sample: the line is continuous, and the colour still changes on the
-    /// boundary rather than across a hole in it.
-    private func joined(_ d: [Dot]) -> [Dot] {
-        var out: [Dot] = []
-        var nextID = d.count
-        for (i, dot) in d.enumerated() {
-            if i > 0, d[i - 1].phase != dot.phase {
-                out.append(Dot(id: nextID, minutes: d[i - 1].minutes,
-                               dc: d[i - 1].dc, phase: dot.phase))
-                nextID += 1
-            }
-            out.append(dot)
+    /// Compute the visible range and segments on the preparation worker. Every
+    /// observed point remains, including each side of a break in recording.
+    nonisolated static func prepare(points: [MetricsHistoryPoint], startedAt: Date,
+                                    endedAt: Date, channel: Channel,
+                                    returned: RecoveryTiming.Outcome,
+                                    pre: Float?, extreme: Float?) -> Plot? {
+        guard let pre, pre > 0, let extreme else { return nil }
+        let direction: RecoveryTiming.Direction = channel == .heartRate ? .downward : .upward
+        let sessionMinutes = endedAt.timeIntervalSince(startedAt) / 60
+        let key: KeyPath<MetricsHistoryPoint, Float?> = channel == .heartRate ? \.meanBPM : \.dc
+        let measured = points.compactMap { point -> (minutes: Double, value: Double)? in
+            guard let value = point[keyPath: key] else { return nil }
+            return (point.timestamp.timeIntervalSince(startedAt) / 60, Double(value))
         }
-        return out
+        let recorded = max(0, (measured.last?.minutes ?? sessionMinutes) - sessionMinutes)
+        let visible = visibleEnd(sessionMinutes: sessionMinutes, returned: returned, lastAfter: recorded)
+        let dots = measured.prefix { $0.minutes <= visible + 0.001 }
+        guard dots.count >= 3 else { return nil }
+
+        let baseline = Double(pre)
+        let halfway = direction.target(pre: baseline, extreme: Double(extreme))
+        var lo = min(baseline, halfway ?? baseline)
+        var hi = max(baseline, halfway ?? baseline)
+        var runs: [Run] = []
+        var previous: Dot?
+        for (index, dot) in dots.enumerated() {
+            let phase: Phase = dot.minutes < 0 ? .before : (dot.minutes <= sessionMinutes ? .during : .after)
+            let gap = previous.map { (dot.minutes - $0.minutes) * 60 > ExerciseIntensity.maxGapSeconds } ?? false
+            if runs.last?.phase != phase || gap {
+                // Join a phase boundary only if there was continuous coverage.
+                let runID = runs.count
+                let bridge = gap ? [] : previous.map {
+                    [Dot(id: $0.id, minutes: $0.minutes, value: $0.value, series: runID)]
+                } ?? []
+                runs.append(Run(id: runID, phase: phase, points: bridge))
+            }
+            let point = Dot(id: index, minutes: dot.minutes, value: dot.value, series: runs.count - 1)
+            runs[runs.count - 1].points.append(point)
+            previous = point
+            lo = min(lo, point.value)
+            hi = max(hi, point.value)
+        }
+
+        let pad = max((hi - lo) * 0.15, abs(hi) * 0.03, 0.001)
+        return Plot(pre: baseline, halfway: halfway, sessionMinutes: sessionMinutes,
+                    lastAfter: max(0, (dots.last?.minutes ?? sessionMinutes) - sessionMinutes),
+                    firstMinute: dots.first?.minutes ?? 0, domain: (lo - pad)...(hi + pad),
+                    runs: runs)
     }
 
     var body: some View {
-        let d = dots
-        if let preF = dcPre, preF > 0, d.count >= 3 {
-            let pre = Double(preF)
-            let bar = targetLevel(pre: pre)
-            let home: Double? = {
-                if case let .reached(minutes) = returned { return minutes }
-                return nil
-            }()
-            let lastAfter = (d.filter { $0.phase == .after }.map(\.minutes).max() ?? sessionMinutes)
-                - sessionMinutes
-            let firstMinute = d.map(\.minutes).min() ?? 0
-            let domain = yDomain(dots: d, pre: pre, bar: bar)
+        let pre = plot.pre
+        let bar = plot.halfway
+        let sessionMinutes = plot.sessionMinutes
+        let lastAfter = plot.lastAfter
+        let firstMinute = plot.firstMinute
+        let home: Double? = {
+            if case let .reached(minutes) = returned { return minutes }
+            return nil
+        }()
 
-            VStack(alignment: .leading, spacing: 7) {
-                Text(channel.axisTitle)
-                    .font(.system(size: 8.5, design: .monospaced))
+        VStack(alignment: .leading, spacing: 7) {
+            Text(channel.axisTitle)
+                .font(.system(size: 8.5, design: .monospaced))
+                .foregroundStyle(Theme.dim)
+
+            Chart {
+                RectangleMark(xStart: .value("s", 0), xEnd: .value("e", sessionMinutes))
+                    .foregroundStyle(Theme.warn.opacity(0.07))
+
+                if let bar {
+                    RuleMark(y: .value("Halfway", bar))
+                        .foregroundStyle(Theme.accent.opacity(0.45))
+                        .lineStyle(StrokeStyle(lineWidth: 1, dash: [3, 3]))
+                        .annotation(position: .bottom, alignment: .trailing) {
+                            // The level, not just the name. Two dashed lines
+                            // a hair apart is precisely the picture that
+                            // needs the reader to see how far apart.
+                            Text("halfway \u{2014} what the score times \u{00B7} \(channel.formatted(bar))")
+                                .font(.system(size: 8, design: .monospaced))
+                                .foregroundStyle(Theme.accent.opacity(0.8))
+                        }
+                }
+
+                RuleMark(y: .value("Resting", pre))
                     .foregroundStyle(Theme.dim)
-
-                Chart {
-                    RectangleMark(xStart: .value("s", 0), xEnd: .value("e", sessionMinutes))
-                        .foregroundStyle(Theme.warn.opacity(0.07))
-
-                    if let bar {
-                        RuleMark(y: .value("Halfway", bar))
-                            .foregroundStyle(Theme.accent.opacity(0.45))
-                            .lineStyle(StrokeStyle(lineWidth: 1, dash: [3, 3]))
-                            .annotation(position: .bottom, alignment: .trailing) {
-                                // The level, not just the name. Two dashed lines
-                                // a hair apart is precisely the picture that
-                                // needs the reader to see how far apart.
-                                Text("halfway \u{2014} what the score times \u{00B7} \(channel.formatted(bar))")
-                                    .font(.system(size: 8, design: .monospaced))
-                                    .foregroundStyle(Theme.accent.opacity(0.8))
-                            }
+                    .lineStyle(StrokeStyle(lineWidth: 1.5, dash: [4, 3]))
+                    .annotation(position: .top, alignment: .leading) {
+                        Text("\(channel.restingLabel) \u{00B7} \(channel.formatted(pre))")
+                            .font(.system(size: 8, design: .monospaced))
+                            .foregroundStyle(Theme.dim)
                     }
 
-                    RuleMark(y: .value("Resting", pre))
-                        .foregroundStyle(Theme.dim)
-                        .lineStyle(StrokeStyle(lineWidth: 1.5, dash: [4, 3]))
-                        .annotation(position: .top, alignment: .leading) {
-                            Text("\(channel.restingLabel) \u{00B7} \(channel.formatted(pre))")
+                ForEach(plot.runs) { trace($0) }
+
+                if let home {
+                    // The moment the curve is drawn to: back inside the
+                    // resting band. Labelled with the time, since the
+                    // time is the number the card reports.
+                    RuleMark(x: .value("Home", sessionMinutes + home))
+                        .foregroundStyle(Theme.accent.opacity(0.7))
+                        .lineStyle(StrokeStyle(lineWidth: 1, dash: [2, 2]))
+                        .annotation(position: .top, alignment: .trailing) {
+                            Text("home \u{00B7} +\(Int(home.rounded()))m")
+                                .font(.system(size: 8, design: .monospaced))
+                                .foregroundStyle(Theme.accent.opacity(0.8))
+                        }
+                }
+            }
+            .chartXAxis {
+                // Start, end, and then real minutes across the recovery —
+                // three marks over an hour of trace left the whole return
+                // as one unlabelled stretch with no way to read WHEN
+                // anything happened in it.
+                AxisMarks(values: xTicks(sessionMinutes: sessionMinutes,
+                                         lastAfter: lastAfter,
+                                         firstMinute: firstMinute)) { value in
+                    AxisGridLine().foregroundStyle(Theme.border.opacity(0.5))
+                    AxisValueLabel {
+                        if let m = value.as(Double.self) {
+                            Text(xLabel(m, sessionMinutes: sessionMinutes))
                                 .font(.system(size: 8, design: .monospaced))
                                 .foregroundStyle(Theme.dim)
                         }
-
-                    ForEach(joined(d)) { p in
-                        LineMark(x: .value("Minutes", p.minutes),
-                                 y: .value(channel.seriesName, p.dc),
-                                 series: .value("Phase", p.phase.rawValue))
-                            .foregroundStyle(color(p.phase))
-                            .lineStyle(StrokeStyle(lineWidth: 2, lineJoin: .round))
-                    }
-
-                    if let home {
-                        // The moment the curve is drawn to: back inside the
-                        // resting band. Labelled with the time, since the
-                        // time is the number the card reports.
-                        RuleMark(x: .value("Home", sessionMinutes + home))
-                            .foregroundStyle(Theme.accent.opacity(0.7))
-                            .lineStyle(StrokeStyle(lineWidth: 1, dash: [2, 2]))
-                            .annotation(position: .top, alignment: .trailing) {
-                                Text("home \u{00B7} +\(Int(home.rounded()))m")
-                                    .font(.system(size: 8, design: .monospaced))
-                                    .foregroundStyle(Theme.accent.opacity(0.8))
-                            }
                     }
                 }
-                .chartXAxis {
-                    // Start, end, and then real minutes across the recovery —
-                    // three marks over an hour of trace left the whole return
-                    // as one unlabelled stretch with no way to read WHEN
-                    // anything happened in it.
-                    AxisMarks(values: xTicks(sessionMinutes: sessionMinutes,
-                                             lastAfter: lastAfter,
-                                             firstMinute: firstMinute)) { value in
-                        AxisGridLine().foregroundStyle(Theme.border.opacity(0.5))
-                        AxisValueLabel {
-                            if let m = value.as(Double.self) {
-                                Text(xLabel(m, sessionMinutes: sessionMinutes))
-                                    .font(.system(size: 8, design: .monospaced))
-                                    .foregroundStyle(Theme.dim)
-                            }
-                        }
-                    }
-                }
-                .chartYAxis {
-                    AxisMarks(position: .trailing) { value in
-                        AxisGridLine().foregroundStyle(Theme.border.opacity(0.5))
-                        AxisValueLabel {
-                            if let v = value.as(Double.self) {
-                                Text(channel.format(v))
-                                    .font(.system(size: 8, design: .monospaced))
-                                    .foregroundStyle(Theme.dim)
-                            }
-                        }
-                    }
-                }
-                .chartXScale(domain: firstMinute...(sessionMinutes + max(lastAfter, 1)))
-                .chartYScale(domain: domain)
-                .frame(height: 168)
-
-                HStack(spacing: 14) {
-                    legend(Theme.breathe, "before")
-                    legend(Theme.warn, "during")
-                    legend(Theme.accent, "after")
-                }
-
-                // Says the same thing the score says. This line used to
-                // announce "back within 10% of your resting level" — a third
-                // definition of recovered, on a screen that already had two,
-                // and the reason the caption could contradict the headline.
-                //
-                // `bar == nil` means the session never moved the signal far
-                // enough to score, and that is a different sentence from "not
-                // enough recording" — printing the recording one blamed the
-                // strap for a session that simply did not tax anything.
-                Text(bar == nil
-                     ? RecoveryTiming.noExcursionNote(subject: channel.subject,
-                                                      direction: direction)
-                     : RecoveryTiming.returnSummary(returned, subject: channel.subject))
-                    .font(.system(size: 10, design: .monospaced))
-                    .foregroundStyle(Theme.dim)
-                    .fixedSize(horizontal: false, vertical: true)
             }
+            .chartYAxis {
+                AxisMarks(position: .trailing) { value in
+                    AxisGridLine().foregroundStyle(Theme.border.opacity(0.5))
+                    AxisValueLabel {
+                        if let v = value.as(Double.self) {
+                            Text(channel.format(v))
+                                .font(.system(size: 8, design: .monospaced))
+                                .foregroundStyle(Theme.dim)
+                        }
+                    }
+                }
+            }
+            .chartXScale(domain: firstMinute...(sessionMinutes + max(lastAfter, 1)))
+            .chartYScale(domain: plot.domain)
+            .frame(height: 168)
+
+            HStack(spacing: 14) {
+                legend(Theme.breathe, "before")
+                legend(Theme.warn, "during")
+                legend(Theme.accent, "after")
+            }
+
+            // Says the same thing the score says. This line used to
+            // announce "back within 10% of your resting level" — a third
+            // definition of recovered, on a screen that already had two,
+            // and the reason the caption could contradict the headline.
+            //
+            // `bar == nil` means the session never moved the signal far
+            // enough to score, and that is a different sentence from "not
+            // enough recording" — printing the recording one blamed the
+            // strap for a session that simply did not tax anything.
+            Text(bar == nil
+                 ? RecoveryTiming.noExcursionNote(subject: channel.subject,
+                                                  direction: channel.recoversUpward ? .upward : .downward)
+                 : RecoveryTiming.returnSummary(returned, subject: channel.subject))
+                .font(.system(size: 10, design: .monospaced))
+                .foregroundStyle(Theme.dim)
+                .fixedSize(horizontal: false, vertical: true)
         }
     }
 
-    /// A range that shows the SHAPE of the trace.
-    ///
-    /// Charts' automatic domain reached down to zero, so a DC line living
-    /// between 13 and 21 ms was drawn inside the top third of the frame with
-    /// two thirds of empty axis under it — every wobble that matters flattened
-    /// into a straight line. The domain is the data and the two scored lines
-    /// plus a margin, and nothing else.
-    private func yDomain(dots: [Dot], pre: Double, bar: Double?) -> ClosedRange<Double> {
-        var values = dots.map(\.dc) + [pre]
-        if let bar { values.append(bar) }
-        guard let lo = values.min(), let hi = values.max() else { return 0...1 }
-        // A flat trace has no span of its own to pad, so the pad falls back to a
-        // share of the level — without it the domain collapses to a point and
-        // the line vanishes.
-        let pad = max((hi - lo) * 0.15, abs(hi) * 0.03, 0.001)
-        return (lo - pad)...(hi + pad)
+    private func trace(_ run: Run) -> AnyChartContent {
+        let tint = color(run.phase)
+        if run.points.count == 1, let point = run.points.first {
+            return AnyChartContent(PointMark(x: .value("Minutes", point.minutes),
+                                             y: .value(channel.seriesName, point.value))
+                .foregroundStyle(tint).symbolSize(9))
+        }
+        if #available(iOS 18.0, *) {
+            return AnyChartContent(LinePlot(run.points, x: .value("Minutes", \.minutes),
+                                            y: .value(channel.seriesName, \.value),
+                                            series: .value("Run", \.series))
+                .foregroundStyle(tint)
+                .lineStyle(StrokeStyle(lineWidth: 2, lineJoin: .round)))
+        }
+        return AnyChartContent(ForEach(run.points) { point in
+            LineMark(x: .value("Minutes", point.minutes),
+                     y: .value(channel.seriesName, point.value),
+                     series: .value("Run", run.id))
+                .foregroundStyle(tint)
+                .lineStyle(StrokeStyle(lineWidth: 2, lineJoin: .round))
+        })
     }
 
     /// Session boundaries plus a readable grid across the recovery.

@@ -108,7 +108,7 @@ enum RecoveryTiming {
     /// A window shorter than this cannot support "it never got there".
     static let minimumObservationMinutes: Double = 8
 
-    enum Outcome: Equatable {
+    enum Outcome: Equatable, Sendable {
         /// Minutes after the session ended.
         case reached(minutes: Double)
         /// Watched this long and it never came halfway back.

@@ -318,6 +318,7 @@
 		A774 /* RealNightTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F774 /* RealNightTests.swift */; };
 		A775 /* SleepMontageChart.swift in Sources */ = {isa = PBXBuildFile; fileRef = F775 /* SleepMontageChart.swift */; };
 		A709 /* PreparedNight.swift in Sources */ = {isa = PBXBuildFile; fileRef = F709 /* PreparedNight.swift */; };
+		D16300000000000000000002 /* PreparedActivityDetail.swift in Sources */ = {isa = PBXBuildFile; fileRef = D16300000000000000000001 /* PreparedActivityDetail.swift */; };
 		A776 /* SleepDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F776 /* SleepDetailView.swift */; };
 		A777 /* SleepBreathing.swift in Sources */ = {isa = PBXBuildFile; fileRef = F777 /* SleepBreathing.swift */; };
 		A800 /* SleepStageDetail.swift in Sources */ = {isa = PBXBuildFile; fileRef = F800 /* SleepStageDetail.swift */; };
@@ -348,6 +349,7 @@
 		D16000000000000000000008 /* RecentHistoryLoaderTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D16000000000000000000007 /* RecentHistoryLoaderTests.swift */; };
 		D16100000000000000000002 /* ActivityWindowMaintenance.swift in Sources */ = {isa = PBXBuildFile; fileRef = D16100000000000000000001 /* ActivityWindowMaintenance.swift */; };
 		D16100000000000000000004 /* ActivityWindowMaintenanceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D16100000000000000000003 /* ActivityWindowMaintenanceTests.swift */; };
+		D16300000000000000000004 /* ActivityDetailLoaderTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D16300000000000000000003 /* ActivityDetailLoaderTests.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -675,6 +677,7 @@
 		F774 /* RealNightTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RealNightTests.swift; sourceTree = "<group>"; };
 		F775 /* SleepMontageChart.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SleepMontageChart.swift; sourceTree = "<group>"; };
 		F709 /* PreparedNight.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PreparedNight.swift; sourceTree = "<group>"; };
+		D16300000000000000000001 /* PreparedActivityDetail.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PreparedActivityDetail.swift; sourceTree = "<group>"; };
 		F776 /* SleepDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SleepDetailView.swift; sourceTree = "<group>"; };
 		F777 /* SleepBreathing.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SleepBreathing.swift; sourceTree = "<group>"; };
 		F800 /* SleepStageDetail.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SleepStageDetail.swift; sourceTree = "<group>"; };
@@ -705,6 +708,7 @@
 		D16000000000000000000007 /* RecentHistoryLoaderTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecentHistoryLoaderTests.swift; sourceTree = "<group>"; };
 		D16100000000000000000001 /* ActivityWindowMaintenance.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActivityWindowMaintenance.swift; sourceTree = "<group>"; };
 		D16100000000000000000003 /* ActivityWindowMaintenanceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActivityWindowMaintenanceTests.swift; sourceTree = "<group>"; };
+		D16300000000000000000003 /* ActivityDetailLoaderTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActivityDetailLoaderTests.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -762,6 +766,7 @@
 				F287 /* SleepPartBar.swift */,
 				F288 /* SleepReadouts.swift */,
 				F709 /* PreparedNight.swift */,
+				D16300000000000000000001 /* PreparedActivityDetail.swift */,
 				F772 /* SleepLogRow.swift */,
 				F137 /* ActivitiesView.swift */,
 				2C610ECB383624DF3DB2E902 /* ExerciseLogRow.swift */,
@@ -1214,6 +1219,7 @@
 				FT42 /* MetricsQualityFilterTests.swift */,
 				FTCS /* ChartSegmenterTests.swift */,
 				D16100000000000000000003 /* ActivityWindowMaintenanceTests.swift */,
+				D16300000000000000000003 /* ActivityDetailLoaderTests.swift */,
 				D16000000000000000000007 /* RecentHistoryLoaderTests.swift */,
 				D16000000000000000000003 /* AppStartupTests.swift */,
 				FT51 /* LiveMetricTests.swift */,
@@ -1336,6 +1342,7 @@
 				A776 /* SleepDetailView.swift in Sources */,
 				A775 /* SleepMontageChart.swift in Sources */,
 				A709 /* PreparedNight.swift in Sources */,
+				D16300000000000000000002 /* PreparedActivityDetail.swift in Sources */,
 				A772 /* SleepLogRow.swift in Sources */,
 				A771 /* SleepRecorder.swift in Sources */,
 				A761 /* SleepSessionizer.swift in Sources */,
@@ -1656,6 +1663,7 @@
 				AT42 /* MetricsQualityFilterTests.swift in Sources */,
 				ATCS /* ChartSegmenterTests.swift in Sources */,
 				D16100000000000000000004 /* ActivityWindowMaintenanceTests.swift in Sources */,
+				D16300000000000000000004 /* ActivityDetailLoaderTests.swift in Sources */,
 				D16000000000000000000008 /* RecentHistoryLoaderTests.swift in Sources */,
 				D16000000000000000000004 /* AppStartupTests.swift in Sources */,
 				AT51 /* LiveMetricTests.swift in Sources */,

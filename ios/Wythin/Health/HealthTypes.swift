@@ -107,12 +107,27 @@ protocol HealthSource: AnyObject, Sendable {
 }
 
 enum HealthCoding {
+    // Keep the original millisecond rounding/parsing wire semantics, while
+    // sharing the expensive Foundation formatters safely across repository actors.
+    private final class TimestampCodec: @unchecked Sendable {
+        private let lock = NSLock()
+        private let fractional: ISO8601DateFormatter
+        private let whole: ISO8601DateFormatter
+        init() {
+            fractional = ISO8601DateFormatter()
+            fractional.formatOptions = [.withInternetDateTime, .withFractionalSeconds]
+            whole = ISO8601DateFormatter()
+            whole.formatOptions = [.withInternetDateTime]
+        }
+        func encode(_ date: Date) -> String { lock.withLock { fractional.string(from: date) } }
+        func decode(_ value: String) -> Date? { lock.withLock { fractional.date(from: value) ?? whole.date(from: value) } }
+    }
+    private static let timestamps = TimestampCodec()
     static func encoder() -> JSONEncoder {
         let e = JSONEncoder()
         e.dateEncodingStrategy = .custom { date, encoder in
             var c = encoder.singleValueContainer()
-            let f = ISO8601DateFormatter(); f.formatOptions = [.withInternetDateTime, .withFractionalSeconds]
-            try c.encode(f.string(from: date))
+            try c.encode(timestamps.encode(date))
         }
         e.keyEncodingStrategy = .convertToSnakeCase; e.outputFormatting = [.sortedKeys]
         return e
@@ -121,8 +136,7 @@ enum HealthCoding {
         let d = JSONDecoder(); d.keyDecodingStrategy = .convertFromSnakeCase
         d.dateDecodingStrategy = .custom { decoder in
             let value = try decoder.singleValueContainer().decode(String.self)
-            let f = ISO8601DateFormatter(); f.formatOptions = [.withInternetDateTime, .withFractionalSeconds]
-            if let date = f.date(from: value) ?? ISO8601DateFormatter().date(from: value) { return date }
+            if let date = timestamps.decode(value) { return date }
             throw DecodingError.dataCorrupted(.init(codingPath: decoder.codingPath, debugDescription: "Invalid Health timestamp"))
         }
         return d

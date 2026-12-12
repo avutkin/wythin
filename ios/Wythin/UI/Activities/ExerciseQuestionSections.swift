@@ -10,18 +10,13 @@ struct ExerciseQuestionSections: View {
 
     let entry: ActivityLog
 
-    /// The session's samples, so the recovery curves can be drawn where the
-    /// recovery number lives rather than in a card further down the page.
-    let points: [MetricsHistoryPoint]
-    /// The recovery card's window — four hours past the end, the span the
-    /// stored vagal rebound was scored over. Falls back to `points` when it has
-    /// not loaded yet, so the card never renders off a window narrower than the
-    /// number printed above it.
-    var recoveryPoints: [MetricsHistoryPoint] = []
-    let windowEnd: Date
+    let detail: PreparedActivityDetail?
+
+    private var heartRateHome: RecoveryTiming.Outcome { detail?.heartRateHome ?? .notObserved }
+    private var vagalHome: RecoveryTiming.Outcome { detail?.vagalHome ?? .notObserved }
 
     var body: some View {
-        VStack(spacing: 12) {
+        LazyVStack(spacing: 12) {
             ready
             mobilised
             sustained
@@ -136,20 +131,18 @@ struct ExerciseQuestionSections: View {
                         .fixedSize(horizontal: false, vertical: true)
                 }
 
-                returnRows
+                if detail != nil { returnRows }
 
                 // Heart rate first, the brake second — the order they come
                 // home in, so the two curves read as the story the sentence
                 // under them tells.
                 curve("HEART RATE", channel: .heartRate,
                       returned: heartRateHome,
-                      pre: entry.beforeHR, extreme: entry.duringHRPeak,
-                      note: hrNote)
+                      plot: detail?.heartRateCurve, note: hrNote)
 
                 curve("VAGAL BRAKE", channel: .vagalBrake,
                       returned: vagalHome,
-                      pre: entry.beforeDC, extreme: entry.duringDCTrough,
-                      note: dcNote)
+                      plot: detail?.vagalCurve, note: dcNote)
 
                 if let finding = gapSentence {
                     // The finding neither curve shows alone.
@@ -199,29 +192,20 @@ struct ExerciseQuestionSections: View {
         + "with test-retest ICC up to 0.99."
     }
 
-    /// One labelled recovery curve. Absent rather than empty when the level it
-    /// would be measured against was never established.
+    /// Each curve uses the same observations as the return time above it.
     @ViewBuilder
     private func curve(_ title: String,
                        channel: RecoveryCurveChart.Channel,
                        returned: RecoveryTiming.Outcome,
-                       pre: Float?,
-                       extreme: Float?,
+                       plot: RecoveryCurveChart.Plot?,
                        note: String) -> some View {
-        let curvePoints = recoveryPoints.isEmpty ? points : recoveryPoints
-        if pre != nil, extreme != nil, !curvePoints.isEmpty {
+        if let plot {
             VStack(alignment: .leading, spacing: 6) {
                 Text(title)
                     .font(.system(size: 9, weight: .semibold, design: .monospaced))
                     .tracking(0.8)
                     .foregroundStyle(Theme.dim)
-                RecoveryCurveChart(points: curvePoints,
-                                   startedAt: entry.startedAt,
-                                   endedAt: windowEnd,
-                                   channel: channel,
-                                   returned: returned,
-                                   dcPre: pre,
-                                   extreme: extreme)
+                RecoveryCurveChart(plot: plot, channel: channel, returned: returned)
                 Text(note)
                     .font(.system(size: 10))
                     .foregroundStyle(Theme.dim)
@@ -232,36 +216,6 @@ struct ExerciseQuestionSections: View {
     }
 
     // MARK: Back to resting
-
-    /// One channel after the session, in minutes since it ended — the same
-    /// samples the curve is drawn from, so the time and the picture cannot
-    /// disagree.
-    private func after(_ channel: KeyPath<MetricsHistoryPoint, Float?>)
-        -> [(minutes: Double, value: Double)] {
-        (recoveryPoints.isEmpty ? points : recoveryPoints)
-            .filter { $0.timestamp > windowEnd }
-            .compactMap { p in
-                p[keyPath: channel].map {
-                    (minutes: p.timestamp.timeIntervalSince(windowEnd) / 60, value: Double($0))
-                }
-            }
-    }
-
-    /// Minutes until heart rate was back inside a tenth of resting.
-    private var heartRateHome: RecoveryTiming.Outcome {
-        RecoveryTiming.returnToResting(after(\.meanBPM),
-                                       pre: entry.beforeHR.map(Double.init),
-                                       extreme: entry.duringHRPeak.map(Double.init),
-                                       direction: .downward)
-    }
-
-    /// Minutes until the vagal brake was back inside a tenth of resting.
-    private var vagalHome: RecoveryTiming.Outcome {
-        RecoveryTiming.returnToResting(after(\.dc),
-                                       pre: entry.beforeDC.map(Double.init),
-                                       extreme: entry.duringDCTrough.map(Double.init),
-                                       direction: .upward)
-    }
 
     /// The two times the score is an account of: heart rate coming down, the
     /// brake coming back up. Each with where it went and where it returned to,

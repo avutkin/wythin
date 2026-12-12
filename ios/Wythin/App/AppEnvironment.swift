@@ -115,6 +115,7 @@ final class AppEnvironment {
             }
             ble.setAppInForeground(isInForeground)
             dayPotential.setForeground(isInForeground)
+            activityWindowMaintenance.setForeground(isInForeground)
             if !isInForeground {
                 foregroundPreparation.setForeground(false)
                 foregroundDisplay.setForeground(false)
@@ -531,6 +532,7 @@ final class AppEnvironment {
         }
         BLEDiag.log("LAUNCH state=\(launchState.rawValue) foreground=\(isInForeground)")
         dayPotential.setForeground(isInForeground)
+        activityWindowMaintenance.setForeground(isInForeground)
         let transport = diagnosticSync
         diagnosticReporter = RecordingDiagnosticReporter(
             installationID: transport.installationID, launchID: transport.launchID,
@@ -797,8 +799,14 @@ final class AppEnvironment {
     /// Retry any activities that finished without a generated insight,
     /// e.g. because the device was offline when the activity ended.
     private func retryPendingInsights() {
-        let context = modelContainer.mainContext
-        Task { await InsightGenerator(client: sync.client).flushPending(context: context) }
+        Task { [weak self] in
+            guard let self, self.isInForeground else { return }
+            let previous = self.activityWindowMaintenance.revision
+            await self.activityWindowMaintenance.request().value
+            guard self.isInForeground, self.activityWindowMaintenance.revision != previous else { return }
+            let context = ModelContext(self.modelContainer)
+            await InsightGenerator(client: self.sync.client).flushPending(context: context)
+        }
     }
 
     // MARK: BLE → DataBuffer → MetricsEngine pipeline

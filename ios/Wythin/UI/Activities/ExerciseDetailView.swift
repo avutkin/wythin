@@ -12,23 +12,9 @@ struct ExerciseDetailView: View {
     @Environment(\.dismiss) var dismiss
     @Bindable var entry: ActivityLog
 
-    @State private var chartPoints: [MetricsHistoryPoint] = []
-    /// The same four hours `computeRecoveryTiming` scores over.
-    ///
-    /// Separate from `chartPoints` rather than widening it: the metric window
-    /// charts and every `ActivityMetricStats` on this screen define their
-    /// "after" as everything past the end, so handing them four hours would
-    /// silently redefine a ten-minute after-average into a four-hour one. Only
-    /// the recovery card wants the long view.
-    @State private var recoveryPoints: [MetricsHistoryPoint] = []
-    @State private var restingHR: Float = 60
-    @State private var ceiling:   Float = 180
-    /// Open by default. The disclosure was hiding nine charts behind a tap that
-    /// gave no sense of what was under it, so most of the screen's substance was
-    /// invisible unless you already knew to look.
+    @State private var loader = ActivityDetailLoader()
+    @State private var retry = 0
     @State private var showRawMetrics = true
-
-    private var windowEnd: Date { entry.endedAt ?? entry.startedAt }
 
     private var timeStr: String {
         let fmt = DateFormatter()
@@ -36,52 +22,6 @@ struct ExerciseDetailView: View {
         fmt.dateStyle = .medium
         fmt.timeStyle = .short
         return fmt.string(from: entry.startedAt)
-    }
-
-    // MARK: - Data
-
-    private func loadChartPoints() {
-        let beforeStart = entry.startedAt.addingTimeInterval(-300)
-        // The same hour the recovery checkpoints are computed over. At ten
-        // minutes the curve ended before the answer did, so the chart and the
-        // number beside it were reading different recordings.
-        let afterEnd    = windowEnd.addingTimeInterval(ActivityLog.recoveryWindowSeconds)
-        let predicate = #Predicate<HRVSample> {
-            $0.timestamp >= beforeStart && $0.timestamp <= afterEnd
-        }
-        var desc = FetchDescriptor<HRVSample>(predicate: predicate,
-                                             sortBy: [SortDescriptor(\.timestamp)])
-        desc.fetchLimit = 10_000
-        let samples = (try? ctx.fetch(desc)) ?? []
-        chartPoints = MetricsQualityFilter.filter(samples.map { MetricsHistoryPoint(from: $0) })
-    }
-
-    /// The recovery card's own, longer window — the one the stored vagal
-    /// rebound was computed over.
-    private func loadRecoveryPoints() {
-        let beforeStart = entry.startedAt.addingTimeInterval(-300)
-        let afterEnd    = windowEnd.addingTimeInterval(ActivityLog.recoveryScoringWindowSeconds)
-        let predicate = #Predicate<HRVSample> {
-            $0.timestamp >= beforeStart && $0.timestamp <= afterEnd
-        }
-        var desc = FetchDescriptor<HRVSample>(predicate: predicate,
-                                              sortBy: [SortDescriptor(\.timestamp)])
-        // Sized like `computeRecoveryTiming`'s: the fetch sorts ascending, so a
-        // limit under the window drops its TAIL, and the tail of a recovery
-        // window is the part that answers the question.
-        desc.fetchLimit = 20_000
-        let samples = (try? ctx.fetch(desc)) ?? []
-        recoveryPoints = MetricsQualityFilter.filter(samples.map { MetricsHistoryPoint(from: $0) })
-    }
-
-    /// The same reserve span the stored response was computed against, so the
-    /// chart and the numbers above it cannot disagree.
-    private func loadReserveSpan() {
-        // The same definition the stored response used — not a second copy of
-        // it, which is how a chart ends up disagreeing with the number above it.
-        let span = entry.reserveSpan(context: ctx)
-        restingHR = span.restingHR
-        ceiling   = span.ceiling
     }
 
     // MARK: - Axis values
@@ -112,9 +52,15 @@ struct ExerciseDetailView: View {
     // MARK: - Body
 
     var body: some View {
+        let request = ActivityDetailRequest(entry: entry, isExercise: true)
+        let loadID = ActivityDetailLoadID(request: request, settledAt: entry.settledAt,
+                                          historyRevision: env.historyRevision,
+                                          maintenanceRevision: env.activityWindowMaintenance.revision,
+                                          foreground: env.isInForeground, retry: retry)
+        let detail = loader.data(for: request)
         NavigationStack {
             ScrollView {
-                VStack(spacing: 16) {
+                LazyVStack(spacing: 16) {
                     if entry.isActive {
                         StillRecordingCard(entry: entry) { finish() }
                     }
@@ -123,14 +69,16 @@ struct ExerciseDetailView: View {
                     overallCard
                     // The session as five questions in the order they happened,
                     // above the raw metric cards rather than replacing them.
-                    ExerciseQuestionSections(entry: entry, points: chartPoints,
-                                             recoveryPoints: recoveryPoints,
-                                             windowEnd: windowEnd)
+                    ExerciseQuestionSections(entry: entry, detail: detail)
                     coachCard
-                    sessionCard
-                    suppressionCard
-                    efficiencyCard
-                    rawMetrics
+                    if let detail {
+                        sessionCard(detail)
+                        suppressionCard(detail)
+                        efficiencyCard(detail)
+                        rawMetrics(detail)
+                    } else {
+                        ActivityDetailLoadingView(failed: loader.failed) { retry += 1 }
+                    }
                 }
                 .padding(.horizontal)
                 .padding(.top, 16)
@@ -152,12 +100,12 @@ struct ExerciseDetailView: View {
                     .foregroundStyle(Theme.accent)
                 }
             }
-            .onAppear { loadChartPoints(); loadRecoveryPoints(); loadReserveSpan() }
-            .onChange(of: entry.startedAt) { loadChartPoints(); loadRecoveryPoints(); loadReserveSpan() }
-            .onChange(of: entry.endedAt)   { loadChartPoints(); loadRecoveryPoints(); loadReserveSpan() }
-            .onChange(of: entry.settledAt) { loadChartPoints(); loadRecoveryPoints(); loadReserveSpan() }
-            .onChange(of: env.historyRevision) { loadChartPoints(); loadRecoveryPoints(); loadReserveSpan() }
-            .onChange(of: env.activityWindowMaintenance.revision) { loadChartPoints(); loadRecoveryPoints(); loadReserveSpan() }
+            .task(id: loadID) {
+                guard loadID.foreground else { return }
+                await loader.follow(container: ctx.container, request: request) {
+                    env.latestTick?.timestamp
+                }
+            }
         }
     }
 
@@ -198,29 +146,6 @@ struct ExerciseDetailView: View {
     /// it but never feeds it, so the crown cannot be won by going harder.
     private var overall: AxisValue { entry.sectionOverall }
 
-    /// Session samples as (work, vagal tone) pairs. Vagal tone is plotted as
-    /// lnDC — the same space the slope is fitted in — so the drawn line and the
-    /// stored number cannot disagree.
-    private var hrCostPoints: [(x: Double, y: Double)] {
-        chartPoints.compactMap { pt in
-            guard pt.timestamp >= entry.startedAt, pt.timestamp < windowEnd,
-                  let hr = pt.meanBPM, let dc = pt.dc, dc > 0 else { return nil }
-            if let a = pt.dfa1, ExerciseIntensity.domain(dfa1: Double(a)) == .severe { return nil }
-            return (x: ExerciseIntensity.hrReserve(hr: hr, restingHR: restingHR,
-                                                   ceiling: ceiling) * 100,
-                    y: log(Double(dc)))
-        }
-    }
-
-    private var motionCostPoints: [(x: Double, y: Double)] {
-        chartPoints.compactMap { pt in
-            guard pt.timestamp >= entry.startedAt, pt.timestamp < windowEnd,
-                  let motion = pt.motion, let dc = pt.dc, dc > 0 else { return nil }
-            if let a = pt.dfa1, ExerciseIntensity.domain(dfa1: Double(a)) == .severe { return nil }
-            return (x: Double(motion), y: log(Double(dc)))
-        }
-    }
-
     /// Load as a share of a heavy hour, for the inner ring. Capped rather than
     /// normalised against history so the ring means the same thing on day one
     /// as it does after a year.
@@ -256,22 +181,17 @@ struct ExerciseDetailView: View {
         }
     }
 
-    private var sessionCard: some View {
+    private func sessionCard(_ detail: PreparedActivityDetail) -> some View {
         VStack(alignment: .leading, spacing: 14) {
             Text("SESSION")
                 .font(Theme.monoLabel)
                 .foregroundStyle(Theme.dim)
-            SessionTimelineChart(points: chartPoints,
-                                 startedAt: entry.startedAt,
-                                 endedAt: windowEnd,
-                                 restingHR: restingHR,
-                                 ceiling: ceiling,
-                                 dcPre: entry.beforeDC)
+            SessionTimelineChart(samples: detail.timeline)
         }
         .cardStyle()
     }
 
-    private var suppressionCard: some View {
+    private func suppressionCard(_ detail: PreparedActivityDetail) -> some View {
         VStack(alignment: .leading, spacing: 10) {
             if entry.vagalRoseDuring {
                 // Yoga and mobility work: the brake came on, not off. Saying
@@ -300,8 +220,8 @@ struct ExerciseDetailView: View {
             // Previously it fitted its own line from the dots and drew it even
             // when the score had rejected that fit, so the picture asserted a
             // relationship the header denied.
-            if entry.vsiSlopePer10 != nil || entry.vagalRoseDuring {
-                CostScatterChart(points: hrCostPoints, xLabel: "heart rate",
+            if let plot = detail.hrCost, entry.vsiSlopePer10 != nil || entry.vagalRoseDuring {
+                CostScatterChart(plot: plot, xLabel: "heart rate",
                                  tint: entry.vagalRoseDuring ? Theme.accent : Theme.hrv,
                                  baselineSlope: nil)
             }
@@ -312,7 +232,7 @@ struct ExerciseDetailView: View {
 
 
     @ViewBuilder
-    private var efficiencyCard: some View {
+    private func efficiencyCard(_ detail: PreparedActivityDetail) -> some View {
         // Nothing to say without a mechanical signal, so the card is absent
         // rather than present and empty. A dash is not information.
         if entry.hasExternalWorkSignal {
@@ -324,8 +244,10 @@ struct ExerciseDetailView: View {
                 .font(.system(size: 11, design: .monospaced))
                 .foregroundStyle(Theme.dim)
                 .fixedSize(horizontal: false, vertical: true)
-            CostScatterChart(points: motionCostPoints, xLabel: "movement",
-                             tint: Theme.breathe, baselineSlope: nil)
+            if let plot = detail.motionCost {
+                CostScatterChart(plot: plot, xLabel: "movement",
+                                 tint: Theme.breathe, baselineSlope: nil)
+            }
         }
         .cardStyle()
         }
@@ -408,8 +330,8 @@ struct ExerciseDetailView: View {
     }
 
     /// The named metrics, unchanged, for when you want the underlying numbers.
-    private var rawMetrics: some View {
-        VStack(alignment: .leading, spacing: 12) {
+    private func rawMetrics(_ detail: PreparedActivityDetail) -> some View {
+        LazyVStack(alignment: .leading, spacing: 12) {
             Button {
                 withAnimation(.easeInOut(duration: 0.2)) { showRawMetrics.toggle() }
             } label: {
@@ -424,22 +346,16 @@ struct ExerciseDetailView: View {
             }
 
             if showRawMetrics {
-                let metrics = activityMetricDefs.map { def in
-                    (def: def,
-                     stats: ActivityMetricStats(points: chartPoints,
-                                                extract: def.extract,
-                                                direction: def.direction,
-                                                startedAt: entry.startedAt,
-                                                endedAt: windowEnd))
-                }
-                ForEach(metrics, id: \.def.id) { m in
-                    MetricProgressRow(def: m.def,
-                                      stats: m.stats,
+                ForEach(detail.metrics.indices, id: \.self) { index in
+                    let metric = detail.metrics[index]
+                    MetricProgressRow(def: activityMetricDefs[index],
+                                      stats: metric.stats,
                                       twoMonthValue: nil,
                                       color: entry.activityTypeEnum.color,
-                                      points: chartPoints,
+                                      series: metric.series,
                                       startedAt: entry.startedAt,
-                                      endedAt: windowEnd)
+                                      endedAt: detail.windowEnd,
+                                      chartEnd: detail.metricChartEnd)
                 }
             }
         }
@@ -528,6 +444,7 @@ struct ExerciseDetailView: View {
 extension ExerciseDetailView {
     /// Close an activity that is still recording, from the detail screen.
     func finish() {
-        ActivityLogging.end(entry, context: ctx, client: env.sync.client)
+        ActivityLogging.end(entry, context: ctx, client: env.sync.client,
+                                maintenance: env.activityWindowMaintenance)
     }
 }

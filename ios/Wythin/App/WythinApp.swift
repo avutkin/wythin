@@ -305,7 +305,7 @@ struct ContentView: View {
                                       targetMinutes: NudgeInterventionLibrary
                                           .intervention(.walk).minutes,
                                       context: modelContext,
-                                      client: env.sync.client)
+                                      client: env.sync.client, maintenance: env.activityWindowMaintenance)
             selectedTab = .activities
         }
     }

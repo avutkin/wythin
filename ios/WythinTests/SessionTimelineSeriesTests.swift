@@ -84,6 +84,26 @@ final class SessionTimelineSeriesTests: XCTestCase {
                              "a dropout must split the run so the line breaks")
     }
 
+    func testDropoutInsideOneChartBucketKeepsBothObservations() {
+        // Four hours over 120 buckets makes each bucket two minutes long.
+        // The two samples belong to the same bucket and different recordings.
+        let pts = build([(t(1), Float(100), Float(5)), (t(100), Float(120), Float(6))], minutes: 240)
+        XCTAssertEqual(pts.map(\.date), [t(1), t(100)])
+        XCTAssertEqual(pts.map(\.hrr), [50, 70])
+        XCTAssertEqual(pts.map(\.segment), [0, 1])
+        XCTAssertEqual(pts.map(\.isolatedHR), [true, true])
+    }
+
+    func testDCOnlyDropoutDoesNotBreakTheHeartRateTrace() {
+        let samples: [(Date, Float?, Float?)] = [(t(1), 100, 5), (t(30), 110, nil),
+                                                 (t(60), 110, nil), (t(90), 110, nil), (t(100), 120, 6)]
+        let pts = build(samples, minutes: 240)
+        XCTAssertEqual(pts.map(\.segment), [0, 0])
+        XCTAssertEqual(pts.map(\.vagalSegment), [0, 1])
+        XCTAssertEqual(pts.map(\.isolatedHR), [false, false])
+        XCTAssertEqual(pts.map(\.isolatedVagal), [true, true])
+    }
+
     func testContinuousCoverageHasNoBreaks() {
         let s = (0..<40).map { (t(Double($0) * 30), Float(100), Float(5)) }
         let pts = build(s, minutes: 20)

@@ -1,4 +1,5 @@
 import Foundation
+import SwiftData
 
 /// The resting-to-ceiling heart-rate span every intensity number divides by.
 ///
@@ -6,7 +7,7 @@ import Foundation
 /// all of them in the same direction at once. It lives in one place because it
 /// was previously computed twice — once when storing the response, once again
 /// in the detail view for the chart — and two copies of a definition drift.
-struct ReserveSpan: Equatable {
+struct ReserveSpan: Equatable, Sendable {
     let restingHR: Float
     let ceiling:   Float
 
@@ -34,6 +35,40 @@ struct ReserveSpan: Equatable {
             ?? fallback.restingHR
         return ReserveSpan(restingHR: resting,
                            ceiling: HRCeiling.ceiling(bpm: bpm, restingHR: resting))
+    }
+
+    /// Read the same reserve inputs for stored exercise values and the detail
+    /// chart. Read-only callers enumerate just the required columns in batches.
+    static func read(context: ModelContext, endingAt: Date,
+                     includePendingChanges: Bool = false) throws -> ReserveSpan {
+        try Task.checkCancellation()
+        let cutoff = Calendar.current.date(byAdding: .day, value: -180, to: endingAt)
+            ?? .distantPast
+        var anchorQuery = FetchDescriptor<DailyAnchor>(
+            predicate: #Predicate { $0.day >= cutoff })
+        anchorQuery.includePendingChanges = includePendingChanges
+        if !includePendingChanges { anchorQuery.propertiesToFetch = [\.restingHR] }
+        let anchors = ((try? context.fetch(anchorQuery)) ?? []).map(\.restingHR)
+
+        var query = FetchDescriptor<HRVSample>(predicate: #Predicate { $0.timestamp >= cutoff })
+        query.fetchLimit = 200_000
+        query.includePendingChanges = includePendingChanges
+        if includePendingChanges {
+            let samples = (try? context.fetch(query)) ?? []
+            return build(anchorRestingHRs: anchors, bpm: samples.compactMap(\.meanBPM),
+                         motion: samples.map(\.motion))
+        }
+
+        query.propertiesToFetch = [\.meanBPM, \.motion]
+        var bpm: [Float] = []
+        var motion: [Float?] = []
+        try context.enumerate(query, batchSize: 2_000, allowEscapingMutations: true) { sample in
+            try Task.checkCancellation()
+            if let hr = sample.meanBPM { bpm.append(hr) }
+            motion.append(sample.motion)
+        }
+        try Task.checkCancellation()
+        return build(anchorRestingHRs: anchors, bpm: bpm, motion: motion)
     }
 
     private static func anchorResting(_ values: [Float]) -> Float? {

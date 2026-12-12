@@ -31,6 +31,7 @@ struct ActivitiesView: View {
     private var allEntries: [ActivityLog]
 
     @State private var activeSheet:  ActivitySheet?   = nil
+    @State private var recoveryRefresh = ActivityRecoveryRefresh()
 
     private struct DayGroup: Identifiable {
         let id:      String
@@ -87,19 +88,19 @@ struct ActivitiesView: View {
                 .toolbarColorScheme(.dark, for: .navigationBar)
                 .toolbar {
                     ToolbarItem(placement: .topBarTrailing) {
-                        BLENavButton(state: env.ble.state,
-                                     bpm: env.latestTick?.meanBPM) {
-                            activeSheet = .ble
-                        }
+                        ActivityBLEButton { activeSheet = .ble }
                     }
                 }
                 .sheet(item: $activeSheet) { sheet in
                     sheetContent(sheet)
                 }
-                // Live readings use the incoming tick directly. Only finished
-                // sessions need their after-window summaries refreshed here.
-                .onChange(of: env.latestTick?.timestamp) { _, _ in
-                    ActivityLogging.refreshLive(entries: ActivityLogging.historyEntries(in: allEntries), context: ctx)
+                .background {
+                    ActivityRecoveryTickObserver {
+                        recoveryRefresh.request(entries: allEntries, context: ctx,
+                                                historyRevision: env.historyRevision)
+                    } onSuspend: {
+                        recoveryRefresh.suspend()
+                    }
                 }
         }
     }
@@ -166,7 +167,8 @@ struct ActivitiesView: View {
                                     // tick. Judge freshness against wall time.
                                     startedAt: entry.startedAt, now: .now,
                                     signalAvailable: env.ble.rrIntervalsLive),
-                                onFinish: { endActivity(entry) })
+                                onFinish: { endActivity(entry) },
+                                onOpen: { activeSheet = .detail(entry) })
                         }
                         .listRowBackground(Color.clear)
                         .listRowSeparator(.hidden)
@@ -250,7 +252,7 @@ struct ActivitiesView: View {
             StartActivitySheet(preselected: nil) { type, subtype, name, target in
                 ActivityLogging.begin(type: type, subtype: subtype, customName: name,
                                       targetMinutes: target, context: ctx,
-                                      client: env.sync.client)
+                                      client: env.sync.client, maintenance: env.activityWindowMaintenance)
             }
         case .logPast:
             LogPastSheet { type, subtype, name, start, end in
@@ -270,6 +272,17 @@ struct ActivitiesView: View {
             }
         case .edit(let entry):
             EditActivitySheet(entry: entry) { ctx in
+                if entry.initialWindowsPending == true {
+                    if let end = entry.endedAt { ActivityUploadWatermark.rewind(before: end) }
+                    do { try ctx.save() }
+                    catch {
+                        ctx.rollback()
+                        BLEDiag.log("ACTIVITY edit save failed code=\((error as NSError).code)")
+                        return
+                    }
+                    env.activityWindowMaintenance.activityDidFinish(entry, context: ctx, client: env.sync.client)
+                    return
+                }
                 entry.computeHRVWindows(context: ctx)
                 entry.computeExerciseResponse(context: ctx)
                 try? ctx.save()
@@ -281,7 +294,8 @@ struct ActivitiesView: View {
     // MARK: - Activity CRUD
 
     private func endActivity(_ entry: ActivityLog) {
-        ActivityLogging.end(entry, context: ctx, client: env.sync.client)
+        ActivityLogging.end(entry, context: ctx, client: env.sync.client,
+                                maintenance: env.activityWindowMaintenance)
     }
 
     private func logPast(type: ActivityType, subtype: String?, customName: String?,
@@ -309,11 +323,42 @@ struct ActivitiesView: View {
 
 /// Current readings and elapsed time only. Completed scores belong in history
 /// after Finish, not in the recording control.
+private struct ActivityBLEButton: View {
+    @Environment(AppEnvironment.self) private var env
+    let action: () -> Void
+
+    var body: some View {
+        BLENavButton(state: env.ble.state, bpm: env.latestTick?.meanBPM, action: action)
+    }
+}
+
+/// Observe strap ticks separately from the list so they do not regroup the
+/// entire activity history just to request a recovery update.
+private struct ActivityRecoveryTickObserver: View {
+    @Environment(AppEnvironment.self) private var env
+    let onTick: () -> Void
+    let onSuspend: () -> Void
+
+    var body: some View {
+        Color.clear
+            .accessibilityHidden(true)
+            .allowsHitTesting(false)
+            .onChange(of: env.latestTick?.timestamp) {
+                if env.isInForeground { onTick() }
+            }
+            .onChange(of: env.isInForeground) {
+                if !env.isInForeground { onSuspend() }
+            }
+            .onDisappear(perform: onSuspend)
+    }
+}
+
 struct LiveActivityCard: View {
     let entry: ActivityLog
     let now: Date
     let point: MetricsHistoryPoint?
     let onFinish: () -> Void
+    var onOpen: (() -> Void)? = nil
 
     private var startTime: String {
         let format = DateFormatter()
@@ -323,6 +368,34 @@ struct LiveActivityCard: View {
     }
 
     var body: some View {
+        VStack(alignment: .leading, spacing: 18) {
+            if let onOpen {
+                Button(action: onOpen) { readings }
+                    .buttonStyle(.plain)
+                    .accessibilityHint("Shows activity details")
+                    .accessibilityIdentifier("activity.live.details")
+            } else {
+                readings
+            }
+
+            Button(action: onFinish) {
+                Label("FINISH", systemImage: "stop.fill")
+                    .font(Theme.monoBody)
+                    .foregroundStyle(Theme.bg)
+                    .frame(maxWidth: .infinity)
+                    .padding(.vertical, 14)
+                    .background(Theme.accent, in: RoundedRectangle(cornerRadius: 10))
+            }
+            .buttonStyle(.plain)
+            .accessibilityIdentifier("activity.live.finish")
+        }
+        .padding(18)
+        .background(Theme.card, in: RoundedRectangle(cornerRadius: 18))
+        .overlay(RoundedRectangle(cornerRadius: 18).strokeBorder(Theme.accent.opacity(0.35), lineWidth: 1))
+        .accessibilityIdentifier("activity.live.card")
+    }
+
+    private var readings: some View {
         VStack(alignment: .leading, spacing: 18) {
             HStack(spacing: 10) {
                 Image(systemName: entry.activityTypeEnum.icon)
@@ -392,22 +465,8 @@ struct LiveActivityCard: View {
                 .foregroundStyle(point == nil ? Theme.warn : Theme.dim)
                 .fixedSize(horizontal: false, vertical: true)
                 .accessibilityIdentifier("activity.live.signal")
-
-            Button(action: onFinish) {
-                Label("FINISH", systemImage: "stop.fill")
-                    .font(Theme.monoBody)
-                    .foregroundStyle(Theme.bg)
-                    .frame(maxWidth: .infinity)
-                    .padding(.vertical, 14)
-                    .background(Theme.accent, in: RoundedRectangle(cornerRadius: 10))
-            }
-            .buttonStyle(.plain)
-            .accessibilityIdentifier("activity.live.finish")
         }
-        .padding(18)
-        .background(Theme.card, in: RoundedRectangle(cornerRadius: 18))
-        .overlay(RoundedRectangle(cornerRadius: 18).strokeBorder(Theme.accent.opacity(0.35), lineWidth: 1))
-        .accessibilityIdentifier("activity.live.card")
+        .contentShape(Rectangle())
     }
 
     private func value(_ metric: LiveMetric) -> Float? {

@@ -116,6 +116,29 @@ final class InsightGeneratorTests: XCTestCase {
         XCTAssertEqual(result.first?.id, entries.last?.id)
     }
 
+    @MainActor
+    func testBothInsightPathsWaitForInitialWindows() async throws {
+        let context = makeContext()
+        let entry = ActivityLog(activityType: "Walk", startedAt: .now, endedAt: .now)
+        entry.initialWindowsPending = true
+        context.insert(entry)
+        try context.save()
+        let client = FakeClient(result: .success(InsightResponse(text: "Solid.")))
+        let generator = InsightGenerator(client: client)
+
+        await generator.generate(for: entry, context: context)
+        await generator.flushPending(context: context)
+        XCTAssertEqual(client.activityCalls, 0)
+        XCTAssertNil(entry.insightText)
+
+        entry.initialWindowsPending = false
+        entry.duringHR = 72
+        try context.save()
+        await generator.flushPending(context: context)
+        XCTAssertEqual(client.activityCalls, 1)
+        XCTAssertEqual(entry.insightText, "Solid.")
+    }
+
     // MARK: - Sleep is not an activity
 
     /// A night has no before / during / after — it is not a session someone

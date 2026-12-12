@@ -184,6 +184,10 @@ final class ActivityLog {
     /// every tick, so the marker has to be explicit.
     var settledAt: Date?
 
+    /// A live finish saves its end before calculating its initial windows.
+    /// Nil keeps pre-existing and synchronously derived activities eligible.
+    var initialWindowsPending: Bool? = nil
+
     /// The end the windows are computed against while the session has none.
     ///
     /// Set for the length of one `refreshLive` and cleared again, so a running
@@ -586,6 +590,7 @@ final class ActivityLog {
     /// sees a non-nil value, never correct it.
     func needsWindowRefresh(now: Date = .now) -> Bool {
         guard let end = endedAt else { return false }        // still recording
+        if initialWindowsPending == true { return true }
         // A completed window may legitimately contain no Polar samples (for
         // example an imported workout). Nil stress must not undo completion.
         guard settledAt == nil else { return false }
@@ -659,12 +664,15 @@ final class ActivityLog {
         guard let all = try? context.fetch(FetchDescriptor<ActivityLog>()) else { return }
         let needsFill = all.filter { $0.endedAt != nil && $0.needsWindowRefresh() }
         for offset in stride(from: 0, to: needsFill.count, by: migrationChunk) {
-            for entry in needsFill[offset..<min(offset + migrationChunk, needsFill.count)] {
-                entry.computeHRVWindows(context: context)
-                entry.computeExerciseResponse(context: context)
-            }
-            do { try context.save() }
-            catch {
+            let slice = needsFill[offset..<min(offset + migrationChunk, needsFill.count)]
+            do {
+                try prepareMaintenanceWindows(slice, context: context)
+                try context.save()
+            } catch is CancellationError {
+                context.rollback()
+                return
+            } catch {
+                context.rollback()
                 BLEDiag.log("ACTIVITY window save failed code=\((error as NSError).code); retaining unfinished repair")
                 return
             }
@@ -698,13 +706,15 @@ final class ActivityLog {
         }
 
         for slice in stride(from: 0, to: pending.count, by: migrationChunk) {
-            let chunk = Array(pending[slice..<min(slice + migrationChunk, pending.count)])
-            for entry in chunk {
-                entry.computeHRVWindows(context: context)
-                entry.computeExerciseResponse(context: context)
-            }
-            do { try save(context) }
-            catch {
+            let chunk = pending[slice..<min(slice + migrationChunk, pending.count)]
+            do {
+                try prepareMaintenanceWindows(chunk, context: context)
+                try save(context)
+            } catch is CancellationError {
+                context.rollback()
+                return
+            } catch {
+                context.rollback()
                 BLEDiag.log("ACTIVITY migration save failed code=\((error as NSError).code); keeping committed cursor")
                 return
             }
@@ -717,6 +727,26 @@ final class ActivityLog {
 
         UserDefaults.standard.set(currentBackfillVersion, forKey: versionKey)
         UserDefaults.standard.removeObject(forKey: cursorKey)
+    }
+
+    /// A single saved slice is the checkpoint. When the app backgrounds,
+    /// abandon the current slice and keep both prior rows and their cursor.
+    private static func prepareMaintenanceWindows(_ entries: ArraySlice<ActivityLog>,
+                                                  context: ModelContext) throws {
+        for entry in entries {
+            try Task.checkCancellation()
+            let hrvReady = entry.computeHRVWindows(context: context)
+            try Task.checkCancellation()
+            let responseReady = hrvReady && entry.computeExerciseResponse(context: context) {
+                try ReserveSpan.read(context: context, endingAt: entry.endedAt ?? .now)
+            }
+            if entry.initialWindowsPending == true {
+                try Task.checkCancellation()
+                guard responseReady else { throw CocoaError(.fileReadUnknown) }
+                entry.initialWindowsPending = false
+            }
+        }
+        try Task.checkCancellation()
     }
 
     // MARK: HRV window computation
@@ -735,11 +765,13 @@ final class ActivityLog {
     /// appearing, fixed, when it ends. A running entry is computed against a
     /// preview end of `now`; an entry inside its after-window is computed
     /// against its real end, and the after fields fill as the minutes arrive.
-    func refreshLive(context: ModelContext, now: Date = .now) {
+    @discardableResult
+    func refreshLive(context: ModelContext, now: Date = .now,
+                     reserve: (() throws -> ReserveSpan)? = nil) -> Bool {
         previewEnd = endedAt == nil ? now : nil
         defer { previewEnd = nil }
-        computeHRVWindows(context: context, now: now)
-        computeExerciseResponse(context: context)
+        return computeHRVWindows(context: context, now: now) &&
+            computeExerciseResponse(context: context, reserve: reserve)
     }
 
     /// Queries HRVSample records for the three windows around this activity
@@ -748,8 +780,9 @@ final class ActivityLog {
     ///
     /// - Parameter now: when this is being computed — decides whether the
     ///   after-window was complete, and so whether the result is settled.
-    func computeHRVWindows(context: ModelContext, now: Date = .now) {
-        guard let end = computeEnd else { return }
+    @discardableResult
+    func computeHRVWindows(context: ModelContext, now: Date = .now) -> Bool {
+        guard let end = computeEnd, !Task.isCancelled else { return false }
         let beforeStart = startedAt.addingTimeInterval(-300)   // 5 min before
         // A preview of a running session has no after-window by definition —
         // the "after" has not happened — so it is not read, whatever the store
@@ -773,7 +806,7 @@ final class ActivityLog {
         let spanSec = afterEnd.timeIntervalSince(beforeStart)
         let maxTicks = Int(spanSec / ActivityLog.minTickIntervalSec) + 1_000
         desc.fetchLimit = min(maxTicks, ActivityLog.windowFetchCeiling)
-        guard let rawSamples = try? context.fetch(desc) else { return }
+        guard let rawSamples = try? context.fetch(desc), !Task.isCancelled else { return false }
         // Gate samples through the same wear/artifact quality filter the Live
         // view and the activity detail charts use, so these stored window
         // averages match what those screens show. Without this, strap-off and
@@ -829,6 +862,7 @@ final class ActivityLog {
         // and `needsWindowRefresh` brings the entry back once the ten minutes
         // are up.
         settledAt = (endedAt != nil && now >= afterEnd) ? now : nil
+        return !Task.isCancelled
     }
 
     // MARK: Exercise response computation
@@ -876,11 +910,13 @@ final class ActivityLog {
         readinessPeerCount = readinessScore == nil ? nil : peers.count
     }
 
-    func computeExerciseResponse(context: ModelContext) {
+    @discardableResult
+    func computeExerciseResponse(context: ModelContext, reserve: (() throws -> ReserveSpan)? = nil) -> Bool {
         // Computed from the measurement, not the label — but the windows must
         // exist first, so this runs after computeHRVWindows has filled them.
-        guard measuredClass == .activating else { return }
-        guard let end = computeEnd else { return }
+        guard !Task.isCancelled else { return false }
+        guard measuredClass == .activating else { return true }
+        guard let end = computeEnd else { return false }
 
         computeReadiness(context: context)
 
@@ -892,11 +928,14 @@ final class ActivityLog {
         var desc = FetchDescriptor<HRVSample>(predicate: predicate,
                                               sortBy: [SortDescriptor(\.timestamp)])
         desc.fetchLimit = 10_000
-        guard let raw = try? context.fetch(desc) else { return }
+        guard let raw = try? context.fetch(desc), !Task.isCancelled else { return false }
         let during = raw.filter { MetricsQualityFilter.isValid(MetricsHistoryPoint(from: $0)) }
-        guard !during.isEmpty else { return }
+        guard !during.isEmpty else { return true }
 
-        let span    = reserveSpan(context: context)
+        let span: ReserveSpan
+        do { span = try reserve?() ?? reserveSpan(context: context) }
+        catch { return false }
+        guard !Task.isCancelled else { return false }
         let resting = span.restingHR
         let ceiling = span.ceiling
 
@@ -974,6 +1013,7 @@ final class ActivityLog {
         computeRecoveryTail(context: context)
         computeRecoveryTiming(context: context)
         scoreSlopesAgainstHistory(context: context)
+        return !Task.isCancelled
     }
 
     /// Mean DC across the last two minutes of the after-window — the level
@@ -1287,21 +1327,8 @@ final class ActivityLog {
     ///
     /// Shared with the detail view so the chart and the stored numbers cannot
     /// disagree about what 50 %HRR means.
-    func reserveSpan(context: ModelContext) -> ReserveSpan {
-        let cutoff = Calendar.current.date(byAdding: .day, value: -180, to: endedAt ?? .now)
-            ?? .distantPast
-
-        let anchorPredicate = #Predicate<DailyAnchor> { $0.day >= cutoff }
-        let anchors = ((try? context.fetch(FetchDescriptor<DailyAnchor>(predicate: anchorPredicate))) ?? [])
-            .map(\.restingHR)
-
-        let predicate = #Predicate<HRVSample> { $0.timestamp >= cutoff }
-        var desc = FetchDescriptor<HRVSample>(predicate: predicate)
-        desc.fetchLimit = 200_000
-        let samples = (try? context.fetch(desc)) ?? []
-
-        return ReserveSpan.build(anchorRestingHRs: anchors,
-                                 bpm: samples.compactMap(\.meanBPM),
-                                 motion: samples.map(\.motion))
+    func reserveSpan(context: ModelContext, includePendingChanges: Bool = true) -> ReserveSpan {
+        (try? ReserveSpan.read(context: context, endingAt: endedAt ?? .now,
+                               includePendingChanges: includePendingChanges)) ?? .fallback
     }
 }

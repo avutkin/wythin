@@ -8,8 +8,8 @@ final class HealthKitSource: HealthSource, @unchecked Sendable {
     private let observationLock = NSLock()
     private var observers: [HKObserverQuery] = []
     private var observationGeneration: UUID?
-    private static let workoutLimit = 200
-    private static let sampleLimit = 500
+    private static let workoutLimit = 50
+    private static let sampleLimit = 100
 
     init(store: HKHealthStore = HKHealthStore()) { self.store = store }
 

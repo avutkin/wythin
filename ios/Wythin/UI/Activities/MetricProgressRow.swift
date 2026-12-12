@@ -8,9 +8,10 @@ struct MetricProgressRow: View {
     let stats:          ActivityMetricStats
     let twoMonthValue:  Double?      // avg absolute during-value, past 2 months
     let color:          Color
-    let points:         [MetricsHistoryPoint]
+    let series:         [PreparedActivityDetail.Metric.Point]
     let startedAt:      Date
     let endedAt:        Date
+    let chartEnd:       Date
 
     // Charts are open by default in the activity detail; tap the row to collapse.
     @State private var expanded = true
@@ -42,8 +43,9 @@ struct MetricProgressRow: View {
 
             if expanded {
                 VStack(alignment: .leading, spacing: 10) {
-                    ActivityWindowChart(def: def, color: color, points: points,
-                                        startedAt: startedAt, endedAt: endedAt, stats: stats)
+                    ActivityWindowChart(def: def, color: color, series: series,
+                                        startedAt: startedAt, endedAt: endedAt,
+                                        windowEnd: chartEnd, stats: stats)
                     Text(def.why)
                         .font(Theme.monoLabel)
                         .foregroundStyle(Theme.dim)

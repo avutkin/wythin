@@ -20,7 +20,7 @@ enum BenefitDirection: Equatable {
 
 /// Peak / uplift / recovery statistics for one metric across an activity's
 /// before / during / after windows. Pure and unit-tested; views consume it.
-struct ActivityMetricStats {
+struct ActivityMetricStats: Sendable {
     let baseline:   Double?   // mean of before-phase values
     let peakValue:  Double?   // during value with the best benefit
     let peakDate:   Date?

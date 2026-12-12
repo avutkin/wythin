@@ -6,6 +6,52 @@ final class HealthRepositoryTests: XCTestCase {
     let source = HealthSourceInfo(bundleIdentifier: "test", name: "Watch")
     var workout: HealthWorkout { HealthWorkout(id: UUID(), activityCode: 37, activityName: "Running", startedAt: Date(timeIntervalSince1970: 10000), endedAt: Date(timeIntervalSince1970: 10600), activeDurationSeconds: 600, source: source) }
 
+    func testBoundedWorkoutCandidatesPreserveBeforeAfterAndIntervalOverlap() async throws {
+        let store = try HealthRepository(inMemory: true), w = workout
+        try await store.applyWorkouts(.init(workouts: [w], deletedIDs: [], nextAnchor: nil, hasMore: false))
+        let lower = w.startedAt.addingTimeInterval(-300), upper = w.endedAt.addingTimeInterval(600)
+        let ranges = [(lower, lower), (upper, upper), (lower.addingTimeInterval(-1), lower.addingTimeInterval(1)),
+                      (upper.addingTimeInterval(-1), upper.addingTimeInterval(1)),
+                      (lower.addingTimeInterval(-1), lower), (upper, upper.addingTimeInterval(1))]
+        var accepted = Set<UUID>()
+        for (index, range) in ranges.enumerated() {
+            let sample = HealthSample(id: UUID(), metric: .heartRate, value: 80,
+                startedAt: range.0, endedAt: range.1, source: source)
+            if index < 4 { accepted.insert(sample.id) }
+            // Separate pages exercise both coarse predicate boundaries independently.
+            try await store.applySamples(.init(samples: [sample], deletedIDs: [], nextAnchor: nil, hasMore: false), metric: .heartRate)
+        }
+        let saved = try await store.samples(for: w)
+        XCTAssertEqual(Set(saved.map(\.id)), accepted)
+    }
+
+    func testExpiredBackgroundBudgetLeavesWorkoutPageAndAnchorUncommitted() async throws {
+        let store = try HealthRepository(inMemory: true), w = workout
+        do {
+            try await store.applyWorkouts(.init(workouts: [w], deletedIDs: [], nextAnchor: Data([8]), hasMore: false),
+                                          budget: HealthWorkBudget(deadline: .now))
+            XCTFail("Expired work must yield before changing recordings or source anchors")
+        } catch is CancellationError {}
+        let entries = try await store.entries(), state = try await store.state()
+        XCTAssertTrue(entries.isEmpty)
+        XCTAssertNil(state.anchors["workouts"])
+    }
+
+    func testExpiredBackgroundBudgetLeavesSamplePageAndAnchorUncommitted() async throws {
+        let store = try HealthRepository(inMemory: true), w = workout
+        try await store.applyWorkouts(.init(workouts: [w], deletedIDs: [], nextAnchor: nil, hasMore: false))
+        let sample = HealthSample(id: UUID(), metric: .heartRate, value: 80,
+                                 startedAt: w.startedAt, endedAt: w.startedAt, source: source)
+        do {
+            try await store.applySamples(.init(samples: [sample], deletedIDs: [], nextAnchor: Data([9]), hasMore: false),
+                                         metric: .heartRate, budget: HealthWorkBudget(deadline: .now))
+            XCTFail("Expired sample work must remain retryable from the old anchor")
+        } catch is CancellationError {}
+        let samples = try await store.samples(for: w), state = try await store.state()
+        XCTAssertTrue(samples.isEmpty)
+        XCTAssertNil(state.anchors[HealthMetric.heartRate.rawValue])
+    }
+
     func testDeletingUnimportedWorkoutsDoesNotRepeatedlyDecodeSavedHistory() async throws {
         let store = try await Task.detached { try HealthRepository(inMemory: true) }.value
         let kept = workout

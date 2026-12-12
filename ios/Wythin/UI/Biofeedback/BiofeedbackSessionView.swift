@@ -98,7 +98,8 @@ struct BiofeedbackSessionView: View {
         .onAppear {
             if logEntry == nil {
                 logEntry = ActivityLogging.begin(type: activityType, subtype: subtype,
-                                                 customName: nil, targetMinutes: nil, context: ctx)
+                                                 customName: nil, targetMinutes: nil, context: ctx,
+                                                 maintenance: env.activityWindowMaintenance)
                 prevTrainState = trainState
             }
         }
@@ -199,7 +200,8 @@ struct BiofeedbackSessionView: View {
     private func stop() {
         // 1. Finish the ActivityLog → appears in Activities (with coach insight).
         if let entry = logEntry {
-            ActivityLogging.end(entry, context: ctx, client: env.sync.client)
+            ActivityLogging.end(entry, context: ctx, client: env.sync.client,
+                                maintenance: env.activityWindowMaintenance)
             logEntry = nil
         }
 

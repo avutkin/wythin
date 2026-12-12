@@ -24,7 +24,7 @@ final class InsightGenerator {
     func generate(for entry: ActivityLog, context: ModelContext) async {
         // Health data has its own explicit cloud boundary. The legacy AI route
         // must not export imported workout metadata during an automatic sweep.
-        guard !entry.isHealthImported else { return }
+        guard !entry.isHealthImported, entry.initialWindowsPending != true else { return }
         let (usual, peers) = Self.recentAverages(for: entry, context: context)
         let payload = InsightPayload(from: entry, usual: usual, peers: peers)
         guard let response = try? await client.generateInsight(payload) else { return }
@@ -115,7 +115,8 @@ final class InsightGenerator {
         var descriptor = FetchDescriptor<ActivityLog>(
             predicate: #Predicate<ActivityLog> { $0.endedAt != nil && $0.insightText == nil
                                     && $0.activityType != sleep
-                                    && ($0.origin ?? "") != healthOrigin },
+                                    && ($0.origin ?? "") != healthOrigin
+                                    && ($0.initialWindowsPending ?? false) == false },
             sortBy: [SortDescriptor(\.startedAt, order: .reverse)]
         )
         descriptor.fetchLimit = limit

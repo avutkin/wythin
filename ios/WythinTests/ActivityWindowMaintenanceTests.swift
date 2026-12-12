@@ -187,6 +187,145 @@ final class ActivityWindowMaintenanceTests: XCTestCase {
         }
     }
 
+    func testProjectionSkipsDensePolarHistoryBetweenWorkouts() async throws {
+        let directory = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: directory) }
+        let schema = Schema([ActivityLog.self, HRVSample.self])
+        let configuration = ModelConfiguration(schema: schema, url: directory.appendingPathComponent("history.store"),
+                                               cloudKitDatabase: .none)
+        let store = try ModelContainer(for: schema, configurations: configuration)
+        let first = Date(timeIntervalSince1970: 1_000_000_000)
+        let last = first.addingTimeInterval(600 * 86_400)
+        let entries = [first, last].map { start in
+            HealthEntry(workout: HealthWorkout(id: UUID(), activityCode: 52, activityName: "Hiking",
+                startedAt: start, endedAt: start.addingTimeInterval(600), activeDurationSeconds: 600,
+                source: HealthSourceInfo(bundleIdentifier: "watch", name: "Watch"), timezone: "UTC"), activityId: UUID())
+        }
+        for batch in 0..<120 {
+            try autoreleasepool {
+                let writer = ModelContext(store)
+                for index in 0..<1000 {
+                    let timestamp = first.addingTimeInterval(Double(batch * 1000 + index + 1000) * 2)
+                    writer.insert(HRVSample(anchorTestTimestamp: timestamp, meanBPM: 70))
+                }
+                try writer.save()
+            }
+        }
+        let writer = ModelContext(store)
+        writer.insert(HRVSample(anchorTestTimestamp: first, meanBPM: 35))
+        writer.insert(HRVSample(anchorTestTimestamp: last, meanBPM: 210))
+        try writer.save()
+
+        let projector = HealthActivityProjector(modelContainer: store)
+        let begun = ContinuousClock.now
+        for _ in 0..<4 { try await projector.project(entries) }
+        let elapsed = begun.duration(to: .now)
+        print("Dense Polar history between workout intervals, four projections: \(elapsed)")
+        XCTAssertLessThan(elapsed, .seconds(2), "Workout admission read the Polar rows between workouts")
+        let rows = try ModelContext(store).fetch(FetchDescriptor<ActivityLog>())
+        XCTAssertEqual(Set(rows.map(\.id)), Set(entries.map(\.activityId)))
+    }
+
+    func testAdmissionFollowsOnlyDurableChangesToTheWitnessSample() async throws {
+        let store = try container()
+        let writer = ModelContext(store)
+        writer.autosaveEnabled = false
+        let start = Date(timeIntervalSince1970: 10_000)
+        let entries = [start, start.addingTimeInterval(300)].map { date in
+            HealthEntry(workout: HealthWorkout(id: UUID(), activityCode: 52, activityName: "Hiking",
+                startedAt: date, endedAt: date.addingTimeInterval(600), activeDurationSeconds: 600,
+                source: HealthSourceInfo(bundleIdentifier: "watch", name: "Watch"), timezone: "UTC"), activityId: UUID())
+        }
+        let row = HRVSample(anchorTestTimestamp: start, meanBPM: 70)
+        writer.insert(row)
+        try writer.save()
+        let projector = HealthActivityProjector(modelContainer: store)
+        func activityIDs() throws -> Set<UUID> {
+            Set(try ModelContext(store).fetch(FetchDescriptor<ActivityLog>()).map(\.id))
+        }
+
+        try await projector.project(entries)
+        XCTAssertEqual(try activityIDs(), [entries[0].activityId])
+
+        row.timestamp = start.addingTimeInterval(300)
+        try await projector.project(entries)
+        XCTAssertEqual(try activityIDs(), [entries[0].activityId], "Uncommitted rows cannot admit a workout")
+        try writer.save()
+        try await projector.project(entries)
+        XCTAssertEqual(try activityIDs(), [entries[0].activityId, entries[1].activityId])
+
+        row.meanBPM = 211
+        try writer.save()
+        try await projector.project(entries)
+        XCTAssertTrue(try activityIDs().isEmpty)
+
+        row.meanBPM = 80
+        try writer.save()
+        try await projector.project(entries)
+        XCTAssertEqual(try activityIDs(), [entries[0].activityId, entries[1].activityId])
+
+        writer.delete(row)
+        try writer.save()
+        try await projector.project(entries)
+        XCTAssertTrue(try activityIDs().isEmpty, "A deleted witness must never preserve an unrecorded workout")
+    }
+
+    func testCancelledAdmissionDoesNotDeleteAnExistingWorkout() async throws {
+        let store = try container()
+        let start = Date(timeIntervalSince1970: 10_000)
+        let workout = HealthWorkout(id: UUID(), activityCode: 52, activityName: "Hiking",
+            startedAt: start, endedAt: start.addingTimeInterval(600), activeDurationSeconds: 600,
+            source: HealthSourceInfo(bundleIdentifier: "watch", name: "Watch"), timezone: "UTC")
+        let entry = HealthEntry(workout: workout, activityId: UUID())
+        store.mainContext.insert(HRVSample(anchorTestTimestamp: start, meanBPM: 80))
+        try store.mainContext.save()
+        let projector = HealthActivityProjector(modelContainer: store)
+        try await projector.project([entry])
+
+        let deletion = Task { try await projector.project([]) }
+        deletion.cancel()
+        do {
+            _ = try await deletion.value
+            XCTFail("A cancelled projection must stop before applying its snapshot")
+        } catch is CancellationError {}
+        XCTAssertEqual(try ModelContext(store).fetch(FetchDescriptor<ActivityLog>()).map(\.id), [entry.activityId])
+    }
+
+    func testPendingHealthProjectionResumesAfterBackgroundingAnInFlightRepair() async throws {
+        let store = try container(), gate = Gate()
+        let start = Date(timeIntervalSince1970: 10_000)
+        let workout = HealthWorkout(id: UUID(), activityCode: 52, activityName: "Hiking",
+            startedAt: start, endedAt: start.addingTimeInterval(600), activeDurationSeconds: 600,
+            source: HealthSourceInfo(bundleIdentifier: "watch", name: "Watch"), timezone: "UTC")
+        let entry = HealthEntry(workout: workout, activityId: UUID())
+        store.mainContext.insert(HRVSample(anchorTestTimestamp: start, meanBPM: 80))
+        try store.mainContext.save()
+        let worker = ActivityWindowMaintenance(container: store) { _ in
+            if gate.next() == 1 {
+                gate.entered.signal()
+                _ = gate.release.wait(timeout: .now() + 3)
+                XCTAssertTrue(Task.isCancelled)
+            }
+        }
+        try await worker.projectHealthActivities([entry])
+        let entered = await Task.detached { gate.entered.wait(timeout: .now() + 3) == .success }.value
+        XCTAssertTrue(entered)
+        let deletion = Task { try await worker.projectHealthActivities([]) }
+        for _ in 0..<20 { await Task.yield() }
+        worker.setForeground(false)
+        gate.release.signal()
+        try await deletion.value
+        await worker.request().value
+        XCTAssertEqual(try ModelContext(store).fetchCount(FetchDescriptor<ActivityLog>()), 1)
+        XCTAssertEqual(gate.count, 1)
+
+        worker.setForeground(true)
+        await worker.request().value
+        XCTAssertEqual(try ModelContext(store).fetchCount(FetchDescriptor<ActivityLog>()), 0)
+        XCTAssertEqual(gate.count, 2)
+    }
+
     func testMaintenanceRechecksHealthAfterLatePolarRestoreAndComputesThreeWindows() async throws {
         let store = try container()
         let start = Date(timeIntervalSince1970: 10000)
@@ -256,9 +395,13 @@ final class ActivityWindowMaintenanceTests: XCTestCase {
         let previous = worker.revision
         let refreshed = expectation(description: "Open chart observes finished maintenance")
         withObservationTracking { _ = worker.revision } onChange: { refreshed.fulfill() }
+        worker.setForeground(false)
         context.insert(HRVSample(anchorTestTimestamp: now.addingTimeInterval(-20), meanBPM: 70, rmssd: 30, sdnn: 40))
         try context.save()
         worker.recordedSamplesDidChange(at: now.addingTimeInterval(-20))
+        await worker.request().value
+        XCTAssertEqual(worker.revision, previous)
+        worker.setForeground(true)
         await worker.request().value
         await fulfillment(of: [refreshed], timeout: 0.2)
         XCTAssertGreaterThan(worker.revision, previous)
@@ -331,6 +474,234 @@ final class ActivityWindowMaintenanceTests: XCTestCase {
         XCTAssertNil(defaults.object(forKey: keys[1]))
         let complete = try ModelContext(store).fetch(FetchDescriptor<ActivityLog>())
         XCTAssertTrue(complete.allSatisfy { $0.settledAt != original })
+    }
+
+    func testUploadAndInsightWaitForRecoveredInitialActivityValues() async throws {
+        let defaults = UserDefaults.standard
+        let keys = [ActivityUploadWatermark.key, "activityBackfillVersion"]
+        let old = keys.map { defaults.object(forKey: $0) }
+        defer { for (key, value) in zip(keys, old) {
+            if let value { defaults.set(value, forKey: key) } else { defaults.removeObject(forKey: key) }
+        } }
+        defaults.removeObject(forKey: ActivityUploadWatermark.key)
+        defaults.set(ActivityLog.currentBackfillVersion, forKey: keys[1])
+
+        let directory = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: directory) }
+        let schema = Schema([ActivityLog.self, HRVSample.self, HRVSession.self])
+        let configuration = ModelConfiguration(schema: schema, url: directory.appendingPathComponent("activities.store"),
+                                               cloudKitDatabase: .none)
+        let store = try ModelContainer(for: schema, configurations: configuration)
+        let writer = store.mainContext
+        let start = Date.now.addingTimeInterval(-300)
+        let first = ActivityLog(activityType: "Meditation", startedAt: start.addingTimeInterval(-300),
+                                endedAt: start, isManual: true)
+        let finished = ActivityLog(activityType: "Meditation", startedAt: start, isManual: false)
+        writer.insert(first)
+        writer.insert(finished)
+        writer.insert(HRVSample(anchorTestTimestamp: start.addingTimeInterval(30),
+                                meanBPM: 72, rmssd: 30, sdnn: 40))
+        try writer.save()
+        ActivityLogging.end(finished, context: writer, client: nil)
+        let end = try XCTUnwrap(finished.endedAt)
+        let tied = ActivityLog(activityType: "Meditation", startedAt: start, endedAt: end, isManual: true)
+        let later = ActivityLog(activityType: "Meditation", startedAt: start,
+                                endedAt: end.addingTimeInterval(120), isManual: true)
+        writer.insert(tied)
+        writer.insert(later)
+        try writer.save()
+
+        var sent: [ActivityUploadPayload] = []
+        let uploader = ActivityUploader { sent.append($0) }
+        await uploader.flushPending(context: writer)
+        XCTAssertEqual(sent.map(\.id), [first.id.uuidString])
+        XCTAssertEqual(ActivityUploadWatermark.value, first.endedAt)
+        XCTAssertFalse(InsightGenerator.pendingActivities(context: writer).contains { $0.id == finished.id })
+        XCTAssertTrue(InsightGenerator.pendingActivities(context: writer).contains { $0.id == later.id })
+
+        // Reopening the durable store has no in-memory Finish job.
+        let reopened = try ModelContainer(for: schema, configurations: configuration)
+        let repair = ModelContext(reopened)
+        let before = try XCTUnwrap(try repair.fetch(FetchDescriptor<ActivityLog>()).first { $0.id == finished.id })
+        XCTAssertEqual(before.initialWindowsPending, true)
+        ActivityLog.backfillMissingWindows(context: repair)
+        let read = ModelContext(reopened)
+        let after = try XCTUnwrap(try read.fetch(FetchDescriptor<ActivityLog>()).first { $0.id == finished.id })
+        XCTAssertEqual(after.initialWindowsPending, false)
+        XCTAssertTrue(InsightGenerator.pendingActivities(context: read).contains { $0.id == finished.id })
+        await uploader.flushPending(context: read)
+        XCTAssertEqual(Set(sent.dropFirst().map(\.id)), [finished.id.uuidString, tied.id.uuidString, later.id.uuidString])
+        XCTAssertEqual(sent.first { $0.id == finished.id.uuidString }?.duringHR, 72)
+        XCTAssertEqual(ActivityUploadWatermark.value, later.endedAt)
+    }
+
+    func testUploadInFlightDoesNotSkipAnActivityEditedToAnEarlierEnd() async throws {
+        let defaults = UserDefaults.standard
+        let keys = [ActivityUploadWatermark.key, "activities.uploadWatermarkRevision"]
+        let old = keys.map { defaults.object(forKey: $0) }
+        defer { for (key, value) in zip(keys, old) {
+            if let value { defaults.set(value, forKey: key) } else { defaults.removeObject(forKey: key) }
+        } }
+
+        let store = try container()
+        let writer = store.mainContext
+        let start = Date(timeIntervalSince1970: 10_000)
+        ActivityUploadWatermark.advance(to: start)
+        let ready = ActivityLog(activityType: "Meditation", startedAt: start,
+                                endedAt: start.addingTimeInterval(90), isManual: true)
+        let edited = ActivityLog(activityType: "Meditation", startedAt: start,
+                                 endedAt: start.addingTimeInterval(100), isManual: true)
+        edited.initialWindowsPending = true
+        writer.insert(ready)
+        writer.insert(edited)
+        try writer.save()
+
+        let entered = expectation(description: "Upload is suspended after selecting its rows")
+        var resumeUpload: CheckedContinuation<Void, Never>?
+        var sent: [String] = []
+        let uploader = ActivityUploader { payload in
+            sent.append(payload.id)
+            if sent.count == 1 {
+                await withCheckedContinuation {
+                    resumeUpload = $0
+                    entered.fulfill()
+                }
+            }
+        }
+        let first = Task { await uploader.flushPending(context: writer) }
+        await fulfillment(of: [entered], timeout: 5)
+        defer { resumeUpload?.resume() }
+
+        let earlierEnd = start.addingTimeInterval(20)
+        ActivityUploadWatermark.rewind(before: earlierEnd)
+        edited.endedAt = earlierEnd
+        try writer.save()
+        resumeUpload?.resume()
+        resumeUpload = nil
+        await first.value
+
+        XCTAssertEqual(sent, [ready.id.uuidString])
+        XCTAssertLessThan(ActivityUploadWatermark.value, earlierEnd)
+
+        edited.initialWindowsPending = false
+        try writer.save()
+        await uploader.flushPending(context: writer)
+        XCTAssertTrue(sent.contains(edited.id.uuidString), "The edited activity remains eligible for upload after repair")
+        XCTAssertEqual(ActivityUploadWatermark.value, ready.endedAt)
+    }
+
+    func testFinishSavesEndBeforeDerivingActivityWindows() async throws {
+        let store = try container()
+        let writer = store.mainContext
+        let start = Date.now.addingTimeInterval(-300)
+        let row = ActivityLog(activityType: "Meditation", startedAt: start, isManual: false)
+        writer.insert(row)
+        writer.insert(HRVSample(anchorTestTimestamp: start.addingTimeInterval(60),
+                                meanBPM: 72, rmssd: 30, sdnn: 40))
+        try writer.save()
+
+        let maintenance = ActivityWindowMaintenance(container: store) { _ in
+            XCTFail("Finishing one activity uses the targeted preparation")
+        }
+        let completion = ActivityLogging.end(row, context: writer, client: nil, maintenance: maintenance)
+        let saved = try XCTUnwrap(try ModelContext(store).fetch(FetchDescriptor<ActivityLog>()).first)
+        XCTAssertNotNil(saved.endedAt)
+        XCTAssertFalse(row.isActive)
+        XCTAssertNil(saved.duringHR, "Finish must save the end before reading and deriving the window")
+        XCTAssertEqual(saved.initialWindowsPending, true)
+
+        await completion?.value
+        let prepared = try XCTUnwrap(try ModelContext(store).fetch(FetchDescriptor<ActivityLog>()).first)
+        XCTAssertEqual(row.duringHR, 72, "The open view receives the prepared values")
+        XCTAssertEqual(prepared.duringHR, 72, "The recovered values survive a new context")
+        XCTAssertEqual(prepared.endedAt, saved.endedAt)
+        XCTAssertEqual(prepared.initialWindowsPending, false)
+    }
+
+    func testFinishReadFailureRetriesWithoutClearingTheDurableMarker() async throws {
+        let store = try container()
+        let writer = store.mainContext
+        let start = Date.now.addingTimeInterval(-300)
+        let row = ActivityLog(activityType: "Meditation", startedAt: start, isManual: false)
+        writer.insert(row)
+        writer.insert(HRVSample(anchorTestTimestamp: start.addingTimeInterval(60),
+                                meanBPM: 73, rmssd: 30, sdnn: 40))
+        try writer.save()
+
+        let reads = Gate()
+        let maintenance = ActivityWindowMaintenance(container: store, readFinished: { container, targets, now, cache in
+            if reads.next() == 1 { throw CocoaError(.fileReadCorruptFile) }
+            return try ActivityRecoveryRefresh.read(container: container, targets: targets,
+                                                   now: now, references: cache)
+        })
+        let completion = try XCTUnwrap(ActivityLogging.end(row, context: writer, client: nil, maintenance: maintenance))
+        await completion.value
+        let pending = try XCTUnwrap(try ModelContext(store).fetch(FetchDescriptor<ActivityLog>()).first)
+        XCTAssertEqual(reads.count, 1)
+        XCTAssertEqual(pending.initialWindowsPending, true)
+        XCTAssertNil(pending.duringHR)
+
+        let deadline = ContinuousClock.now.advanced(by: .seconds(5))
+        while row.initialWindowsPending == true, ContinuousClock.now < deadline {
+            try await Task.sleep(for: .milliseconds(20))
+        }
+        let prepared = try XCTUnwrap(try ModelContext(store).fetch(FetchDescriptor<ActivityLog>()).first)
+        XCTAssertEqual(reads.count, 2)
+        XCTAssertEqual(prepared.initialWindowsPending, false)
+        XCTAssertEqual(prepared.duringHR, 73)
+    }
+
+    func testCancelledMigrationRollsBackTheUncommittedSlice() async throws {
+        let defaults = UserDefaults.standard
+        let versionKey = "activityBackfillVersion", cursorKey = "activityBackfillCursor"
+        let keys = [versionKey, cursorKey]
+        let old = keys.map { defaults.object(forKey: $0) }
+        defer { for (key, value) in zip(keys, old) {
+            if let value { defaults.set(value, forKey: key) } else { defaults.removeObject(forKey: key) }
+        } }
+
+        defaults.set(0, forKey: versionKey)
+        let original = Date(timeIntervalSince1970: 500)
+        let committedStart = Date(timeIntervalSince1970: 1000)
+        defaults.set(committedStart, forKey: cursorKey)
+        let store = try container()
+        let writer = store.mainContext
+        for offset in 0..<3 {
+            let start = committedStart.addingTimeInterval(Double(offset) * 3600)
+            let row = ActivityLog(activityType: "Meditation", startedAt: start,
+                                  endedAt: start.addingTimeInterval(600))
+            row.settledAt = original
+            writer.insert(row)
+        }
+        try writer.save()
+
+        let worker = Task.detached {
+            let context = ModelContext(store)
+            context.autosaveEnabled = false
+            let rows = try context.fetch(FetchDescriptor<ActivityLog>(sortBy: [SortDescriptor(\.startedAt)]))
+            // The first pending activity has already started calculating when
+            // foreground work is cancelled, before the slice can commit.
+            withObservationTracking { _ = rows[1].settledAt } onChange: {
+                withUnsafeCurrentTask { $0?.cancel() }
+            }
+            ActivityLog.migrate(context: context)
+            XCTAssertTrue(Task.isCancelled)
+            XCTAssertFalse(context.hasChanges)
+        }
+        try await worker.value
+
+        let partial = try ModelContext(store).fetch(FetchDescriptor<ActivityLog>())
+        XCTAssertTrue(partial.allSatisfy { $0.settledAt == original })
+        XCTAssertEqual(defaults.object(forKey: cursorKey) as? Date, committedStart)
+        XCTAssertEqual(defaults.integer(forKey: versionKey), 0)
+
+        ActivityLog.migrate(context: ModelContext(store))
+        let complete = try ModelContext(store).fetch(FetchDescriptor<ActivityLog>(
+            sortBy: [SortDescriptor(\.startedAt)]))
+        XCTAssertEqual(complete[0].settledAt, original)
+        XCTAssertTrue(complete.dropFirst().allSatisfy { $0.settledAt != original })
+        XCTAssertEqual(defaults.integer(forKey: versionKey), ActivityLog.currentBackfillVersion)
     }
 
     func testEditWaitsForOldWindowWriterThenKeepsEditedIntervalAndMetrics() async throws {

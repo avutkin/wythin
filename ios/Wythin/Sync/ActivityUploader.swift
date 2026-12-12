@@ -244,34 +244,52 @@ struct SleepUploadPayload: Codable {
 
 // MARK: - ActivityUploadWatermark
 
-/// The uploader's "everything that ended before this has been sent" mark.
-///
-/// Its own type, not on the actor: the sleep recorder needs to move it from a
-/// background context, and `UserDefaults` is safe to touch from anywhere.
+/// The latest endedAt timestamp whose entire group was uploaded.
 enum ActivityUploadWatermark {
+    struct Snapshot: Equatable {
+        let date: Date
+        fileprivate let revision: Int
+    }
+
     static let key = "activities.lastUploadedEndedAt"
+    private static let revisionKey = "activities.uploadWatermarkRevision"
+    private static let lock = NSLock()
 
-    static var value: Date {
-        (UserDefaults.standard.object(forKey: key) as? Date) ?? .distantPast
+    static var value: Date { snapshot().date }
+
+    static func snapshot() -> Snapshot {
+        lock.withLock { readSnapshot() }
     }
 
-    static func advance(to date: Date) {
-        UserDefaults.standard.set(date, forKey: key)
+    static func advance(to date: Date, ifUnchanged original: Snapshot? = nil) {
+        lock.withLock {
+            if let original, readSnapshot() != original { return }
+            UserDefaults.standard.set(date, forKey: key)
+        }
     }
 
-    /// Pull the mark back so a row that ended at `date` is sent again. A
-    /// no-op when the mark is already behind it.
+    /// An edit can move a pending row behind an in-flight upload's selection.
+    /// Invalidate that selection even when the current date needs no rewind.
     static func rewind(before date: Date) {
-        let moved = date.addingTimeInterval(-1)
-        guard moved < value else { return }
-        UserDefaults.standard.set(moved, forKey: key)
+        lock.withLock {
+            let current = readSnapshot()
+            let defaults = UserDefaults.standard
+            defaults.set(current.revision &+ 1, forKey: revisionKey)
+            let moved = date.addingTimeInterval(-1)
+            if moved < current.date { defaults.set(moved, forKey: key) }
+        }
+    }
+
+    private static func readSnapshot() -> Snapshot {
+        let defaults = UserDefaults.standard
+        return Snapshot(date: defaults.object(forKey: key) as? Date ?? .distantPast,
+                        revision: defaults.integer(forKey: revisionKey))
     }
 }
 
 // MARK: - ActivityUploader
 
-/// Uploads finished ActivityLog records to the server. No local schema change:
-/// a UserDefaults watermark (last uploaded `endedAt`) avoids re-uploading, while
+/// Uploads finished ActivityLog records to the server. A UserDefaults watermark (last uploaded `endedAt`) avoids re-uploading, while
 /// the server upserts on client_activity_id so any re-send is harmless — including
 /// re-sends from this build, which omits `impact_score` entirely; the server
 /// COALESCEs that column on conflict so an absent value never clears a real
@@ -283,38 +301,47 @@ enum ActivityUploadWatermark {
 @MainActor
 final class ActivityUploader {
 
-    private let client: APIClient
-    private let userID: String
+    private let upload: (ActivityUploadPayload) async throws -> Void
 
-    init(client: APIClient, userID: String) {
-        self.client = client
-        self.userID = userID
+    init(upload: @escaping (ActivityUploadPayload) async throws -> Void) {
+        self.upload = upload
+    }
+
+    convenience init(client: APIClient, userID: String) {
+        self.init { payload in
+            _ = try await client.uploadActivity(payload, userID: userID)
+        }
     }
 
     func flushPending(context: ModelContext) async {
-        let since = ActivityUploadWatermark.value
+        let watermark = ActivityUploadWatermark.snapshot()
+        let since = watermark.date
 
-        // Fetch all and filter in Swift — keeps the SwiftData predicate simple
-        // and the volume is small (one row per logged activity).
-        let descriptor = FetchDescriptor<ActivityLog>(sortBy: [SortDescriptor(\.startedAt)])
-        guard let all = try? context.fetch(descriptor) else { return }
+        // Read committed values even when the UI context is applying a repair.
+        let reader = ModelContext(context.container)
+        var descriptor = FetchDescriptor<ActivityLog>(sortBy: [SortDescriptor(\.endedAt)])
+        descriptor.includePendingChanges = false
+        guard let all = try? reader.fetch(descriptor) else { return }
         let pending = all
             .filter { !$0.isHealthImported && ($0.endedAt ?? .distantPast) > since }
-            .sorted { ($0.endedAt ?? .distantPast) < ($1.endedAt ?? .distantPast) }
-        guard !pending.isEmpty else { return }
 
         var maxEnded = since
-        for entry in pending {
+        var index = pending.startIndex
+        while index < pending.endIndex, let endedAt = pending[index].endedAt {
+            let group = pending[index...].prefix { $0.endedAt == endedAt }
+            // The timestamp watermark cannot distinguish ties. Don't advance
+            // this timestamp until all rows that share it are ready and sent.
+            guard group.allSatisfy({ $0.initialWindowsPending != true }) else { break }
             do {
-                _ = try await client.uploadActivity(ActivityUploadPayload(from: entry), userID: userID)
-                if let e = entry.endedAt, e > maxEnded { maxEnded = e }
+                for entry in group { try await upload(ActivityUploadPayload(from: entry)) }
+                maxEnded = endedAt
             } catch {
-                // Stop before advancing past the failure so it retries next flush.
                 break
             }
+            index = group.endIndex
         }
         if maxEnded > since {
-            ActivityUploadWatermark.advance(to: maxEnded)
+            ActivityUploadWatermark.advance(to: maxEnded, ifUnchanged: watermark)
         }
     }
 }
