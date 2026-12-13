@@ -27,7 +27,7 @@ Files: BLEService.swift, AppEnvironment.swift, LiveView.swift, BLETests.swift.
 - [x] Focused GREEN and full suite; independent review and repair.
 
 ### Task 2: Release and physical verification
-- [ ] Merge/push reviewed source; ship TestFlight and phone through tools/ship.sh.
+- [x] Merge/push reviewed source; ship TestFlight and phone through tools/ship.sh.
 - [ ] Verify installed build; while H10 remains removed verify standby, stopped ECG/ACC and no new saved metrics.
 - [ ] Verify actual rewear only with user confirmation of physical action. Record limits honestly.
 
@@ -43,3 +43,14 @@ Files: BLEService.swift, AppEnvironment.swift, LiveView.swift, BLETests.swift.
 - The earlier 18:03–19:03 endurance result was annotated with the user's confirmation that H10 had been removed at approximately 17:50. It is not evidence of valid on-body physiological capture.
 
 - Final corrected tree: full WythinTests passed 2,098 tests, 2 opt-in skips, 0 failures; BLETests passed 179. Evidence: /private/tmp/wythin-offbody-authority-full.log. Both important review regressions are GREEN in that run.
+
+## Release 170
+
+- Fix source: 2dea1d6. Build-number commit: 9e32499. Both on origin/main.
+- tools/ship.sh testflight and tools/ship.sh phone completed; each independently passed the full suite. Archive and export succeeded.
+- Independent ASC verification: build 25dbcf36-16e6-4c40-833e-5e01e3242c1a is VALID, encryption=false, IN_BETA_TESTING internally, autoNotify=true. External state READY_FOR_BETA_SUBMISSION; no external group assignment.
+- Device inventory confirms version 1.1 build 170. Installation succeeded, but launch was refused while iPhone was locked; physical verification awaits the user's one-time app opening.
+- Logs: /private/tmp/wythin-offbody-authority-testflight.log, /private/tmp/wythin-offbody-authority-phone.log; ASC/device evidence: /private/tmp/wythin-offbody-physical-check.
+
+- At 19:45 Los Angeles, process inventory confirms Wythin is not running yet after installation. The user has been asked to open it once, with H10 still removed, then lock the phone. No physical standby-success claim is made before that step. Prepared five-minute monitor: /private/tmp/wythin-offbody-physical-monitor.py (not started).
+- Release dSYM UUID: 5FDB9F3E-C7D0-324A-BF3F-31086C932532.
