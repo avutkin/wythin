@@ -831,7 +831,7 @@ final class AppEnvironment {
     // ── Off-body detection → low-power standby ────────────────────────────
     // HR, ECG and ACC callbacks advance the same dwell even without a metric
     // tick or foreground UI. Raw ECG noise must not veto a missing heartbeat
-    // plus explicit off-body contact. Fresh RR/HR still protects worn straps.
+    // plus explicit off-body contact. Negative contact overrides numeric noise.
     private func evaluateOffBodyStandby(uptime: TimeInterval) {
         accMotion = computeAccMotion()
         let connected: Bool
@@ -949,6 +949,9 @@ final class AppEnvironment {
     }
 
     private func bindBLE() {
+        ble.wearEvidenceSubject
+            .sink { [weak self] in self?.evaluateOffBodyIfDue() }
+            .store(in: &cancellables)
         ble.diagnosticStateSubject
             .sink { [weak self] in self?.diagnosticReporter?.sensorStateChanged() }
             .store(in: &cancellables)
@@ -969,7 +972,7 @@ final class AppEnvironment {
             .sink { [weak self] samples in
                 guard let self else { return }
                 self.evaluateOffBodyIfDue()
-                guard case .connected = self.ble.state else { return }
+                guard self.ble.canRecordMeasurements else { return }
                 let generation = self.ble.recordingGeneration
                 let uptime = self.ble.lastECGSampleUptime ?? ProcessInfo.processInfo.systemUptime
                 Task { await self.dataBuffer.appendECG(samples, generation: generation, uptime: uptime) }
@@ -987,7 +990,7 @@ final class AppEnvironment {
                     self.accWindow.removeFirst(self.accWindow.count - self.accWindowMax)
                 }
                 self.evaluateOffBodyIfDue()
-                guard case .connected = self.ble.state else { return }
+                guard self.ble.canRecordMeasurements else { return }
                 let generation = self.ble.recordingGeneration
                 let uptime = self.ble.lastACCSampleUptime ?? ProcessInfo.processInfo.systemUptime
                 Task { await self.dataBuffer.appendACC(xyz: xyz, generation: generation, uptime: uptime) }
@@ -999,6 +1002,7 @@ final class AppEnvironment {
             .sink { [weak self] frame in
                 guard let self else { return }
                 self.evaluateOffBodyIfDue()
+                guard self.ble.canRecordMeasurements else { return }
                 let generation = self.ble.recordingGeneration
                 let capturedAt = self.ble.lastRRIntervalAt ?? Date()
                 let uptime = self.ble.lastRRIntervalUptime ?? ProcessInfo.processInfo.systemUptime
@@ -1046,7 +1050,7 @@ final class AppEnvironment {
             guard let self else { return }
             for await _ in self.metricSignals.stream {
                 guard !Task.isCancelled else { break }
-                guard case .connected = self.ble.state else { continue }
+                guard self.ble.canRecordMeasurements else { continue }
                 guard self.metricSchedule.acceptSensorFrame(at: Date(),
                     hasRR: self.ble.rrIntervalsLive,
                     uptime: ProcessInfo.processInfo.systemUptime) else { continue }
@@ -1068,8 +1072,7 @@ final class AppEnvironment {
                     MetricsEngine.compute(from: snapshot)
                 }.value
                 let completedUptime = ProcessInfo.processInfo.systemUptime
-                let connected: Bool
-                if case .connected = self.ble.state { connected = true } else { connected = false }
+                let connected = self.ble.canRecordMeasurements
                 let disposition = MetricCompletionDisposition.decide(snapshot: snapshot,
                     generation: self.ble.recordingGeneration, connected: connected,
                     admittedUptime: admittedUptime, completedUptime: completedUptime)
@@ -1113,7 +1116,7 @@ final class AppEnvironment {
 
                 MetricDelivery.deliver(tick, disposition: {
                     MetricCompletionDisposition.decide(snapshot: snapshot,
-                        generation: self.ble.recordingGeneration, connected: connected,
+                        generation: self.ble.recordingGeneration, connected: self.ble.canRecordMeasurements,
                         admittedUptime: admittedUptime, completedUptime: ProcessInfo.processInfo.systemUptime)
                 }, persist: { tick in
                     try self.persistComputedMetric(tick, timezone: recordingTimezone)

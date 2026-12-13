@@ -5,6 +5,142 @@ import CoreBluetooth
 
 /// BLE packet parser tests — run on simulator or device.
 final class BLETests: XCTestCase {
+    func testRemovedStrapWithContinuousPlausibleBeatsReachesStandby() {
+        var gate = StandbyEntryGate()
+        var entered = false
+        for second in 0...5 {
+            let score = StandbyPolicy.offBodyScore(contact: false, ecgPoor: false,
+                rrBad: false, still: true, rrLive: true, ecgLive: true, heartbeatLive: true)
+            entered = gate.shouldEnterStandby(score: score, connected: true,
+                generation: 1, uptime: 100 + Double(second))
+            if second < 5 { XCTAssertFalse(entered) }
+        }
+        XCTAssertTrue(entered, "A removed H10 can emit plausible beats indefinitely")
+    }
+
+    func testHourOfPlausibleOffBodyNoiseCannotResumeRecording() {
+        var gate = StandbyResumeGate()
+        var resumes = 0
+        for second in 0..<3600 {
+            if gate.step(contact: false, bpm: 70, rrIntervalsMs: [857],
+                         secondsInStandby: Double(second)) { resumes += 1 }
+        }
+        XCTAssertEqual(resumes, 0)
+        XCTAssertTrue(gate.step(contact: true, bpm: 70, rrIntervalsMs: [857],
+                                secondsInStandby: 3600))
+    }
+
+    func testExplicitOffBodyCannotDisplayGoodSignalFromPlausibleNoise() {
+        XCTAssertTrue(SkinContactPolicy.isOffBody(contact: false, rrLive: true,
+            heartbeatLive: true, inStandby: false))
+    }
+
+    func testContactLossCannotDisappearBehindAQueuedRestoration() {
+        let source = NSObject()
+        let health = BLEReceiptHealth()
+        health.bind([.rr, .heartbeat], source: ObjectIdentifier(source), since: 100)
+        health.receivedContact(true, source: ObjectIdentifier(source), uptime: 100)
+        let worn = health.measurementReceipt(at: 100)
+        let initialEpoch = health.contactLossEpoch
+        health.receivedContact(false, source: ObjectIdentifier(source), uptime: 101)
+        let offBody = health.measurementReceipt(at: 101)
+        health.receivedContact(true, source: ObjectIdentifier(source), uptime: 102)
+        XCTAssertNotEqual(health.contactLossEpoch, initialEpoch, "Restoration cannot erase the loss before MainActor handles it")
+        XCTAssertFalse(health.acceptsMeasurement(worn, at: 102))
+        XCTAssertFalse(health.acceptsMeasurement(offBody, at: 102), "Off-body packets cannot be relabeled as worn at processing time")
+        XCTAssertTrue(health.acceptsMeasurement(health.measurementReceipt(at: 102), at: 102))
+    }
+
+    func testFreshNegativeAfterContactExpiryCreatesAnotherLossEpoch() {
+        let source = NSObject()
+        let health = BLEReceiptHealth()
+        health.bind([.rr], source: ObjectIdentifier(source), since: 100)
+        health.receivedContact(false, source: ObjectIdentifier(source), uptime: 101)
+        let epoch = health.contactLossEpoch
+        health.receivedContact(false, source: ObjectIdentifier(source), uptime: 106)
+        health.receivedContact(true, source: ObjectIdentifier(source), uptime: 107)
+        XCTAssertGreaterThan(health.contactLossEpoch, epoch)
+    }
+
+    func testQueuedPositiveContactCannotResumePastNewerNegativeOrExpiry() {
+        let source = NSObject()
+        let health = BLEReceiptHealth()
+        health.bind([.rr], source: ObjectIdentifier(source), since: 100)
+        health.setRecordingPaused(true)
+        health.receivedContact(true, source: ObjectIdentifier(source), uptime: 101)
+        health.receivedContact(false, source: ObjectIdentifier(source), uptime: 102)
+        XCTAssertFalse(health.canResume(receivedUptime: 101, at: 103))
+        health.receivedContact(true, source: ObjectIdentifier(source), uptime: 104)
+        XCTAssertFalse(health.canResume(receivedUptime: 104, at: 108))
+        XCTAssertTrue(health.canResume(receivedUptime: 104, at: 105))
+    }
+
+    func testReceiptContactRejectsPendingMeasurementsAndFencesReplacedSources() {
+        let old = NSObject(), source = NSObject()
+        let health = BLEReceiptHealth()
+        health.bind([.rr, .heartbeat], source: ObjectIdentifier(source), since: 100)
+        health.receivedContact(false, source: ObjectIdentifier(old), uptime: 101)
+        XCTAssertTrue(health.allowsMeasurement(at: 102))
+        health.receivedContact(false, source: ObjectIdentifier(source), uptime: 101)
+        health.received(.rr, source: ObjectIdentifier(source), uptime: 102)
+        health.received(.heartbeat, source: ObjectIdentifier(source), uptime: 102)
+        XCTAssertFalse(health.allowsMeasurement(at: 102), "Numeric packet liveness cannot admit off-body data")
+        health.receivedContact(true, source: ObjectIdentifier(source), uptime: 100)
+        XCTAssertFalse(health.allowsMeasurement(at: 102), "Older contact cannot reopen admission")
+        XCTAssertTrue(health.allowsMeasurement(at: 105), "Expired negative contact is unknown")
+        health.setRecordingPaused(true)
+        health.receivedContact(true, source: ObjectIdentifier(source), uptime: 106)
+        XCTAssertFalse(health.allowsMeasurement(at: 106), "Standby must wait for the main-actor resume decision")
+        health.setRecordingPaused(false)
+        XCTAssertTrue(health.allowsMeasurement(at: 106))
+        health.receivedContact(false, source: ObjectIdentifier(source), uptime: 107)
+        health.clear()
+        XCTAssertTrue(health.allowsMeasurement(at: 108), "A previous connection cannot suppress the next one")
+    }
+
+    @MainActor
+    func testContactLossInvalidatesPendingMetricAndClearsRealScope() async {
+        let buffer = DataBuffer()
+        let now = ProcessInfo.processInfo.systemUptime
+        await buffer.appendRR([857, 860, 854], generation: 0, uptime: now)
+        let snapshot = await buffer.snapshot()
+        // Keep the publisher assertions in one MainActor turn: a simulator's
+        // real CBCentralManager asynchronously reports unsupported Bluetooth.
+        let ble = BLEService()
+        ble.state = .connected(name: "Polar H10")
+        let scope = StreamScope(ble: ble)
+        let generation = ble.recordingGeneration
+        ble.ecgSubject.send([1, 2, 3])
+        XCTAssertFalse(scope.ecg.isEmpty)
+        XCTAssertTrue(ble.canRecordMeasurements)
+        ble.observeSensorContact(SensorContactObservation(contact: false, uptime: now))
+        XCTAssertFalse(ble.canRecordMeasurements)
+        XCTAssertTrue(scope.ecg.isEmpty)
+        XCTAssertEqual(ble.recordingGeneration, generation + 1)
+        XCTAssertFalse(MetricCompletionDisposition.decide(snapshot: snapshot,
+            generation: ble.recordingGeneration, connected: true,
+            admittedUptime: now, completedUptime: now + 1).shouldPersist)
+        ble.ecgSubject.send([9])
+        XCTAssertTrue(scope.ecg.isEmpty)
+        ble.observeSensorContact(SensorContactObservation(contact: false, uptime: now))
+        XCTAssertEqual(ble.recordingGeneration, generation + 1, "Repeated off-body packets must not repeatedly reset buffers")
+        ble.observeSensorContact(SensorContactObservation(contact: true, uptime: now))
+        XCTAssertTrue(ble.canRecordMeasurements)
+        ble.ecgSubject.send([4])
+        XCTAssertEqual(scope.ecg, [4])
+    }
+
+    @MainActor
+    func testExpiredNegativeContactDoesNotInvalidateCurrentRecording() {
+        let ble = BLEService()
+        ble.state = .connected(name: "Polar H10")
+        let generation = ble.recordingGeneration
+        ble.observeSensorContact(SensorContactObservation(contact: false,
+            uptime: ProcessInfo.processInfo.systemUptime - 10))
+        XCTAssertTrue(ble.canRecordMeasurements)
+        XCTAssertEqual(ble.recordingGeneration, generation)
+    }
+
     func testRRReceiptGapStartsANewWindowAndDropsTheBoundaryInterval() async {
         let buffer = DataBuffer()
         await buffer.appendRR([800, 810, 790], uptime: 100)
@@ -1442,12 +1578,12 @@ final class BLETests: XCTestCase {
 
     // MARK: - Standby policy (contact bit optional in BOTH directions)
 
-    func testLiveRRStreamCannotBeStoppedByStaleQualityOrContact() {
+    func testLiveRRWithUnknownContactCannotBeStoppedByStaleQuality() {
         // The background path used the last foreground-only quality tick.
         // Even if that tick is poor and the contact bit is wrong, fresh RR
         // is evidence that recording must continue.
         XCTAssertEqual(StandbyPolicy.offBodyScore(
-            contact: false, ecgPoor: true, rrBad: true, still: true,
+            contact: nil, ecgPoor: true, rrBad: true, still: true,
             rrLive: true, ecgLive: false), 0)
         XCTAssertGreaterThanOrEqual(StandbyPolicy.offBodyScore(
             contact: false, ecgPoor: true, rrBad: true, still: true,
@@ -1462,7 +1598,7 @@ final class BLETests: XCTestCase {
     }
 
     func testFreshHeartbeatProtectsWornStrapDuringRRSubscriptionGap() {
-        XCTAssertEqual(StandbyPolicy.offBodyScore(contact: false, ecgPoor: false,
+        XCTAssertEqual(StandbyPolicy.offBodyScore(contact: true, ecgPoor: false,
             rrBad: true, still: true, rrLive: false, ecgLive: true, heartbeatLive: true), 0)
     }
 
@@ -1491,8 +1627,8 @@ final class BLETests: XCTestCase {
                 ecgLive: true, heartbeatLive: heartbeatLive)
             XCTAssertFalse(gate.shouldEnterStandby(score: score, connected: true,
                 generation: 1, uptime: now), "stale contact at second \(second)")
-            XCTAssertFalse(SkinContactPolicy.isOffBody(contact: current, rrLive: heartbeatLive,
-                heartbeatLive: heartbeatLive, inStandby: false))
+            XCTAssertEqual(SkinContactPolicy.isOffBody(contact: current, rrLive: heartbeatLive,
+                heartbeatLive: heartbeatLive, inStandby: false), second < 4)
             let action = recovery.receivedPacket(at: recoveryStart.addingTimeInterval(Double(second)), uptime: now)
             XCTAssertEqual(action, second == 15 ? .refreshHeartRate : .wait)
         }
@@ -1508,7 +1644,7 @@ final class BLETests: XCTestCase {
                 ecgPoor: false, rrBad: !heartbeatLive, still: false,
                 rrLive: heartbeatLive, ecgLive: true, heartbeatLive: heartbeatLive)
             XCTAssertEqual(gate.shouldEnterStandby(score: score, connected: true,
-                generation: 1, uptime: now), second == 9)
+                generation: 1, uptime: now), second == 6)
         }
     }
 
@@ -1662,14 +1798,14 @@ final class BLETests: XCTestCase {
         XCTAssertNotNil(health.processed(.rr, source: ObjectIdentifier(source), received: 120, now: 160))
     }
 
-    func testOffBodyPresentationMasksStaleQualityButPreservesFreshHeartbeat() {
+    func testOffBodyPresentationMasksQualityAndPlausibleNoise() {
         XCTAssertTrue(SkinContactPolicy.isOffBody(contact: false, rrLive: false,
             heartbeatLive: false, inStandby: false))
         XCTAssertTrue(SkinContactPolicy.isOffBody(contact: nil, rrLive: false,
             heartbeatLive: false, inStandby: true))
-        XCTAssertFalse(SkinContactPolicy.isOffBody(contact: false, rrLive: true,
+        XCTAssertTrue(SkinContactPolicy.isOffBody(contact: false, rrLive: true,
             heartbeatLive: false, inStandby: false))
-        XCTAssertFalse(SkinContactPolicy.isOffBody(contact: false, rrLive: false,
+        XCTAssertTrue(SkinContactPolicy.isOffBody(contact: false, rrLive: false,
             heartbeatLive: true, inStandby: false))
         XCTAssertFalse(SkinContactPolicy.isOffBody(contact: nil, rrLive: false,
             heartbeatLive: false, inStandby: false))
@@ -1699,19 +1835,12 @@ final class BLETests: XCTestCase {
     }
 
     func testOffBodyScoreContactAuthoritative() {
-        // Was: contact=false alone scored 3 and tripped the 5 s fast path.
-        // It cannot any more. A doffed strap stops producing plausible RR
-        // within seconds, so live RR contradicts the bit outright — and the
-        // bit lies, on dry electrodes, for a whole night at a time.
-        XCTAssertLessThan(StandbyPolicy.offBodyScore(
-            contact: false, ecgPoor: false, rrBad: false, still: false), 2,
-            "a contact bit contradicted by live RR must not reach standby alone")
         XCTAssertGreaterThanOrEqual(StandbyPolicy.offBodyScore(
-            contact: false, ecgPoor: true, rrBad: true, still: false), 3,
-            "but a genuinely doffed strap still trips the fast path")
+            contact: false, ecgPoor: false, rrBad: false, still: false), 3)
+        XCTAssertGreaterThanOrEqual(StandbyPolicy.offBodyScore(
+            contact: false, ecgPoor: true, rrBad: true, still: false), 3)
         XCTAssertEqual(StandbyPolicy.offBodyScore(
-            contact: true, ecgPoor: true, rrBad: true, still: true), 2,
-            "a stuck contact=true dampens but cannot veto three signal cues")
+            contact: true, ecgPoor: true, rrBad: true, still: true), 2)
     }
 
     func testOffBodyScoreWorksWithoutContactBit() {
@@ -1736,17 +1865,9 @@ final class BLETests: XCTestCase {
             "a motionless sleeper with good RR must not be dropped into standby")
     }
 
-    /// The overnight failure, with the contact bit present.
-    ///
-    /// `testStillSleeperWithLiveHeartbeatIsNotOffBody` fixed this for straps
-    /// that never report contact at all. Straps that DO report it were left
-    /// exposed: electrodes dry out across a night, the H10 asserts no
-    /// contact, and the score reached the fast path in five seconds while
-    /// the wearer slept on with a perfectly good heartbeat.
-    func testWornStrapWithALyingContactBitIsNotDroppedIntoStandby() {
-        XCTAssertLessThan(StandbyPolicy.offBodyScore(
-            contact: false, ecgPoor: true, rrBad: false, still: true), 2,
-            "dry electrodes lie about contact; live RR is the honest witness")
+    func testPoorContactCannotBeOverruledByNumericRR() {
+        XCTAssertGreaterThanOrEqual(StandbyPolicy.offBodyScore(
+            contact: false, ecgPoor: true, rrBad: false, still: true), 3)
     }
 
     func testStillnessStillCountsWhenTheHeartbeatIsGone() {
@@ -1887,23 +2008,12 @@ final class BLETests: XCTestCase {
         }
     }
 
-    /// The deadlock. `enterStandby` keeps the GATT link, so the connect path
-    /// that clears standby never runs, and the only way out was a resume gate
-    /// that returned false for `contact == false` unconditionally. A strap
-    /// whose bit stuck false was held down indefinitely — link up, beats
-    /// arriving, nothing recorded. That is a lost night, and Kate lost one.
-    ///
-    /// Sustained physiological evidence now outvotes the bit. It takes four
-    /// times the usual run, because this is overriding an explicit negative
-    /// rather than filling in for a missing one.
-    func testASustainedRunOfGoodBeatsOverridesAStuckContactBit() {
+    func testNegativeContactResetsUnknownContactResumeRun() {
         var gate = StandbyResumeGate()
-        var resumed = false
-        for i in 0..<40 where !resumed {
-            resumed = gate.step(contact: false, bpm: 70, rrIntervalsMs: [857],
-                                secondsInStandby: TimeInterval(20 + i))
-        }
-        XCTAssertTrue(resumed, "a worn strap must not be held in standby forever")
+        for second in 20...22 { XCTAssertFalse(plausible(&gate, bpm: 70, at: Double(second))) }
+        XCTAssertFalse(gate.step(contact: false, bpm: 70, rrIntervalsMs: [857], secondsInStandby: 23))
+        for second in 24...26 { XCTAssertFalse(plausible(&gate, bpm: 70, at: Double(second))) }
+        XCTAssertTrue(plausible(&gate, bpm: 70, at: 27))
     }
 
     /// The override must not rescue a strap that is actually off. A doffed

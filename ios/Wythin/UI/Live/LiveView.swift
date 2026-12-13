@@ -636,6 +636,14 @@ final class StreamScope {
     }
 
     init(ble: BLEService) {
+        ble.connectionGapSubject
+            .sink { [weak self] in self?.clear() }
+            .store(in: &bag)
+        ble.wearEvidenceSubject
+            .sink { [weak self, weak ble] in
+                if ble?.isOffBody == true { self?.clear() }
+            }
+            .store(in: &bag)
         ble.diagnosticStateSubject
             .compactMap { [weak ble] in ble?.state }
             .prepend(ble.state)

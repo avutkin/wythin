@@ -434,11 +434,25 @@ final class BLEReceiptHealth: @unchecked Sendable {
     private let lock = NSLock()
     private var bindings: [Stream: Binding] = [:]
     private var lastDelayLog: TimeInterval?
+    private var contactObservation: SensorContactObservation?
+    private var recordingPaused = false
+    private var contactLossCounter: UInt64 = 0
+
+    struct MeasurementReceipt: Sendable {
+        let contactLossEpoch: UInt64
+        let admitted: Bool
+    }
+
+    var contactLossEpoch: UInt64 {
+        lock.lock(); defer { lock.unlock() }
+        return contactLossCounter
+    }
 
     func bind(_ streams: [Stream], source: ObjectIdentifier, since: TimeInterval) {
         lock.lock(); defer { lock.unlock() }
         for stream in streams {
             if bindings[stream]?.source == source, bindings[stream]?.since == since { continue }
+            if stream == .rr { contactObservation = nil }
             bindings[stream] = Binding(source: source, since: since)
         }
     }
@@ -446,6 +460,44 @@ final class BLEReceiptHealth: @unchecked Sendable {
     func clear(_ streams: [Stream] = Stream.allCases) {
         lock.lock(); defer { lock.unlock() }
         for stream in streams { bindings.removeValue(forKey: stream) }
+        if streams.contains(.rr) { contactObservation = nil; recordingPaused = false }
+    }
+
+    func receivedContact(_ contact: Bool?, source: ObjectIdentifier, uptime: TimeInterval) {
+        lock.lock(); defer { lock.unlock() }
+        guard uptime.isFinite, let binding = bindings[.rr], binding.source == source,
+              uptime >= binding.since,
+              uptime >= (contactObservation?.uptime ?? binding.since) else { return }
+        if contact == false, contactObservation?.current(at: uptime) != false { contactLossCounter &+= 1 }
+        contactObservation = SensorContactObservation(contact: contact, uptime: uptime)
+    }
+
+    func measurementReceipt(at uptime: TimeInterval) -> MeasurementReceipt {
+        lock.lock(); defer { lock.unlock() }
+        return MeasurementReceipt(contactLossEpoch: contactLossCounter,
+            admitted: !recordingPaused && contactObservation?.current(at: uptime) != false)
+    }
+
+    func acceptsMeasurement(_ receipt: MeasurementReceipt, at uptime: TimeInterval) -> Bool {
+        lock.lock(); defer { lock.unlock() }
+        return receipt.admitted && receipt.contactLossEpoch == contactLossCounter &&
+            !recordingPaused && contactObservation?.current(at: uptime) != false
+    }
+
+    func canResume(receivedUptime: TimeInterval, at uptime: TimeInterval) -> Bool {
+        lock.lock(); defer { lock.unlock() }
+        return uptime >= receivedUptime && uptime - receivedUptime < 4 &&
+            contactObservation?.current(at: uptime) != false
+    }
+
+    func setRecordingPaused(_ paused: Bool) {
+        lock.lock(); defer { lock.unlock() }
+        recordingPaused = paused
+    }
+
+    func allowsMeasurement(at uptime: TimeInterval) -> Bool {
+        lock.lock(); defer { lock.unlock() }
+        return !recordingPaused && contactObservation?.current(at: uptime) != false
     }
 
     func received(_ stream: Stream, source: ObjectIdentifier, uptime: TimeInterval) {
@@ -644,13 +696,9 @@ struct RRRecoveryCommands {
 
 // MARK: - Standby Policy (pure, testable)
 //
-// Off-body standby originally leaned on the HR packet's skin-contact bit in
-// both directions — entry got +3 from `contact == false`, exit required
-// `contact == true` outright. Some H10 firmware (C061602F) reports that bit
-// only intermittently, which broke both directions at once: the strap
-// wouldn't pause when taken off and — worse — couldn't wake when put back
-// on. Both gates are now contact-OPTIONAL: the bit remains the authoritative
-// fast path when present, and signal evidence carries the decision when not.
+// Fresh explicit absent/poor contact is authoritative. A removed H10 can
+// keep emitting plausible HR/RR for hours; numeric plausibility cannot prove
+// wear. Unsupported contact still uses independent signal evidence.
 enum StandbyPolicy {
     /// Off-body confidence. ≥ 2 ⇒ off-body; ≥ 3 uses the five-second dwell.
     /// Callers must feed `rrBad`/`ecgPoor` as true for DEAD streams too, not
@@ -658,15 +706,15 @@ enum StandbyPolicy {
     static func offBodyScore(contact: Bool?, ecgPoor: Bool, rrBad: Bool, still: Bool,
                              rrLive: Bool = false, ecgLive: Bool = false,
                              heartbeatLive: Bool = false) -> Int {
-        // Fresh heartbeat evidence protects a worn strap with dry electrodes.
-        // ECG packet arrival only proves the electronics are streaming: open
-        // electrodes can continue sending noise after the strap is removed.
+        // Reject explicit absent/poor contact even if the sensor produces
+        // plausible-looking beats. Otherwise off-body noise prevents sleep.
+        if contact == false { return 3 }
         if rrLive || heartbeatLive { return 0 }
         // With no explicit off-body report, a live ECG and missing RR may be
         // an HR subscription fault. Leave that case to independent RR recovery.
-        if ecgLive && contact != false { return 0 }
+        if ecgLive { return 0 }
         var score = 0
-        if contact == false { score += 3 } else if contact == true { score -= 1 }
+        if contact == true { score -= 1 }
         if ecgPoor { score += 1 }
         if rrBad   { score += 1 }
         // Stillness only corroborates when the heartbeat is ALSO gone. A strap
@@ -678,18 +726,7 @@ enum StandbyPolicy {
         // strap into standby in the middle of the night the app most wants.
         if still && rrBad { score += 1 }
 
-        // Live, plausible RR is the strongest evidence a body is present: a
-        // doffed H10 stops producing it within seconds, while a worn one on
-        // dry electrodes produces it all night. So when RR is flowing,
-        // nothing else reaches the off-body threshold on its own — not even
-        // an explicit contact=false.
-        //
-        // This is the same correction `still && rrBad` already made for
-        // stillness, applied to the cue that was left out of it. Electrodes
-        // dry across a night, the strap asserts no contact, and this scored
-        // 4 — the fast path — on a sleeping wearer whose heart was in plain
-        // view. Every other case is untouched: with RR gone, the weights
-        // below are exactly as they were.
+        // Without a negative contact report, good RR protects quiet wear.
         if !rrBad { return min(score, 1) }
         return score
     }
@@ -738,12 +775,6 @@ struct StandbyResumeGate {
     /// Consecutive plausible frames required when the contact bit is absent
     /// (~4 s at the HR characteristic's 1 Hz cadence).
     static let requiredRun = 4
-    /// Consecutive plausible frames required to overrule an explicit
-    /// `contact == false` (~16 s). Four times the usual bar, because this
-    /// overrides a stated negative rather than filling in for a missing one
-    /// — long enough that doffing noise can never accumulate it, short
-    /// enough that a worn strap is not held down for a night.
-    static let requiredRunAgainstContact = 16
     /// Human heart-rate band; outside it is beacon/noise, not a wearer.
     static let plausibleBPM = 30...220
     /// Human RR band in ms (30–200 bpm).
@@ -764,24 +795,7 @@ struct StandbyResumeGate {
             run = 0; lastBPM = nil
             return true
         case .some(false):
-            // Previously an unconditional `false`, and `enterStandby` keeps
-            // the GATT link — so the connect path that clears standby never
-            // fires either. Between them, a strap whose contact bit stuck
-            // false was held in standby indefinitely: link up, beats
-            // arriving, nothing recorded for as long as the bit lied.
-            //
-            // The bit still has the first word, and keeps it through the
-            // doffing transient. It no longer has the last one.
-            guard secondsInStandby >= Self.entryGraceSeconds else {
-                run = 0; lastBPM = nil
-                return false
-            }
-            run = isPlausible(bpm: bpm, rr: rrIntervalsMs) ? run + 1 : 0
-            lastBPM = bpm
-            if run >= Self.requiredRunAgainstContact {
-                run = 0; lastBPM = nil
-                return true
-            }
+            run = 0; lastBPM = nil
             return false
         case .none:
             guard secondsInStandby >= Self.entryGraceSeconds else {
@@ -795,12 +809,8 @@ struct StandbyResumeGate {
         }
     }
 
-    /// The single-frame half of plausibility: is this one HR frame, on its
-    /// own, consistent with a real worn heart? No history, so it carries no
-    /// opinion on whether a run of noise is masquerading as a resume — that
-    /// judgment needs `isPlausible`'s added jump check and `step`'s run
-    /// length. It exists separately so a caller gating "is this one frame
-    /// worth keeping" doesn't have to carry gate state to ask that question.
+    /// Numeric consistency for unsupported-contact resume only. This is not
+    /// evidence that can override an explicit absent/poor contact report.
     static func isPhysiologicallyPlausible(bpm: Int, rr: [Int]) -> Bool {
         guard plausibleBPM.contains(bpm), !rr.isEmpty,
               rr.allSatisfy({ plausibleRRms.contains($0) }) else { return false }
@@ -925,7 +935,7 @@ enum SkinContactPolicy {
 
     static func isOffBody(contact: Bool?, rrLive: Bool, heartbeatLive: Bool,
                           inStandby: Bool) -> Bool {
-        inStandby || (contact == false && !rrLive && !heartbeatLive)
+        inStandby || contact == false
     }
 }
 
@@ -1176,13 +1186,38 @@ final class BLEService: NSObject {
         sensorContactObservation?.current(at: ProcessInfo.processInfo.systemUptime)
     }
 
-    /// Presentation follows wear evidence, not cached metric quality or raw
-    /// ECG arrival. A lying contact bit alone cannot hide a real heartbeat.
+    /// Negative contact masks numerical noise immediately, before PMD sleep.
     var isOffBody: Bool {
         let standby: Bool
         if case .standby = state { standby = true } else { standby = false }
         return SkinContactPolicy.isOffBody(contact: sensorContact,
             rrLive: rrIntervalsLive, heartbeatLive: heartbeatLive, inStandby: standby)
+    }
+
+    /// Transport receipt admission also fences a negative contact callback
+    /// waiting for MainActor while a metric calculation is completing.
+    var canRecordMeasurements: Bool {
+        guard case .connected = state, !inStandby, !isOffBody else { return false }
+        return receiptHealth.allowsMeasurement(at: ProcessInfo.processInfo.systemUptime)
+    }
+
+    /// Called only after the HR callback's connection/receipt checks.
+    /// Invalidate pending calculations once per fresh negative transition.
+    func observeSensorContact(_ observation: SensorContactObservation) {
+        let wasOffBody = sensorContact == false
+        let receiptLossEpoch = receiptHealth.contactLossEpoch
+        let pendingContactLoss = receiptLossEpoch != handledContactLossEpoch
+        handledContactLossEpoch = receiptLossEpoch
+        sensorContactObservation = observation
+        if pendingContactLoss || (sensorContact == false && !wasOffBody) {
+            BLEDiag.log("WEAR off-body: recording blocked")
+            captureAudit?.recordPhase("off_body")
+            emitRecordingGap()
+        } else if wasOffBody, sensorContact == true {
+            BLEDiag.log("WEAR skin contact restored")
+            captureAudit?.recordPhase("skin_contact_restored")
+        }
+        wearEvidenceSubject.send(())
     }
 
     /// Human-readable CoreBluetooth central manager state — shown in the BLE sheet for diagnostics.
@@ -1204,6 +1239,7 @@ final class BLEService: NSObject {
     let ecgSubject = PassthroughSubject<[Float], Never>()
     let accSubject = PassthroughSubject<[SIMD3<Int16>], Never>()
     let hrSubject  = PassthroughSubject<HRFrame, Never>()
+    let wearEvidenceSubject = PassthroughSubject<Void, Never>()
     let diagnosticStateSubject = PassthroughSubject<Void, Never>()
     let diagnosticRRSubject = PassthroughSubject<(uptime: TimeInterval, generation: UInt64), Never>()
     private var diagnosticErrorDomain: RecordingDiagnosticEvent.SensorErrorDomain?
@@ -1268,10 +1304,16 @@ final class BLEService: NSObject {
     /// around for HRV computation, since a resumed stream's first RR intervals
     /// may reflect elapsed time across the gap rather than a real beat-to-beat interval.
     let connectionGapSubject = PassthroughSubject<Void, Never>()
-    private(set) var recordingGeneration: UInt64 = 0
+    private var recordingBaseGeneration: UInt64 = 0
+    private var handledContactLossEpoch: UInt64 = 0
+    var recordingGeneration: UInt64 {
+        // Delegate receipts fence suspended computations before MainActor can
+        // process a contact loss, even if a later positive frame overtakes it.
+        recordingBaseGeneration &+ receiptHealth.contactLossEpoch
+    }
 
     private func emitRecordingGap() {
-        recordingGeneration &+= 1
+        recordingBaseGeneration &+= 1
         connectionGapSubject.send()
     }
     let rawChunkReadySubject = PassthroughSubject<Void, Never>()
@@ -1308,7 +1350,8 @@ final class BLEService: NSObject {
     /// unstarted Task with the only copy of a delivered notification.
     nonisolated private func recordRaw(_ stream: RawPacketRecord.Stream, data: Data,
                                        receivedAt: Date, deviceTimestampNs: UInt64?) -> Bool {
-        guard RawArchiveFeature.isAvailable else { return false }
+        guard RawArchiveFeature.isAvailable,
+              receiptHealth.allowsMeasurement(at: ProcessInfo.processInfo.systemUptime) else { return false }
         do {
             guard let rawJournal else { throw CocoaError(.fileWriteUnknown) }
             return try rawJournal.append(stream: stream, payload: data,
@@ -1363,10 +1406,8 @@ final class BLEService: NSObject {
     var rrIntervalsLive: Bool {
         lastRRIntervalUptime.map { ProcessInfo.processInfo.systemUptime - $0 < 4 } ?? false
     }
-    /// The strap's own verdict, at 1 Hz: a worn H10 always reports a human
-    /// bpm; within seconds of doffing it reports 0. Unlike tick-derived ECG
-    /// quality this needs no computation and no foreground, so it is the cue
-    /// that keeps off-body detection fast while the app is backgrounded.
+    /// Recent plausible HR is a fallback only when contact is unknown or
+    /// positive. A removed strap can continue reporting human-looking numbers.
     private(set) var lastPlausibleBPMAt: Date?
     private var lastPlausibleBPMUptime: TimeInterval?
     var heartbeatLive: Bool {
@@ -1663,24 +1704,19 @@ final class BLEService: NSObject {
     /// (see resumeFromStandby). If the H10 powers itself off later, the normal
     /// disconnect/reconnect path takes over.
     func enterStandby() {
-        guard !hasFreshRRDelivery, !hasFreshHeartbeatDelivery,
+        guard sensorContact == false || (!hasFreshRRDelivery && !hasFreshHeartbeatDelivery),
               case .connected = state, let p = peripheral, !inStandby else { return }
         print("🌙 BLE: entering standby — strap off-body (paused in place)")
         BLEDiag.log("STANDBY enter")
         inStandby = true
+        receiptHealth.setRecordingPaused(true)
         resumeGate = StandbyResumeGate()   // fresh run for the wake decision
         standbyEnteredUptime = ProcessInfo.processInfo.systemUptime
         reconnectTask?.cancel()
         // Keep monitoring the HR link that is responsible for standby resume.
         pmdWatchdogTask?.cancel()
-        // No `connectionGapSubject.send()` here any more. That used to wipe
-        // the RR buffer on every standby entry — right, for a strap that is
-        // genuinely off, but exactly wrong for a misclassification, which
-        // cost real beats and sent Vagal Tone back to a 192-beat rebuild on
-        // every brief flicker. RR itself is never silently discarded any
-        // more either (see the `inStandby` branch below), so there is
-        // nothing here worth clearing on this path. A real connection gap
-        // still clears everything — see `handleUnexpectedDisconnect`.
+        // Explicit contact loss already invalidated the recording generation.
+        // A signal-only standby is fenced by canRecordMeasurements until resume.
         stopPMDStreams()                 // stop ECG/ACC; keep HR for contact
         pmdStreamsStarted = false        // allow a clean restart on resume
         state = .standby(name: supportedName(p) ?? "Polar H10")
@@ -1703,6 +1739,7 @@ final class BLEService: NSObject {
         print("🌙 BLE: resuming from standby — strap worn again")
         BLEDiag.log("STANDBY resume")
         inStandby = false
+        receiptHealth.setRecordingPaused(false)
         state = .connected(name: name)
         startPMDStreams()
         startWatchdog()
@@ -1964,6 +2001,7 @@ final class BLEService: NSObject {
     /// so the caller can attempt a direct reconnect without scanning.
     private func clearCharacteristics() {
         receiptHealth.clear()
+        handledContactLossEpoch = receiptHealth.contactLossEpoch
         reconnectTask?.cancel()
         reconnectTask = nil
         pmdCommandTask?.cancel()
@@ -2533,6 +2571,7 @@ extension BLEService: CBPeripheralDelegate {
             let sealed = stream.map { self.recordRaw($0, data: data,
                                                       receivedAt: receivedAt,
                                                       deviceTimestampNs: deviceTimestampNs) } ?? false
+            let measurementReceipt = receiptHealth.measurementReceipt(at: receivedUptime)
             let parsed = PolarH10Profile.parsePMDFrame(data)
             if let stream {
                 let hasSamples = (parsed as? ECGFrame).map { !$0.samplesUV.isEmpty }
@@ -2553,6 +2592,8 @@ extension BLEService: CBPeripheralDelegate {
                     source: ObjectIdentifier(characteristic), received: receivedUptime,
                     now: ProcessInfo.processInfo.systemUptime) { BLEDiag.log(line) }
                 if sealed { self.rawChunkReadySubject.send(()) }
+                guard self.receiptHealth.acceptsMeasurement(measurementReceipt,
+                    at: ProcessInfo.processInfo.systemUptime) else { return }
                 if let ecg = parsed as? ECGFrame, !ecg.samplesUV.isEmpty {
                     guard self.notePMDSampleReceived(.ecg, at: receivedAt, uptime: receivedUptime) else { return }
                     self.ecgSubject.send(ecg.samplesUV.map { Float($0) })
@@ -2597,12 +2638,17 @@ extension BLEService: CBPeripheralDelegate {
             }
 
         case PolarH10Profile.hrMeasurement:
+            let frame = PolarH10Profile.parseHRFrame(data)
+            if let frame {
+                receiptHealth.receivedContact(frame.contact,
+                    source: ObjectIdentifier(characteristic), uptime: receivedUptime)
+            }
             let sealed = recordRaw(.hr, data: data, receivedAt: receivedAt,
                                    deviceTimestampNs: nil)
             if sealed {
                 Task { @MainActor in self.rawChunkReadySubject.send(()) }
             }
-            let frame = PolarH10Profile.parseHRFrame(data)
+            let measurementReceipt = receiptHealth.measurementReceipt(at: receivedUptime)
             captureAudit?.recordBLE(.hr, rrCount: frame?.rrIntervalsMs.count ?? 0,
                                     valid: frame != nil,
                                     validRRCount: frame?.rrIntervalsMs.filter(RRSignalValidity.isValid).count ?? 0,
@@ -2629,9 +2675,24 @@ extension BLEService: CBPeripheralDelegate {
                         self.applyRecordingRecovery(recoveryAction)
                         self.evaluatePMDWatchdog()
                     }
-                    // RR liveness for the PMD watchdog: this characteristic is
-                    // independent of both PMD streams, so it can prove the
-                    // link is alive while ECG and ACC are both stalled.
+                    self.observeSensorContact(SensorContactObservation(
+                        contact: frame.contact, uptime: receivedUptime))
+                    // Control evidence keeps driving standby even when all
+                    // measurement publishers are blocked by negative contact.
+                    if self.inStandby {
+                        guard self.receiptHealth.canResume(receivedUptime: receivedUptime,
+                            at: ProcessInfo.processInfo.systemUptime) else { return }
+                        let inStandbyFor = self.standbyEnteredUptime.map {
+                            receivedUptime - $0
+                        } ?? .infinity
+                        guard self.resumeGate.step(contact: frame.contact,
+                            bpm: frame.bpm, rrIntervalsMs: frame.rrIntervalsMs,
+                            secondsInStandby: inStandbyFor) else { return }
+                        self.resumeFromStandby(name: name)
+                    }
+                    guard frame.contact != false, self.canRecordMeasurements,
+                          self.receiptHealth.acceptsMeasurement(measurementReceipt,
+                            at: ProcessInfo.processInfo.systemUptime) else { return }
                     let hasValidRR = frame.rrIntervalsMs.contains(where: RRSignalValidity.isValid)
                     if hasValidRR {
                         self.lastRRIntervalAt = receivedAt
@@ -2640,39 +2701,6 @@ extension BLEService: CBPeripheralDelegate {
                     if (30...220).contains(frame.bpm) {
                         self.lastPlausibleBPMAt = receivedAt
                         self.lastPlausibleBPMUptime = receivedUptime
-                    }
-                    self.sensorContactObservation = SensorContactObservation(
-                        contact: frame.contact, uptime: receivedUptime)
-                    // Paused for off-body: keep watching the contact bit over the
-                    // lightweight HR link and resume the moment the strap is worn
-                    // again. Don't forward off-body beats into the pipeline.
-                    if self.inStandby {
-                        // Contact bit when reported; otherwise a run of
-                        // physiologically consistent beats — see StandbyResumeGate.
-                        let inStandbyFor = self.standbyEnteredUptime.map {
-                            receivedUptime - $0
-                        } ?? .infinity
-                        if self.resumeGate.step(contact: frame.contact,
-                                                bpm: frame.bpm,
-                                                rrIntervalsMs: frame.rrIntervalsMs,
-                                                secondsInStandby: inStandbyFor) {
-                            self.resumeFromStandby(name: name)
-                        } else if inStandbyFor >= StandbyResumeGate.entryGraceSeconds,
-                                  StandbyResumeGate.isPhysiologicallyPlausible(
-                                      bpm: frame.bpm, rr: frame.rrIntervalsMs) {
-                            // Standby's classification may be wrong, or correct
-                            // but about to end — either way this beat is real,
-                            // so it is not thrown away pending that verdict.
-                            // The grace window still screens out the doffing
-                            // transient, exactly as it does for the resume
-                            // decision above. State stays `.standby` — ECG/ACC
-                            // remain off and the UI is untouched — only RR
-                            // keeps accumulating so a correct resume, whenever
-                            // it comes, starts from a warm buffer, not zero.
-                            self.lastForwardedBeatUptime = receivedUptime
-                            self.hrSubject.send(frame)
-                        }
-                        return
                     }
                     // Live data means we ARE connected — keep the top-bar indicator
                     // honest if the state drifted (an ineffective disconnect, or an
