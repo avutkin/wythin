@@ -18,11 +18,11 @@ enum PotentialBand: String, Equatable {
     /// User-visible label. Plain language only.
     var label: String {
         switch self {
-        case .full:     return "full reserves"
-        case .good:     return "good reserves"
-        case .steady:   return "steady"
-        case .light:    return "running light"
-        case .depleted: return "depleted"
+        case .full:     return L10n.text("full reserves")
+        case .good:     return L10n.text("good reserves")
+        case .steady:   return L10n.text("steady")
+        case .light:    return L10n.text("running light")
+        case .depleted: return L10n.text("depleted")
         }
     }
 }

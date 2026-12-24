@@ -41,6 +41,7 @@ func sleepMetricColour(_ def: ActivityMetricDef) -> Color {
 /// are still here for the one time somebody wants them; they are just not in
 /// front of the number any more.
 struct SleepNote: View {
+    @Environment(\.locale) private var appLocale
     let title: String
     let body_: String
     @State private var open = false
@@ -51,12 +52,13 @@ struct SleepNote: View {
     }
 
     var body: some View {
+        let _ = appLocale
         VStack(alignment: .leading, spacing: 6) {
             Button {
                 withAnimation(.easeInOut(duration: 0.16)) { open.toggle() }
             } label: {
                 HStack(spacing: 4) {
-                    Text(title)
+                    Text(L10n.text(title))
                         .font(.system(size: 9, weight: .semibold, design: .monospaced))
                         .tracking(0.7)
                     Image(systemName: "chevron.down")
@@ -69,7 +71,7 @@ struct SleepNote: View {
             }
             .buttonStyle(.plain)
             if open {
-                Text(body_)
+                Text(L10n.text(body_))
                     .font(.system(size: 11))
                     .foregroundStyle(Theme.dim)
                     .fixedSize(horizontal: false, vertical: true)
@@ -87,6 +89,7 @@ struct SleepNote: View {
 /// One line says where the night ran and when it got there; the stages are a
 /// colour along the foot of the chart above it.
 struct SleepMetricReadout: View {
+    @Environment(\.locale) private var appLocale
     let night: PreparedNight
     let def: ActivityMetricDef
 
@@ -108,20 +111,22 @@ struct SleepMetricReadout: View {
     /// than inventing a verdict.
     private var goodEnd: String? {
         switch def.metric {
-        case .hr:    return "lower overnight = deeper autonomic recovery"
-        case .dc:    return "higher = more vagal recovery"
-        case .rmssd: return "higher = more vagal recovery"
-        case .pip:   return "lower = a cleaner, less erratic signal"
+        case .hr:    return L10n.text("lower overnight = deeper autonomic recovery")
+        case .dc:    return L10n.text("higher = more vagal recovery")
+        case .rmssd: return L10n.text("higher = more vagal recovery")
+        case .pip:   return L10n.text("lower = a cleaner, less erratic signal")
         default:     return nil
         }
     }
 
     @Environment(\.timeZone) private var timeZone
     private var clock: DateFormatter {
-        let f = DateFormatter(); f.dateFormat = "HH:mm"; f.timeZone = timeZone; return f
+        let f = DateFormatter()
+        f.locale = L10n.locale; f.dateFormat = "HH:mm"; f.timeZone = timeZone; return f
     }
 
     var body: some View {
+        let _ = appLocale
         if let e = extremes {
             // One line. The stage-by-stage bars that used to sit here were
             // read as a comparison between stages, and they cannot be one:
@@ -134,7 +139,7 @@ struct SleepMetricReadout: View {
             // clock at the same time, and no false comparison is invited.
             // The unit rides the first number rather than trailing the line,
             // so a wrap breaks between readings instead of orphaning "ms".
-            let unit = def.unit.isEmpty ? "" : " \(def.unit)"
+            let unit = def.unit.isEmpty ? "" : " \(L10n.text(def.unit))"
             (Text("low ").foregroundStyle(Theme.dim)
              + Text(def.format(e.low) + unit).foregroundStyle(Theme.text)
              + Text(" \(clock.string(from: e.lowAt))").foregroundStyle(Theme.dim.opacity(0.7))
@@ -154,6 +159,7 @@ struct SleepMetricReadout: View {
 /// once per chart — five labels repeated under four traces is the noise the
 /// per-stage bars were removed for.
 struct SleepStageKey: View {
+    @Environment(\.locale) private var appLocale
     let night: PreparedNight
 
     private var present: [SleepStageDetail] {
@@ -162,6 +168,7 @@ struct SleepStageKey: View {
     }
 
     var body: some View {
+        let _ = appLocale
         if present.count >= 2 {
             HStack(spacing: 9) {
                 ForEach(present, id: \.self) { stage in
@@ -196,7 +203,7 @@ struct SleepHighlight: Identifiable {
 enum SleepHighlights {
 
     static func of(_ night: PreparedNight, entry: ActivityLog) -> [SleepHighlight] {
-        let clock = DateFormatter(); clock.dateFormat = "HH:mm"
+        let clock = DateFormatter(); clock.locale = L10n.locale; clock.dateFormat = "HH:mm"
         clock.timeZone = entry.recordedCalendar.timeZone
         var out: [SleepHighlight] = []
 
@@ -208,8 +215,8 @@ enum SleepHighlights {
             out.append(SleepHighlight(
                 id: "nadir",
                 icon: "arrow.down.to.line",
-                value: "\(Int(hr.low.rounded())) bpm at \(clock.string(from: hr.lowAt))",
-                caption: "your lowest pulse — \(Int((hr.typical - hr.low).rounded())) bpm under the night's typical"))
+                value: L10n.format("%@ bpm at %@", String(describing: Int(hr.low.rounded())), String(describing: clock.string(from: hr.lowAt))),
+                caption: L10n.format("your lowest pulse — %@ bpm under the night's typical", String(describing: Int((hr.typical - hr.low).rounded())))))
         }
 
         // The recovery window: vagal tone is the channel the autonomic score is
@@ -218,8 +225,8 @@ enum SleepHighlights {
             out.append(SleepHighlight(
                 id: "dc",
                 icon: "leaf",
-                value: "\(String(format: "%.1f", dc.high)) ms at \(clock.string(from: dc.highAt))",
-                caption: "vagal tone at its strongest; it ran as low as \(String(format: "%.1f", dc.low)) ms"))
+                value: L10n.format("%@ ms at %@", String(describing: String(format: "%.1f", locale: L10n.locale, dc.high)), String(describing: clock.string(from: dc.highAt))),
+                caption: L10n.format("vagal tone at its strongest; it ran as low as %@ ms", String(describing: String(format: "%.1f", locale: L10n.locale, dc.low)))))
         }
 
         // The one the sleeper can act on, and the contrast they will notice.
@@ -230,7 +237,7 @@ enum SleepHighlights {
             out.append(SleepHighlight(
                 id: "breath",
                 icon: "wind",
-                value: "\(breath.format(deep)) vs \(breath.format(wake)) br/min",
+                value: L10n.format("%@ vs %@ br/min", String(describing: breath.format(deep)), String(describing: breath.format(wake))),
                 caption: faster
                     ? "you breathed faster in deep sleep than during your awake stretches — sleep breathing is regular rather than slow, and the awake minutes here are lying still"
                     : "your breath ran slower in deep sleep than during your awake stretches"))
@@ -249,7 +256,7 @@ enum SleepHighlights {
             out.append(SleepHighlight(
                 id: "supine",
                 icon: "bed.double",
-                value: "\(supine)% on your back",
+                value: L10n.format("%@%% on your back", String(describing: supine)),
                 caption: "of the time your position was known"))
         }
 
@@ -271,15 +278,17 @@ enum SleepHighlights {
     }
 
     private static func hm(_ minutes: Int) -> String {
-        "\(minutes / 60)h \(String(format: "%02d", minutes % 60))m"
+        L10n.format("%@h %@m", String(describing: minutes / 60), String(describing: String(format: "%02d", locale: L10n.locale, minutes % 60)))
     }
 }
 
 /// The highlights, as a list you can read in one pass.
 struct SleepHighlightsCard: View {
+    @Environment(\.locale) private var appLocale
     let items: [SleepHighlight]
 
     var body: some View {
+        let _ = appLocale
         VStack(alignment: .leading, spacing: 11) {
             ForEach(items) { item in
                 HStack(alignment: .top, spacing: 10) {
@@ -291,7 +300,7 @@ struct SleepHighlightsCard: View {
                         Text(item.value)
                             .font(.system(size: 14, weight: .medium, design: .rounded))
                             .foregroundStyle(Theme.text)
-                        Text(item.caption)
+                        Text(L10n.text(item.caption))
                             .font(.system(size: 11))
                             .foregroundStyle(Theme.dim)
                             .fixedSize(horizontal: false, vertical: true)

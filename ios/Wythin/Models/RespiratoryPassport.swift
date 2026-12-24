@@ -47,14 +47,14 @@ enum BreathMechanism: String, CaseIterable, Identifiable, Hashable {
 
     var label: String {
         switch self {
-        case .observation:      return "Observation"
-        case .resonance:        return "Resonance"
-        case .extendedExhale:   return "Longer Exhale"
-        case .sigh:             return "Physiological Sigh"
-        case .co2Accumulation:  return "CO₂ Build-up"
-        case .hyperventilation: return "Over-breathing"
-        case .resistance:       return "Airway Resistance"
-        case .recovery:         return "Recovery Move"
+        case .observation:      return L10n.text("Observation")
+        case .resonance:        return L10n.text("Resonance")
+        case .extendedExhale:   return L10n.text("Longer Exhale")
+        case .sigh:             return L10n.text("Physiological Sigh")
+        case .co2Accumulation:  return L10n.text("CO₂ Build-up")
+        case .hyperventilation: return L10n.text("Over-breathing")
+        case .resistance:       return L10n.text("Airway Resistance")
+        case .recovery:         return L10n.text("Recovery Move")
         }
     }
 
@@ -62,21 +62,21 @@ enum BreathMechanism: String, CaseIterable, Identifiable, Hashable {
     var summary: String {
         switch self {
         case .observation:
-            return "The breath is watched, not changed — the only practices whose rate is not manipulated."
+            return L10n.text("The breath is watched, not changed — the only practices whose rate is not manipulated.")
         case .resonance:
-            return "About six cycles a minute, no holds: the breath meets the slow wave already running in your blood pressure."
+            return L10n.text("About six cycles a minute, no holds: the breath meets the slow wave already running in your blood pressure.")
         case .extendedExhale:
-            return "Slow, with the weight on the out-breath. Whether that beats an even breath is the open question."
+            return L10n.text("Slow, with the weight on the out-breath. Whether that beats an even breath is the open question.")
         case .sigh:
-            return "A double in-breath and one long out-breath, repeated. The fastest route down that has been trialled."
+            return L10n.text("A double in-breath and one long out-breath, repeated. The fastest route down that has been trialled.")
         case .co2Accumulation:
-            return "Holds, or a rate low enough that carbon dioxide rises between breaths. A different mechanism from resonance, whatever it is called."
+            return L10n.text("Holds, or a rate low enough that carbon dioxide rises between breaths. A different mechanism from resonance, whatever it is called.")
         case .hyperventilation:
-            return "Forced and fast — carbon dioxide falls. The opposite of everything above, and not to be mixed with it."
+            return L10n.text("Forced and fast — carbon dioxide falls. The opposite of everything above, and not to be mixed with it.")
         case .resistance:
-            return "A narrowed airway or a closed nostril. The resistance is the intervention; the rate follows from it."
+            return L10n.text("A narrowed airway or a closed nostril. The resistance is the intervention; the rate follows from it.")
         case .recovery:
-            return "Seconds, not minutes — a move to end a stress response rather than a session to sit through."
+            return L10n.text("Seconds, not minutes — a move to end a stress response rather than a session to sit through.")
         }
     }
 
@@ -102,9 +102,9 @@ enum PracticeDifficulty: String, CaseIterable, Hashable {
     case easy, moderate, advanced
     var label: String {
         switch self {
-        case .easy:     return "Easy"
-        case .moderate: return "Moderate"
-        case .advanced: return "Advanced"
+        case .easy:     return L10n.text("Easy")
+        case .moderate: return L10n.text("Moderate")
+        case .advanced: return L10n.text("Advanced")
         }
     }
 }
@@ -147,13 +147,13 @@ enum BreathRate: Hashable {
     var label: String {
         switch self {
         case .fixed(let cpm, _):
-            return String(format: "%.2g/min", cpm)
+            return L10n.format("%.2g/min", cpm)
         case .range(let band):
-            return String(format: "~%.2g–%.2g/min", band.lowerBound, band.upperBound)
+            return L10n.format("~%.2g–%.2g/min", band.lowerBound, band.upperBound)
         case .spontaneous:
-            return "not changed"
+            return L10n.text("not changed")
         case .unrated(let text):
-            return text
+            return L10n.text(text)
         }
     }
 
@@ -161,8 +161,8 @@ enum BreathRate: Hashable {
     var cycleLabel: String? {
         switch self {
         case .fixed(_, let secs):
-            return secs == secs.rounded() ? "\(Int(secs))s cycle"
-                                          : String(format: "%.1fs cycle", secs)
+            return secs == secs.rounded() ? L10n.format("%llds cycle", Int(secs))
+                                          : L10n.format("%.1fs cycle", secs)
         case .range, .spontaneous, .unrated:
             return nil
         }

@@ -7,6 +7,7 @@ import SwiftUI
 /// Over a week it also answers whether the training is genuinely polarised or
 /// living in the grey zone.
 struct IntensityDomainBar: View {
+    @Environment(\.locale) private var appLocale
     let moderateSec: Double
     let heavySec:    Double
     let severeSec:   Double
@@ -24,6 +25,7 @@ struct IntensityDomainBar: View {
     private func minutes(_ seconds: Double) -> Int { Int((seconds / 60).rounded()) }
 
     var body: some View {
+        let _ = appLocale
         if total > 0 {
             VStack(alignment: .leading, spacing: 7) {
                 GeometryReader { geo in
@@ -43,7 +45,7 @@ struct IntensityDomainBar: View {
 
                 HStack(spacing: 12) {
                     ForEach(segments, id: \.domain) { seg in
-                        Text("\(minutes(seg.seconds)) min \(seg.label)")
+                        Text("\(minutes(seg.seconds)) min \(L10n.text(seg.label))")
                             .font(.system(size: 9, design: .monospaced))
                             .foregroundStyle(seg.color)
                             .monospacedDigit()
@@ -60,7 +62,7 @@ struct IntensityDomainBar: View {
             .accessibilityElement(children: .ignore)
             .accessibilityLabel(
                 segments
-                    .map { "\(minutes($0.seconds)) minutes \($0.label)" }
+                    .map { L10n.format("%@ minutes %@", String(describing: minutes($0.seconds)), String(describing: L10n.text($0.label))) }
                     .joined(separator: ", ")
             )
         }

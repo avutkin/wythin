@@ -110,6 +110,7 @@ struct MontageRuler: Equatable {
 /// night is ~19,000 samples and nine Swift Charts over it is what made the
 /// screen hang.
 struct SleepMontageChart: View {
+    @Environment(\.locale) private var appLocale
 
     private let night: PreparedNight
     private let ruler: MontageRuler
@@ -260,10 +261,11 @@ struct SleepMontageChart: View {
         SleepStageDetail.allCases.filter(\.isAsleep).reduce(0) { $0 + minutes($1) }
     }
 
-    private func hm(_ m: Int) -> String { "\(m / 60)h \(String(format: "%02d", m % 60))m" }
+    private func hm(_ m: Int) -> String { L10n.format("%@h %@m", String(describing: m / 60), String(describing: String(format: "%02d", locale: L10n.locale, m % 60))) }
 
     private func clock(_ d: Date) -> String {
-        let f = DateFormatter(); f.dateFormat = "HH:mm"
+        let f = DateFormatter()
+        f.locale = L10n.locale; f.dateFormat = "HH:mm"
         f.timeZone = RecordingTimeZone.calendar(for: ruler.timezone).timeZone
         return f.string(from: d)
     }
@@ -271,6 +273,7 @@ struct SleepMontageChart: View {
     // MARK: - Body
 
     var body: some View {
+        let _ = appLocale
         VStack(alignment: .leading, spacing: 0) {
             // The night's shape first, then what its lanes mean, then the two
             // strips that describe the same body over the same clock. The nine
@@ -351,10 +354,10 @@ struct SleepMontageChart: View {
 
     private func channelHeader(_ name: String, tech: String, value: String) -> some View {
         HStack(alignment: .firstTextBaseline, spacing: 6) {
-            Text(name)
+            Text(L10n.text(name))
                 .font(.system(size: 12, weight: .medium))
                 .foregroundStyle(Theme.text)
-            Text(tech)
+            Text(L10n.text(tech))
                 .font(.system(size: 9, design: .monospaced))
                 .foregroundStyle(Theme.dim)
                 .lineLimit(1)
@@ -369,7 +372,7 @@ struct SleepMontageChart: View {
 
     private var sleepChannel: some View {
         VStack(alignment: .leading, spacing: 5) {
-            channelHeader("Sleep", tech: "hypnogram", value: "\(hm(asleepMinutes)) asleep")
+            channelHeader("Sleep", tech: "hypnogram", value: L10n.format("%@ asleep", String(describing: hm(asleepMinutes))))
             Canvas { ctx, size in
                 drawGrid(&ctx, size)
                 drawRibbon(&ctx, size)
@@ -456,7 +459,7 @@ struct SleepMontageChart: View {
                             .foregroundStyle(Theme.dim)
                     }
                     if let p = position(at: moment) {
-                        Text("· \(p.label)")
+                        Text("· \(p.displayLabel)")
                             .font(.system(size: 11))
                             .foregroundStyle(Theme.dim)
                     }
@@ -560,9 +563,9 @@ struct SleepMontageChart: View {
         VStack(alignment: .leading, spacing: 4) {
             channelHeader("Position", tech: "gravity vector", value: "")
             if night.positionBands.isEmpty {
-                Text(night.positionTicks == 0
+                Text(L10n.text(night.positionTicks == 0
                      ? "Not recorded on this night. The strap stored only the strength of movement, not its direction, so which way you lay was never on disk — it cannot be recovered by re-reading the night."
-                     : "Measured, but you never held one position for two minutes together, so there is no stretch long enough to draw.")
+                     : "Measured, but you never held one position for two minutes together, so there is no stretch long enough to draw."))
                     .font(.system(size: 11))
                     .foregroundStyle(Theme.dim)
                     .fixedSize(horizontal: false, vertical: true)
@@ -581,7 +584,7 @@ struct SleepMontageChart: View {
                         // "SUPI" is worse than no label — the list below names
                         // every band anyway.
                         guard w > 74 else { continue }
-                        ctx.draw(Text(band.position.label.uppercased())
+                        ctx.draw(Text(band.position.displayLabel.uppercased())
                                     .font(.system(size: 10, weight: .semibold))
                                     .foregroundStyle(labelColour(band.position)),
                                  at: CGPoint(x: x0 + w / 2, y: size.height / 2),
@@ -716,7 +719,7 @@ struct SleepMontageChart: View {
 
     private func chip(_ caption: String, _ time: String) -> some View {
         VStack(spacing: 2) {
-            Text(caption)
+            Text(L10n.text(caption))
                 .font(.system(size: 8, weight: .semibold, design: .monospaced))
                 .tracking(0.7)
                 .foregroundStyle(Theme.dim)
@@ -785,8 +788,8 @@ struct SleepMontageChart: View {
     }
 
     private func stageNote(_ name: String, _ meaning: String) -> some View {
-        (Text(name).font(.system(size: 11, weight: .semibold)).foregroundStyle(Theme.text)
-         + Text("  " + meaning).font(.system(size: 11)).foregroundStyle(Theme.dim))
+        (Text(L10n.text(name)).font(.system(size: 11, weight: .semibold)).foregroundStyle(Theme.text)
+         + Text("  " + L10n.text(meaning)).font(.system(size: 11)).foregroundStyle(Theme.dim))
             .fixedSize(horizontal: false, vertical: true)
     }
 
@@ -811,7 +814,7 @@ struct SleepMontageChart: View {
                             Capsule()
                                 .fill(positionColour(pos))
                                 .frame(width: 78, height: 9)
-                            Text(pos.label)
+                            Text(pos.displayLabel)
                                 .font(.system(size: 15))
                                 .foregroundStyle(Theme.text)
                             Text(hm(mins))

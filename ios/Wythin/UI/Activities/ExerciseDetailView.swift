@@ -7,6 +7,7 @@ import SwiftData
 /// nine restorative metrics are still here — unchanged — but behind a
 /// disclosure, because for exercise they are raw material rather than a verdict.
 struct ExerciseDetailView: View {
+    @Environment(\.locale) private var appLocale
     @Environment(\.modelContext) var ctx
     @Environment(AppEnvironment.self) var env
     @Environment(\.dismiss) var dismiss
@@ -18,6 +19,7 @@ struct ExerciseDetailView: View {
 
     private var timeStr: String {
         let fmt = DateFormatter()
+        fmt.locale = L10n.locale
         fmt.timeZone = entry.recordedCalendar.timeZone
         fmt.dateStyle = .medium
         fmt.timeStyle = .short
@@ -43,15 +45,16 @@ struct ExerciseDetailView: View {
         let have = (entry.scoreHistoryCount ?? 0) + 1
         let need = ExerciseResponse.minimumHistory
         let remaining = max(need - have, 0)
-        guard remaining > 0 else { return "\(have) of \(need)" }
+        guard remaining > 0 else { return L10n.format("%@ of %@", String(describing: have), String(describing: need)) }
         return remaining == 1
-            ? "1 more session to compare"
-            : "\(remaining) more sessions to compare"
+            ? L10n.text("1 more session to compare")
+            : L10n.format("%@ more sessions to compare", String(describing: remaining))
     }
 
     // MARK: - Body
 
     var body: some View {
+        let _ = appLocale
         let request = ActivityDetailRequest(entry: entry, isExercise: true)
         let loadID = ActivityDetailLoadID(request: request, settledAt: entry.settledAt,
                                           historyRevision: env.historyRevision,
@@ -172,7 +175,7 @@ struct ExerciseDetailView: View {
                 Text("SESSION SCORE")
                     .font(Theme.monoLabel)
                     .foregroundStyle(Theme.dim)
-                Text(reason)
+                Text(L10n.text(reason))
                     .font(.system(size: 12, design: .monospaced))
                     .foregroundStyle(Theme.dim)
             }
@@ -202,7 +205,7 @@ struct ExerciseDetailView: View {
                              Theme.accent)
             } else if let brake = brakePerBeat, brake > 0 {
                 unitHeadline("AUTONOMIC COST",
-                             String(format: "%.2f", brake),
+                             String(format: "%.2f", locale: L10n.locale, brake),
                              "ms of brake released per extra beat per minute",
                              Theme.hrv)
             } else {
@@ -238,9 +241,9 @@ struct ExerciseDetailView: View {
         if entry.hasExternalWorkSignal {
         VStack(alignment: .leading, spacing: 10) {
             axisHeader("EFFICIENCY", efficiency, Theme.breathe)
-            Text(entry.hasExternalWorkSignal
+            Text(L10n.text(entry.hasExternalWorkSignal
                  ? "The same question, against how much you physically moved instead of your heart rate."
-                 : "Chest movement does not track this kind of work, so there is nothing to measure the cost against.")
+                 : "Chest movement does not track this kind of work, so there is nothing to measure the cost against."))
                 .font(.system(size: 11, design: .monospaced))
                 .foregroundStyle(Theme.dim)
                 .fixedSize(horizontal: false, vertical: true)
@@ -258,16 +261,16 @@ struct ExerciseDetailView: View {
     private var summaryLine: String {
         var parts: [String] = []
         if let load = entry.exerciseLoad {
-            parts.append("Load \(Int(load.rounded()))")
+            parts.append(L10n.format("Load %@", String(describing: Int(load.rounded()))))
         }
         let heavy = (entry.domainHeavySec ?? 0) + (entry.domainSevereSec ?? 0)
         if heavy > 60 {
-            parts.append("\(Int((heavy / 60).rounded())) min at or above threshold")
+            parts.append(L10n.format("%@ min at or above threshold", String(describing: Int((heavy / 60).rounded()))))
         } else if (entry.domainModerateSec ?? 0) > 60 {
-            parts.append("held in the moderate domain throughout")
+            parts.append(L10n.text("held in the moderate domain throughout"))
         }
         if case let .score(v, _) = recovery {
-            parts.append("\(v)% of vagal tone back at ten minutes")
+            parts.append(L10n.format("%@%% of vagal tone back at ten minutes", String(describing: v)))
         }
         return parts.isEmpty ? entry.durationString : parts.joined(separator: " · ")
     }
@@ -309,7 +312,7 @@ struct ExerciseDetailView: View {
     /// so praise, correction and prescription are separable at a glance.
     private func bulletGroup(_ title: String, _ lines: [String], _ tint: Color) -> some View {
         VStack(alignment: .leading, spacing: 7) {
-            Text(title)
+            Text(L10n.text(title))
                 .font(.system(size: 9, design: .monospaced))
                 .foregroundStyle(tint)
                 .tracking(1.1)
@@ -319,7 +322,7 @@ struct ExerciseDetailView: View {
                         .fill(tint)
                         .frame(width: 4, height: 4)
                         .padding(.top, 6)
-                    Text(line)
+                    Text(L10n.text(line))
                         .font(.system(size: 12, design: .monospaced))
                         .foregroundStyle(Theme.text.opacity(0.9))
                         .fixedSize(horizontal: false, vertical: true)
@@ -372,7 +375,7 @@ struct ExerciseDetailView: View {
     private func unitHeadline(_ title: String, _ value: String,
                               _ unit: String, _ tint: Color) -> some View {
         VStack(alignment: .leading, spacing: 3) {
-            Text(title)
+            Text(L10n.text(title))
                 .font(.system(size: 9, design: .monospaced))
                 .foregroundStyle(Theme.dim)
                 .tracking(1.1)
@@ -382,7 +385,7 @@ struct ExerciseDetailView: View {
                     .foregroundStyle(tint)
                     .monospacedDigit()
             }
-            Text(unit)
+            Text(L10n.text(unit))
                 .font(.system(size: 10, design: .monospaced))
                 .foregroundStyle(Theme.dim)
                 .fixedSize(horizontal: false, vertical: true)
@@ -399,7 +402,7 @@ struct ExerciseDetailView: View {
 
     private func axisHeader(_ name: String, _ value: AxisValue, _ tint: Color) -> some View {
         HStack(alignment: .firstTextBaseline, spacing: 10) {
-            Text(name)
+            Text(L10n.text(name))
                 .font(.system(size: 10, design: .monospaced))
                 .foregroundStyle(Theme.dim)
             switch value {
@@ -409,7 +412,7 @@ struct ExerciseDetailView: View {
                     .foregroundStyle(tint)
                     .monospacedDigit()
                 Spacer()
-                Text(word)
+                Text(L10n.text(word))
                     .font(.system(size: 10, design: .monospaced))
                     .foregroundStyle(Theme.dim)
             case let .unavailable(reason):
@@ -417,7 +420,7 @@ struct ExerciseDetailView: View {
                 // mid-cap-height beside a 10pt label and reads as a rendering
                 // fault rather than an absent value — the reason carries it.
                 Spacer()
-                Text(reason)
+                Text(L10n.text(reason))
                     .font(.system(size: 11, design: .monospaced))
                     .foregroundStyle(Theme.dim.opacity(0.9))
             }
@@ -428,7 +431,7 @@ struct ExerciseDetailView: View {
         HStack(spacing: 12) {
             ForEach(pairs, id: \.0) { label, value in
                 HStack(spacing: 4) {
-                    Text(label)
+                    Text(L10n.text(label))
                         .font(.system(size: 10, design: .monospaced))
                         .foregroundStyle(Theme.dim)
                     Text(value)

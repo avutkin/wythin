@@ -1,0 +1,98 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "NSBluetoothAlwaysUsageDescription": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wythin needs Bluetooth to connect to your Polar H10 heart rate monitor for real-time ECG and HRV measurement."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wythin использует Bluetooth для подключения к датчику Polar H10 и измерения ЭКГ и вариабельности сердечного ритма в реальном времени."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wythin usa il Bluetooth per collegarsi al cardiofrequenzimetro Polar H10 e misurare ECG e variabilità della frequenza cardiaca in tempo reale."
+          }
+        }
+      }
+    },
+    "NSBluetoothPeripheralUsageDescription": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wythin needs Bluetooth to connect to your Polar H10 heart rate monitor."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wythin использует Bluetooth для подключения к датчику пульса Polar H10."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wythin usa il Bluetooth per collegarsi al cardiofrequenzimetro Polar H10."
+          }
+        }
+      }
+    },
+    "NSHealthShareUsageDescription": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wythin reads your workouts and available heart rate, HRV, energy, distance and steps to show measurements before, during and after activity."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wythin читает ваши тренировки и доступные данные о пульсе, ВСР, энергии, расстоянии и шагах, чтобы показывать показатели до, во время и после занятий."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wythin legge i tuoi allenamenti e i dati disponibili su frequenza cardiaca, HRV, energia, distanza e passi per mostrare le misurazioni prima, durante e dopo l’attività."
+          }
+        }
+      }
+    },
+    "NSHealthUpdateUsageDescription": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wythin uses Apple Health to show activity measurements. Wythin only reads the data you allow and does not save or change data in Apple Health."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wythin использует Apple Health для отображения показателей активности. Wythin только читает разрешённые вами данные и не сохраняет и не изменяет данные в Apple Health."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wythin usa Apple Health per mostrare le misurazioni dell’attività. Wythin legge solo i dati che autorizzi e non salva né modifica dati in Apple Health."
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

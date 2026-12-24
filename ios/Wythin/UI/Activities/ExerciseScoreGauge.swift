@@ -11,6 +11,7 @@ import SwiftUI
 /// green check becomes gold crown — so the reward reads as the familiar dial
 /// doing something special, not as a different component.
 struct ExerciseScoreGauge: View {
+    @Environment(\.locale) private var appLocale
     let score:   Int
     let caption: String
     let crowned: Bool
@@ -42,11 +43,12 @@ struct ExerciseScoreGauge: View {
     private var reduceMotion: Bool { UIAccessibility.isReduceMotionEnabled }
 
     var body: some View {
+        let _ = appLocale
         VStack(spacing: 6) {
             dial
             // Outside the dial: centred inside it, the caption collides with
             // both the score and the knob once the fill passes ~85 %.
-            Text(caption)
+            Text(L10n.text(caption))
                 .font(Theme.monoLabel)
                 .foregroundStyle(crowned ? gold : Theme.dim)
                 .lineLimit(1)
@@ -54,8 +56,8 @@ struct ExerciseScoreGauge: View {
         }
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(crowned
-            ? "Session score \(score) out of 100. \(caption). Crowned."
-            : "Session score \(score) out of 100. \(caption).")
+            ? L10n.format("Session score %@ out of 100. %@. Crowned.", String(describing: score), String(describing: L10n.text(caption)))
+            : L10n.format("Session score %@ out of 100. %@.", String(describing: score), String(describing: L10n.text(caption))))
         .onAppear(perform: animateIn)
     }
 

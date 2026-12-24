@@ -17,11 +17,21 @@ enum HealthMetric: String, Codable, CaseIterable, Sendable {
     }
     var label: String {
         switch self {
-        case .heartRate: return "Heart rate"
-        case .sdnn: return "HRV · SDNN"
-        case .activeEnergy: return "Active energy"
-        case .steps: return "Steps"
-        default: return "Distance"
+        case .heartRate: return L10n.text("Heart rate")
+        case .sdnn: return L10n.text("HRV · SDNN")
+        case .activeEnergy: return L10n.text("Active energy")
+        case .steps: return L10n.text("Steps")
+        default: return L10n.text("Distance")
+        }
+    }
+    /// Display units are separate from the stable units in Health cloud payloads.
+    var displayUnit: String { L10n.text(unit) }
+    var pickerLabel: String {
+        switch self {
+        case .walkingRunningDistance: return L10n.text("Distance · walking and running")
+        case .cyclingDistance: return L10n.text("Distance · cycling")
+        case .swimmingDistance: return L10n.text("Distance · swimming")
+        default: return label
         }
     }
     var isCumulative: Bool { self != .heartRate && self != .sdnn }

@@ -1,10 +1,12 @@
 import SwiftUI
 
 struct RecommendedActionCard: View {
+    @Environment(\.locale) private var appLocale
     let state:    PolyvagalState
     let onAction: () -> Void
 
     var body: some View {
+        let _ = appLocale
         VStack(alignment: .leading, spacing: 0) {
             // Section header
             HStack {
@@ -112,14 +114,16 @@ struct RecommendedActionCard: View {
 // MARK: - Science Card
 
 private struct ScienceCard: View {
+    @Environment(\.locale) private var appLocale
     let fact: ScienceFact
 
     var body: some View {
+        let _ = appLocale
         VStack(alignment: .leading, spacing: 5) {
-            Text(fact.title)
+            Text(L10n.text(fact.title))
                 .font(.system(size: 14, weight: .semibold))
                 .foregroundStyle(Theme.text)
-            Text(fact.description)
+            Text(L10n.text(fact.description))
                 .font(.system(size: 13))
                 .foregroundStyle(Theme.dim)
                 .fixedSize(horizontal: false, vertical: true)
@@ -141,15 +145,17 @@ private struct ScienceCard: View {
 // MARK: - Pill Badge
 
 private struct PillBadge: View {
+    @Environment(\.locale) private var appLocale
     let icon:  String
     let label: String
 
     var body: some View {
+        let _ = appLocale
         HStack(spacing: 5) {
             Image(systemName: icon)
                 .font(.system(size: 11))
                 .foregroundStyle(Theme.dim)
-            Text(label)
+            Text(L10n.text(label))
                 .font(Theme.monoLabel)
                 .foregroundStyle(Theme.dim)
         }

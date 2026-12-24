@@ -9,6 +9,7 @@ import SwiftUI
 /// words, not the logo. The app is already loading behind it; the whole
 /// sequence is skippable from the moment the hint appears.
 struct SplashView: View {
+    @Environment(\.locale) private var appLocale
 
     let onFinished: () -> Void
 
@@ -25,6 +26,7 @@ struct SplashView: View {
     }
 
     var body: some View {
+        let _ = appLocale
         ZStack {
             Color.black.ignoresSafeArea()
 
@@ -93,7 +95,7 @@ struct SplashView: View {
 
     private var quoteBlock: some View {
         VStack(spacing: 0) {
-            Text(quote.text)
+            Text(L10n.text(quote.text))
                 .font(.system(size: 19, weight: .light, design: .serif))
                 .foregroundStyle(Theme.text.opacity(0.92))
                 .multilineTextAlignment(.center)

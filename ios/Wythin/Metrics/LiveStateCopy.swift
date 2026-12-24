@@ -31,7 +31,7 @@ enum LiveStateCopy {
 
         let dayNumber = Calendar.current.ordinality(of: .day, in: .era, for: day) ?? 0
         let stateOffset = LiveStateKey.allCases.firstIndex(of: key) ?? 0
-        return options[(dayNumber + stateOffset) % options.count]
+        return L10n.text(options[(dayNumber + stateOffset) % options.count])
     }
 
     /// Deliberately gentlest exactly where the reading is worst: a person
@@ -41,15 +41,15 @@ enum LiveStateCopy {
     /// anywhere. The reading itself is never softened — only how it's said.
     static func feeling(for key: LiveStateKey) -> String {
         switch key {
-        case .engaged_performing:   return "sharp and steady, ready to push"
-        case .calm_alert:           return "easy to think right now"
-        case .renewed_thriving:     return "rested and wide awake"
-        case .stable_neutral:       return "nothing pulling either way"
-        case .recovering_resetting: return "quietly rebuilding, and that is the work"
-        case .depleted_numb:        return "not much in the tank today, so go gently"
-        case .stressed_activated:   return "hard to settle right now, and that is worth easing"
-        case .overloaded_exhausted: return "everything costs more right now, which is fair"
-        case .shutdown_burnout:     return "this one asks for real rest, not effort"
+        case .engaged_performing:   return L10n.text("sharp and steady, ready to push")
+        case .calm_alert:           return L10n.text("easy to think right now")
+        case .renewed_thriving:     return L10n.text("rested and wide awake")
+        case .stable_neutral:       return L10n.text("nothing pulling either way")
+        case .recovering_resetting: return L10n.text("quietly rebuilding, and that is the work")
+        case .depleted_numb:        return L10n.text("not much in the tank today, so go gently")
+        case .stressed_activated:   return L10n.text("hard to settle right now, and that is worth easing")
+        case .overloaded_exhausted: return L10n.text("everything costs more right now, which is fair")
+        case .shutdown_burnout:     return L10n.text("this one asks for real rest, not effort")
         }
     }
 }

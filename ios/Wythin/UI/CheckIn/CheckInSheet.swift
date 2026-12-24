@@ -15,7 +15,10 @@ struct CheckInSheet: View {
 
     private var kind: CheckInKind { prompt.kind }
 
+    @Environment(\.locale) private var appLocale
+
     var body: some View {
+        let _ = appLocale
         ScrollView {
             VStack(alignment: .leading, spacing: 18) {
                 VStack(alignment: .leading, spacing: 6) {
@@ -34,7 +37,7 @@ struct CheckInSheet: View {
 
                 VStack(spacing: 10) {
                     if let saveError {
-                        Text(saveError)
+                        Text(L10n.text(saveError))
                             .font(.system(size: 13))
                             .foregroundStyle(Theme.warn)
                             .frame(maxWidth: .infinity, alignment: .leading)

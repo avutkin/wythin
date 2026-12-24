@@ -48,7 +48,10 @@ struct HoldSessionView: View {
         HoldProtocol(breatheSeconds: breatheSeconds, holdSeconds: holdSeconds, sets: sets)
     }
 
+    @Environment(\.locale) private var appLocale
+
     var body: some View {
+        let _ = appLocale
         NavigationStack {
             ZStack {
                 Theme.bg.ignoresSafeArea()
@@ -58,7 +61,7 @@ struct HoldSessionView: View {
                 case .done:    summary
                 }
             }
-            .navigationTitle(practice.title.uppercased())
+            .navigationTitle(L10n.text(practice.title).uppercased())
             .navigationBarTitleDisplayMode(.inline)
             .toolbarBackground(Theme.bg, for: .navigationBar)
             .toolbarColorScheme(.dark, for: .navigationBar)
@@ -75,7 +78,7 @@ struct HoldSessionView: View {
                     }
                 }
                 ToolbarItem(placement: .topBarTrailing) {
-                    Button(phase == .running ? "Stop" : "Close") {
+                    Button(L10n.text(phase == .running ? "Stop" : "Close")) {
                         phase == .running ? finish(completed: false) : dismiss()
                     }
                     .font(Theme.monoLabel)
@@ -102,7 +105,7 @@ struct HoldSessionView: View {
                 .padding(.top, 20)
 
                 VStack(spacing: 0) {
-                    stepperRow(label: "HOLD", value: "\(holdSeconds)s",
+                    stepperRow(label: "HOLD", value: L10n.format("%llds", holdSeconds),
                                canLower: holdSeconds > holdRange.lowerBound,
                                canRaise: holdSeconds < holdRange.upperBound,
                                lower: { holdSeconds -= 1 }, raise: { holdSeconds += 1 })
@@ -112,7 +115,7 @@ struct HoldSessionView: View {
                                canRaise: sets < setRange.upperBound,
                                lower: { sets -= 1 }, raise: { sets += 1 })
                     Divider().background(Theme.border)
-                    stepperRow(label: "BREATH", value: "\(breatheSeconds)s each way",
+                    stepperRow(label: "BREATH", value: L10n.format("%llds each way", breatheSeconds),
                                canLower: breatheSeconds > breatheRange.lowerBound,
                                canRaise: breatheSeconds < breatheRange.upperBound,
                                lower: { breatheSeconds -= 1 }, raise: { breatheSeconds += 1 })
@@ -175,7 +178,7 @@ struct HoldSessionView: View {
                 HStack(spacing: 0) {
                     readout("SET", "\(engine.state.set) / \(plan.sets)")
                     Rectangle().fill(Theme.border).frame(width: 0.5, height: 22)
-                    readout("HOLD", "\(plan.holdSeconds)s")
+                    readout("HOLD", L10n.format("%llds", plan.holdSeconds))
                     Rectangle().fill(Theme.border).frame(width: 0.5, height: 22)
                     readout("LEFT", mmss(max(0, plan.totalSeconds - engine.elapsed)))
                 }
@@ -234,7 +237,7 @@ struct HoldSessionView: View {
 
     private func readout(_ label: String, _ value: String) -> some View {
         VStack(spacing: 3) {
-            Text(label)
+            Text(L10n.text(label))
                 .font(.system(size: 9, design: .monospaced))
                 .foregroundStyle(Theme.dim)
                 .tracking(1)
@@ -251,10 +254,12 @@ struct HoldSessionView: View {
                             lower: @escaping () -> Void,
                             raise: @escaping () -> Void) -> some View {
         HStack(spacing: 12) {
-            Text(label)
+            Text(L10n.text(label))
                 .font(Theme.monoLabel)
                 .foregroundStyle(Theme.dim)
-                .frame(width: 58, alignment: .leading)
+                .frame(width: 92, alignment: .leading)
+                .lineLimit(1)
+                .minimumScaleFactor(0.7)
             Text(value)
                 .font(Theme.mono(15))
                 .foregroundStyle(Theme.text)
@@ -357,7 +362,10 @@ struct HoldDialView: View {
         state.phase == .hold ? Theme.warn : Theme.breathe
     }
 
+    @Environment(\.locale) private var appLocale
+
     var body: some View {
+        let _ = appLocale
         ZStack {
             Circle()
                 .stroke(Theme.border, lineWidth: 3)

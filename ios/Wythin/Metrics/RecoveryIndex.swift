@@ -87,7 +87,7 @@ enum RecoveryIndex {
 
         var label: String {
             switch self {
-            case let .provisional(present, total): return "provisional · \(present) of \(total)"
+            case let .provisional(present, total): return L10n.format("provisional · %@ of %@", String(describing: present), String(describing: total))
             case .firming:                         return "firming"
             case .settled:                         return "complete"
             }

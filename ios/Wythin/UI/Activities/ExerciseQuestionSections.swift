@@ -7,6 +7,7 @@ import SwiftUI
 /// how you arrived, how fast you switched on, where the work sat, how quickly
 /// it came back, and what it cost.
 struct ExerciseQuestionSections: View {
+    @Environment(\.locale) private var appLocale
 
     let entry: ActivityLog
 
@@ -16,6 +17,7 @@ struct ExerciseQuestionSections: View {
     private var vagalHome: RecoveryTiming.Outcome { detail?.vagalHome ?? .notObserved }
 
     var body: some View {
+        let _ = appLocale
         LazyVStack(spacing: 12) {
             ready
             mobilised
@@ -32,12 +34,7 @@ struct ExerciseQuestionSections: View {
         if let index = entry.readinessIndex {
             QuestionCard(number: "0", title: "READY", subtitle: "how you arrived") {
                 IndexHeadline(value: index.value, label: "readiness", tint: Theme.hrv)
-                Logic("""
-                Scored from the five minutes before you started — your beat-to-beat \
-                variability, resting pulse and vagal brake — each against where it sits \
-                in your own recent range, then averaged. \(index.detail). It is the only \
-                reading on this screen you could still have acted on.
-                """)
+                Logic(L10n.format("Scored from the five minutes before you started — your beat-to-beat variability, resting pulse and vagal brake — each against where it sits in your own recent range, then averaged. %@. It is the only reading on this screen you could still have acted on.", String(describing: L10n.text(index.detail))))
                 Callout(readyWords(index.value))
             }
         }
@@ -90,12 +87,7 @@ struct ExerciseQuestionSections: View {
                     HeartRateZoneBar(split: entry.zoneSplit)
                 }
                 if let dfa = entry.duringDFA1 {
-                    Logic("""
-                    DFA alpha-1 held at **\(String(format: "%.2f", dfa))** through the work. \
-                    Under 0.50 is the severe domain, 0.50 to 0.75 heavy, above 0.75 moderate — \
-                    a read on which system was taxed, which is a different question from how \
-                    hard your heart was beating.
-                    """)
+                    Logic(L10n.format("DFA alpha-1 held at **%@** through the work. Under 0.50 is the severe domain, 0.50 to 0.75 heavy, above 0.75 moderate — a read on which system was taxed, which is a different question from how hard your heart was beating.", String(describing: String(format: "%.2f", locale: L10n.locale, dfa))))
                 }
             }
         }
@@ -118,7 +110,7 @@ struct ExerciseQuestionSections: View {
                 // "recovered" above the score, and the reader had to find it.
                 if let index = entry.bounceBackIndex, let composite = entry.recoveryComposite {
                     IndexHeadline(value: index.value,
-                                  label: "recovery · \(composite.firmness.label)",
+                                  label: L10n.format("recovery · %@", String(describing: L10n.text(composite.firmness.label))),
                                   tint: Theme.accent)
                 } else {
                     Text("NOT ENOUGH CHECKPOINTS YET TO SCORE")
@@ -146,7 +138,7 @@ struct ExerciseQuestionSections: View {
 
                 if let finding = gapSentence {
                     // The finding neither curve shows alone.
-                    Text(finding)
+                    Text(L10n.text(finding))
                         .font(.system(size: 11, design: .monospaced))
                         .foregroundStyle(Theme.text.opacity(0.85))
                         .fixedSize(horizontal: false, vertical: true)
@@ -177,19 +169,19 @@ struct ExerciseQuestionSections: View {
     /// Deceleration Capacity, named — the card used to say "vagal rebound" and
     /// leave the reader to guess whether that meant RMSSD or DC.
     private var dcNote: String {
-        let base = "Deceleration Capacity (DC), in milliseconds — not RMSSD. DC is the vagal brake "
-        + "measured by phase-rectified signal averaging (Bauer, Lancet 2006); after exercise it "
-        + "reactivates over minutes to hours, which is why this is reported as a TIME rather than "
-        + "a level (Stanley, Peake & Buchheit, Sports Medicine 2013)."
+        let base = L10n.text("Deceleration Capacity (DC), in milliseconds — not RMSSD. DC is the vagal brake ")
+        + L10n.text("measured by phase-rectified signal averaging (Bauer, Lancet 2006); after exercise it ")
+        + L10n.text("reactivates over minutes to hours, which is why this is reported as a TIME rather than ")
+        + L10n.text("a level (Stanley, Peake & Buchheit, Sports Medicine 2013).")
         guard !vagalMoved else { return base }
-        return base + " The return is timed against how far the brake FELL, so a session that "
-        + "barely dipped it is left unscored rather than credited with an instant recovery."
+        return base + L10n.text(" The return is timed against how far the brake FELL, so a session that ")
+        + L10n.text("barely dipped it is left unscored rather than credited with an instant recovery.")
     }
 
     private var hrNote: String {
-        "The same arc, in heart rate. It needs only heart rate, so it works on sessions where "
-        + "vagal tone cannot be measured at all — and it is the better validated of the two, "
-        + "with test-retest ICC up to 0.99."
+        L10n.text("The same arc, in heart rate. It needs only heart rate, so it works on sessions where ")
+        + L10n.text("vagal tone cannot be measured at all — and it is the better validated of the two, ")
+        + L10n.text("with test-retest ICC up to 0.99.")
     }
 
     /// Each curve uses the same observations as the return time above it.
@@ -201,12 +193,12 @@ struct ExerciseQuestionSections: View {
                        note: String) -> some View {
         if let plot {
             VStack(alignment: .leading, spacing: 6) {
-                Text(title)
+                Text(L10n.text(title))
                     .font(.system(size: 9, weight: .semibold, design: .monospaced))
                     .tracking(0.8)
                     .foregroundStyle(Theme.dim)
                 RecoveryCurveChart(plot: plot, channel: channel, returned: returned)
-                Text(note)
+                Text(L10n.text(note))
                     .font(.system(size: 10))
                     .foregroundStyle(Theme.dim)
                     .fixedSize(horizontal: false, vertical: true)
@@ -239,21 +231,21 @@ struct ExerciseQuestionSections: View {
                            from: Float?, to: Float?, unit: String, decimals: Int) -> some View {
         let excursion: String? = {
             guard let from, let to else { return nil }
-            return String(format: "%.\(decimals)f \u{2192} %.\(decimals)f \(unit)",
+            return String(format: "%.\(decimals)f \u{2192} %.\(decimals)f \(L10n.text(unit))", locale: L10n.locale,
                           Double(from), Double(to))
         }()
         HStack(alignment: .firstTextBaseline, spacing: 8) {
-            Text(name)
+            Text(L10n.text(name))
                 .font(.system(size: 8, design: .monospaced))
                 .foregroundStyle(Theme.dim)
                 .frame(width: 84, alignment: .leading)
             switch outcome {
             case let .reached(minutes):
-                returnValue(String(format: "%.1f", minutes), unit: "min", tint: Theme.accent)
-                returnCaption("\(verb) to resting" + (excursion.map { " · \($0)" } ?? ""))
+                returnValue(String(format: "%.1f", locale: L10n.locale, minutes), unit: "min", tint: Theme.accent)
+                returnCaption(L10n.format("%@ to resting", String(describing: L10n.text(verb))) + (excursion.map { " · \($0)" } ?? ""))
             case let .notReached(observed):
                 returnValue(">\(Int(observed.rounded()))", unit: "min", tint: Theme.domainHeavy)
-                returnCaption("not back to resting when the recording ended"
+                returnCaption(L10n.text("not back to resting when the recording ended")
                               + (excursion.map { " · \($0)" } ?? ""))
             case .notObserved:
                 returnValue("—", unit: "", tint: Theme.dim)
@@ -270,7 +262,7 @@ struct ExerciseQuestionSections: View {
                 .foregroundStyle(tint)
                 .monospacedDigit()
             if !unit.isEmpty {
-                Text(unit)
+                Text(L10n.text(unit))
                     .font(.system(size: 8, design: .monospaced))
                     .foregroundStyle(Theme.dim)
             }
@@ -279,7 +271,7 @@ struct ExerciseQuestionSections: View {
     }
 
     private func returnCaption(_ text: String) -> some View {
-        Text(text)
+        Text(L10n.text(text))
             .font(.system(size: 8.5, design: .monospaced))
             .foregroundStyle(Theme.dim)
             .fixedSize(horizontal: false, vertical: true)
@@ -291,10 +283,10 @@ struct ExerciseQuestionSections: View {
         guard case let .reached(hr) = heartRateHome else { return nil }
         switch vagalHome {
         case let .reached(dc) where dc > hr:
-            return String(format: "Your heart rate was back at resting %d minutes after you stopped; your vagal brake took %d. Heart rate settles first; the brake is the slower half of recovery.",
+            return L10n.format("Your heart rate was back at resting %d minutes after you stopped; your vagal brake took %d. Heart rate settles first; the brake is the slower half of recovery.",
                           Int(hr.rounded()), Int(dc.rounded()))
         case let .notReached(observed):
-            return String(format: "Your heart rate was back at resting %d minutes after you stopped; your vagal brake was still short of it %d minutes in. Heart rate settles first; the brake is the slower half of recovery.",
+            return L10n.format("Your heart rate was back at resting %d minutes after you stopped; your vagal brake was still short of it %d minutes in. Heart rate settles first; the brake is the slower half of recovery.",
                           Int(hr.rounded()), Int(observed.rounded()))
         default:
             return nil
@@ -316,17 +308,17 @@ struct ExerciseQuestionSections: View {
                 .padding(.bottom, 2)
             ForEach(composite.components, id: \.checkpoint) { c in
                 HStack(spacing: 6) {
-                    Text(c.checkpoint.displayName)
+                    Text(L10n.text(c.checkpoint.displayName))
                         .foregroundStyle(Theme.dim)
                     if let detail = checkpointDetail(c.checkpoint) {
-                        Text(detail)
+                        Text(L10n.text(detail))
                             .foregroundStyle(Theme.dim.opacity(0.7))
                     }
                     Spacer(minLength: 6)
                     Text("\(c.score)")
                         .foregroundStyle(Theme.text.opacity(0.9))
                         .monospacedDigit()
-                    Text("× \(String(format: "%.2f", c.weight))")
+                    Text("× \(String(format: "%.2f", locale: L10n.locale, c.weight))")
                         .foregroundStyle(Theme.dim.opacity(0.7))
                 }
                 .font(.system(size: 8.5, design: .monospaced))
@@ -340,20 +332,20 @@ struct ExerciseQuestionSections: View {
     private func checkpointDetail(_ checkpoint: RecoveryIndex.Checkpoint) -> String? {
         func halfway(_ o: RecoveryTiming.Outcome) -> String? {
             switch o {
-            case let .reached(m):      return String(format: "%.1f min to halfway", m)
-            case let .notReached(obs): return ">\(Int(obs.rounded())) min, not halfway"
+            case let .reached(m):      return L10n.format("%.1f min to halfway", m)
+            case let .notReached(obs): return L10n.format(">%@ min, not halfway", String(describing: Int(obs.rounded())))
             case .notObserved:         return nil
             }
         }
         switch checkpoint {
         case .hrr60:
-            return entry.hrr60Bpm.map { "\(Int($0.rounded())) bpm in the first minute" }
+            return entry.hrr60Bpm.map { L10n.format("%@ bpm in the first minute", String(describing: Int($0.rounded()))) }
         case .t30:
-            return entry.t30Seconds.map { "\(Int($0.rounded())) s" }
+            return entry.t30Seconds.map { L10n.format("%@ s", String(describing: Int($0.rounded()))) }
         case .rmssdReactivation:
             guard let before = entry.beforeRMSSD, before > 0, let after = entry.afterRMSSD
             else { return nil }
-            return "\(Int((Double(after) / Double(before) * 100).rounded()))% of before"
+            return L10n.format("%@%% of before", String(describing: Int((Double(after) / Double(before) * 100).rounded())))
         case .vagalRebound:
             return halfway(entry.recoveryOutcome)
         case .heartRateReturn:
@@ -403,10 +395,10 @@ struct ExerciseQuestionSections: View {
                                                         dcDuring: entry.duringDC.map(Double.init),
                                                         hrPre: entry.beforeHR.map(Double.init),
                                                         hrDuring: entry.duringHR.map(Double.init)) {
-            out.append(("Autonomic cost", String(format: "%.2f", brake), "ms/beat", "per extra bpm"))
+            out.append(("Autonomic cost", String(format: "%.2f", locale: L10n.locale, brake), "ms/beat", "per extra bpm"))
         }
         if let trough = entry.duringDCTrough {
-            out.append(("Brake floor", String(format: "%.1f", Double(trough)), "ms", "deepest point"))
+            out.append(("Brake floor", String(format: "%.1f", locale: L10n.locale, Double(trough)), "ms", "deepest point"))
         }
         return out
     }
@@ -416,12 +408,14 @@ struct ExerciseQuestionSections: View {
 
 /// One numbered question, with everything that answers it inside.
 private struct QuestionCard<Content: View>: View {
+    @Environment(\.locale) private var appLocale
     let number: String
     let title: String
     let subtitle: String
     @ViewBuilder var content: Content
 
     var body: some View {
+        let _ = appLocale
         VStack(alignment: .leading, spacing: 10) {
             HStack(spacing: 7) {
                 Text(number)
@@ -429,11 +423,11 @@ private struct QuestionCard<Content: View>: View {
                     .foregroundStyle(Theme.dim)
                     .frame(width: 14, height: 14)
                     .overlay(Circle().stroke(Theme.dim.opacity(0.35), lineWidth: 0.5))
-                Text(title)
+                Text(L10n.text(title))
                     .font(.system(size: 9.5, weight: .semibold, design: .monospaced))
                     .tracking(1.6)
                     .foregroundStyle(Theme.accent)
-                Text("— \(subtitle)")
+                Text("— \(L10n.text(subtitle))")
                     .font(.system(size: 9, design: .monospaced))
                     .foregroundStyle(Theme.dim)
             }
@@ -447,17 +441,19 @@ private struct QuestionCard<Content: View>: View {
 
 /// The headline number for a question, with its scale spelled out.
 private struct IndexHeadline: View {
+    @Environment(\.locale) private var appLocale
     let value: Int
     let label: String
     let tint: Color
 
     var body: some View {
+        let _ = appLocale
         HStack(alignment: .firstTextBaseline, spacing: 7) {
             Text("\(value)")
                 .font(.system(size: 32, weight: .semibold, design: .monospaced))
                 .foregroundStyle(tint)
                 .monospacedDigit()
-            Text("/ 100 · \(label)")
+            Text("/ 100 · \(L10n.text(label))")
                 .font(.system(size: 9.5, design: .monospaced))
                 .foregroundStyle(Theme.dim)
         }
@@ -469,11 +465,13 @@ private struct IndexHeadline: View {
 /// An index nobody can check is worse than a raw number, so every headline
 /// carries the arithmetic that produced it.
 private struct Logic: View {
+    @Environment(\.locale) private var appLocale
     let text: String
     init(_ text: String) { self.text = text }
 
     var body: some View {
-        Text(.init(text))
+        let _ = appLocale
+        Text(.init(L10n.text(text)))
             .font(.system(size: 8.5, design: .monospaced))
             .lineSpacing(2)
             .foregroundStyle(Theme.dim)
@@ -486,11 +484,13 @@ private struct Logic: View {
 }
 
 private struct Callout: View {
+    @Environment(\.locale) private var appLocale
     let text: String
     init(_ text: String) { self.text = text }
 
     var body: some View {
-        Text(.init(text))
+        let _ = appLocale
+        Text(.init(L10n.text(text)))
             .font(.system(size: 9, design: .monospaced))
             .lineSpacing(2)
             .foregroundStyle(Theme.text.opacity(0.95))
@@ -506,14 +506,16 @@ private struct Callout: View {
 /// Up to three supporting readings. Every one carries its unit — a bare 34
 /// beside a bare 9 is unreadable when one is beats and the other minutes.
 private struct Tiles: View {
+    @Environment(\.locale) private var appLocale
     let items: [(String, String, String, String)]
     init(_ items: [(String, String, String, String)]) { self.items = items }
 
     var body: some View {
+        let _ = appLocale
         HStack(spacing: 6) {
             ForEach(items, id: \.0) { name, value, unit, caption in
                 VStack(spacing: 3) {
-                    Text(name)
+                    Text(L10n.text(name))
                         .font(.system(size: 8.5, design: .monospaced))
                         .foregroundStyle(Theme.text.opacity(0.85))
                         .lineLimit(2)
@@ -525,12 +527,12 @@ private struct Tiles: View {
                             .foregroundStyle(Theme.accent)
                             .monospacedDigit()
                         if !unit.isEmpty {
-                            Text(unit)
+                            Text(L10n.text(unit))
                                 .font(.system(size: 7.5, design: .monospaced))
                                 .foregroundStyle(Theme.dim)
                         }
                     }
-                    Text(caption)
+                    Text(L10n.text(caption))
                         .font(.system(size: 7, design: .monospaced))
                         .foregroundStyle(Theme.dim)
                         .lineLimit(2)

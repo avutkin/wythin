@@ -11,7 +11,7 @@ protocol HealthCredentialStorage: Sendable {
 struct HealthCredentialStore: HealthCredentialStorage {
     struct StoreError: Error, LocalizedError, Sendable {
         let status: OSStatus
-        var errorDescription: String? { "Health cloud credential storage is unavailable (\(status))." }
+        var errorDescription: String? { L10n.format("Health cloud credential storage is unavailable (%lld).", Int(status)) }
     }
 
     /// Canonical origin is hashed so no server or secret appears in Keychain metadata.

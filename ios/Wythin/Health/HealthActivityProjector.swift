@@ -82,6 +82,8 @@ final class HealthActivityProjector: @unchecked Sendable {
             let title = entry.title ?? workout.activityName
             if row.activitySubtype != title { row.activitySubtype = title }
             if row.notes != entry.notes { row.notes = entry.notes }
+            // Keep user titles distinct from canonical, localizable activity names.
+            if row.customName != entry.title { row.customName = entry.title }
             // Existing fields still describe real Polar data only. Health analysis is a separate projection.
             if existing == nil || changedWindow || refreshingWindows.contains(workout.id) {
                 row.settledAt = nil

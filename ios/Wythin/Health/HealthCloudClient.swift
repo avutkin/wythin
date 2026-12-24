@@ -63,13 +63,13 @@ struct HealthCloudError: Error, LocalizedError, Sendable {
 
     var errorDescription: String? {
         switch reason {
-        case .http: return "Health cloud request failed (HTTP \(status))."
-        case .invalidServer: return "Health cloud requires a valid secure server address."
-        case .invalidCredential: return "Health cloud credential is unavailable or invalid."
-        case .invalidResponse: return "Health cloud returned an invalid response."
-        case .responseTooLarge: return "Health cloud response exceeded the size limit."
-        case .requestTooLarge: return "Health cloud batch exceeded the size limit."
-        case .network: return "Health cloud could not connect. Try again when online."
+        case .http: return L10n.format("Health cloud request failed (HTTP %lld).", status)
+        case .invalidServer: return L10n.text("Health cloud requires a valid secure server address.")
+        case .invalidCredential: return L10n.text("Health cloud credential is unavailable or invalid.")
+        case .invalidResponse: return L10n.text("Health cloud returned an invalid response.")
+        case .responseTooLarge: return L10n.text("Health cloud response exceeded the size limit.")
+        case .requestTooLarge: return L10n.text("Health cloud batch exceeded the size limit.")
+        case .network: return L10n.text("Health cloud could not connect. Try again when online.")
         }
     }
 }

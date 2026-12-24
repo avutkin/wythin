@@ -24,8 +24,8 @@ enum TimeWindow: String, CaseIterable, Identifiable {
 
     var bucketLabel: String {
         let secs = Int(bucketSeconds)
-        if secs < 60 { return "\(secs)s avg" }
-        return "\(secs / 60) min avg"
+        if secs < 60 { return L10n.format("%llds avg", secs) }
+        return L10n.format("%lld min avg", secs / 60)
     }
 }
 
@@ -55,6 +55,7 @@ struct LiveChartDay: Equatable {
 
     func clockLabel(at date: Date) -> String {
         let formatter = DateFormatter()
+        formatter.locale = L10n.locale
         formatter.timeZone = timeZone
         formatter.dateFormat = "HH:mm"
         return formatter.string(from: date)
@@ -140,12 +141,14 @@ struct MetricInfo {
 // MARK: - Metric Info Sheet
 
 struct MetricInfoSheet: View {
+    @Environment(\.locale) private var appLocale
     let title: String
     let color: Color
     let info:  MetricInfo
     @Environment(\.dismiss) private var dismiss
 
     var body: some View {
+        let _ = appLocale
         NavigationStack {
             ZStack {
                 Theme.bg.ignoresSafeArea()
@@ -165,7 +168,7 @@ struct MetricInfoSheet: View {
                     .padding()
                 }
             }
-            .navigationTitle(title)
+            .navigationTitle(L10n.text(title))
             .navigationBarTitleDisplayMode(.inline)
             .toolbarBackground(Theme.bg, for: .navigationBar)
             .toolbarColorScheme(.dark, for: .navigationBar)
@@ -181,11 +184,11 @@ struct MetricInfoSheet: View {
 
     private func row(_ heading: String, _ body: String) -> some View {
         VStack(alignment: .leading, spacing: 6) {
-            Text(heading)
+            Text(L10n.text(heading))
                 .font(.system(size: 9, weight: .bold, design: .monospaced))
                 .foregroundStyle(color)
                 .tracking(2)
-            Text(body)
+            Text(L10n.text(body))
                 .font(Theme.monoLabel)
                 .foregroundStyle(Theme.text.opacity(0.82))
                 .lineSpacing(5)
@@ -216,6 +219,7 @@ struct MetricInfoSheet: View {
 ///   shares one clock with the hypnogram above it.
 
 struct MetricChartCard: View {
+    @Environment(\.locale) private var appLocale
     @Environment(\.timeZone) private var timeZone
     /// Plot height. Defaults to the Live screen's 130, where one chart is the
     /// subject of the screen. The sleep sections pass something shorter: four
@@ -457,16 +461,17 @@ struct MetricChartCard: View {
 
     private var windowLabel: String {
         let mins = Int(bucketSeconds / 60)
-        let grain = mins < 1 ? "\(Int(bucketSeconds))s avg" : "\(mins) min avg"
+        let grain = mins < 1 ? L10n.format("%@s avg", String(describing: Int(bucketSeconds))) : L10n.format("%@ min avg", String(describing: mins))
         if night != nil {
             let fmt = DateFormatter()
+        fmt.locale = L10n.locale
             fmt.timeZone = chartTimeZone
             fmt.dateFormat = "HH:mm"
             return "\(fmt.string(from: windowDates.start))–\(fmt.string(from: windowDates.end))  ·  \(grain)"
         }
         let day = chartDay
-        if win == .h24 { return "\(day.isToday ? "today" : "full day")  ·  \(grain)" }
-        if day.isToday && panOffset >= -1 { return "last \(win.rawValue)  ·  \(grain)" }
+        if win == .h24 { return "\(L10n.text(day.isToday ? "today" : "full day"))  ·  \(grain)" }
+        if day.isToday && panOffset >= -1 { return L10n.format("last %@  ·  %@", L10n.text(win.rawValue), grain) }
         return "\(day.clockLabel(at: windowDates.start))–\(day.clockLabel(at: windowDates.end))  ·  \(grain)"
     }
 
@@ -543,6 +548,7 @@ struct MetricChartCard: View {
     }
 
     var body: some View {
+        let _ = appLocale
         VStack(alignment: .leading, spacing: 8) {
             header
             chartBody
@@ -568,10 +574,10 @@ struct MetricChartCard: View {
                     // One flowing line: marketing name, then the spelled-out
                     // measure with its abbreviation in brackets — wraps as a
                     // unit instead of truncating.
-                    (Text(title)
+                    (Text(L10n.text(title))
                         .font(.system(size: 14, weight: .semibold))
                         .foregroundStyle(Theme.text)
-                     + Text(technicalName.isEmpty ? "" : "  \(technicalName)")
+                     + Text(technicalName.isEmpty ? "" : "  \(L10n.text(technicalName))")
                         .font(.system(size: 10, design: .monospaced))
                         .foregroundStyle(Theme.dim))
                         .lineLimit(2)
@@ -588,7 +594,7 @@ struct MetricChartCard: View {
                     }
                 }
                 if !subtitle.isEmpty {
-                    Text(subtitle)
+                    Text(L10n.text(subtitle))
                         .font(Theme.monoLabel)
                         .foregroundStyle(Theme.dim.opacity(0.7))
                 }
@@ -672,7 +678,7 @@ struct MetricChartCard: View {
         let poorBands    = poorQualityBands
 
         return HStack(alignment: .center, spacing: 4) {
-            Text(yLabel)
+            Text(L10n.text(yLabel))
                 .font(.system(size: 9, design: .monospaced))
                 .foregroundStyle(Theme.dim)
                 .rotationEffect(.degrees(-90))
@@ -734,7 +740,7 @@ struct MetricChartCard: View {
                         .lineStyle(StrokeStyle(lineWidth: 1, dash: [6, 4]))
                         .foregroundStyle(r.color.opacity(0.6))
                         .annotation(position: .top, alignment: .trailing, spacing: 2) {
-                            Text(r.label)
+                            Text(L10n.text(r.label))
                                 .font(.system(size: 9, design: .monospaced))
                                 .foregroundStyle(r.color.opacity(0.85))
                                 .fixedSize()
@@ -854,11 +860,12 @@ struct MetricChartCard: View {
 
     private func selectionBubble(_ pt: ChartPoint) -> some View {
         let fmt = DateFormatter()
+        fmt.locale = L10n.locale
         fmt.timeZone = chartTimeZone
         fmt.dateFormat = "HH:mm"
         return HStack(spacing: 5) {
             Text(fmt.string(from: pt.date)).foregroundStyle(Theme.dim)
-            Text(String(format: "%.1f", pt.val)).foregroundStyle(Theme.text)
+            Text(String(format: "%.1f", locale: L10n.locale, pt.val)).foregroundStyle(Theme.text)
         }
         .font(.system(size: 9, design: .monospaced))
         .padding(.horizontal, 6).padding(.vertical, 4)
@@ -876,6 +883,7 @@ struct MetricChartCard: View {
 /// a deep compare of the history arrays. Bulk restores also carry their revision
 /// so corrected values/timezones redraw even when timestamps did not change.
 struct MetricsChartsView: View, Equatable {
+    @Environment(\.locale) private var appLocale
     let history:    [MetricsHistoryPoint]   // quality-filtered
     let rawHistory: [MetricsHistoryPoint]   // unfiltered — for anomaly highlighting
     let day:        LiveChartDay
@@ -909,6 +917,7 @@ struct MetricsChartsView: View, Equatable {
     @State private var showSignalQuality = false
 
     var body: some View {
+        let _ = appLocale
         // `LiveMetric`'s declaration order — the app's canonical display
         // order, shared with the Track charts and the Live metric tiles.
         // This is the charts' original stack, restored by request.

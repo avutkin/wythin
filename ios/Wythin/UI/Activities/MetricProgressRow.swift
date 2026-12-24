@@ -4,6 +4,7 @@ import SwiftUI
 /// progress bar (with a 2-month tick) that expands to reveal the metric's
 /// before/during/after chart and a short "why it matters" note.
 struct MetricProgressRow: View {
+    @Environment(\.locale) private var appLocale
     let def:            ActivityMetricDef
     let stats:          ActivityMetricStats
     let twoMonthValue:  Double?      // avg absolute during-value, past 2 months
@@ -30,9 +31,10 @@ struct MetricProgressRow: View {
         return Theme.dim
     }
 
-    private func signed(_ v: Double) -> String { String(format: "%+.0f%%", v) }
+    private func signed(_ v: Double) -> String { String(format: "%+.0f%%", locale: L10n.locale, v) }
 
     var body: some View {
+        let _ = appLocale
         VStack(spacing: 0) {
             Button {
                 withAnimation(.easeInOut(duration: 0.2)) { expanded.toggle() }
@@ -46,7 +48,7 @@ struct MetricProgressRow: View {
                     ActivityWindowChart(def: def, color: color, series: series,
                                         startedAt: startedAt, endedAt: endedAt,
                                         windowEnd: chartEnd, stats: stats)
-                    Text(def.why)
+                    Text(L10n.text(def.why))
                         .font(Theme.monoLabel)
                         .foregroundStyle(Theme.dim)
                         .fixedSize(horizontal: false, vertical: true)
@@ -67,8 +69,8 @@ struct MetricProgressRow: View {
         VStack(spacing: 10) {
             // Name + technical code, chevron.
             HStack(spacing: 6) {
-                Text(def.label).font(Theme.mono(15)).foregroundStyle(Theme.text)
-                Text(def.techLabel).font(Theme.monoLabel).foregroundStyle(Theme.dim)
+                Text(L10n.text(def.label)).font(Theme.mono(15)).foregroundStyle(Theme.text)
+                Text(L10n.text(def.techLabel)).font(Theme.monoLabel).foregroundStyle(Theme.dim)
                 Spacer()
                 Image(systemName: expanded ? "chevron.up" : "chevron.down")
                     .font(.system(size: 11, weight: .semibold))
