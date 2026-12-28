@@ -10,6 +10,35 @@ final class AppLanguageTests: XCTestCase {
         XCTAssertEqual(AppLanguage.english.resolved(preferredLanguages: ["ru-RU"]), .english)
     }
 
+    func testSystemLanguageResolvesSpanishAndSimplifiedChineseVariants() {
+        for identifier in ["es", "es-MX", "es-ES", "es_AR"] {
+            XCTAssertEqual(AppLanguage.system.resolved(preferredLanguages: [identifier]).rawValue, "es")
+        }
+        for identifier in ["zh", "zh-CN", "zh-SG", "zh-Hans", "zh-Hans-CN", "zh_Hans_SG"] {
+            XCTAssertEqual(AppLanguage.system.resolved(preferredLanguages: [identifier]).rawValue, "zh-Hans")
+        }
+        for identifier in ["zh-Hant", "zh-TW", "zh-HK", "zh-MO", "zh-Hant-CN"] {
+            XCTAssertEqual(AppLanguage.system.resolved(preferredLanguages: [identifier, "it-IT"]), .italian)
+        }
+        XCTAssertEqual(AppLanguage.system.resolved(preferredLanguages: ["zh-TW"]), .english)
+    }
+
+    func testNewLanguagePreferencesPreserveRegionAndScript() throws {
+        let name = "AppLanguageTests.\(UUID().uuidString)"
+        let defaults = try XCTUnwrap(UserDefaults(suiteName: name))
+        defer { defaults.removePersistentDomain(forName: name) }
+        for (code, region, expectedLanguage) in [("es", "MX", "es"), ("zh-Hans", "SG", "zh")] {
+            defaults.set(code, forKey: AppLanguage.storageKey)
+            let choice = AppLanguage.preference(in: try XCTUnwrap(UserDefaults(suiteName: name)))
+            XCTAssertEqual(choice.rawValue, code)
+            XCTAssertEqual(choice.resolved(preferredLanguages: ["en-US"]).rawValue, code)
+            let locale = choice.locale(region: region)
+            XCTAssertEqual(locale.language.languageCode?.identifier, expectedLanguage)
+            XCTAssertEqual(locale.region?.identifier, region)
+            if code == "zh-Hans" { XCTAssertEqual(locale.language.script?.identifier, "Hans") }
+        }
+    }
+
     func testPreferenceSurvivesReloadAndInvalidValueUsesSystem() throws {
         let name = "AppLanguageTests.\(UUID().uuidString)"
         let defaults = try XCTUnwrap(UserDefaults(suiteName: name))
@@ -36,6 +65,8 @@ final class AppLanguageTests: XCTestCase {
     func testExplicitTranslationsCanSwitchWithoutChangingStoredIdentifiers() {
         XCTAssertEqual(L10n.text("Settings", language: .russian), "Настройки")
         XCTAssertEqual(L10n.text("Settings", language: .italian), "Impostazioni")
+        XCTAssertEqual(L10n.text("Settings", language: .spanish), "Configuración")
+        XCTAssertEqual(L10n.text("Settings", language: .simplifiedChinese), "设置")
         XCTAssertEqual(L10n.text("Settings", language: .english), "Settings")
         XCTAssertEqual(L10n.text("Unregistered user content", language: .russian), "Unregistered user content")
         XCTAssertEqual(ActivityType.exercise.rawValue, "Exercise")
@@ -66,8 +97,8 @@ final class AppLanguageTests: XCTestCase {
         }
     }
 
-    func testApplicationBundlesRussianAndItalianSettingsTranslations() throws {
-        for (code, expected) in [("ru", "Настройки"), ("it", "Impostazioni")] {
+    func testApplicationBundlesAllSupportedSettingsTranslations() throws {
+        for (code, expected) in [("ru", "Настройки"), ("it", "Impostazioni"), ("es", "Configuración"), ("zh-Hans", "设置")] {
             let path = try XCTUnwrap(Bundle.main.path(forResource: code, ofType: "lproj"))
             let bundle = try XCTUnwrap(Bundle(path: path))
             XCTAssertEqual(bundle.localizedString(forKey: "Settings", value: nil, table: nil), expected)
@@ -86,11 +117,13 @@ final class AppLanguageTests: XCTestCase {
         live.text = "English live read"
         day.insight = "English morning read"
         day.loadLine = "English load summary"
-        UserDefaults.standard.set("ru", forKey: AppLanguage.storageKey)
-        XCTAssertNil(live.text)
-        XCTAssertNil(day.insight)
-        XCTAssertNil(day.loadLine)
-        XCTAssertTrue(day.isCurrent(for: date))
+        for language in ["ru", "it", "es", "zh-Hans"] {
+            UserDefaults.standard.set(language, forKey: AppLanguage.storageKey)
+            XCTAssertNil(live.text)
+            XCTAssertNil(day.insight)
+            XCTAssertNil(day.loadLine)
+            XCTAssertTrue(day.isCurrent(for: date))
+        }
         UserDefaults.standard.set("en", forKey: AppLanguage.storageKey)
         XCTAssertEqual(live.text, "English live read")
         XCTAssertEqual(day.insight, "English morning read")
@@ -100,9 +133,8 @@ final class AppLanguageTests: XCTestCase {
     func testMacroCacheKeepsLegacyEnglishSeparateFromTranslations() {
         let key = "v2|week|100|111|fingerprint"
         XCTAssertEqual(TrackCache.localizedMacroKey(key, language: "en"), key)
-        XCTAssertNotEqual(TrackCache.localizedMacroKey(key, language: "ru"), key)
-        XCTAssertNotEqual(TrackCache.localizedMacroKey(key, language: "it"),
-                          TrackCache.localizedMacroKey(key, language: "ru"))
+        let keys = ["en", "ru", "it", "es", "zh-Hans"].map { TrackCache.localizedMacroKey(key, language: $0) }
+        XCTAssertEqual(Set(keys).count, 5)
     }
 
     func testInsightRequestSendsSelectedAndCapturedLanguage() async throws {
@@ -113,7 +145,7 @@ final class AppLanguageTests: XCTestCase {
         let session = URLSession(configuration: configuration)
         defer { session.invalidateAndCancel() }
         let api = APIClient(baseURL: URL(string: "https://language.invalid")!, session: session)
-        for language in ["ru", "it", "en"] {
+        for language in ["ru", "it", "es", "zh-Hans", "en"] {
             UserDefaults.standard.set(language, forKey: AppLanguage.storageKey)
             let response = try await api.generateLiveStateInsight(.init(windowMinutes: 10, trends: [:]))
             XCTAssertEqual(response.text, language)

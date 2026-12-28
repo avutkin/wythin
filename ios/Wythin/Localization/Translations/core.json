@@ -1,230 +1,344 @@
 {
   "Language": {
     "ru": "Язык",
-    "it": "Lingua"
+    "it": "Lingua",
+    "es": "Idioma",
+    "zh-Hans": "语言"
   },
   "App language": {
     "ru": "Язык приложения",
-    "it": "Lingua dell’app"
+    "it": "Lingua dell’app",
+    "es": "Idioma de la app",
+    "zh-Hans": "应用语言"
   },
   "System Default": {
     "ru": "Как на устройстве",
-    "it": "Lingua di sistema"
+    "it": "Lingua di sistema",
+    "es": "Predeterminado del sistema",
+    "zh-Hans": "跟随系统"
   },
   "Changes apply immediately. Your recordings and saved notes stay as they are.": {
     "ru": "Язык меняется сразу. Ваши записи и сохранённые заметки не изменятся.",
-    "it": "Le modifiche si applicano subito. Le registrazioni e le note salvate restano invariate."
+    "it": "Le modifiche si applicano subito. Le registrazioni e le note salvate restano invariate.",
+    "es": "Los cambios se aplican de inmediato. Tus grabaciones y notas guardadas se mantienen tal como están.",
+    "zh-Hans": "更改立即生效。记录与已保存备注保持原样。"
   },
   "Samples: %lld": {
     "ru": "Отсчёты: %lld",
-    "it": "Campioni: %lld"
+    "it": "Campioni: %lld",
+    "es": "Muestras: %lld",
+    "zh-Hans": "样本：%lld"
   },
   "Opening Wythin…": {
     "ru": "Открываем Wythin…",
-    "it": "Apertura di Wythin…"
+    "it": "Apertura di Wythin…",
+    "es": "Abriendo Wythin…",
+    "zh-Hans": "正在打开 Wythin…"
   },
   "Library": {
     "ru": "Практики",
-    "it": "Pratiche"
+    "it": "Pratiche",
+    "es": "Biblioteca",
+    "zh-Hans": "练习库"
   },
   "Activities": {
     "ru": "Занятия",
-    "it": "Attività"
+    "it": "Attività",
+    "es": "Actividades",
+    "zh-Hans": "活动"
   },
   "Track": {
     "ru": "Динамика",
-    "it": "Andamento"
+    "it": "Andamento",
+    "es": "Seguimiento",
+    "zh-Hans": "追踪"
   },
   "Settings": {
     "ru": "Настройки",
-    "it": "Impostazioni"
+    "it": "Impostazioni",
+    "es": "Configuración",
+    "zh-Hans": "设置"
   },
   "Live": {
     "ru": "Сейчас",
-    "it": "In tempo reale"
+    "it": "In tempo reale",
+    "es": "En vivo",
+    "zh-Hans": "实时"
   },
   "TARGET REACHED": {
     "ru": "ЦЕЛЬ ДОСТИГНУТА",
-    "it": "OBIETTIVO RAGGIUNTO"
+    "it": "OBIETTIVO RAGGIUNTO",
+    "es": "OBJETIVO ALCANZADO",
+    "zh-Hans": "已达目标"
   },
   "RECORDING": {
     "ru": "ИДЁТ ЗАПИСЬ",
-    "it": "REGISTRAZIONE"
+    "it": "REGISTRAZIONE",
+    "es": "GRABANDO",
+    "zh-Hans": "记录中"
   },
   "· tap to open": {
     "ru": "· нажмите, чтобы открыть",
-    "it": "· tocca per aprire"
+    "it": "· tocca per aprire",
+    "es": "· toca para abrir",
+    "zh-Hans": "· 点按打开"
   },
   "Your saved data couldn't be opened": {
     "ru": "Не удалось открыть сохранённые данные",
-    "it": "Impossibile aprire i dati salvati"
+    "it": "Impossibile aprire i dati salvati",
+    "es": "No se pudieron abrir tus datos guardados",
+    "zh-Hans": "无法打开已保存的数据"
   },
   "Your recordings haven't been removed. Unlock your iPhone, check that it has free storage, and try again.": {
     "ru": "Ваши записи не удалены. Разблокируйте iPhone, проверьте свободное место и повторите попытку.",
-    "it": "Le registrazioni non sono state eliminate. Sblocca l’iPhone, verifica che ci sia spazio libero e riprova."
+    "it": "Le registrazioni non sono state eliminate. Sblocca l’iPhone, verifica che ci sia spazio libero e riprova.",
+    "es": "Tus grabaciones no se han eliminado. Desbloquea el iPhone, comprueba que tenga espacio disponible e inténtalo de nuevo.",
+    "zh-Hans": "你的记录未被移除。请解锁 iPhone，检查是否有可用存储空间，然后重试。"
   },
   "Try again": {
     "ru": "Попробовать снова",
-    "it": "Riprova"
+    "it": "Riprova",
+    "es": "Reintentar",
+    "zh-Hans": "重试"
   },
   "Archive the full Polar signal?": {
     "ru": "Сохранять полный сигнал Polar в облаке?",
-    "it": "Archiviare il segnale Polar completo?"
+    "it": "Archiviare il segnale Polar completo?",
+    "es": "¿Archivar la señal completa de Polar?",
+    "zh-Hans": "归档完整 Polar 信号？"
   },
   "Wythin records every ECG, motion and heart-rate packet delivered by your strap. The full signal can be uploaded to your private cloud archive without reducing its resolution.": {
     "ru": "Wythin записывает все пакеты ЭКГ, движения и пульса, полученные от датчика. Полный сигнал можно загружать в ваш личный облачный архив без снижения разрешения.",
-    "it": "Wythin registra ogni pacchetto di ECG, movimento e frequenza cardiaca ricevuto dalla fascia. Il segnale completo può essere caricato nel tuo archivio cloud privato senza ridurne la risoluzione."
+    "it": "Wythin registra ogni pacchetto di ECG, movimento e frequenza cardiaca ricevuto dalla fascia. Il segnale completo può essere caricato nel tuo archivio cloud privato senza ridurne la risoluzione.",
+    "es": "Wythin graba todos los paquetes de ECG, movimiento y frecuencia cardíaca que envía tu banda. La señal completa se puede subir a tu archivo privado en la nube sin reducir su resolución.",
+    "zh-Hans": "Wythin 记录胸带传输的每个心电、运动和心率数据包。完整信号可上传至私人云端存档，无需降低分辨率。"
   },
   "The archive has no automatic expiry and may use hundreds of MB per day. You can stop uploads or delete your cloud data in Settings. Until you choose, raw recordings stay on this device.": {
     "ru": "Архив не удаляется автоматически и может занимать сотни МБ в день. В настройках можно остановить загрузку или удалить данные из облака. Пока вы не сделаете выбор, исходные записи останутся на этом устройстве.",
-    "it": "L’archivio non ha una scadenza automatica e può occupare centinaia di MB al giorno. Puoi interrompere i caricamenti o eliminare i dati nel cloud dalle Impostazioni. Finché non scegli, le registrazioni grezze restano su questo dispositivo."
+    "it": "L’archivio non ha una scadenza automatica e può occupare centinaia di MB al giorno. Puoi interrompere i caricamenti o eliminare i dati nel cloud dalle Impostazioni. Finché non scegli, le registrazioni grezze restano su questo dispositivo.",
+    "es": "El archivo no caduca automáticamente y puede ocupar cientos de MB al día. Puedes detener las subidas o eliminar tus datos de la nube en Configuración. Hasta que elijas, las grabaciones sin procesar permanecen en este dispositivo.",
+    "zh-Hans": "存档不会自动过期，每天可能占用数百 MB。可在“设置”中停止上传或删除云端数据。在你选择之前，原始记录保留在此设备。"
   },
   "Archive full signal in cloud": {
     "ru": "Сохранять полный сигнал в облаке",
-    "it": "Archivia il segnale completo nel cloud"
+    "it": "Archivia il segnale completo nel cloud",
+    "es": "Archivar la señal completa en la nube",
+    "zh-Hans": "在云端归档完整信号"
   },
   "Keep raw signal on this device": {
     "ru": "Хранить исходный сигнал на устройстве",
-    "it": "Conserva il segnale grezzo sul dispositivo"
+    "it": "Conserva il segnale grezzo sul dispositivo",
+    "es": "Guardar la señal sin procesar en este dispositivo",
+    "zh-Hans": "将原始信号保留在此设备"
   },
   "Your data syncs to the cloud": {
     "ru": "Ваши данные синхронизируются с облаком",
-    "it": "I tuoi dati si sincronizzano con il cloud"
+    "it": "I tuoi dati si sincronizzano con il cloud",
+    "es": "Tus datos se sincronizan con la nube",
+    "zh-Hans": "你的数据会同步到云端"
   },
   "Wythin syncs your metrics — heart rate, Inner Noise, and the rest — to your private account so you can explore them from Claude Code.": {
     "ru": "Wythin синхронизирует ваши показатели — пульс, внутренний шум и другие — с вашим личным аккаунтом, чтобы вы могли изучать их через Claude Code.",
-    "it": "Wythin sincronizza le tue metriche — frequenza cardiaca, rumore interno e le altre — con il tuo account privato, così puoi esplorarle da Claude Code."
+    "it": "Wythin sincronizza le tue metriche — frequenza cardiaca, rumore interno e le altre — con il tuo account privato, così puoi esplorarle da Claude Code.",
+    "es": "Wythin sincroniza tus métricas —frecuencia cardíaca, Ruido interno y las demás— con tu cuenta privada para que puedas explorarlas desde Claude Code.",
+    "zh-Hans": "Wythin 将心率、内在噪声等指标同步至私人账户，方便你通过 Claude Code 探索。"
   },
   "Sync also sends technical recording diagnostics to Wythin support to help find gaps in Bluetooth, saving, or uploads. These reports contain no signal recordings or metric values and are kept for up to 14 days.": {
     "ru": "При синхронизации в поддержку Wythin также отправляется техническая диагностика записи, помогающая находить сбои Bluetooth, сохранения и загрузки. Эти отчёты не содержат записей сигнала или значений показателей и хранятся до 14 дней.",
-    "it": "La sincronizzazione invia anche la diagnostica tecnica delle registrazioni all’assistenza Wythin, per individuare interruzioni nel Bluetooth, nel salvataggio o nei caricamenti. I rapporti non contengono registrazioni del segnale né valori delle metriche e vengono conservati per un massimo di 14 giorni."
+    "it": "La sincronizzazione invia anche la diagnostica tecnica delle registrazioni all’assistenza Wythin, per individuare interruzioni nel Bluetooth, nel salvataggio o nei caricamenti. I rapporti non contengono registrazioni del segnale né valori delle metriche e vengono conservati per un massimo di 14 giorni.",
+    "es": "La sincronización también envía diagnósticos técnicos de las grabaciones al soporte de Wythin para ayudar a detectar interrupciones de Bluetooth, del guardado o de las subidas. Estos informes no contienen grabaciones de señales ni valores de métricas y se conservan hasta 14 días.",
+    "zh-Hans": "同步还会将技术记录诊断信息发送至 Wythin 支持团队，帮助定位蓝牙、保存或上传中的缺口。报告不含信号记录或指标数值，最多保留 14 天。"
   },
   "You can turn sync off anytime in Settings to stop new uploads, or delete data already saved in the cloud.": {
     "ru": "В настройках можно в любой момент отключить синхронизацию, чтобы остановить новые загрузки, или удалить уже сохранённые в облаке данные.",
-    "it": "Puoi disattivare la sincronizzazione in qualsiasi momento dalle Impostazioni per interrompere i nuovi caricamenti, oppure eliminare i dati già salvati nel cloud."
+    "it": "Puoi disattivare la sincronizzazione in qualsiasi momento dalle Impostazioni per interrompere i nuovi caricamenti, oppure eliminare i dati già salvati nel cloud.",
+    "es": "Puedes desactivar la sincronización en cualquier momento en Configuración para detener nuevas subidas, o eliminar los datos ya guardados en la nube.",
+    "zh-Hans": "你可随时在“设置”中关闭同步，停止新上传，或删除已保存的云端数据。"
   },
   "Keep sync on": {
     "ru": "Оставить синхронизацию",
-    "it": "Mantieni la sincronizzazione"
+    "it": "Mantieni la sincronizzazione",
+    "es": "Mantener la sincronización",
+    "zh-Hans": "保持同步开启"
   },
   "Keep my data on this device only": {
     "ru": "Хранить данные только на устройстве",
-    "it": "Conserva i miei dati solo sul dispositivo"
+    "it": "Conserva i miei dati solo sul dispositivo",
+    "es": "Guardar mis datos solo en este dispositivo",
+    "zh-Hans": "仅将数据保留在此设备"
   },
   "TODAY'S POTENTIAL · WAITING FOR A STILL MOMENT": {
     "ru": "ПОТЕНЦИАЛ СЕГОДНЯ · ЖДЁМ МОМЕНТА ПОКОЯ",
-    "it": "POTENZIALE DI OGGI · IN ATTESA DI UN MOMENTO DI QUIETE"
+    "it": "POTENZIALE DI OGGI · IN ATTESA DI UN MOMENTO DI QUIETE",
+    "es": "POTENCIAL DE HOY · ESPERANDO UN MOMENTO DE QUIETUD",
+    "zh-Hans": "今日潜力 · 等待静止时刻"
   },
   "MORNING READ · FIRST ONE LOGGED": {
     "ru": "УТРЕННИЙ ЗАМЕР · ПЕРВЫЙ СОХРАНЁН",
-    "it": "LETTURA MATTUTINA · PRIMA REGISTRATA"
+    "it": "LETTURA MATTUTINA · PRIMA REGISTRATA",
+    "es": "LECTURA MATUTINA · PRIMERA REGISTRADA",
+    "zh-Hans": "晨间评估 · 已记录首次"
   },
   "LATER READ · NOT COMPARABLE TODAY": {
     "ru": "ПОЗДНИЙ ЗАМЕР · СЕГОДНЯ НЕСОПОСТАВИМ",
-    "it": "LETTURA TARDIVA · OGGI NON CONFRONTABILE"
+    "it": "LETTURA TARDIVA · OGGI NON CONFRONTABILE",
+    "es": "LECTURA POSTERIOR · NO COMPARABLE HOY",
+    "zh-Hans": "稍后评估 · 今日不可比较"
   },
   "TODAY'S POTENTIAL · %@": {
     "ru": "ПОТЕНЦИАЛ СЕГОДНЯ · %@",
-    "it": "POTENZIALE DI OGGI · %@"
+    "it": "POTENZIALE DI OGGI · %@",
+    "es": "POTENCIAL DE HOY · %@",
+    "zh-Hans": "今日潜力 · %@"
   },
   "%@ · EARLY DAYS": {
     "ru": "%@ · МАЛО ДАННЫХ",
-    "it": "%@ · PRIMI GIORNI"
+    "it": "%@ · PRIMI GIORNI",
+    "es": "%@ · PRIMEROS DÍAS",
+    "zh-Hans": "%@ · 起步阶段"
   },
   "low mood": {
     "ru": "упадок",
-    "it": "giù"
+    "it": "giù",
+    "es": "ánimo bajo",
+    "zh-Hans": "情绪低落"
   },
   "Start time": {
     "ru": "Начало",
-    "it": "Ora di inizio"
+    "it": "Ora di inizio",
+    "es": "Hora de inicio",
+    "zh-Hans": "开始时间"
   },
   "Raw archive did not acknowledge the upload": {
     "ru": "Архив не подтвердил загрузку",
-    "it": "L’archivio non ha confermato il caricamento"
+    "it": "L’archivio non ha confermato il caricamento",
+    "es": "El archivo de datos sin procesar no confirmó la subida",
+    "zh-Hans": "原始存档未确认上传"
   },
   "Raw archive integrity check failed": {
     "ru": "Не пройдена проверка целостности исходного архива",
-    "it": "Verifica dell’integrità dell’archivio grezzo non riuscita"
+    "it": "Verifica dell’integrità dell’archivio grezzo non riuscita",
+    "es": "Falló la comprobación de integridad del archivo de datos sin procesar",
+    "zh-Hans": "原始存档完整性检查失败"
   },
   "Cannot save metric upload retry": {
     "ru": "Не удалось сохранить повторную попытку загрузки показателей",
-    "it": "Impossibile salvare il nuovo tentativo di caricamento delle metriche"
+    "it": "Impossibile salvare il nuovo tentativo di caricamento delle metriche",
+    "es": "No se puede guardar el reintento de subida de métricas",
+    "zh-Hans": "无法保存指标上传重试"
   },
   "Cannot prepare saved metrics for upload": {
     "ru": "Не удалось подготовить сохранённые показатели к загрузке",
-    "it": "Impossibile preparare le metriche salvate per il caricamento"
+    "it": "Impossibile preparare le metriche salvate per il caricamento",
+    "es": "No se pueden preparar las métricas guardadas para subirlas",
+    "zh-Hans": "无法准备已保存指标以供上传"
   },
   "Metric upload waiting to retry": {
     "ru": "Ожидается повторная загрузка показателей",
-    "it": "Caricamento delle metriche in attesa di un nuovo tentativo"
+    "it": "Caricamento delle metriche in attesa di un nuovo tentativo",
+    "es": "Subida de métricas pendiente de reintento",
+    "zh-Hans": "指标上传等待重试"
   },
   "Bluetooth setup failed — reconnecting": {
     "ru": "Не удалось настроить Bluetooth — переподключение",
-    "it": "Configurazione Bluetooth non riuscita — riconnessione in corso"
+    "it": "Configurazione Bluetooth non riuscita — riconnessione in corso",
+    "es": "Falló la configuración de Bluetooth: reconectando",
+    "zh-Hans": "蓝牙设置失败，正在重连"
   },
   "Bluetooth could not start the connection. Retrying automatically…": {
     "ru": "Bluetooth не смог начать подключение. Повторяем автоматически…",
-    "it": "Il Bluetooth non ha avviato la connessione. Nuovo tentativo automatico…"
+    "it": "Il Bluetooth non ha avviato la connessione. Nuovo tentativo automatico…",
+    "es": "Bluetooth no pudo iniciar la conexión. Reintentando automáticamente…",
+    "zh-Hans": "蓝牙无法启动连接，正在自动重试…"
   },
   "Bluetooth still cannot connect. Retrying. If this continues, restart Bluetooth in iPhone Settings.": {
     "ru": "Bluetooth всё ещё не подключается. Повторяем попытку. Если это продолжается, перезапустите Bluetooth в настройках iPhone.",
-    "it": "Il Bluetooth non riesce ancora a connettersi. Nuovo tentativo in corso. Se il problema persiste, riavvia il Bluetooth nelle Impostazioni dell’iPhone."
+    "it": "Il Bluetooth non riesce ancora a connettersi. Nuovo tentativo in corso. Se il problema persiste, riavvia il Bluetooth nelle Impostazioni dell’iPhone.",
+    "es": "Bluetooth sigue sin poder conectarse. Reintentando. Si continúa, reinicia Bluetooth en los Ajustes del iPhone.",
+    "zh-Hans": "蓝牙仍无法连接，正在重试。若持续出现，请在 iPhone“设置”中重启蓝牙。"
   },
   "Excellent": {
     "ru": "Отличный",
-    "it": "Eccellente"
+    "it": "Eccellente",
+    "es": "Excelente",
+    "zh-Hans": "优秀"
   },
   "Good": {
     "ru": "Хороший",
-    "it": "Buono"
+    "it": "Buono",
+    "es": "Bien",
+    "zh-Hans": "良好"
   },
   "Fair": {
     "ru": "Средний",
-    "it": "Discreto"
+    "it": "Discreto",
+    "es": "Aceptable",
+    "zh-Hans": "一般"
   },
   "Weak": {
     "ru": "Слабый",
-    "it": "Debole"
+    "it": "Debole",
+    "es": "Débil",
+    "zh-Hans": "弱"
   },
   "on skin": {
     "ru": "на теле",
-    "it": "a contatto con la pelle"
+    "it": "a contatto con la pelle",
+    "es": "en contacto con la piel",
+    "zh-Hans": "接触皮肤"
   },
   "off-body": {
     "ru": "снят с тела",
-    "it": "non indossato"
+    "it": "non indossato",
+    "es": "fuera del cuerpo",
+    "zh-Hans": "未佩戴"
   },
   "not reported": {
     "ru": "нет данных",
-    "it": "non rilevato"
+    "it": "non rilevato",
+    "es": "sin datos",
+    "zh-Hans": "未报告"
   },
   "BT not initialised": {
     "ru": "Bluetooth не инициализирован",
-    "it": "Bluetooth non inizializzato"
+    "it": "Bluetooth non inizializzato",
+    "es": "BT sin inicializar",
+    "zh-Hans": "蓝牙未初始化"
   },
   "Bluetooth ON": {
     "ru": "Bluetooth включён",
-    "it": "Bluetooth attivo"
+    "it": "Bluetooth attivo",
+    "es": "Bluetooth ACTIVADO",
+    "zh-Hans": "蓝牙已开启"
   },
   "Bluetooth OFF — check Control Centre": {
     "ru": "Bluetooth выключен — проверьте Пункт управления",
-    "it": "Bluetooth disattivato — controlla il Centro di Controllo"
+    "it": "Bluetooth disattivato — controlla il Centro di Controllo",
+    "es": "Bluetooth DESACTIVADO: revisa el Centro de control",
+    "zh-Hans": "蓝牙已关闭，请检查控制中心"
   },
   "Permission denied — check Settings → Privacy": {
     "ru": "Доступ запрещён — проверьте Настройки → Конфиденциальность",
-    "it": "Accesso negato — controlla Impostazioni → Privacy"
+    "it": "Accesso negato — controlla Impostazioni → Privacy",
+    "es": "Permiso denegado: revisa Ajustes → Privacidad",
+    "zh-Hans": "权限被拒绝，请检查“设置”→“隐私”"
   },
   "BT not supported on this device": {
     "ru": "Bluetooth не поддерживается на этом устройстве",
-    "it": "Bluetooth non supportato su questo dispositivo"
+    "it": "Bluetooth non supportato su questo dispositivo",
+    "es": "Este dispositivo no admite BT",
+    "zh-Hans": "此设备不支持蓝牙"
   },
   "BT resetting…": {
     "ru": "Bluetooth перезапускается…",
-    "it": "Riavvio del Bluetooth…"
+    "it": "Riavvio del Bluetooth…",
+    "es": "Reiniciando BT…",
+    "zh-Hans": "蓝牙重置中…"
   },
   "BT state unknown": {
     "ru": "Состояние Bluetooth неизвестно",
-    "it": "Stato Bluetooth sconosciuto"
+    "it": "Stato Bluetooth sconosciuto",
+    "es": "Estado de BT desconocido",
+    "zh-Hans": "蓝牙状态未知"
   }
 }

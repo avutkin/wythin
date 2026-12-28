@@ -841,8 +841,11 @@ async def generate_insight(
 
     # Never interpolate an arbitrary header into model instructions. Older
     # clients and unsupported preferences keep the original English behavior.
-    language = {"en": "English", "ru": "Russian", "it": "Italian"}.get(x_wythin_language, "English")
-    # The same short prose needs more tokens in Russian/Italian. Retain the
+    language = {
+        "en": "English", "ru": "Russian", "it": "Italian",
+        "es": "Spanish", "zh-Hans": "Simplified Chinese",
+    }.get(x_wythin_language, "English")
+    # Translated prose may need more tokens than the English equivalent. Retain the
     # prompt's word limits, but don't cut off a translation mid-sentence.
     if language != "English":
         max_tokens *= 3

@@ -1309,6 +1309,8 @@
 				en,
 				ru,
 				it,
+				es,
+				"zh-Hans",
 				Base,
 			);
 			mainGroup = GROOT;
