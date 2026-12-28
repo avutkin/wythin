@@ -9,12 +9,14 @@ import SwiftUI
 /// morning must read as a low number, not as an alarm — so only the
 /// headline's band word carries that information now.
 struct DayPotentialStrip: View {
+    @Environment(\.locale) private var appLocale
     let store: DayPotentialStore
     @AppStorage("dayPotentialExpanded") private var expanded = false
 
     private let accent = Theme.accent
 
     var body: some View {
+        let _ = appLocale
         if store.isCurrent(for: .init(at: Date())) {
             content
         } else {
@@ -49,13 +51,14 @@ struct DayPotentialStrip: View {
                     Text(headline)
                         .font(Theme.monoLabel)
                         .foregroundStyle(accent)
-                        .lineLimit(1)
-                        .minimumScaleFactor(0.7)
+                        .lineLimit(2)
+                        .minimumScaleFactor(0.85)
+                        .fixedSize(horizontal: false, vertical: true)
                     ProgressView(value: Double(displayScore ?? 0), total: 100)
                         .tint(accent)
                         .scaleEffect(x: 1, y: 0.6, anchor: .center)
                 }
-                Text(store.state.showsScore ? "\(displayScore ?? 0)" : "—")
+                Text(L10n.text(store.state.showsScore ? "\(displayScore ?? 0)" : "—"))
                     .font(.system(size: 14, weight: .bold))
                     .foregroundStyle(store.state.showsScore ? accent : Theme.dim)
                 Image(systemName: expanded ? "chevron.up" : "chevron.down")
@@ -135,7 +138,12 @@ struct DayPotentialStrip: View {
 
     // MARK: This week
 
-    private static let weekdayLetters = ["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"]
+    private static var weekdayLetters: [String] {
+        let formatter = DateFormatter()
+        formatter.locale = L10n.locale
+        let weekdays = formatter.shortStandaloneWeekdaySymbols!
+        return Array(weekdays.dropFirst()) + [weekdays[0]]
+    }
 
     /// Monday-through-Sunday context for the current calendar week, spread
     /// across the same width as the capsule beneath it so each letter sits
@@ -375,8 +383,8 @@ struct DayPotentialStrip: View {
         let mins = Int((a.durationSec / 60).rounded())
         let hh = Int(a.hour)
         let mm = Int((a.hour - Double(hh)) * 60)
-        return String(format: "%@ · %02d:%02d · %d MIN STILL",
-                      a.late ? "LATER READ" : "MORNING READ", hh, mm, mins)
+        return L10n.format("%@ · %02d:%02d · %d MIN STILL",
+                      L10n.text(a.late ? "LATER READ" : "MORNING READ"), hh, mm, mins)
     }
 
     private func styled(_ s: String) -> AttributedString {
@@ -393,10 +401,12 @@ struct DayPotentialStrip: View {
 
 /// Recent morning scores as bars — one day means little, the run is the point.
 struct AnchorSparkline: View {
+    @Environment(\.locale) private var appLocale
     let scores: [Int]
     let accent: Color
 
     var body: some View {
+        let _ = appLocale
         HStack(alignment: .bottom, spacing: 6) {
             ForEach(Array(scores.enumerated()), id: \.offset) { idx, score in
                 RoundedRectangle(cornerRadius: 3)

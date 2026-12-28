@@ -33,19 +33,19 @@ enum PolyvagalState {
 
     var displayName: String {
         switch self {
-        case .regulated: return "Balanced"
-        case .elevated:  return "Elevated"
-        case .low:       return "Quiet"
-        case .unknown:   return "Reading..."
+        case .regulated: return L10n.text("Balanced")
+        case .elevated:  return L10n.text("Elevated")
+        case .low:       return L10n.text("Quiet")
+        case .unknown:   return L10n.text("Reading...")
         }
     }
 
     var severity: String {
         switch self {
-        case .regulated: return "Optimal"
-        case .elevated:  return "Moderate"
-        case .low:       return "Low"
-        case .unknown:   return "—"
+        case .regulated: return L10n.text("Optimal")
+        case .elevated:  return L10n.text("Moderate")
+        case .low:       return L10n.text("Low")
+        case .unknown:   return L10n.text("—")
         }
     }
 
@@ -60,10 +60,10 @@ enum PolyvagalState {
 
     var stateDescription: String {
         switch self {
-        case .regulated: return "Your nervous system is calm and regulated. You're ready to focus or connect."
-        case .elevated:  return "Your body is responding to stress. Your nervous system is in an activated state right now."
-        case .low:       return "Your nervous system appears quiet or fatigued. Energy and engagement are low."
-        case .unknown:   return "Connect your Polar H10 to see your current nervous system state."
+        case .regulated: return L10n.text("Your nervous system is calm and regulated. You're ready to focus or connect.")
+        case .elevated:  return L10n.text("Your body is responding to stress. Your nervous system is in an activated state right now.")
+        case .low:       return L10n.text("Your nervous system appears quiet or fatigued. Energy and engagement are low.")
+        case .unknown:   return L10n.text("Connect your Polar H10 to see your current nervous system state.")
         }
     }
 
@@ -80,36 +80,36 @@ enum PolyvagalState {
 
     var actionTitle: String {
         switch self {
-        case .regulated: return "Maintain Coherence"
-        case .elevated:  return "90-Second Breathing Reset"
-        case .low:       return "Activation Breath"
-        case .unknown:   return "Connect Sensor"
+        case .regulated: return L10n.text("Maintain Coherence")
+        case .elevated:  return L10n.text("90-Second Breathing Reset")
+        case .low:       return L10n.text("Activation Breath")
+        case .unknown:   return L10n.text("Connect Sensor")
         }
     }
 
     var actionDescription: String {
         switch self {
-        case .regulated: return "You're in a great state. A short resonance session will deepen and sustain this."
-        case .elevated:  return "A short guided breathing cycle to activate your parasympathetic nervous system and lower arousal."
-        case .low:       return "Use energizing breath cycles to raise arousal and increase engagement."
-        case .unknown:   return "Pair your Polar H10 to get personalized real-time recommendations."
+        case .regulated: return L10n.text("You're in a great state. A short resonance session will deepen and sustain this.")
+        case .elevated:  return L10n.text("A short guided breathing cycle to activate your parasympathetic nervous system and lower arousal.")
+        case .low:       return L10n.text("Use energizing breath cycles to raise arousal and increase engagement.")
+        case .unknown:   return L10n.text("Pair your Polar H10 to get personalized real-time recommendations.")
         }
     }
 
     var actionOutcome: String {
         switch self {
-        case .regulated: return "Sustained HRV · Peak focus"
-        case .elevated:  return "Reduced arousal · Improved HRV"
-        case .low:       return "Increased energy · Better focus"
-        case .unknown:   return "Real-time guidance"
+        case .regulated: return L10n.text("Sustained HRV · Peak focus")
+        case .elevated:  return L10n.text("Reduced arousal · Improved HRV")
+        case .low:       return L10n.text("Increased energy · Better focus")
+        case .unknown:   return L10n.text("Real-time guidance")
         }
     }
 
     var actionDuration: String {
         switch self {
-        case .regulated: return "~5 min"
-        case .elevated:  return "90 sec"
-        case .low:       return "~2 min"
+        case .regulated: return L10n.text("~5 min")
+        case .elevated:  return L10n.text("90 sec")
+        case .low:       return L10n.text("~2 min")
         case .unknown:   return ""
         }
     }
@@ -125,10 +125,10 @@ enum PolyvagalState {
 
     var actionButtonLabel: String {
         switch self {
-        case .regulated: return "Start Breathing Session"
-        case .elevated:  return "Start Breathing Reset"
-        case .low:       return "Start Activation"
-        case .unknown:   return "Connect Device"
+        case .regulated: return L10n.text("Start Breathing Session")
+        case .elevated:  return L10n.text("Start Breathing Reset")
+        case .low:       return L10n.text("Start Activation")
+        case .unknown:   return L10n.text("Connect Device")
         }
     }
 

@@ -787,6 +787,7 @@ async def generate_insight(
     req: InsightRequest,
     _user_id: str = Depends(require_ai_consent),
     client: AsyncOpenAI = Depends(get_openai_client),
+    x_wythin_language: str | None = Header(default=None),
 ):
     if req.mode == "day_potential":
         if req.anchor_hour is None or req.baseline_sufficient is None:
@@ -837,6 +838,20 @@ async def generate_insight(
         system_prompt = _SYSTEM_PROMPT
         user_content = _format_metrics(req)
         max_tokens = 150
+
+    # Never interpolate an arbitrary header into model instructions. Older
+    # clients and unsupported preferences keep the original English behavior.
+    language = {"en": "English", "ru": "Russian", "it": "Italian"}.get(x_wythin_language, "English")
+    # The same short prose needs more tokens in Russian/Italian. Retain the
+    # prompt's word limits, but don't cut off a translation mid-sentence.
+    if language != "English":
+        max_tokens *= 3
+    system_prompt += (
+        f"\nOUTPUT LANGUAGE: {language}. Write all user-facing prose and metric names "
+        "in this language, even if the supplied data or examples are in English. "
+        "Keep machine-readable state codes unchanged, including any STATE= codes. "
+        "Preserve the required structure, numbers, units and safety limitations."
+    )
 
     try:
         response = await client.chat.completions.create(

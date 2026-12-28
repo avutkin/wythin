@@ -24,7 +24,10 @@ struct BoxPacerView: View {
     private var pattern: BreathPattern { engine.pattern }
     private var state:   BreathState   { engine.state }
 
+    @Environment(\.locale) private var appLocale
+
     var body: some View {
+        let _ = appLocale
         ZStack {
             phaseLabels
             boxTrack
@@ -213,7 +216,10 @@ struct RingPacerView: View {
     private var pattern: BreathPattern { engine.pattern }
     private var state:   BreathState   { engine.state }
 
+    @Environment(\.locale) private var appLocale
+
     var body: some View {
+        let _ = appLocale
         ZStack {
             innerCircle
             centreReadout

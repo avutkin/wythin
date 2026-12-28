@@ -155,9 +155,9 @@ enum LiveActivityPresentation {
     static func clock(startedAt: Date, now: Date) -> String {
         let seconds = Int(elapsed(startedAt: startedAt, now: now))
         if seconds >= 3600 {
-            return String(format: "%02d:%02d:%02d", seconds / 3600, (seconds / 60) % 60, seconds % 60)
+            return String(format: "%02d:%02d:%02d", locale: L10n.locale, seconds / 3600, (seconds / 60) % 60, seconds % 60)
         }
-        return String(format: "%02d:%02d", seconds / 60, seconds % 60)
+        return String(format: "%02d:%02d", locale: L10n.locale, seconds / 60, seconds % 60)
     }
 
     /// Do not present a pre-session or frozen foreground tick as a live reading.

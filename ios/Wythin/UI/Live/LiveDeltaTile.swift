@@ -7,6 +7,7 @@ import SwiftUI
 /// unusual the shift is for this metric (z-scaled, so tiles only get loud
 /// when the day is genuinely off this person's norm).
 struct LiveDeltaTile: View {
+    @Environment(\.locale) private var appLocale
     let label:     String
     let techLabel: String
     let unit:      String
@@ -32,7 +33,7 @@ struct LiveDeltaTile: View {
     private var heroText: String {
         guard let d = delta else { return valueText }
         let arrow = d.neutral ? "≈" : (d.percent >= 0 ? "▲" : "▼")
-        return String(format: "%@ %+.0f%%", arrow, d.percent)
+        return String(format: "%@ %+.0f%%", locale: L10n.locale, arrow, d.percent)
     }
 
     private var heroColor: Color {
@@ -54,6 +55,7 @@ struct LiveDeltaTile: View {
     }
 
     var body: some View {
+        let _ = appLocale
         // A tile is ~90 pt of content on a phone, so every row must survive
         // that width: the name gets the full first line (scaling down before
         // truncating), the unit rides with the tech label instead of being
@@ -63,14 +65,14 @@ struct LiveDeltaTile: View {
             // Two lines reserved so "Conscious Breathing" wraps instead of
             // shrinking toward invisibility; the fixed height keeps the nine
             // tiles' heroes on the same optical row.
-            Text(label)
+            Text(L10n.text(label))
                 .font(.system(size: 11, weight: .semibold, design: .monospaced))
                 .foregroundStyle(Theme.text)
                 .lineLimit(2)
                 .minimumScaleFactor(0.85)
                 .frame(minHeight: 27, alignment: .topLeading)
             if !techLabel.isEmpty || !unit.isEmpty {
-                Text(techLabel + (unit.isEmpty ? "" : " · \(unit)"))
+                Text(L10n.text(techLabel) + (unit.isEmpty ? "" : " · \(L10n.text(unit))"))
                     .font(.system(size: 9, design: .monospaced))
                     .foregroundStyle(Theme.dim)
                     .lineLimit(1)
@@ -93,12 +95,12 @@ struct LiveDeltaTile: View {
                 footLine {
                     Text("now ").foregroundStyle(Theme.dim.opacity(0.6))
                     + Text(valueText).foregroundStyle(Theme.dim)
-                    + Text(nowPercent.map { String(format: "  %+.0f%%", $0) } ?? "")
+                    + Text(nowPercent.map { String(format: "  %+.0f%%", locale: L10n.locale, $0) } ?? "")
                         .foregroundStyle(chipColor)
                 }
             }
             footLine {
-                Text((todayText != nil ? "today " : "avg ")).foregroundStyle(Theme.dim.opacity(0.6))
+                Text(L10n.text(todayText != nil ? "today " : "avg ")).foregroundStyle(Theme.dim.opacity(0.6))
                 + Text(todayText ?? valueText).foregroundStyle(Theme.dim)
             }
             if let r = refText {

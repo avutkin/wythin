@@ -29,9 +29,9 @@ enum IndexBand {
     /// cannot drift apart.
     var legend: String {
         switch self {
-        case .act:     return "under \(IndexBand.actBelow) — act on it"
-        case .improve: return "\(IndexBand.actBelow)–\(IndexBand.keepAbove - 1) — room to improve"
-        case .keep:    return "\(IndexBand.keepAbove)+ — keep doing this"
+        case .act:     return L10n.format("under %@ — act on it", String(describing: IndexBand.actBelow))
+        case .improve: return L10n.format("%@–%@ — room to improve", String(describing: IndexBand.actBelow), String(describing: IndexBand.keepAbove - 1))
+        case .keep:    return L10n.format("%@+ — keep doing this", String(describing: IndexBand.keepAbove))
         }
     }
 }
@@ -108,7 +108,7 @@ enum MobilisationIndex {
             verdict: value >= IndexBand.keepAbove ? "switched on fast"
                    : value >= IndexBand.actBelow  ? "took its time"
                                                   : "slow to switch on",
-            detail: "\(Int(seconds.rounded())) s")
+            detail: L10n.format("%@ s", String(describing: Int(seconds.rounded()))))
     }
 }
 
@@ -131,7 +131,7 @@ enum BrakeReleaseIndex {
             verdict: score >= IndexBand.keepAbove ? "held on well"
                    : score >= IndexBand.actBelow  ? "came off deeper"
                                                   : "came off very deep",
-            detail: troughDC.map { String(format: "floor %.1f ms", $0) } ?? "")
+            detail: troughDC.map { L10n.format("floor %.1f ms", $0) } ?? "")
     }
 }
 
@@ -166,7 +166,7 @@ enum SteadinessIndex {
             verdict: value >= IndexBand.keepAbove ? "held its pace"
                    : value >= IndexBand.actBelow  ? "drifted late on"
                                                   : "drifted a lot",
-            detail: String(format: "%.1f%%", drift))
+            detail: String(format: "%.1f%%", locale: L10n.locale, drift))
     }
 }
 
@@ -221,7 +221,7 @@ enum BounceBackIndex {
             verdict: value >= IndexBand.keepAbove ? "came back fast"
                    : value >= IndexBand.actBelow  ? "came back slowly"
                                                   : "still not back",
-            detail: halfRecoveryMinutes.map { String(format: "halfway in %.1f min", $0) } ?? "")
+            detail: halfRecoveryMinutes.map { L10n.format("halfway in %.1f min", $0) } ?? "")
     }
 }
 
@@ -245,7 +245,7 @@ enum MobilizedIndex {
             verdict: value >= IndexBand.keepAbove ? "rose to meet it"
                    : value >= IndexBand.actBelow  ? "partly mobilized"
                                                   : "barely mobilized",
-            detail: "+\(Int(rise.rounded())) bpm over resting")
+            detail: L10n.format("+%@ bpm over resting", String(describing: Int(rise.rounded()))))
     }
 }
 
@@ -332,14 +332,12 @@ enum SessionRecommendation {
         if weakest.band == .keep {
             return Advice(
                 action: "Repeat this session as it was.",
-                because: "Nothing came in below \(weakest.value) — your weakest read today is "
-                       + "\(weakest.name.lowercased()), and it is still in the strong band.")
+                because: L10n.format("Nothing came in below %@ — your weakest read today is %@, and it is still in the strong band.", String(describing: weakest.value), String(describing: L10n.text(weakest.name).lowercased())))
         }
 
         return Advice(
             action: action(for: weakest.name),
-            because: "\(weakest.name) is your one weak read at \(weakest.value) — "
-                   + "\(weakest.verdict), while everything else came in at or above normal.")
+            because: L10n.format("%@ is your one weak read at %@ — %@, while everything else came in at or above normal.", String(describing: L10n.text(weakest.name)), String(describing: weakest.value), String(describing: L10n.text(weakest.verdict))))
     }
 
     /// The action is tied to the index it would move. A general "train less"

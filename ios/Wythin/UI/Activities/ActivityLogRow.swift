@@ -11,12 +11,14 @@ import SwiftUI
 /// that pair is the least that can still show whether a shift *held*, which is
 /// the thing a single delta could not say at all.
 struct ActivityLogRow: View {
+    @Environment(\.locale) private var appLocale
     let entry: ActivityLog
     var onEdit: (() -> Void)? = nil
     var onDelete: (() -> Void)? = nil
 
     private var timeStr: String {
         let fmt = DateFormatter()
+        fmt.locale = L10n.locale
         fmt.timeZone = entry.recordedCalendar.timeZone
         fmt.dateFormat = "HH:mm"
         let start = fmt.string(from: entry.startedAt)
@@ -96,12 +98,13 @@ struct ActivityLogRow: View {
         if let before = entry.beforeHR.map(Double.init),
            let during = entry.duringHR.map(Double.init),
            during - before >= ActivityClass.activatingHRRise {
-            return "PULSE ROSE \(Int((during - before).rounded())) BPM"
+            return L10n.format("PULSE ROSE %@ BPM", String(describing: Int((during - before).rounded())))
         }
         return "NO PULSE RISE"
     }
 
     var body: some View {
+        let _ = appLocale
         VStack(alignment: .leading, spacing: 11) {
             header
             hero
@@ -131,7 +134,7 @@ struct ActivityLogRow: View {
                         .font(.system(size: 14, weight: .medium, design: .monospaced))
                         .foregroundStyle(Theme.text)
                         .lineLimit(1)
-                    Text(chipText)
+                    Text(L10n.text(chipText))
                         .font(.system(size: 7, weight: .semibold, design: .monospaced))
                         .tracking(0.7)
                         .foregroundStyle(Theme.hrv)
@@ -201,7 +204,7 @@ struct ActivityLogRow: View {
                     }
                     if crowned { laurel("laurel.trailing") }
                 }
-                Text(verdict)
+                Text(L10n.text(verdict))
                     .font(.system(size: 11, design: .monospaced))
                     .tracking(0.8)
                     .foregroundStyle(crowned ? Theme.accent : Theme.dim)
@@ -257,11 +260,13 @@ struct ActivityLogRow: View {
 /// absolute value beneath it at 9pt, the phase label beneath that. The change
 /// is what gets read, so it is the largest thing in the cell.
 private struct MetricCell: View {
+    @Environment(\.locale) private var appLocale
     let reading: ActivityLogRow.Reading
 
     var body: some View {
+        let _ = appLocale
         VStack(spacing: 5) {
-            Text(reading.label)
+            Text(L10n.text(reading.label))
                 .font(.system(size: 8.5, weight: .medium, design: .monospaced))
                 .foregroundStyle(Theme.text.opacity(0.9))
                 .lineLimit(2)
@@ -294,7 +299,7 @@ private struct MetricCell: View {
                 .foregroundStyle(Theme.dim)
                 .lineLimit(1)
                 .minimumScaleFactor(0.7)
-            Text(tag)
+            Text(L10n.text(tag))
                 .font(.system(size: 7, design: .monospaced))
                 .tracking(0.8)
                 .foregroundStyle(Theme.dim)

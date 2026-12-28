@@ -292,25 +292,26 @@ enum RecoveryTiming {
     /// and printing "not enough recording after this session" for the second
     /// blames the strap for a quiet session.
     static func noExcursionNote(subject: String, direction: Direction) -> String {
-        let verb = direction == .upward ? "drop" : "rise"
-        let head = subject.prefix(1).uppercased() + subject.dropFirst()
-        return "\(head) did not \(verb) more than a tenth from where it started, "
-             + "so there is no rebound to time. That is a reading about the session, "
-             + "not a gap in the recording."
+        let localizedSubject = L10n.text(subject)
+        let head = localizedSubject.prefix(1).uppercased() + localizedSubject.dropFirst()
+        return direction == .upward
+            ? L10n.format("%@ did not fall more than a tenth from where it started, so there is no rebound to time. That is a reading about the session, not a gap in the recording.", head)
+            : L10n.format("%@ did not rise more than a tenth from where it started, so there is no rebound to time. That is a reading about the session, not a gap in the recording.", head)
     }
 
     /// The sentence shown under the chart, for the return the curve is drawn to.
     static func returnSummary(_ outcome: Outcome, subject: String) -> String {
-        let head = subject.prefix(1).uppercased() + subject.dropFirst()
+        let localizedSubject = L10n.text(subject)
+        let head = localizedSubject.prefix(1).uppercased() + localizedSubject.dropFirst()
         switch outcome {
         case let .reached(minutes) where minutes < 1:
-            return "\(head) was already back at your resting level when you stopped."
+            return L10n.format("%@ was already back at your resting level when you stopped.", String(describing: head))
         case let .reached(minutes):
-            return "\(head) was back at your resting level \(Int(minutes.rounded())) minutes after you stopped — the curve ends there."
+            return L10n.format("%@ was back at your resting level %@ minutes after you stopped — the curve ends there.", String(describing: head), String(describing: Int(minutes.rounded())))
         case let .notReached(observed):
-            return "\(head) was still short of your resting level \(Int(observed.rounded())) minutes after you stopped, so the curve runs to the end of the recording."
+            return L10n.format("%@ was still short of your resting level %@ minutes after you stopped, so the curve runs to the end of the recording.", String(describing: head), String(describing: Int(observed.rounded())))
         case .notObserved:
-            return "Not enough recording after this session to see the return."
+            return L10n.text("Not enough recording after this session to see the return.")
         }
     }
 
@@ -323,13 +324,13 @@ enum RecoveryTiming {
     static func summary(_ outcome: Outcome, subject: String = "your vagal brake") -> String {
         switch outcome {
         case let .reached(minutes) where minutes < 1:
-            return "\(subject.prefix(1).uppercased() + subject.dropFirst()) was already halfway back when you stopped."
+            return L10n.format("%@ was already halfway back when you stopped.", String(describing: L10n.text(subject).prefix(1).uppercased() + L10n.text(subject).dropFirst()))
         case let .reached(minutes):
-            return "Halfway back to your resting level \(Int(minutes.rounded())) minutes after you stopped."
+            return L10n.format("Halfway back to your resting level %@ minutes after you stopped.", String(describing: Int(minutes.rounded())))
         case let .notReached(observed):
-            return "Still less than halfway back \(Int(observed.rounded())) minutes after you stopped — this one is taking a while to clear."
+            return L10n.format("Still less than halfway back %@ minutes after you stopped — this one is taking a while to clear.", String(describing: Int(observed.rounded())))
         case .notObserved:
-            return "Not enough recording after this session to see recovery."
+            return L10n.text("Not enough recording after this session to see recovery.")
         }
     }
 }

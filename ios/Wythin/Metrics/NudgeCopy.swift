@@ -22,6 +22,12 @@ struct NudgeIntervention: Equatable {
     let isSilent: Bool
     /// Needs breath-hold phases the pacer cannot express yet.
     let needsPacerHolds: Bool
+    var localizedTitle: String { L10n.text(title) }
+
+    var localizedActionLabel: String { L10n.text(actionLabel) }
+
+    var localizedWhy: String { L10n.text(why) }
+
 }
 
 enum NudgeInterventionLibrary {
@@ -104,6 +110,10 @@ struct NudgeContent: Equatable {
     let body: String
     /// Primary first; empty for the focus window, which is informational.
     let options: [NudgeIntervention]
+    var localizedTitle: String { L10n.text(title) }
+
+    var localizedBody: String { L10n.text(body) }
+
 }
 
 /// Plain language only. The rest of the app holds itself to this standard and

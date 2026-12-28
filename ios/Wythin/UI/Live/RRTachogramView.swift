@@ -2,10 +2,12 @@ import SwiftUI
 
 /// Beat-to-beat RR interval tachogram — Canvas, last 60 beats.
 struct RRTachogramView: View {
+    @Environment(\.locale) private var appLocale
     /// RR intervals in ms, FIFO order from DataBuffer.
     let rr: [Float]
 
     var body: some View {
+        let _ = appLocale
         ZStack(alignment: .topLeading) {
             if rr.count < 3 {
                 HStack {

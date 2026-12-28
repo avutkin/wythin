@@ -15,11 +15,11 @@ import SwiftData
 enum LiveWhyBand {
     static func text(for effective: Float) -> String {
         switch effective {
-        case 1.0...:         return "well above your usual"
-        case 0.35..<1.0:     return "above your usual"
-        case -0.35..<0.35:   return "right around your usual"
-        case -1.0 ..< -0.35: return "below your usual"
-        default:             return "well below your usual"
+        case 1.0...:         return L10n.text("well above your usual")
+        case 0.35..<1.0:     return L10n.text("above your usual")
+        case -0.35..<0.35:   return L10n.text("right around your usual")
+        case -1.0 ..< -0.35: return L10n.text("below your usual")
+        default:             return L10n.text("well below your usual")
         }
     }
 
@@ -55,12 +55,12 @@ enum LiveWhyBand {
     /// the one call site, for the full reasoning and the regression test.
     static func text(level: Float, windowValue: Float, baselineCentre: Float) -> String {
         let band = text(for: level)
-        guard band != "right around your usual" else { return band }
+        guard band != L10n.text("right around your usual") else { return band }
         guard abs(baselineCentre) > degenerateCentreThreshold else { return band }
 
         let percent = Int(((windowValue - baselineCentre) / baselineCentre * 100).rounded())
         guard percent != 0 else { return band }
-        return percent > 0 ? "\(percent)% above your usual" : "\(-percent)% below your usual"
+        return percent > 0 ? L10n.format("%lld%% above your usual", percent) : L10n.format("%lld%% below your usual", -percent)
     }
 }
 
@@ -120,7 +120,7 @@ enum LiveStateHeadline {
         if isStale     { parts.append("NOT UPDATING") }
         if isWeak      { parts.append("WEAK SIGNAL") }
         if provisional { parts.append("EARLY DAYS") }
-        return parts.joined(separator: " · ")
+        return parts.map { L10n.text($0) }.joined(separator: " · ")
     }
 }
 
@@ -273,7 +273,7 @@ struct LiveCollapsedRowSpec: Equatable {
                 feeling: nil,
                 iconName: insight.state?.iconName ?? "waveform.path.ecg",
                 accent:   insight.state?.color ?? Theme.accent,
-                label:   "CURRENT STATE",
+                label:   L10n.text("CURRENT STATE"),
                 isExpandable: false)
         }
         return nil
@@ -289,11 +289,11 @@ struct LiveCollapsedRowSpec: Equatable {
 enum LiveEmptyStateCopy {
     static func text(hasBaseline: Bool, isConnected: Bool) -> String {
         guard hasBaseline else {
-            return "Building your baseline — check back in a few days."
+            return L10n.text("Building your baseline — check back in a few days.")
         }
         return isConnected
-            ? "Reading your first window…"
-            : "No recent reading — connect your strap to see your current state."
+            ? L10n.text("Reading your first window…")
+            : L10n.text("No recent reading — connect your strap to see your current state.")
     }
 }
 
@@ -302,7 +302,12 @@ enum LiveEmptyStateCopy {
 @MainActor
 @Observable
 final class LiveStateStore {
-    var text: String?
+    private var narrative: String?
+    private var narrativeLanguage = L10n.languageCode
+    var text: String? {
+        get { narrativeLanguage == L10n.languageCode ? narrative : nil }
+        set { narrative = newValue; narrativeLanguage = L10n.languageCode }
+    }
 
     /// The locally-computed state: name, feeling and WHY all derive from
     /// this. Populated by `recomputeState`, independent of `text` and never
@@ -357,7 +362,9 @@ final class LiveStateStore {
         defer { inFlight = false }
 
         let payload = LiveStateInsightPayload(windowMinutes: 10, trends: trends)
-        if let response = try? await env.sync.client.generateLiveStateInsight(payload) {
+        let language = L10n.languageCode
+        if let response = try? await env.sync.client.generateLiveStateInsight(payload, language: language) {
+            guard !Task.isCancelled, language == L10n.languageCode else { return }
             text = response.text
             lastRefresh = Date()
         }
@@ -444,6 +451,7 @@ final class LiveStateStore {
 /// opens or closes. Collapsed, the card reads Current State → RIGHT NOW;
 /// expanding only inserts WHY/WHAT THIS MEANS between them.
 struct LiveStateWidget: View {
+    @Environment(\.locale) private var appLocale
     @Environment(AppEnvironment.self) var env
     let store: LiveStateStore
     let potentialStore: DayPotentialStore
@@ -463,6 +471,7 @@ struct LiveStateWidget: View {
     }
 
     var body: some View {
+        let _ = appLocale
         VStack(alignment: .leading, spacing: 14) {
             // Capacity first — the day frames the moment.
             DayPotentialStrip(store: potentialStore)
@@ -500,6 +509,12 @@ struct LiveStateWidget: View {
         }
         .onDisappear {
             stopLoop()
+        }
+        .onChange(of: appLocale) { _, _ in
+            // Restart only the view's narrative polling. Recording and the
+            // retained stores keep their identities and current measurements.
+            stopLoop()
+            startLoop()
         }
         .onChange(of: env.ble.state) { _, newValue in
             if case .connected = newValue {

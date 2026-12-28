@@ -3,9 +3,11 @@ import SwiftUI
 /// Scrolling ECG strip at 60 fps using TimelineView + Canvas.
 /// Displays the last 5 s of ECG at 130 Hz = 650 samples.
 struct ECGWaveformView: View {
+    @Environment(\.locale) private var appLocale
     let buffer: [Float]
 
     var body: some View {
+        let _ = appLocale
         ZStack {
             if buffer.isEmpty {
                 // Empty state

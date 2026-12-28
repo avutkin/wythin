@@ -119,15 +119,18 @@ struct BoxBreathingSessionView: View {
 
     /// "5.5s", "6s" — no trailing zero on a whole number.
     private func secondsLabel(_ seconds: Double) -> String {
-        seconds == seconds.rounded() ? "\(Int(seconds))s"
-                                     : String(format: "%.1fs", seconds)
+        seconds == seconds.rounded() ? L10n.format("%llds", Int(seconds))
+                                     : L10n.format("%.1fs", seconds)
     }
 
     private var target:    TimeInterval { TimeInterval(minutes) * 60 }
     private var remaining: TimeInterval { max(0, target - sessionElapsed) }
     private var progress:  Double       { target > 0 ? min(sessionElapsed / target, 1) : 0 }
 
+    @Environment(\.locale) private var appLocale
+
     var body: some View {
+        let _ = appLocale
         NavigationStack {
             ZStack {
                 Theme.bg.ignoresSafeArea()
@@ -146,7 +149,7 @@ struct BoxBreathingSessionView: View {
                     .padding(.bottom, 18)
                 }
             }
-            .navigationTitle(practice.title.uppercased())
+            .navigationTitle(L10n.text(practice.title).uppercased())
             .navigationBarTitleDisplayMode(.inline)
             .toolbarBackground(Theme.bg, for: .navigationBar)
             .toolbarColorScheme(.dark, for: .navigationBar)
@@ -218,7 +221,7 @@ struct BoxBreathingSessionView: View {
             divider
             readout("LEFT",    mmss(remaining))
             divider
-            readout("RATE",    String(format: "%.1f", pattern.breathsPerMinute(bpm: tempo)),
+            readout("RATE",    String(format: "%.1f", locale: L10n.locale, pattern.breathsPerMinute(bpm: tempo)),
                     unit: "br/min")
         }
     }
@@ -231,7 +234,7 @@ struct BoxBreathingSessionView: View {
 
     private func readout(_ label: String, _ value: String, unit: String? = nil) -> some View {
         VStack(spacing: 3) {
-            Text(label)
+            Text(L10n.text(label))
                 .font(.system(size: 9, design: .monospaced))
                 .foregroundStyle(Theme.dim)
                 .tracking(1)
@@ -241,7 +244,7 @@ struct BoxBreathingSessionView: View {
                     .foregroundStyle(Theme.text)
                     .monospacedDigit()
                 if let unit {
-                    Text(unit)
+                    Text(L10n.text(unit))
                         .font(.system(size: 9, design: .monospaced))
                         .foregroundStyle(Theme.dim)
                 }
@@ -253,10 +256,10 @@ struct BoxBreathingSessionView: View {
     /// The one line you can read without opening the panel.
     private var summary: String {
         if setInCounts {
-            return "\(minutes) MIN · \(inhaleCounts)–\(exhaleCounts) · \(note.label) · \(bpm) BPM"
+            return L10n.format("%lld MIN · %lld–%lld · %@ · %lld BPM", minutes, inhaleCounts, exhaleCounts, note.label, bpm)
         }
-        return setInBeats ? "\(minutes) MIN · \(pattern.label) · \(bpm) BPM"
-                          : "\(minutes) MIN · \(cadence.label) EACH WAY"
+        return setInBeats ? L10n.format("%lld MIN · %@ · %lld BPM", minutes, pattern.label, bpm)
+                          : L10n.format("%lld MIN · %@ EACH WAY", minutes, cadence.label)
     }
 
     private func mmss(_ seconds: TimeInterval) -> String {
@@ -293,13 +296,13 @@ struct BoxBreathingSessionView: View {
 
             if showSettings {
                 Divider().background(Theme.border)
-                stepperRow(label: "TIME", value: "\(minutes) min",
+                stepperRow(label: "TIME", value: L10n.format("%lld min", minutes),
                            canLower: minutes > minuteRange.lowerBound,
                            canRaise: minutes < minuteRange.upperBound,
                            lower: { minutes -= 1 }, raise: { minutes += 1 })
                 Divider().background(Theme.border)
                 if setInCounts {
-                    stepperRow(label: "TEMPO", value: "\(bpm) BPM",
+                    stepperRow(label: "TEMPO", value: L10n.format("%lld BPM", bpm),
                                canLower: bpm > bpmRange.lowerBound,
                                canRaise: bpm < bpmRange.upperBound,
                                lower: { bpm = max(bpmRange.lowerBound, bpm - bpmStep) },
@@ -330,7 +333,7 @@ struct BoxBreathingSessionView: View {
                                canRaise: beats < beatRange.upperBound,
                                lower: { beats -= 1 }, raise: { beats += 1 })
                     Divider().background(Theme.border)
-                    stepperRow(label: "TEMPO", value: "\(bpm) BPM",
+                    stepperRow(label: "TEMPO", value: L10n.format("%lld BPM", bpm),
                                canLower: bpm > bpmRange.lowerBound,
                                canRaise: bpm < bpmRange.upperBound,
                                lower: { bpm = max(bpmRange.lowerBound, bpm - bpmStep) },
@@ -339,7 +342,7 @@ struct BoxBreathingSessionView: View {
                     // Seconds a side, in halves. No tempo control: it is derived
                     // from the pace, because the tempo is an implementation
                     // detail of keeping the accent on the phase change.
-                    stepperRow(label: "PACE", value: "\(cadence.label) each way",
+                    stepperRow(label: "PACE", value: L10n.format("%@ each way", cadence.label),
                                canLower: halfSeconds > EvenCadence.range.lowerBound,
                                canRaise: halfSeconds < EvenCadence.range.upperBound,
                                lower: { halfSeconds -= 1 }, raise: { halfSeconds += 1 })
@@ -357,10 +360,12 @@ struct BoxBreathingSessionView: View {
                             lower: @escaping () -> Void,
                             raise: @escaping () -> Void) -> some View {
         HStack(spacing: 12) {
-            Text(label)
+            Text(L10n.text(label))
                 .font(Theme.monoLabel)
                 .foregroundStyle(Theme.dim)
-                .frame(width: 52, alignment: .leading)
+                .frame(width: 92, alignment: .leading)
+                .lineLimit(1)
+                .minimumScaleFactor(0.7)
 
             Text(value)
                 .font(Theme.mono(15))

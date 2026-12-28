@@ -29,9 +29,9 @@ enum TrackPeriod: String, CaseIterable, Identifiable {
     /// apart from one another.
     var priorNoun: String {
         switch self {
-        case .week:     return "week"
-        case .month:    return "month"
-        case .sixMonth: return "6 months"
+        case .week:     return L10n.text("week")
+        case .month:    return L10n.text("month")
+        case .sixMonth: return L10n.text("6 months")
         }
     }
 }
@@ -190,7 +190,7 @@ enum TrackRangeBuilder {
         let f = DateFormatter()
         f.calendar   = cal
         f.timeZone   = cal.timeZone
-        f.locale     = cal.locale ?? Locale(identifier: "en_US_POSIX")
+        f.locale     = L10n.locale
         f.dateFormat = format
         return f
     }

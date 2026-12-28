@@ -10,6 +10,9 @@ import simd
 public enum BodyPosition: Int, CaseIterable, Sendable {
     case supine = 1, prone = 2, leftSide = 3, rightSide = 4, upright = 5
 
+    var displayLabel: String { L10n.text(label) }
+
+    /// Canonical label used by stored position records and the insight payload.
     var label: String {
         switch self {
         case .supine:    return "Supine"

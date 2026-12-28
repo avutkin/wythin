@@ -14,7 +14,7 @@ struct NudgeTimerView: View {
         }
 
         var heading: String {
-            self == .observe ? "WATCH YOUR BREATH" : "GENTLE STRETCHES"
+            L10n.text(self == .observe ? "WATCH YOUR BREATH" : "GENTLE STRETCHES")
         }
 
         /// Passive only. Straining under your own effort pushes the system the
@@ -22,9 +22,9 @@ struct NudgeTimerView: View {
         var guidance: String {
             switch self {
             case .observe:
-                return "Nothing to count and nothing to change. Just notice each breath arriving and leaving."
+                return L10n.text("Nothing to count and nothing to change. Just notice each breath arriving and leaving.")
             case .stretch:
-                return "Easy positions you can hold and relax into — supported, never straining. Let the stretch happen rather than forcing it."
+                return L10n.text("Easy positions you can hold and relax into — supported, never straining. Let the stretch happen rather than forcing it.")
             }
         }
 
@@ -47,7 +47,10 @@ struct NudgeTimerView: View {
 
     private let tick = Timer.publish(every: 1, on: .main, in: .common).autoconnect()
 
+    @Environment(\.locale) private var appLocale
+
     var body: some View {
+        let _ = appLocale
         NavigationStack {
             ZStack {
                 Theme.bg.ignoresSafeArea()
@@ -68,7 +71,7 @@ struct NudgeTimerView: View {
 
                     Spacer()
 
-                    Text(kind.intervention.why)
+                    Text(kind.intervention.localizedWhy)
                         .font(Theme.monoLabel)
                         .foregroundStyle(Theme.dim)
                         .multilineTextAlignment(.center)

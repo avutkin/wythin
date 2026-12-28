@@ -33,7 +33,7 @@ enum ActivityImpact {
         let compared = moves.filter { $0.vs2mo != nil }.count
         guard compared > 0 else { return nil }
         let beat = moves.filter { ($0.vs2mo ?? 0) > 0 }.count
-        return "You beat your 2-month average on \(beat) of \(compared) metrics."
+        return L10n.format("You beat your 2-month average on %@ of %@ metrics.", String(describing: beat), String(describing: compared))
     }
 }
 

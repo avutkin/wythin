@@ -11,10 +11,10 @@ enum PracticeCategory: String, CaseIterable, Identifiable {
     var id: String { rawValue }
     var label: String {
         switch self {
-        case .breathwork: return "Breathwork"
-        case .meditation: return "Meditation"
-        case .movement:   return "Movement"
-        case .recovery:   return "Recovery"
+        case .breathwork: return L10n.text("Breathwork")
+        case .meditation: return L10n.text("Meditation")
+        case .movement:   return L10n.text("Movement")
+        case .recovery:   return L10n.text("Recovery")
         }
     }
 }
@@ -29,20 +29,20 @@ enum PracticeState: String, CaseIterable, Identifiable {
 
     var label: String {
         switch self {
-        case .focus:   return "Sharpen Focus"
-        case .stress:  return "Manage Stress"
-        case .anxiety: return "Reduce Anxiety"
-        case .sleep:   return "Improve Sleep"
+        case .focus:   return L10n.text("Sharpen Focus")
+        case .stress:  return L10n.text("Manage Stress")
+        case .anxiety: return L10n.text("Reduce Anxiety")
+        case .sleep:   return L10n.text("Improve Sleep")
         }
     }
 
     /// Short form for the hub's capsule bar, where the full label won't fit.
     var chip: String {
         switch self {
-        case .focus:   return "Focus"
-        case .stress:  return "Stress"
-        case .anxiety: return "Anxiety"
-        case .sleep:   return "Sleep"
+        case .focus:   return L10n.text("Focus")
+        case .stress:  return L10n.text("Stress")
+        case .anxiety: return L10n.text("Anxiety")
+        case .sleep:   return L10n.text("Sleep")
         }
     }
 

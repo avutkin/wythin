@@ -15,7 +15,10 @@ struct ResonateView: View {
         ("3:7", Float(0.30)),
     ]
 
+    @Environment(\.locale) private var appLocale
+
     var body: some View {
+        let _ = appLocale
         ZStack {
             Theme.bg.ignoresSafeArea()
 
@@ -36,7 +39,7 @@ struct ResonateView: View {
                             .font(Theme.monoLabel)
                             .foregroundStyle(Theme.dim)
                         Spacer()
-                        Text(String(format: "%.1f br/min", targetBPM))
+                        Text(L10n.format("%.1f br/min", targetBPM))
                             .font(Theme.monoBody)
                             .foregroundStyle(Theme.accent)
                     }
@@ -94,7 +97,10 @@ private struct ResonanceFeedbackCard: View {
         return abs(hz - targetHz) < 0.05
     }
 
+    @Environment(\.locale) private var appLocale
+
     var body: some View {
+        let _ = appLocale
         HStack(spacing: 16) {
             VStack(alignment: .leading, spacing: 4) {
                 Text("COHERENCE")

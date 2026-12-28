@@ -90,9 +90,9 @@ extension ActivityMetricDef {
     }
 }
 
-private func f0(_ v: Double?) -> String { v.map { String(format: "%.0f", $0) } ?? "—" }
-private func f2(_ v: Double?) -> String { v.map { String(format: "%.2f", $0) } ?? "—" }
-private func f1(_ v: Double?) -> String { v.map { String(format: "%.1f", $0) } ?? "—" }
+private func f0(_ v: Double?) -> String { v.map { String(format: "%.0f", locale: L10n.locale, $0) } ?? "—" }
+private func f2(_ v: Double?) -> String { v.map { String(format: "%.2f", locale: L10n.locale, $0) } ?? "—" }
+private func f1(_ v: Double?) -> String { v.map { String(format: "%.1f", locale: L10n.locale, $0) } ?? "—" }
 private func fFloat(_ v: Double?, _ fmt: (Float?) -> String) -> String { fmt(v.map { Float($0) }) }
 
 /// The app's single naming registry: every metric with a consumer name, in
@@ -161,6 +161,7 @@ func metricDef(_ metric: LiveMetric) -> ActivityMetricDef {
 /// large benefit-signed peak-uplift % and a small avg-during %. Used inside
 /// ActivityDetailView, which renders its own header separately.
 struct ActivityMetricsGrid: View {
+    @Environment(\.locale) private var appLocale
     let metrics: [(def: ActivityMetricDef, stats: ActivityMetricStats)]
     /// Metric id → average absolute "during" value across other sessions of
     /// the same activity type over the past 2 months (the baseline).
@@ -171,6 +172,7 @@ struct ActivityMetricsGrid: View {
     private let cols = Array(repeating: GridItem(.flexible(), spacing: 10), count: 3)
 
     var body: some View {
+        let _ = appLocale
         LazyVGrid(columns: cols, spacing: 10) {
             ForEach(metrics, id: \.def.id) { m in
                 let base = history[m.def.id]

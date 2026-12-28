@@ -46,19 +46,19 @@ enum LiveMetric: String, CaseIterable {
     /// Plain language only — this reaches the user.
     var displayName: String {
         switch self {
-        case .hr:        return "heart rate"
-        case .rmssd:     return "calm power"
-        case .rsa:       return "breathing depth"
-        case .sdnn:      return "overall variability"
-        case .stressBalance: return "stress balance"
-        case .coherence: return "rhythm"
-        case .breathBPM: return "breathing"
-        case .cbi:       return "body load"
-        case .pip:       return "inner noise"
-        case .dfa1:      return "focus"
-        case .dc:        return "settling depth"
-        case .rcmse:     return "adaptability"
-        case .vti:       return "recovery drive"
+        case .hr:        return L10n.text("heart rate")
+        case .rmssd:     return L10n.text("calm power")
+        case .rsa:       return L10n.text("breathing depth")
+        case .sdnn:      return L10n.text("overall variability")
+        case .stressBalance: return L10n.text("stress balance")
+        case .coherence: return L10n.text("rhythm")
+        case .breathBPM: return L10n.text("breathing")
+        case .cbi:       return L10n.text("body load")
+        case .pip:       return L10n.text("inner noise")
+        case .dfa1:      return L10n.text("focus")
+        case .dc:        return L10n.text("settling depth")
+        case .rcmse:     return L10n.text("adaptability")
+        case .vti:       return L10n.text("recovery drive")
         }
     }
 

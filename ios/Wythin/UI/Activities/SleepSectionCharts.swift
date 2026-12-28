@@ -60,6 +60,7 @@ enum SleepSectionCharts {
 
 /// The traces for one section, on the night's shared clock.
 struct SleepSectionChartGroup: View {
+    @Environment(\.locale) private var appLocale
     let night: PreparedNight
     let section: SleepSection
     let startedAt: Date
@@ -69,6 +70,7 @@ struct SleepSectionChartGroup: View {
     private var labels: [String] { SleepSectionCharts.metrics(for: section) }
 
     var body: some View {
+        let _ = appLocale
         if !labels.isEmpty {
             VStack(alignment: .leading, spacing: 10) {
                 SleepNote("WHAT FEEDS THIS SCORE", SleepSectionCharts.madeOf(section))
@@ -87,6 +89,7 @@ struct SleepSectionChartGroup: View {
 /// same way the montage configured it — the point of the split is where the
 /// charts sit, not how they look.
 struct SleepMetricTraces: View {
+    @Environment(\.locale) private var appLocale
     let night: PreparedNight
     let labels: [String]
     let startedAt: Date
@@ -110,6 +113,7 @@ struct SleepMetricTraces: View {
     }
 
     var body: some View {
+        let _ = appLocale
         VStack(spacing: 16) {
             ForEach(defs) { def in
                 VStack(alignment: .leading, spacing: 9) {
@@ -141,7 +145,7 @@ struct SleepMetricTraces: View {
                 // What your night actually read on this channel — under the
                 // line it came off, in the metric's own units.
                 SleepMetricReadout(night: night, def: def)
-                SleepNote("WHAT \(def.label.uppercased()) IS", def.why)
+                SleepNote(L10n.format("WHAT %@ IS", String(describing: L10n.text(def.label).uppercased())), def.why)
                 }
             }
             // One key for the whole group: the colours mean the same thing

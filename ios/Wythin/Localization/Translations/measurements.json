@@ -1,0 +1,2502 @@
+{
+  "Stressed / depleted: under 1.2\nTypical healthy:     about 1.4–2.2\nHighly trained:      2.0+\nHigher is better.": {
+    "ru": "Стресс / истощение: ниже 1,2\nОбычно у здоровых: около 1,4–2,2\nХорошая тренированность: 2,0+\nЧем выше, тем лучше.",
+    "it": "Stress / esaurimento: sotto 1,2\nValori sani tipici: circa 1,4–2,2\nMolto allenati: 2,0+\nPiù alto è meglio."
+  },
+  "Stretch for a bit": {
+    "ru": "Немного потянитесь",
+    "it": "Fai un po’ di stretching"
+  },
+  "Stretched Thin": {
+    "ru": "На пределе",
+    "it": "Al limite"
+  },
+  "Strong": {
+    "ru": "Сильный",
+    "it": "Forte"
+  },
+  "Su": {
+    "ru": "Вс",
+    "it": "Do"
+  },
+  "Supine": {
+    "ru": "На спине",
+    "it": "Supino"
+  },
+  "Sustained": {
+    "ru": "Устойчивость",
+    "it": "Tenuta"
+  },
+  "T30": {
+    "ru": "T30",
+    "it": "T30"
+  },
+  "THE ARITHMETIC": {
+    "ru": "РАСЧЁТ",
+    "it": "IL CALCOLO"
+  },
+  "THE NIGHT SCORE": {
+    "ru": "ОЦЕНКА НОЧИ",
+    "it": "PUNTEGGIO DELLA NOTTE"
+  },
+  "THE NIGHT — STAGES & MOVEMENT": {
+    "ru": "НОЧЬ — СТАДИИ И ДВИЖЕНИЕ",
+    "it": "LA NOTTE — FASI E MOVIMENTO"
+  },
+  "TIME ASLEEP": {
+    "ru": "ВРЕМЯ СНА",
+    "it": "TEMPO DI SONNO"
+  },
+  "TODAY": {
+    "ru": "СЕГОДНЯ",
+    "it": "OGGI"
+  },
+  "TRACK": {
+    "ru": "ДИНАМИКА",
+    "it": "ANDAMENTO"
+  },
+  "TRAINING ASPECTS": {
+    "ru": "ТРЕНИРОВКА",
+    "it": "ALLENAMENTO"
+  },
+  "Take 5 minutes": {
+    "ru": "Уделите 5 минут",
+    "it": "Prenditi 5 minuti"
+  },
+  "Tap Scan to find your Polar H10": {
+    "ru": "Нажмите «Поиск», чтобы найти Polar H10",
+    "it": "Tocca Cerca per trovare il tuo Polar H10"
+  },
+  "Tap any chart to read every metric at that moment.": {
+    "ru": "Нажмите на любой график, чтобы увидеть все показатели в этот момент.",
+    "it": "Tocca un grafico per leggere tutte le misure in quel momento."
+  },
+  "Ten minutes moving, outside and in daylight if you can — it restores focus better than pushing on does.": {
+    "ru": "Десять минут движения, по возможности на улице при дневном свете, восстанавливают внимание лучше, чем продолжение работы.",
+    "it": "Dieci minuti di movimento, all’aperto e alla luce del giorno se possibile, ripristinano l’attenzione meglio che continuare a lavorare."
+  },
+  "Th": {
+    "ru": "Чт",
+    "it": "Gi"
+  },
+  "The breath is always here. It never leaves you. And you can always come back to it.": {
+    "ru": "Дыхание всегда здесь. Оно никогда вас не покидает. И к нему всегда можно вернуться.",
+    "it": "Il respiro è sempre qui. Non ti lascia mai. E puoi sempre tornarci."
+  },
+  "The bulk of a normal night. Genuinely measured: coherence, variability and heart rate, ranked within this night.": {
+    "ru": "Основная часть обычной ночи. Измеряется по согласованности, вариабельности и пульсу, ранжированным в пределах этой ночи.",
+    "it": "La maggior parte di una notte normale. Misurata attraverso coerenza, variabilità e frequenza cardiaca, ordinate all’interno di questa notte."
+  },
+  "The chest accelerometer traces each breath; every cycle is split into inhale and exhale, and this is mean exhale time divided by mean inhale time.": {
+    "ru": "Акселерометр на груди отслеживает каждый вдох; цикл делится на вдох и выдох. Показатель — средняя длительность выдоха, делённая на среднюю длительность вдоха.",
+    "it": "L’accelerometro sul torace rileva ogni respiro; ogni ciclo viene diviso in inspirazione ed espirazione. Il valore è la durata media dell’espirazione divisa per quella dell’inspirazione."
+  },
+  "The deepest, most restorative stretch, front-loaded into the first half of the night. Also measured.": {
+    "ru": "Самый глубокий, восстанавливающий сон, сосредоточенный в первой половине ночи. Тоже измеряется.",
+    "it": "Il sonno più profondo e ristoratore, concentrato nella prima metà della notte. Anch’esso misurato."
+  },
+  "The doorway either side of a wake bout — the descent into sleep, and the settling after an arousal. Positional here, not measured.": {
+    "ru": "Переходы по обе стороны пробуждения: засыпание и успокоение после пробуждения. Здесь определяется по положению, а не измеряется напрямую.",
+    "it": "Il passaggio ai lati di un risveglio: l’ingresso nel sonno e il riaddormentamento. Qui è dedotto dalla posizione nella sequenza, non misurato."
+  },
+  "The exact gap between two heartbeats, in milliseconds. It's just your pulse viewed up close — one beat at a time instead of an average.": {
+    "ru": "Точный промежуток между двумя ударами сердца в миллисекундах. Это пульс крупным планом: удар за ударом, а не среднее значение.",
+    "it": "L’intervallo preciso fra due battiti, in millisecondi. È il polso visto da vicino: un battito alla volta anziché una media."
+  },
+  "The full spread of your beat-to-beat intervals": {
+    "ru": "Полный разброс интервалов между ударами",
+    "it": "La dispersione complessiva degli intervalli fra battiti"
+  },
+  "The heart-rate swing at your detected breathing frequency: the RR series' power in a narrow band around the breath peak, expressed as a peak-to-trough amplitude in ms. With no clean breath peak, the standard HF band (0.15–0.40 Hz) stands in.": {
+    "ru": "Колебание пульса на обнаруженной частоте дыхания: мощность ряда RR в узкой полосе вокруг дыхательного пика, выраженная как размах от минимума до максимума в мс. Без чёткого пика используется стандартная HF-полоса 0,15–0,40 Гц.",
+    "it": "L’oscillazione cardiaca alla frequenza respiratoria rilevata: la potenza della serie RR in una banda stretta intorno al picco respiratorio, espressa come ampiezza picco-valle in ms. Senza un picco chiaro si usa la banda HF standard, 0,15–0,40 Hz."
+  },
+  "The hour is scored against a 22:00–23:00 window, and both ends count — very early nights are associated with raised risk much as late ones are, so this is not \"earlier is always better\". That evidence is weaker than the regularity evidence. Consistency needs three nights; until then the hour is scored on its own.": {
+    "ru": "Время засыпания оценивается относительно окна 22:00–23:00; учитываются оба отклонения. Очень ранний сон, как и поздний, связан с повышенным риском, поэтому «чем раньше, тем лучше» здесь не работает. Эти данные слабее данных о регулярности. Для оценки регулярности нужны три ночи; до этого оценивается только время засыпания.",
+    "it": "L’orario viene confrontato con la fascia 22:00–23:00, considerando entrambi gli estremi: anche coricarsi molto presto è associato a un rischio maggiore, quindi non vale «prima è sempre meglio». Questa evidenza è più debole di quella sulla regolarità. Servono tre notti per valutarla; fino ad allora conta solo l’orario."
+  },
+  "The longest stretch you held, how many times it broke, and how steadily you breathed.": {
+    "ru": "Самый длинный непрерывный отрезок сна, число пробуждений и стабильность дыхания.",
+    "it": "Il tratto continuo più lungo, quante volte si è interrotto e la regolarità del respiro."
+  },
+  "The mean time between consecutive heartbeats in the window, in milliseconds — the same number Pulse shows, seen from the other side (60,000 ÷ BPM).": {
+    "ru": "Средний промежуток между последовательными ударами в этом окне, в миллисекундах. Это тот же пульс, но с другой стороны: 60 000 ÷ уд/мин.",
+    "it": "L’intervallo medio fra battiti consecutivi nella finestra, in millisecondi: lo stesso valore del polso visto dall’altro lato, 60.000 ÷ BPM."
+  },
+  "The middle zone reflects a flexible, well-regulated system. Drifting low is linked to fatigue and poor recovery; running high can show over-strain.": {
+    "ru": "Средняя зона отражает гибкую, хорошо регулируемую систему. Снижение связано с усталостью и плохим восстановлением; повышение может указывать на перенапряжение.",
+    "it": "La zona centrale riflette un sistema flessibile e ben regolato. Valori bassi sono legati a fatica e scarso recupero; valori alti possono indicare sovraccarico."
+  },
+  "The present moment always will have been. Come back to the breath and it is always here.": {
+    "ru": "Настоящий момент всегда останется с нами. Вернитесь к дыханию — оно всегда здесь.",
+    "it": "Il momento presente sarà sempre stato. Torna al respiro: è sempre qui."
+  },
+  "The quality of our breath expresses our inner feelings.": {
+    "ru": "Качество дыхания выражает наши внутренние чувства.",
+    "it": "La qualità del respiro esprime i nostri sentimenti interiori."
+  },
+  "The repairable slice of Signal Artifacts: a missed or doubled beat is rebuilt by interpolating its neighbours instead of being thrown away. Signal Artifacts minus this line is what was dropped outright.": {
+    "ru": "Исправляемая часть артефактов сигнала: пропущенный или двойной удар восстанавливается интерполяцией соседних, а не удаляется. Артефакты сигнала минус эта линия — полностью отброшенные удары.",
+    "it": "La parte riparabile degli artefatti: un battito mancato o doppio viene ricostruito interpolando i vicini invece di eliminarlo. Gli artefatti totali meno questa linea sono i battiti scartati."
+  },
+  "The rhythm of the body, the melody of the mind, and the harmony of the soul create the symphony of life.": {
+    "ru": "Ритм тела, мелодия ума и гармония души создают симфонию жизни.",
+    "it": "Il ritmo del corpo, la melodia della mente e l’armonia dell’anima creano la sinfonia della vita."
+  },
+  "The same Welch spectrum integrated below 0.003 Hz — cycles minutes long, which is why it needs 10+ minutes of data.": {
+    "ru": "Тот же спектр Уэлча, интегрированный ниже 0,003 Гц: циклы длятся минуты, поэтому требуется более 10 минут данных.",
+    "it": "Lo stesso spettro di Welch integrato sotto 0,003 Hz: cicli lunghi minuti, per cui servono almeno 10 minuti di dati."
+  },
+  "The same arc, in heart rate. It needs only heart rate, so it works on sessions where ": {
+    "ru": "Та же картина по пульсу. Ей нужен только пульс, поэтому она работает и в занятиях, где ",
+    "it": "Lo stesso andamento nella frequenza cardiaca. Richiede solo il polso, quindi funziona nelle sessioni in cui "
+  },
+  "The same question, against how much you physically moved instead of your heart rate.": {
+    "ru": "Тот же вопрос, но относительно физического движения, а не пульса.",
+    "it": "La stessa domanda, rispetto al movimento fisico anziché alla frequenza cardiaca."
+  },
+  "The score is a weighted mean of the checkpoints that have arrived, renormalised over those present — **a checkpoint that has not landed is absent, never zero**, and one on its own never becomes the score. The two timing checkpoints are scored at halfway back, because a full return often falls outside the recording; the times above and the curves are the full return, to within a tenth of resting. Heart rate is routinely home while vagal tone is still well down, so the two channels carry equal weight and the gap between them stays visible rather than being averaged away. Under 12 bpm in the first minute is flagged in the literature, 20–30 healthy, 30–50 well-trained — from standardised treadmill tests, so a band to sit inside rather than a verdict. Autonomic recovery only: muscular recovery is not visible to a chest strap.\n": {
+    "ru": "Оценка — взвешенное среднее поступивших контрольных точек с пересчётом весов по имеющимся данным. **Отсутствующая точка не равна нулю**, а одна точка сама по себе не даёт оценку. Два временных показателя оцениваются по возвращению наполовину: полный возврат часто выходит за пределы записи. Время выше и кривые показывают полный возврат с допуском в одну десятую от уровня покоя. Пульс обычно уже восстановился, когда вагусный тонус ещё снижен; поэтому каналы имеют равный вес, а разница остаётся видимой. В литературе падение менее чем на 12 уд/мин за первую минуту требует внимания, 20–30 считается здоровым, 30–50 — признаком тренированности. Это данные стандартных тестов на дорожке: ориентир, а не вердикт. Здесь оценивается только вегетативное восстановление: мышцы нагрудному датчику не видны.\n",
+    "it": "Il punteggio è la media ponderata dei controlli disponibili, con pesi ricalcolati su quelli presenti: **un controllo non ancora arrivato è assente, mai zero**, e uno solo non diventa un punteggio. I due tempi vengono valutati al recupero di metà strada, perché il ritorno completo spesso supera la registrazione; tempi e curve sopra mostrano il ritorno completo, entro un decimo del riposo. Il polso è spesso già a riposo mentre il tono vagale è ancora basso: i canali hanno quindi lo stesso peso e il divario resta visibile. Un calo inferiore a 12 bpm nel primo minuto è segnalato in letteratura, 20–30 è sano, 30–50 indica allenamento: dati da test standardizzati sul tapis roulant, quindi riferimenti, non verdetti. Solo recupero autonomico: quello muscolare non è visibile alla fascia.\n"
+  },
+  "The share of consecutive beat pairs whose RR intervals differ by more than 50 ms.": {
+    "ru": "Доля соседних пар ударов, интервалы RR которых различаются более чем на 50 мс.",
+    "it": "La quota di coppie consecutive con intervalli RR che differiscono di oltre 50 ms."
+  },
+  "The share of heartbeats that were repaired rather than dropped — a missed or double-counted beat rebuilt from its neighbours.": {
+    "ru": "Доля восстановленных, а не удалённых ударов: пропущенный или посчитанный дважды удар восстанавливается по соседним.",
+    "it": "La quota di battiti riparati anziché eliminati: un battito mancato o contato due volte, ricostruito dai vicini."
+  },
+  "The spread of your sleep onset across the nights recorded — not a trace through this one.": {
+    "ru": "Разброс времени засыпания по записанным ночам, а не линия в пределах этой ночи.",
+    "it": "La dispersione degli orari di addormentamento nelle notti registrate, non una traccia di questa notte."
+  },
+  "The strap occasionally misses a beat or counts one twice — usually from a moment of poor contact. Those beats are reconstructed so one glitch doesn't poison the metrics built on the series.": {
+    "ru": "Иногда ремень пропускает удар или считает его дважды, обычно из-за краткой потери контакта. Эти удары восстанавливаются, чтобы один сбой не искажал показатели всего ряда.",
+    "it": "La fascia a volte perde un battito o lo conta due volte, di solito per un contatto momentaneamente scarso. Questi battiti vengono ricostruiti perché un errore non alteri tutte le misure della serie."
+  },
+  "The strength of your body's calm-and-recover system, in raw milliseconds of beat-to-beat variability. Higher means a stronger ability to relax and bounce back.": {
+    "ru": "Сила системы спокойствия и восстановления, выраженная в миллисекундах межударной вариабельности. Чем выше, тем сильнее способность расслабляться и восстанавливаться.",
+    "it": "La forza del sistema di calma e recupero, in millisecondi di variabilità fra battiti. Un valore maggiore indica più capacità di rilassarsi e recuperare."
+  },
+  "The total spread of your beat-to-beat intervals — every rhythm your heart is running at once, fast and slow, folded into one number. Calm Power (RMSSD) hears only the fast, breath-linked rhythms; this hears all of them.": {
+    "ru": "Полный разброс интервалов между ударами: все быстрые и медленные ритмы сердца в одном числе. Сила спокойствия (RMSSD) отражает только быстрые, связанные с дыханием ритмы; этот показатель — все.",
+    "it": "La dispersione totale degli intervalli: tutti i ritmi del cuore, veloci e lenti, in un numero. La Potenza della calma (RMSSD) rileva solo i ritmi rapidi legati al respiro; questo li rileva tutti."
+  },
+  "The very slowest rhythm in your heartbeat, unfolding over many minutes to hours. It only appears in long recordings and reflects deep daily cycles like your body clock and hormones.": {
+    "ru": "Самый медленный ритм сердца, разворачивающийся от многих минут до часов. Появляется лишь в длинных записях и отражает глубинные суточные циклы, например биологические часы и гормоны.",
+    "it": "Il ritmo cardiaco più lento, su molti minuti o ore. Compare solo nelle registrazioni lunghe e riflette cicli quotidiani profondi, come l’orologio biologico e gli ormoni."
+  },
+  "There is one way of breathing that is shameful and constricted. Then there is another way — a breath of love that takes you all the way to infinity.": {
+    "ru": "Есть дыхание стеснённое и скованное. А есть другое — дыхание любви, которое уносит в бесконечность.",
+    "it": "C’è un respiro timoroso e contratto. E ce n’è un altro: un respiro d’amore che ti conduce fino all’infinito."
+  },
+  "These are ultra-slow waves — one cycle can take from five minutes to a whole day — linked to your sleep-wake cycle, body temperature, and hormone rhythms.": {
+    "ru": "Это сверхмедленные волны: цикл длится от пяти минут до целого дня. Они связаны со сном и бодрствованием, температурой тела и гормональными ритмами.",
+    "it": "Sono onde ultralente: un ciclo può durare da cinque minuti a un giorno intero, legato al sonno-veglia, alla temperatura e ai ritmi ormonali."
+  },
+  "These are very slow waves — cycles lasting from about half a minute to five minutes — tied to things like your body's internal chemistry and temperature control, not your breathing.": {
+    "ru": "Это очень медленные волны с циклами примерно от полуминуты до пяти минут. Они связаны с внутренней химией тела и терморегуляцией, а не с дыханием.",
+    "it": "Sono onde molto lente, con cicli da circa mezzo minuto a cinque minuti, legate alla chimica interna e alla regolazione della temperatura, non al respiro."
+  },
+  "These values depend on recording length, so compare only your own trends under similar conditions — not against fixed targets.": {
+    "ru": "Значения зависят от длины записи. Сравнивайте только собственную динамику в похожих условиях, а не с фиксированными целями.",
+    "it": "I valori dipendono dalla durata della registrazione: confronta solo le tue tendenze in condizioni simili, non obiettivi fissi."
+  },
+  "They who reverse the breath, tame the vital air, and still the mind — they alone know the Self.": {
+    "ru": "Тот, кто обращает дыхание, укрощает жизненный воздух и успокаивает ум, познаёт своё Я.",
+    "it": "Chi inverte il respiro, doma l’aria vitale e acquieta la mente, solo costui conosce il Sé."
+  },
+  "This activity has no end time yet, so its before/during/after windows can't be worked out.": {
+    "ru": "У этого занятия пока нет времени окончания, поэтому интервалы до, во время и после него ещё нельзя определить.",
+    "it": "Questa attività non ha ancora un orario di fine, quindi non è possibile calcolare le finestre prima, durante e dopo."
+  },
+  "This chart fills in only after about 10 minutes of continuous recording — a limitation of the math, not the sensor.": {
+    "ru": "График появляется примерно после 10 минут непрерывной записи: это ограничение расчёта, а не датчика.",
+    "it": "Il grafico compare solo dopo circa 10 minuti di registrazione continua: un limite matematico, non del sensore."
+  },
+  "This device doesn't support BLE": {
+    "ru": "Это устройство не поддерживает BLE",
+    "it": "Questo dispositivo non supporta BLE"
+  },
+  "This heart rate cost more vagal tone than usual, which usually means you arrived under-recovered rather than that the session was wrong.": {
+    "ru": "Этот пульс потребовал больше вагусного тонуса, чем обычно. Чаще это означает, что к началу занятия вы не полностью восстановились, а не что занятие было неправильным.",
+    "it": "Questa frequenza cardiaca è costata più tono vagale del solito. Di norma significa che non avevi recuperato a sufficienza, non che la sessione fosse sbagliata."
+  },
+  "This is about the sensor, not you. A strap that's lost contact can look 'quiet' while actually being unusable — that's what this catches.": {
+    "ru": "Этот показатель о датчике, а не о вас. Потерявший контакт ремень может казаться «спокойным», хотя его сигнал непригоден — именно это он выявляет.",
+    "it": "Riguarda il sensore, non te. Una fascia senza contatto può sembrare «tranquilla» pur essendo inutilizzabile: è ciò che questo rileva."
+  },
+  "This is your main feedback signal during slow breathing. Around 6 breaths per minute most people see it peak. Watch it grow as you settle into a rhythm — and it strengthens over weeks of practice.": {
+    "ru": "Это основной сигнал обратной связи при медленном дыхании. У большинства он достигает пика около 6 дыханий в минуту. Следите за ростом по мере вхождения в ритм; с неделями практики он усиливается.",
+    "it": "È il principale segnale di feedback durante la respirazione lenta. Per molti raggiunge il massimo intorno a 6 respiri al minuto. Osservalo crescere mentre trovi il ritmo; si rafforza con settimane di pratica."
+  },
+  "This is your main target during slow breathing. It jumps up when you find your natural pace (around 6 breaths/min for most people). Try to hold it above 0.6 for most of a session, and notice how fast you can get there — that improves with practice.": {
+    "ru": "Это главная цель при медленном дыхании. Показатель резко растёт, когда вы находите свой темп, обычно около 6 дыханий в минуту. Старайтесь держать его выше 0,6 большую часть занятия и замечайте, как быстро достигаете этого уровня: навык улучшается с практикой.",
+    "it": "È l’obiettivo principale durante la respirazione lenta. Sale quando trovi il tuo ritmo naturale, circa 6 respiri al minuto per molti. Prova a mantenerlo sopra 0,6 per gran parte della sessione e nota quanto velocemente ci arrivi: migliora con la pratica."
+  },
+  "This is your steering wheel. Most people find their sweet spot near 6 breaths per minute — try settling there and watch Conscious Breathing rise underneath it.": {
+    "ru": "Это ваш руль. Большинство находят оптимальный темп около 6 дыханий в минуту. Попробуйте этот ритм и наблюдайте, как растёт Осознанное дыхание.",
+    "it": "È il tuo volante. Per molti il ritmo ideale è vicino a 6 respiri al minuto: prova a mantenerlo e osserva crescere il Respirazione consapevole."
+  },
+  "This one did not settle much. That is often about what you arrived carrying rather than the practice itself.": {
+    "ru": "Это занятие не принесло заметного успокоения. Часто дело в состоянии, с которым вы пришли, а не в самой практике.",
+    "it": "Questa sessione ha portato poco rilassamento. Spesso dipende da ciò che portavi con te, più che dalla pratica stessa."
+  },
+  "This one isn't about your body — it's about signal quality. When it's high, the other numbers on this screen can't be trusted, because they're built on a shaky signal.": {
+    "ru": "Этот показатель описывает качество сигнала, а не тело. При высоких значениях другим числам на экране нельзя доверять: они основаны на ненадёжном сигнале.",
+    "it": "Riguarda la qualità del segnale, non il corpo. Quando è alto, gli altri numeri non sono affidabili perché si basano su un segnale instabile."
+  },
+  "This shape is working. Run it again at the same intensity and watch whether the same heart rate starts costing less.": {
+    "ru": "Такой формат работает. Повторите с той же интенсивностью и посмотрите, начнёт ли тот же пульс обходиться дешевле.",
+    "it": "Questo schema funziona. Ripetilo alla stessa intensità e osserva se mantenere la stessa frequenza cardiaca inizia a costare meno."
+  },
+  "This was your window": {
+    "ru": "Это было ваше окно",
+    "it": "Era il tuo momento"
+  },
+  "Three quiet minutes with the strap on keeps it going.": {
+    "ru": "Три спокойные минуты с надетым ремнём помогут продолжить.",
+    "it": "Bastano tre minuti tranquilli con la fascia per continuare."
+  },
+  "Three states, not four. The light/deep boundary is the one a cardiac signal places worst, so it is not claimed. Wake is the least reliable channel any wearable has — treat the awake minutes as approximate.\n\n": {
+    "ru": "Три состояния, а не четыре. Граница лёгкого и глубокого сна хуже всего определяется по сердечному сигналу, поэтому здесь она не заявляется. Бодрствование — наименее надёжный показатель любого носимого устройства; минуты бодрствования приблизительны.\n\n",
+    "it": "Tre stati, non quattro. Il confine fra sonno leggero e profondo è quello meno affidabile nel segnale cardiaco, quindi non viene dichiarato. La veglia è il dato meno affidabile di ogni dispositivo indossabile: considera approssimativi i minuti di veglia.\n\n"
+  },
+  "Thriving": {
+    "ru": "В расцвете",
+    "it": "In piena forma"
+  },
+  "Throttle": {
+    "ru": "Ускорение",
+    "it": "Accelerazione"
+  },
+  "Time": {
+    "ru": "Время",
+    "it": "Ora"
+  },
+  "Time actually asleep, against the sleep you need.": {
+    "ru": "Фактическое время сна относительно вашей потребности.",
+    "it": "Il tempo effettivamente dormito rispetto al sonno necessario."
+  },
+  "Time asleep against your need. A total, not a curve.": {
+    "ru": "Время сна относительно потребности. Итог, а не кривая.",
+    "it": "Il sonno rispetto al bisogno. Un totale, non una curva."
+  },
+  "Times it broke": {
+    "ru": "Число прерываний",
+    "it": "Numero di interruzioni"
+  },
+  "Timing": {
+    "ru": "Режим",
+    "it": "Orari"
+  },
+  "Total duration %@": {
+    "ru": "Общая длительность %@",
+    "it": "Durata totale %@"
+  },
+  "Total strength of your recovery drive": {
+    "ru": "Общая сила восстановления",
+    "it": "Forza complessiva del recupero"
+  },
+  "Tracks strap contact moment to moment, like the other signal-quality charts.": {
+    "ru": "Отслеживает контакт ремня в каждый момент, как и другие графики качества сигнала.",
+    "it": "Segue il contatto della fascia istante per istante, come gli altri grafici della qualità del segnale."
+  },
+  "Try it once more before changing anything. Two sessions tell you far more than one.": {
+    "ru": "Повторите ещё раз, прежде чем что-то менять. Два занятия говорят гораздо больше одного.",
+    "it": "Riprova prima di cambiare qualcosa. Due sessioni dicono molto più di una."
+  },
+  "Try the same practice a few minutes longer — short sessions often stop just as the shift begins.": {
+    "ru": "Попробуйте ту же практику на несколько минут дольше: короткие занятия часто заканчиваются как раз в начале сдвига.",
+    "it": "Prova la stessa pratica per qualche minuto in più: le sessioni brevi spesso finiscono proprio quando inizia il cambiamento."
+  },
+  "Tu": {
+    "ru": "Вт",
+    "it": "Ma"
+  },
+  "Two things: which hour you went to sleep, and how tightly your bedtimes cluster across every night recorded. Gaps between nights cost nothing — three nights months apart count the same as three in a row.": {
+    "ru": "Два аспекта: час засыпания и разброс времени отхода ко сну по всем записанным ночам. Перерывы между ночами не штрафуются: три ночи с интервалами в месяцы значат столько же, сколько три подряд.",
+    "it": "Due aspetti: l’ora di addormentamento e quanto sono ravvicinati gli orari di tutte le notti registrate. Le pause fra notti non penalizzano: tre notti distanti mesi contano come tre consecutive."
+  },
+  "ULF Power": {
+    "ru": "Мощность ULF",
+    "it": "Potenza ULF"
+  },
+  "Upright": {
+    "ru": "Вертикально",
+    "it": "Eretto"
+  },
+  "VAGAL BRAKE": {
+    "ru": "ВАГУСНЫЙ ТОРМОЗ",
+    "it": "FRENO VAGALE"
+  },
+  "VIEW FULL SESSION": {
+    "ru": "ОТКРЫТЬ ЗАНЯТИЕ",
+    "it": "VEDI LA SESSIONE"
+  },
+  "VLF Power": {
+    "ru": "Мощность VLF",
+    "it": "Potenza VLF"
+  },
+  "Vagal": {
+    "ru": "Вагус",
+    "it": "Vagale"
+  },
+  "Vagal Tone": {
+    "ru": "Вагусный тонус",
+    "it": "Tono vagale"
+  },
+  "Vagal Tone (Deceleration Capacity) is your relaxation and recovery capacity — your vagal “brake”, how readily the heart slows. A rising trend across days points to your nervous system recovering more easily; a flat or falling one is worth a lighter week.": {
+    "ru": "Вагусный тонус (способность к замедлению) отражает способность расслабляться и восстанавливаться — ваш вагусный «тормоз», то, как легко сердце замедляется. Рост по дням указывает на более лёгкое восстановление нервной системы; ровная или нисходящая динамика — повод провести более лёгкую неделю.",
+    "it": "Il Tono vagale (capacità di decelerazione) è la capacità di rilassarti e recuperare: il «freno» vagale, quanto facilmente il cuore rallenta. Una crescita nei giorni indica un recupero più facile del sistema nervoso; un andamento piatto o in calo suggerisce una settimana più leggera."
+  },
+  "Vagal Tone (Deceleration Capacity) is your relaxation and recovery capacity — your vagal “brake”, how readily the heart slows. Higher means deeper parasympathetic recovery; expect it to climb as you settle.": {
+    "ru": "Вагусный тонус (способность к замедлению) — это способность расслабляться и восстанавливаться: вагусный «тормоз», то, как легко сердце замедляется. Выше — глубже парасимпатическое восстановление; ожидайте роста по мере успокоения.",
+    "it": "Il Tono vagale (capacità di decelerazione) è la capacità di rilassarti e recuperare: il «freno» vagale, quanto facilmente il cuore rallenta. Valori maggiori indicano un recupero parasimpatico più profondo; dovrebbe salire mentre ti rilassi."
+  },
+  "Vagal brake (DC)": {
+    "ru": "Вагусный тормоз (DC)",
+    "it": "Freno vagale (DC)"
+  },
+  "Vagal index = RMSSD ÷ (RMSSD + 40), or 0.5 · RMSSD ÷ baseline once your baseline is known. The dial is SNS% = 100 · (1 − vagal index). When RMSSD is unavailable and breathing is at a normal rate, HF ÷ (LF + HF) stands in for the vagal index.": {
+    "ru": "Вагусный индекс = RMSSD ÷ (RMSSD + 40), а при известном исходном уровне — 0,5 · RMSSD ÷ исходный уровень. Шкала SNS% = 100 · (1 − вагусный индекс). Если RMSSD недоступен и дыхание обычной частоты, вместо вагусного индекса используется HF ÷ (LF + HF).",
+    "it": "Indice vagale = RMSSD ÷ (RMSSD + 40), oppure 0,5 · RMSSD ÷ riferimento quando questo è noto. La scala è SNS% = 100 · (1 − indice vagale). Se RMSSD manca e il respiro ha una frequenza normale, si usa HF ÷ (LF + HF)."
+  },
+  "Vagal rebound": {
+    "ru": "Возврат вагусного тонуса",
+    "it": "Rimbalzo vagale"
+  },
+  "Vagal tone": {
+    "ru": "Вагусный тонус",
+    "it": "Tono vagale"
+  },
+  "Vagal tone (DC)": {
+    "ru": "Вагусный тонус (DC)",
+    "it": "Tono vagale (DC)"
+  },
+  "Vagal tone is read inside quiet sleep only: it drops through REM, so a whole-night average is partly a measure of how much REM you had. Needs a few nights before there is a baseline to compare against.": {
+    "ru": "Вагусный тонус оценивается только в спокойном сне: в REM он снижается, поэтому среднее за ночь частично отражает долю REM. Нужно несколько ночей, прежде чем появится база для сравнения.",
+    "it": "Il tono vagale viene letto solo nel sonno quieto: cala durante il REM, quindi la media notturna riflette in parte quanto REM c’è stato. Servono alcune notti per avere un riferimento."
+  },
+  "Very fit: under 50 bpm\nExcellent: 50–60 bpm\nGood: 60–70 bpm\nAverage: 70–80 bpm\nHigh for rest: over 80 bpm (measured fully at rest)": {
+    "ru": "Высокая тренированность: ниже 50 уд/мин\nОтлично: 50–60\nХорошо: 60–70\nСредне: 70–80\nВысоко для покоя: выше 80 (измерять в полном покое)",
+    "it": "Molto allenati: sotto 50 bpm\nOttimo: 50–60\nBuono: 60–70\nMedio: 70–80\nAlto a riposo: oltre 80 (misurato a completo riposo)"
+  },
+  "Very live — it drops quickly if your breathing gets fast, shallow, or irregular.": {
+    "ru": "Очень быстрый отклик: быстро снижается, если дыхание становится частым, поверхностным или неровным.",
+    "it": "Molto reattivo: cala rapidamente se il respiro diventa veloce, superficiale o irregolare."
+  },
+  "Very live — it responds within a couple of breaths to changes in your pace, depth, or steadiness.": {
+    "ru": "Очень быстрый отклик: реагирует за пару дыханий на изменение темпа, глубины или стабильности.",
+    "it": "Molto reattivo: risponde in un paio di respiri ai cambiamenti di ritmo, profondità o regolarità."
+  },
+  "Very low:  under 3%\nLow:       3–8%\nNormal:    8–20%\nGood:      20–35%\nExcellent: 35%+": {
+    "ru": "Очень низко: ниже 3%\nНизко: 3–8%\nНорма: 8–20%\nХорошо: 20–35%\nОтлично: 35%+",
+    "it": "Molto basso: sotto 3%\nBasso: 3–8%\nNormale: 8–20%\nBuono: 20–35%\nOttimo: 35%+"
+  },
+  "Very slow — needs at least ~10 minutes of continuous wear to appear, and hours for a stable read.": {
+    "ru": "Очень медленно: требуется не менее ~10 минут непрерывного ношения для появления и несколько часов для устойчивой оценки.",
+    "it": "Molto lento: richiede almeno circa 10 minuti di utilizzo continuo per comparire e ore per una lettura stabile."
+  },
+  "WEAK SIGNAL": {
+    "ru": "СЛАБЫЙ СИГНАЛ",
+    "it": "SEGNALE DEBOLE"
+  },
+  "WEAR": {
+    "ru": "НОШЕНИЕ",
+    "it": "UTILIZZO"
+  },
+  "WHAT FEEDS THIS SCORE": {
+    "ru": "ИЗ ЧЕГО СКЛАДЫВАЕТСЯ ОЦЕНКА",
+    "it": "COSA COMPONE IL PUNTEGGIO"
+  },
+  "WHAT STOOD OUT": {
+    "ru": "ЧТО ВЫДЕЛЯЕТСЯ",
+    "it": "COSA EMERGE"
+  },
+  "WHAT THIS MEANS": {
+    "ru": "ЧТО ЭТО ЗНАЧИТ",
+    "it": "COSA SIGNIFICA"
+  },
+  "WHAT THIS NIGHT SHOWS": {
+    "ru": "ЧТО ПОКАЗАЛА НОЧЬ",
+    "it": "COSA MOSTRA QUESTA NOTTE"
+  },
+  "WHAT TO CHANGE NEXT TIME": {
+    "ru": "ЧТО ИЗМЕНИТЬ В СЛЕДУЮЩИЙ РАЗ",
+    "it": "COSA CAMBIARE LA PROSSIMA VOLTA"
+  },
+  "WHAT TODAY CAN HOLD": {
+    "ru": "НА ЧТО ХВАТИТ СИЛ СЕГОДНЯ",
+    "it": "COSA PUÒ OFFRIRE OGGI"
+  },
+  "WHAT WENT WELL": {
+    "ru": "ЧТО УДАЛОСЬ",
+    "it": "COSA È ANDATO BENE"
+  },
+  "WHERE IT IS WEAK": {
+    "ru": "ОГРАНИЧЕНИЯ",
+    "it": "LIMITI"
+  },
+  "WHY": {
+    "ru": "ПОЧЕМУ",
+    "it": "PERCHÉ"
+  },
+  "WHY THESE ARE HERE": {
+    "ru": "ЗАЧЕМ ОНИ ЗДЕСЬ",
+    "it": "PERCHÉ SONO QUI"
+  },
+  "WOKE": {
+    "ru": "ПРОБУЖДЕНИЕ",
+    "it": "RISVEGLIO"
+  },
+  "Waiting for ACC…": {
+    "ru": "Ожидание акселерометра…",
+    "it": "In attesa dell’accelerometro…"
+  },
+  "Waiting for ECG data...": {
+    "ru": "Ожидание данных ЭКГ...",
+    "it": "In attesa dei dati ECG..."
+  },
+  "Waiting for RR intervals…": {
+    "ru": "Ожидание интервалов RR…",
+    "it": "In attesa degli intervalli RR…"
+  },
+  "Waiting for fresh sensor data. Your timer is still running.": {
+    "ru": "Ожидание свежих данных датчика. Таймер продолжает работать.",
+    "it": "In attesa di nuovi dati dal sensore. Il timer continua a funzionare."
+  },
+  "Wake is the weakest thing any wearable measures — specificity runs 29–52% — and arousals shorter than a minute are smoothed away entirely. Read this as a description of the night, not a count.": {
+    "ru": "Бодрствование — наименее надёжное измерение носимых устройств: специфичность составляет 29–52%, а пробуждения короче минуты сглаживаются полностью. Это описание ночи, а не точный подсчёт.",
+    "it": "La veglia è la misura meno affidabile dei dispositivi indossabili: la specificità è del 29–52%; i risvegli sotto il minuto vengono del tutto smussati. Leggila come descrizione della notte, non come conteggio."
+  },
+  "Warm-up speed": {
+    "ru": "Скорость разминки",
+    "it": "Velocità di riscaldamento"
+  },
+  "Watch it fall during slow breathing and recovery, and rise with stress or exercise. A good breathing session should trend it downward.": {
+    "ru": "Наблюдайте снижение при медленном дыхании и восстановлении и рост при стрессе или нагрузке. Хорошее дыхательное занятие должно снижать показатель.",
+    "it": "Osservalo scendere con la respirazione lenta e il recupero e salire con stress o esercizio. Una buona sessione respiratoria dovrebbe ridurlo."
+  },
+  "Watch your pulse over a minute and it does not wobble evenly: the slowdowns and the speed-ups come in different sizes. This measures which of the two carries more of that wobble.": {
+    "ru": "В течение минуты пульс колеблется несимметрично: замедления и ускорения различаются по размеру. Этот показатель определяет, какая из двух сторон даёт больший вклад.",
+    "it": "In un minuto il polso non oscilla in modo uniforme: rallentamenti e accelerazioni hanno ampiezze diverse. Questo misura quale dei due contribuisce di più."
+  },
+  "We": {
+    "ru": "Ср",
+    "it": "Me"
+  },
+  "Week end": {
+    "ru": "Конец недели",
+    "it": "Fine settimana"
+  },
+  "Week start": {
+    "ru": "Начало недели",
+    "it": "Inizio settimana"
+  },
+  "Welch power spectral density of the evenly resampled RR series, integrated over 0.003–0.04 Hz.": {
+    "ru": "Спектральная плотность мощности Уэлча для равномерно передискретизированного ряда RR, интегрированная в диапазоне 0,003–0,04 Гц.",
+    "it": "Densità spettrale di potenza di Welch della serie RR ricampionata uniformemente, integrata fra 0,003 e 0,04 Hz."
+  },
+  "When it bottomed out": {
+    "ru": "Когда достигнут минимум",
+    "it": "Quando ha raggiunto il minimo"
+  },
+  "When the breath wanders, the mind also is unsteady. But when the breath is calmed, the mind too will be still.": {
+    "ru": "Когда дыхание блуждает, ум тоже неустойчив. Когда дыхание успокаивается, ум тоже обретает покой.",
+    "it": "Quando il respiro vaga, anche la mente è instabile. Ma quando il respiro si calma, anche la mente si acquieta."
+  },
+  "When you own your breath, nobody can steal your peace.": {
+    "ru": "Когда вы владеете своим дыханием, никто не может отнять ваш покой.",
+    "it": "Quando possiedi il tuo respiro, nessuno può rubarti la pace."
+  },
+  "When your exhale is longer than your inhale, your nervous system shifts toward 'rest and recover' — heart rate drops and stress eases.": {
+    "ru": "Когда выдох длиннее вдоха, нервная система переходит к отдыху и восстановлению: пульс снижается, напряжение ослабевает.",
+    "it": "Quando l’espirazione è più lunga dell’inspirazione, il sistema nervoso passa al riposo e al recupero: il polso cala e lo stress si allenta."
+  },
+  "When your heart rate rises and falls in lockstep with each breath, they're in sync. A score near 1 means they're perfectly in step; near 0 means they're unrelated.": {
+    "ru": "Когда пульс растёт и снижается в такт каждому дыханию, они синхронизированы. Оценка около 1 означает полное совпадение ритмов; около 0 — отсутствие связи.",
+    "it": "Quando il polso sale e scende con ogni respiro, sono sincronizzati. Un punteggio vicino a 1 indica perfetto allineamento; vicino a 0, assenza di relazione."
+  },
+  "Which side of the rhythm does the work": {
+    "ru": "Какая сторона ритма вносит вклад",
+    "it": "Quale lato del ritmo contribuisce di più"
+  },
+  "Why it works?": {
+    "ru": "Почему это работает?",
+    "it": "Perché funziona?"
+  },
+  "Wide Open": {
+    "ru": "Полная открытость",
+    "it": "Piena apertura"
+  },
+  "Window-dependent above all — the same body reads far higher over 24h than over 30 minutes, so only compare like with like. Within a window it moves with posture, breathing, and any burst of effort.": {
+    "ru": "Прежде всего зависит от длины окна: у того же человека значение за 24 часа гораздо выше, чем за 30 минут. Сравнивайте одинаковые интервалы. Внутри окна меняется с позой, дыханием и всплесками усилия.",
+    "it": "Dipende soprattutto dalla finestra: nello stesso corpo è molto più alto su 24 ore che su 30 minuti. Confronta solo durate simili. Dentro la finestra varia con postura, respiro e sforzi."
+  },
+  "With every breath, I plant the seeds of devotion. I am a farmer of the heart.": {
+    "ru": "С каждым вдохом я сею семена преданности. Я садовник сердца.",
+    "it": "Con ogni respiro pianto semi di devozione. Sono un coltivatore del cuore."
+  },
+  "Worn Through": {
+    "ru": "Сил почти не осталось",
+    "it": "Senza più energie"
+  },
+  "Wound Up": {
+    "ru": "Напряжение",
+    "it": "In tensione"
+  },
+  "YESTERDAY": {
+    "ru": "ВЧЕРА",
+    "it": "IERI"
+  },
+  "YOUR NEXT SESSION": {
+    "ru": "СЛЕДУЮЩЕЕ ЗАНЯТИЕ",
+    "it": "LA PROSSIMA SESSIONE"
+  },
+  "You arrived **prepared** — near the top of your own range. What follows is about the work, not about how you turned up.": {
+    "ru": "К началу занятия вы были **готовы** — близко к верхней границе своего диапазона. Дальше речь о самой работе, а не об исходном состоянии.",
+    "it": "Hai iniziato con una **buona preparazione**, vicino al massimo del tuo intervallo. Ciò che segue riguarda il lavoro, non lo stato iniziale."
+  },
+  "You arrived **under-recovered** for you. Read the rest with that in mind: a costly session on a day like this is expected, not a warning.": {
+    "ru": "К началу занятия вы **не полностью восстановились** относительно своей нормы. Учитывайте это: высокая стоимость нагрузки в такой день ожидаема и сама по себе не предупреждение.",
+    "it": "Hai iniziato con un **recupero insufficiente** rispetto al tuo solito. Tienilo presente: una sessione costosa in un giorno così è prevedibile, non un allarme."
+  },
+  "You arrived in your **usual** state. Nothing here explains the session away either direction.": {
+    "ru": "К началу занятия состояние было **обычным** для вас. Оно не объясняет результат ни в одну сторону.",
+    "it": "Hai iniziato nel tuo stato **abituale**. Questo non spiega il risultato né in positivo né in negativo."
+  },
+  "You don't train this directly, but it eases as your overall health improves. Chronic stress and short sleep push it up; fitness and recovery bring it down over weeks.": {
+    "ru": "Напрямую этот показатель не тренируют, но он снижается с улучшением общего здоровья. Хронический стресс и короткий сон повышают его; физическая форма и восстановление снижают за недели.",
+    "it": "Non si allena direttamente, ma diminuisce con il miglioramento della salute generale. Stress cronico e poco sonno lo alzano; forma fisica e recupero lo abbassano in settimane."
+  },
+  "You held that heart rate cheaply: less vagal shutdown per beat than your recent sessions of this kind.": {
+    "ru": "Этот пульс дался экономно: меньше отключения вагусного тормоза на удар, чем в недавних похожих занятиях.",
+    "it": "Hai sostenuto quel polso a basso costo: meno disattivazione vagale per battito rispetto alle recenti sessioni simili."
+  },
+  "You showed up and logged it, which is the habit that makes the rest possible.": {
+    "ru": "Вы пришли и записали занятие. Эта привычка делает возможным всё остальное.",
+    "it": "Hai svolto e registrato la sessione: è l’abitudine che rende possibile tutto il resto."
+  },
+  "You were calm, steady and clear for a long stretch. Worth protecting that slot tomorrow.": {
+    "ru": "Вы долго оставались спокойными, устойчивыми и ясными. Стоит защитить это время завтра.",
+    "it": "A lungo hai mantenuto calma, stabilità e lucidità. Vale la pena proteggere quello spazio domani."
+  },
+  "You've been at it a while": {
+    "ru": "Вы уже долго в работе",
+    "it": "È da un po’ che lavori"
+  },
+  "You've been running hot": {
+    "ru": "Вы долго на высоких оборотах",
+    "it": "Sei su di giri da un po’"
+  },
+  "You've been still for a while": {
+    "ru": "Вы давно не двигались",
+    "it": "È da un po’ che non ti muovi"
+  },
+  "Your chest rises and falls with each breath, and the strap's motion sensor picks that up. Counting those rises gives your breathing rate.": {
+    "ru": "Грудь поднимается и опускается при каждом дыхании, и датчик движения ремня это улавливает. Подсчёт подъёмов даёт частоту дыхания.",
+    "it": "Il torace sale e scende con ogni respiro e il sensore della fascia lo rileva. Contando questi movimenti si ricava la frequenza respiratoria."
+  },
+  "Your chest strap catches each heartbeat. If it slips, dries out, or you move a lot, it can miss a beat or catch a false one — and those bad beats show up here.": {
+    "ru": "Нагрудный ремень улавливает каждый удар сердца. Если он смещается, высыхает или вы много двигаетесь, он может пропустить удар или принять помеху за удар — это и видно здесь.",
+    "it": "La fascia rileva ogni battito. Se scivola, si asciuga o ti muovi molto, può perdere un battito o rilevarne uno falso: questi errori compaiono qui."
+  },
+  "Your heart never beats like a metronome; the tiny gaps between beats constantly shift. Those shifts are the raw material behind every other number here.": {
+    "ru": "Сердце не бьётся как метроном: промежутки между ударами постоянно меняются. Эти изменения — основа всех остальных показателей.",
+    "it": "Il cuore non batte come un metronomo: gli intervalli fra battiti cambiano continuamente. Questi cambiamenti sono la materia prima di tutte le altre misure."
+  },
+  "Your heart rate": {
+    "ru": "Ваш пульс",
+    "it": "La tua frequenza cardiaca"
+  },
+  "Your heart rate jumped without you moving. A few minutes of slow breathing takes the edge off before it settles in.": {
+    "ru": "Пульс подскочил без движения. Несколько минут медленного дыхания помогут снять напряжение, пока оно не закрепилось.",
+    "it": "Il polso è salito senza movimento. Qualche minuto di respirazione lenta attenua la tensione prima che si stabilizzi."
+  },
+  "Your heart rate was back at resting %d minutes after you stopped; your vagal brake took %d. Heart rate settles first; the brake is the slower half of recovery.": {
+    "ru": "Пульс вернулся к уровню покоя через %d мин после окончания; вагусному тормозу потребовалось %d мин. Пульс успокаивается первым, а вагусный тормоз — более медленная половина восстановления.",
+    "it": "Il polso è tornato a riposo %d minuti dopo la fine; il freno vagale ne ha impiegati %d. Il polso si stabilizza prima: il freno è la parte più lenta del recupero."
+  },
+  "Your heart rate was back at resting %d minutes after you stopped; your vagal brake was still short of it %d minutes in. Heart rate settles first; the brake is the slower half of recovery.": {
+    "ru": "Пульс вернулся к уровню покоя через %d мин после окончания; вагусный тормоз не достиг его и через %d мин. Пульс успокаивается первым, а вагусный тормоз — более медленная половина восстановления.",
+    "it": "Il polso è tornato a riposo %d minuti dopo la fine; il freno vagale non lo aveva ancora raggiunto dopo %d minuti. Il polso si stabilizza prima: il freno è la parte più lenta del recupero."
+  },
+  "Your heart rate — how many times your heart beats per minute, averaged over the time window you're viewing.": {
+    "ru": "Пульс — число ударов сердца в минуту, усреднённое за выбранный интервал.",
+    "it": "La frequenza cardiaca: quanti battiti al minuto, in media nella finestra visualizzata."
+  },
+  "Your heart speeds up mainly by releasing the vagal brake. This is how much brake you gave up for each extra beat — the lower it is, the less of your recovery system the effort had to switch off.": {
+    "ru": "Сердце ускоряется главным образом за счёт ослабления вагусного тормоза. Это мера того, сколько торможения пришлось отпустить на каждый дополнительный удар: чем ниже, тем меньше системе восстановления пришлось отключиться ради нагрузки.",
+    "it": "Il cuore accelera soprattutto rilasciando il freno vagale. Questo indica quanto freno hai ceduto per ogni battito in più: meno è, meno il sistema di recupero si è dovuto disattivare per lo sforzo."
+  },
+  "Your heart speeds up under stress, caffeine, or effort, and slows when you're calm and rested. Over time, a lower resting pulse is a good sign of fitness and recovery.": {
+    "ru": "Сердце ускоряется при стрессе, кофеине или усилии и замедляется в спокойствии и после отдыха. Со временем более низкий пульс покоя — хороший признак тренированности и восстановления.",
+    "it": "Il cuore accelera con stress, caffeina o sforzo e rallenta con calma e riposo. Nel tempo un polso a riposo più basso è un buon segno di forma fisica e recupero."
+  },
+  "Your heartbeat has a natural 'texture.' Too random (low) or too locked-in (high) both signal strain; a balanced middle is ideal.": {
+    "ru": "У сердцебиения есть естественная «текстура». Излишняя случайность (низкое значение) и жёсткая упорядоченность (высокое) указывают на напряжение; оптимальна середина.",
+    "it": "Il battito ha una «trama» naturale. Troppa casualità, con valori bassi, o troppa rigidità, con valori alti, indicano entrambe tensione; l’ideale è un centro equilibrato."
+  },
+  "Your relaxation and recovery capacity": {
+    "ru": "Способность расслабляться и восстанавливаться",
+    "it": "Capacità di rilassarti e recuperare"
+  },
+  "Your stress dial has been climbing for half an hour and is sitting in the revved-up zone. A few minutes of slow breathing brings it down.": {
+    "ru": "Уровень стресса растёт уже полчаса и достиг зоны повышенной активации. Несколько минут медленного дыхания помогут его снизить.",
+    "it": "Il livello di stress sale da mezz’ora ed è nella zona di alta attivazione. Qualche minuto di respirazione lenta lo riduce."
+  },
+  "Your timer and live metrics start now. Tap Finish when you’re done.": {
+    "ru": "Таймер и текущие показатели запускаются сейчас. Когда закончите, нажмите «Завершить».",
+    "it": "Il timer e le misure in tempo reale partono ora. Tocca Fine quando hai terminato."
+  },
+  "Your vagal brake came back quickly after you stopped.": {
+    "ru": "Вагусный тормоз быстро восстановился после окончания.",
+    "it": "Il freno vagale è tornato rapidamente dopo la fine."
+  },
+  "Your vagal brake was slow to come back. Add five minutes of slow nasal breathing before you finish.": {
+    "ru": "Вагусный тормоз восстанавливался медленно. Добавьте пять минут медленного носового дыхания перед завершением.",
+    "it": "Il freno vagale è tornato lentamente. Aggiungi cinque minuti di respirazione nasale lenta prima di finire."
+  },
+  "a good night for you": {
+    "ru": "хорошая ночь для вас",
+    "it": "una buona notte per te"
+  },
+  "a heavy session": {
+    "ru": "тяжёлой нагрузки",
+    "it": "una sessione impegnativa"
+  },
+  "a level (Stanley, Peake & Buchheit, Sports Medicine 2013).": {
+    "ru": "уровня (Stanley, Peake & Buchheit, Sports Medicine 2013).",
+    "it": "di un livello (Stanley, Peake & Buchheit, Sports Medicine 2013)."
+  },
+  "a lot to absorb": {
+    "ru": "потребовало много сил",
+    "it": "molto da assorbire"
+  },
+  "a moderate session": {
+    "ru": "умеренной нагрузки",
+    "it": "una sessione moderata"
+  },
+  "a severe session": {
+    "ru": "предельной нагрузки",
+    "it": "una sessione estrema"
+  },
+  "about 1½ minutes": {
+    "ru": "около 1½ минут",
+    "it": "circa 1½ minuti"
+  },
+  "about 2½ minutes": {
+    "ru": "около 2½ минут",
+    "it": "circa 2½ minuti"
+  },
+  "about 30 seconds": {
+    "ru": "около 30 секунд",
+    "it": "circa 30 secondi"
+  },
+  "about usual": {
+    "ru": "примерно как обычно",
+    "it": "come al solito"
+  },
+  "above your usual": {
+    "ru": "выше обычного",
+    "it": "oltre il tuo solito"
+  },
+  "accelerometer": {
+    "ru": "акселерометр",
+    "it": "accelerometro"
+  },
+  "activity.logPast": {
+    "ru": "activity.logPast",
+    "it": "activity.logPast"
+  },
+  "adaptability": {
+    "ru": "адаптивность",
+    "it": "adattabilità"
+  },
+  "ae": {
+    "ru": "ae",
+    "it": "ae"
+  },
+  "aerobic base": {
+    "ru": "аэробная база",
+    "it": "base aerobica"
+  },
+  "after": {
+    "ru": "после",
+    "it": "dopo"
+  },
+  "after avg": {
+    "ru": "среднее после",
+    "it": "media dopo"
+  },
+  "after end": {
+    "ru": "конец после",
+    "it": "fine dopo"
+  },
+  "after start": {
+    "ru": "начало после",
+    "it": "inizio dopo"
+  },
+  "all axes combined · scale fits peaks · last 4 s": {
+    "ru": "все оси вместе · масштаб по пикам · последние 4 с",
+    "it": "tutti gli assi · scala sui picchi · ultimi 4 s"
+  },
+  "alone": {
+    "ru": "только",
+    "it": "solo"
+  },
+  "alone so far": {
+    "ru": "пока только",
+    "it": "per ora soltanto"
+  },
+  "an ordinary day": {
+    "ru": "обычный день",
+    "it": "un giorno normale"
+  },
+  "anomaly end": {
+    "ru": "конец аномалии",
+    "it": "fine anomalia"
+  },
+  "anomaly start": {
+    "ru": "начало аномалии",
+    "it": "inizio anomalia"
+  },
+  "arrived under-recovered": {
+    "ru": "начали без полного восстановления",
+    "it": "recupero iniziale insufficiente"
+  },
+  "as": {
+    "ru": "as",
+    "it": "as"
+  },
+  "at either end": {
+    "ru": "в начале или в конце",
+    "it": "all’inizio o alla fine"
+  },
+  "avg ": {
+    "ru": "ср. ",
+    "it": "media "
+  },
+  "avg %.1f h/day": {
+    "ru": "ср. %.1f ч/день",
+    "it": "media %.1f h/giorno"
+  },
+  "avg change, before → during": {
+    "ru": "среднее изменение: до → во время",
+    "it": "variazione media, prima → durante"
+  },
+  "awake, behind every trace": {
+    "ru": "бодрствование, за каждой кривой",
+    "it": "veglia, dietro ogni traccia"
+  },
+  "balanced  1.0": {
+    "ru": "баланс  1,0",
+    "it": "equilibrato  1,0"
+  },
+  "barely dipped it is left unscored rather than credited with an instant recovery.": {
+    "ru": "почти не снизил его, остаётся без оценки, а не получает баллы за мгновенное восстановление.",
+    "it": "lo ha ridotto appena resta senza punteggio, anziché ricevere credito per un recupero istantaneo."
+  },
+  "barely mobilized": {
+    "ru": "почти без активации",
+    "it": "attivazione minima"
+  },
+  "base": {
+    "ru": "база",
+    "it": "base"
+  },
+  "based on recovery alone so far": {
+    "ru": "пока только по восстановлению",
+    "it": "per ora basato solo sul recupero"
+  },
+  "baseline": {
+    "ru": "исходный уровень",
+    "it": "riferimento"
+  },
+  "be": {
+    "ru": "be",
+    "it": "be"
+  },
+  "beat pairs differing >50 ms (%)": {
+    "ru": "пары ударов с разницей >50 мс (%)",
+    "it": "coppie di battiti con differenza >50 ms (%)"
+  },
+  "before": {
+    "ru": "до",
+    "it": "prima"
+  },
+  "before avg": {
+    "ru": "среднее до",
+    "it": "media prima"
+  },
+  "before end": {
+    "ru": "конец до",
+    "it": "fine prima"
+  },
+  "before start": {
+    "ru": "начало до",
+    "it": "inizio prima"
+  },
+  "before you began": {
+    "ru": "перед началом",
+    "it": "prima di iniziare"
+  },
+  "below your usual": {
+    "ru": "ниже обычного",
+    "it": "sotto il tuo solito"
+  },
+  "better than usual": {
+    "ru": "лучше обычного",
+    "it": "meglio del solito"
+  },
+  "body load": {
+    "ru": "нагрузка на тело",
+    "it": "carico corporeo"
+  },
+  "bpm": {
+    "ru": "уд/мин",
+    "it": "bpm"
+  },
+  "br/min": {
+    "ru": "дых/мин",
+    "it": "resp/min"
+  },
+  "brake barely dipped": {
+    "ru": "тормоз почти не ослабевал",
+    "it": "freno appena ridotto"
+  },
+  "brake release": {
+    "ru": "ослабление тормоза",
+    "it": "rilascio del freno"
+  },
+  "breath": {
+    "ru": "дыхание",
+    "it": "respiro"
+  },
+  "breathing": {
+    "ru": "дыхание",
+    "it": "respirazione"
+  },
+  "breathing depth": {
+    "ru": "глубина дыхания",
+    "it": "profondità del respiro"
+  },
+  "breaths per minute (br/min)": {
+    "ru": "дыханий в минуту (дых/мин)",
+    "it": "respiri al minuto (resp/min)"
+  },
+  "bs": {
+    "ru": "bs",
+    "it": "bs"
+  },
+  "calm power": {
+    "ru": "сила спокойствия",
+    "it": "potenza della calma"
+  },
+  "came back": {
+    "ru": "восстановился",
+    "it": "tornato"
+  },
+  "came back fast": {
+    "ru": "быстро восстановился",
+    "it": "recupero rapido"
+  },
+  "came back slowly": {
+    "ru": "медленно восстановился",
+    "it": "recupero lento"
+  },
+  "came down": {
+    "ru": "снизился",
+    "it": "sceso"
+  },
+  "came off deeper": {
+    "ru": "ослаб сильнее",
+    "it": "rilascio più profondo"
+  },
+  "came off very deep": {
+    "ru": "ослаб очень сильно",
+    "it": "rilascio molto profondo"
+  },
+  "captured": {
+    "ru": "записано",
+    "it": "rilevato"
+  },
+  "cheap": {
+    "ru": "экономно",
+    "it": "economico"
+  },
+  "cheap for the work": {
+    "ru": "экономно для этой работы",
+    "it": "economico per il lavoro"
+  },
+  "clean": {
+    "ru": "чистый",
+    "it": "pulito"
+  },
+  "clear": {
+    "ru": "очистить",
+    "it": "cancella"
+  },
+  "clipping": {
+    "ru": "ограничение амплитуды",
+    "it": "clipping"
+  },
+  "clipping / noise": {
+    "ru": "ограничение / шум",
+    "it": "clipping / rumore"
+  },
+  "clock": {
+    "ru": "clock",
+    "it": "clock"
+  },
+  "complete": {
+    "ru": "полная",
+    "it": "completo"
+  },
+  "contact & motion  ·  higher = worse": {
+    "ru": "контакт и движение · выше = хуже",
+    "it": "contatto e movimento · più alto = peggio"
+  },
+  "cost": {
+    "ru": "стоимость",
+    "it": "costo"
+  },
+  "costlier than usual": {
+    "ru": "дороже обычного",
+    "it": "più costoso del solito"
+  },
+  "costly": {
+    "ru": "затратно",
+    "it": "costoso"
+  },
+  "day": {
+    "ru": "день",
+    "it": "giorno"
+  },
+  "dayPotentialExpanded": {
+    "ru": "dayPotentialExpanded",
+    "it": "dayPotentialExpanded"
+  },
+  "days": {
+    "ru": "дней",
+    "it": "giorni"
+  },
+  "de": {
+    "ru": "de",
+    "it": "de"
+  },
+  "deepest point": {
+    "ru": "самая низкая точка",
+    "it": "punto più basso"
+  },
+  "deeply restorative": {
+    "ru": "глубокое восстановление",
+    "it": "profondamente ristoratore"
+  },
+  "depleted": {
+    "ru": "истощение",
+    "it": "esaurimento"
+  },
+  "did not move far enough to have a return to time": {
+    "ru": "изменение слишком мало для измерения возврата",
+    "it": "variazione insufficiente per misurare il ritorno"
+  },
+  "drifted a lot": {
+    "ru": "сильно отклонился",
+    "it": "forte deriva"
+  },
+  "drifted late on": {
+    "ru": "отклонился к концу",
+    "it": "deriva nel finale"
+  },
+  "drop": {
+    "ru": "снизился",
+    "it": "calare"
+  },
+  "dropped + repaired beats (%)": {
+    "ru": "удалённые + исправленные удары (%)",
+    "it": "battiti scartati + riparati (%)"
+  },
+  "ds": {
+    "ru": "ds",
+    "it": "ds"
+  },
+  "during": {
+    "ru": "во время",
+    "it": "durante"
+  },
+  "during avg": {
+    "ru": "среднее во время",
+    "it": "media durante"
+  },
+  "during end": {
+    "ru": "конец занятия",
+    "it": "fine sessione"
+  },
+  "during start": {
+    "ru": "начало занятия",
+    "it": "inizio sessione"
+  },
+  "e": {
+    "ru": "e",
+    "it": "e"
+  },
+  "e.g. Ice bath": {
+    "ru": "напр. Ледяная ванна",
+    "it": "es. Bagno nel ghiaccio"
+  },
+  "e.g. Kettlebells": {
+    "ru": "напр. Гири",
+    "it": "es. Kettlebell"
+  },
+  "easy to think right now": {
+    "ru": "сейчас легко мыслить",
+    "it": "ora pensare è facile"
+  },
+  "efficiency": {
+    "ru": "эффективность",
+    "it": "efficienza"
+  },
+  "effort": {
+    "ru": "усилие",
+    "it": "sforzo"
+  },
+  "effort × time": {
+    "ru": "усилие × время",
+    "it": "sforzo × tempo"
+  },
+  "end": {
+    "ru": "конец",
+    "it": "fine"
+  },
+  "entropy": {
+    "ru": "энтропия",
+    "it": "entropia"
+  },
+  "everything costs more right now, which is fair": {
+    "ru": "сейчас всё требует больше сил, и это понятно",
+    "it": "ora tutto costa di più, ed è comprensibile"
+  },
+  "excellent": {
+    "ru": "отлично",
+    "it": "ottimo"
+  },
+  "exhale / inhale": {
+    "ru": "выдох / вдох",
+    "it": "espirazione / inspirazione"
+  },
+  "exhale ÷ inhale (I:E)": {
+    "ru": "выдох ÷ вдох (I:E)",
+    "it": "espirazione ÷ inspirazione (I:E)"
+  },
+  "expensive per beat": {
+    "ru": "дорого за каждый удар",
+    "it": "costoso per battito"
+  },
+  "fair price": {
+    "ru": "соразмерная цена",
+    "it": "costo adeguato"
+  },
+  "firming": {
+    "ru": "уточняется",
+    "it": "in consolidamento"
+  },
+  "floor %.1f ms": {
+    "ru": "минимум %.1f мс",
+    "it": "minimo %.1f ms"
+  },
+  "flow · balanced": {
+    "ru": "поток · баланс",
+    "it": "flusso · equilibrio"
+  },
+  "focus": {
+    "ru": "сосредоточенность",
+    "it": "concentrazione"
+  },
+  "full reserves": {
+    "ru": "полный запас сил",
+    "it": "riserve piene"
+  },
+  "good": {
+    "ru": "хорошо",
+    "it": "buono"
+  },
+  "good reserves": {
+    "ru": "хороший запас сил",
+    "it": "buone riserve"
+  },
+  "good to train on": {
+    "ru": "готовность к тренировке",
+    "it": "buono per allenarsi"
+  },
+  "gravity vector": {
+    "ru": "вектор гравитации",
+    "it": "vettore di gravità"
+  },
+  "green": {
+    "ru": "зелёной",
+    "it": "verde"
+  },
+  "h": {
+    "ru": "ч",
+    "it": "h"
+  },
+  "halfway in %.1f min": {
+    "ru": "наполовину за %.1f мин",
+    "it": "metà recupero in %.1f min"
+  },
+  "halfway — what the score times · %@": {
+    "ru": "половина пути — время для оценки · %@",
+    "it": "metà recupero — il tempo valutato · %@"
+  },
+  "hard to settle right now, and that is worth easing": {
+    "ru": "сейчас трудно успокоиться, стоит снизить напряжение",
+    "it": "ora è difficile rilassarsi, vale la pena alleggerire"
+  },
+  "healthy": {
+    "ru": "здоровый уровень",
+    "it": "sano"
+  },
+  "healthy median": {
+    "ru": "медиана здоровых",
+    "it": "mediana sana"
+  },
+  "heart rate": {
+    "ru": "пульс",
+    "it": "frequenza cardiaca"
+  },
+  "heavy": {
+    "ru": "тяжёлая",
+    "it": "impegnativa"
+  },
+  "held in the moderate domain throughout": {
+    "ru": "всё занятие в умеренной зоне",
+    "it": "sempre nel dominio moderato"
+  },
+  "held its pace": {
+    "ru": "сохранял темп",
+    "it": "ritmo mantenuto"
+  },
+  "held on well": {
+    "ru": "хорошо удерживался",
+    "it": "buona tenuta"
+  },
+  "held steady": {
+    "ru": "сохранил стабильность",
+    "it": "stabilità mantenuta"
+  },
+  "high fragmentation": {
+    "ru": "высокая фрагментация",
+    "it": "frammentazione alta"
+  },
+  "higher = more vagal recovery": {
+    "ru": "выше = больше вагусного восстановления",
+    "it": "più alto = più recupero vagale"
+  },
+  "highest reached": {
+    "ru": "максимум достигнутого",
+    "it": "massimo raggiunto"
+  },
+  "home · +%lldm": {
+    "ru": "покой · +%lld мин",
+    "it": "riposo · +%lld min"
+  },
+  "how far your heart rate settled, when, and your vagal tone against your usual": {
+    "ru": "как сильно и когда снизился пульс, и вагусный тонус относительно вашей нормы",
+    "it": "quanto e quando è sceso il polso, e il tono vagale rispetto al solito"
+  },
+  "how fast it came back": {
+    "ru": "как быстро восстановился",
+    "it": "quanto rapidamente è tornato"
+  },
+  "how fast, how far": {
+    "ru": "как быстро и насколько",
+    "it": "quanto veloce, quanto lontano"
+  },
+  "how unbroken the night was": {
+    "ru": "насколько непрерывной была ночь",
+    "it": "quanto è stata continua la notte"
+  },
+  "how you arrived": {
+    "ru": "состояние к началу",
+    "it": "come hai iniziato"
+  },
+  "hypnogram": {
+    "ru": "гипнограмма",
+    "it": "ipnogramma"
+  },
+  "in the window": {
+    "ru": "в целевом окне",
+    "it": "nella fascia"
+  },
+  "index": {
+    "ru": "индекс",
+    "it": "indice"
+  },
+  "inner noise": {
+    "ru": "внутренний шум",
+    "it": "rumore interno"
+  },
+  "interpolated beats (%)": {
+    "ru": "интерполированные удары (%)",
+    "it": "battiti interpolati (%)"
+  },
+  "last %@  ·  %@": {
+    "ru": "последние %@ · %@",
+    "it": "ultimi %@ · %@"
+  },
+  "leaf": {
+    "ru": "leaf",
+    "it": "leaf"
+  },
+  "left in the after window": {
+    "ru": "в окне после занятия",
+    "it": "nella finestra successiva"
+  },
+  "left you activated": {
+    "ru": "оставило активацию",
+    "it": "ti ha lasciato in attivazione"
+  },
+  "left you level": {
+    "ru": "сохранило состояние",
+    "it": "ti ha lasciato stabile"
+  },
+  "lift": {
+    "ru": "прирост",
+    "it": "incremento"
+  },
+  "lightly settling": {
+    "ru": "лёгкое успокоение",
+    "it": "lievemente calmante"
+  },
+  "liveChartWindow": {
+    "ru": "liveChartWindow",
+    "it": "liveChartWindow"
+  },
+  "low": {
+    "ru": "низко",
+    "it": "basso"
+  },
+  "low ": {
+    "ru": "мин. ",
+    "it": "min. "
+  },
+  "low fragmentation": {
+    "ru": "низкая фрагментация",
+    "it": "frammentazione bassa"
+  },
+  "lower = a cleaner, less erratic signal": {
+    "ru": "ниже = чище и ровнее сигнал",
+    "it": "più basso = segnale più pulito e regolare"
+  },
+  "lower overnight = deeper autonomic recovery": {
+    "ru": "ниже ночью = глубже вегетативное восстановление",
+    "it": "più basso di notte = recupero autonomico più profondo"
+  },
+  "m": {
+    "ru": "м",
+    "it": "m"
+  },
+  "maximal": {
+    "ru": "максимальная",
+    "it": "massimale"
+  },
+  "mean beat-to-beat  ·  60000 / BPM": {
+    "ru": "среднее между ударами · 60000 / уд/мин",
+    "it": "media fra battiti · 60000 / BPM"
+  },
+  "mean beat-to-beat interval (RR)": {
+    "ru": "средний межударный интервал (RR)",
+    "it": "intervallo medio fra battiti (RR)"
+  },
+  "measured by phase-rectified signal averaging (Bauer, Lancet 2006); after exercise it ": {
+    "ru": "измеряемый усреднением сигнала с выпрямлением по фазе (Bauer, Lancet 2006); после нагрузки он ",
+    "it": "misurato con la media del segnale rettificato in fase (Bauer, Lancet 2006); dopo l’esercizio "
+  },
+  "met": {
+    "ru": "достигнута",
+    "it": "soddisfatto"
+  },
+  "met in full": {
+    "ru": "полностью достигнута",
+    "it": "soddisfatto pienamente"
+  },
+  "mild vagal  ≥ 1.5": {
+    "ru": "умеренный вагусный эффект ≥ 1,5",
+    "it": "effetto vagale lieve ≥ 1,5"
+  },
+  "min": {
+    "ru": "мин",
+    "it": "min"
+  },
+  "mobilization": {
+    "ru": "мобилизация",
+    "it": "mobilitazione"
+  },
+  "mobilized": {
+    "ru": "мобилизация",
+    "it": "mobilitazione"
+  },
+  "mod": {
+    "ru": "умер.",
+    "it": "mod."
+  },
+  "moderate": {
+    "ru": "умеренная",
+    "it": "moderata"
+  },
+  "month": {
+    "ru": "месяц",
+    "it": "mese"
+  },
+  "months": {
+    "ru": "месяцев",
+    "it": "mesi"
+  },
+  "movement": {
+    "ru": "движение",
+    "it": "movimento"
+  },
+  "movement registered · peak %lld mg": {
+    "ru": "движение зарегистрировано · пик %lld mg",
+    "it": "movimento rilevato · picco %lld mg"
+  },
+  "movements: %lld": {
+    "ru": "движений: %lld",
+    "it": "movimenti: %lld"
+  },
+  "ms": {
+    "ru": "мс",
+    "it": "ms"
+  },
+  "ms of brake released per extra beat per minute": {
+    "ru": "мс ослабления тормоза на дополнительный удар в минуту",
+    "it": "ms di freno rilasciato per ogni bpm in più"
+  },
+  "ms/beat": {
+    "ru": "мс/удар",
+    "it": "ms/battito"
+  },
+  "ms²": {
+    "ru": "мс²",
+    "it": "ms²"
+  },
+  "nadir": {
+    "ru": "минимум",
+    "it": "minimo"
+  },
+  "no after-window": {
+    "ru": "нет окна после",
+    "it": "manca la finestra dopo"
+  },
+  "no baseline": {
+    "ru": "нет исходного уровня",
+    "it": "manca il riferimento"
+  },
+  "no bedtime recorded": {
+    "ru": "нет времени засыпания",
+    "it": "orario del sonno non registrato"
+  },
+  "no ext. signal": {
+    "ru": "нет сигнала внешней работы",
+    "it": "manca il segnale esterno"
+  },
+  "no fit": {
+    "ru": "нет аппроксимации",
+    "it": "nessun adattamento"
+  },
+  "no heart rate": {
+    "ru": "нет пульса",
+    "it": "manca il polso"
+  },
+  "no intensity data": {
+    "ru": "нет данных интенсивности",
+    "it": "mancano i dati d’intensità"
+  },
+  "no pulse rise measured": {
+    "ru": "рост пульса не измерен",
+    "it": "aumento del polso non misurato"
+  },
+  "no reading": {
+    "ru": "нет измерения",
+    "it": "nessuna lettura"
+  },
+  "no skin contact": {
+    "ru": "нет контакта с кожей",
+    "it": "nessun contatto cutaneo"
+  },
+  "no sleep time": {
+    "ru": "нет времени сна",
+    "it": "manca la durata del sonno"
+  },
+  "no stages": {
+    "ru": "нет стадий",
+    "it": "mancano le fasi"
+  },
+  "no stream": {
+    "ru": "нет потока данных",
+    "it": "nessun flusso dati"
+  },
+  "noise": {
+    "ru": "шум",
+    "it": "rumore"
+  },
+  "normal": {
+    "ru": "норма",
+    "it": "normale"
+  },
+  "not a gap in the recording.": {
+    "ru": "а не пропуск в записи.",
+    "it": "non una lacuna nella registrazione."
+  },
+  "not back to resting when the recording ended": {
+    "ru": "не вернулся к покою до конца записи",
+    "it": "non ancora a riposo alla fine della registrazione"
+  },
+  "not enough heart-rate rise in this session to measure a release against": {
+    "ru": "рост пульса слишком мал, чтобы измерить ослабление тормоза",
+    "it": "l’aumento del polso è insufficiente per misurare il rilascio"
+  },
+  "not enough recording after this session": {
+    "ru": "недостаточно записи после занятия",
+    "it": "registrazione insufficiente dopo la sessione"
+  },
+  "not enough signal": {
+    "ru": "недостаточно сигнала",
+    "it": "segnale insufficiente"
+  },
+  "not halfway while recorded": {
+    "ru": "за время записи не восстановился наполовину",
+    "it": "metà recupero non raggiunta nella registrazione"
+  },
+  "not measured": {
+    "ru": "не измерено",
+    "it": "non misurato"
+  },
+  "not much in the tank today, so go gently": {
+    "ru": "сегодня сил немного, будьте к себе бережны",
+    "it": "oggi le energie sono poche, procedi con delicatezza"
+  },
+  "not yet": {
+    "ru": "пока нет",
+    "it": "non ancora"
+  },
+  "nothing pulling either way": {
+    "ru": "ничто не тянет ни в одну сторону",
+    "it": "nulla spinge in nessuna direzione"
+  },
+  "now ": {
+    "ru": "сейчас ",
+    "it": "ora "
+  },
+  "of the time your position was known": {
+    "ru": "от времени с известным положением",
+    "it": "quota del tempo con posizione nota"
+  },
+  "often longer than one recording": {
+    "ru": "часто дольше одной записи",
+    "it": "spesso oltre una registrazione"
+  },
+  "outstanding session": {
+    "ru": "отличное занятие",
+    "it": "sessione eccezionale"
+  },
+  "over resting": {
+    "ru": "выше покоя",
+    "it": "oltre il riposo"
+  },
+  "overall variability": {
+    "ru": "общая вариабельность",
+    "it": "variabilità complessiva"
+  },
+  "pNN50": {
+    "ru": "pNN50",
+    "it": "pNN50"
+  },
+  "parasympathetic": {
+    "ru": "парасимпатическая",
+    "it": "parasimpatica"
+  },
+  "partly aligned": {
+    "ru": "частичное согласование",
+    "it": "allineamento parziale"
+  },
+  "partly mobilized": {
+    "ru": "частичная мобилизация",
+    "it": "mobilitazione parziale"
+  },
+  "peak": {
+    "ru": "пик",
+    "it": "picco"
+  },
+  "peak time": {
+    "ru": "время пика",
+    "it": "ora del picco"
+  },
+  "pencil": {
+    "ru": "pencil",
+    "it": "pencil"
+  },
+  "per extra bpm": {
+    "ru": "на дополнительный уд/мин",
+    "it": "per ogni bpm in più"
+  },
+  "poor end": {
+    "ru": "конец плохого сигнала",
+    "it": "fine segnale scarso"
+  },
+  "poor start": {
+    "ru": "начало плохого сигнала",
+    "it": "inizio segnale scarso"
+  },
+  "provisional · 1 of 7": {
+    "ru": "предварительно · 1 из 7",
+    "it": "provvisorio · 1 su 7"
+  },
+  "quietly rebuilding, and that is the work": {
+    "ru": "силы тихо возвращаются, и сейчас это главное",
+    "it": "le energie si ricostruiscono piano: è questo il lavoro"
+  },
+  "reactivates over minutes to hours, which is why this is reported as a TIME rather than ": {
+    "ru": "вновь активируется за минуты или часы, поэтому здесь указано ВРЕМЯ, а не ",
+    "it": "si riattiva in minuti o ore: per questo si riporta un TEMPO, non "
+  },
+  "readiness": {
+    "ru": "готовность",
+    "it": "prontezza"
+  },
+  "recorded": {
+    "ru": "записано",
+    "it": "registrato"
+  },
+  "recovery": {
+    "ru": "восстановление",
+    "it": "recupero"
+  },
+  "recovery drive": {
+    "ru": "ресурс восстановления",
+    "it": "spinta al recupero"
+  },
+  "red": {
+    "ru": "красной",
+    "it": "rossa"
+  },
+  "rested and wide awake": {
+    "ru": "отдохнули и бодры",
+    "it": "riposo e piena lucidità"
+  },
+  "restorative": {
+    "ru": "восстанавливает",
+    "it": "ristoratore"
+  },
+  "return": {
+    "ru": "возврат",
+    "it": "ritorno"
+  },
+  "rhythm": {
+    "ru": "ритм",
+    "it": "ritmo"
+  },
+  "right around your usual": {
+    "ru": "примерно на обычном уровне",
+    "it": "intorno al tuo solito"
+  },
+  "rise": {
+    "ru": "вырос",
+    "it": "salire"
+  },
+  "rose to meet it": {
+    "ru": "активировался под нагрузку",
+    "it": "attivazione adeguata"
+  },
+  "running light": {
+    "ru": "сил немного",
+    "it": "poche energie"
+  },
+  "s": {
+    "ru": "с",
+    "it": "s"
+  },
+  "score": {
+    "ru": "оценка",
+    "it": "punteggio"
+  },
+  "score %.2f": {
+    "ru": "оценка %.2f",
+    "it": "punteggio %.2f"
+  },
+  "seg": {
+    "ru": "отрезок",
+    "it": "segmento"
+  },
+  "session": {
+    "ru": "занятие",
+    "it": "sessione"
+  },
+  "settled you": {
+    "ru": "успокоило вас",
+    "it": "ti ha calmato"
+  },
+  "settling": {
+    "ru": "успокаивает",
+    "it": "calmante"
+  },
+  "settling depth": {
+    "ru": "глубина успокоения",
+    "it": "profondità della calma"
+  },
+  "severe": {
+    "ru": "предельная",
+    "it": "estrema"
+  },
+  "sharp and steady, ready to push": {
+    "ru": "ясность и устойчивость, можно прибавить",
+    "it": "lucidità e stabilità, puoi spingere"
+  },
+  "slow to switch on": {
+    "ru": "медленно включался",
+    "it": "attivazione lenta"
+  },
+  "so there is no rebound to time. That is a reading about the session, ": {
+    "ru": "поэтому время возврата не оценивается. Это характеристика занятия, ",
+    "it": "quindi non c’è un recupero da cronometrare. È un dato sulla sessione, "
+  },
+  "solid session": {
+    "ru": "хорошее занятие",
+    "it": "buona sessione"
+  },
+  "sparkles": {
+    "ru": "sparkles",
+    "it": "sparkles"
+  },
+  "stage end": {
+    "ru": "конец стадии",
+    "it": "fine fase"
+  },
+  "stage foot": {
+    "ru": "низ стадии",
+    "it": "base fase"
+  },
+  "stage head": {
+    "ru": "верх стадии",
+    "it": "cima fase"
+  },
+  "stage start": {
+    "ru": "начало стадии",
+    "it": "inizio fase"
+  },
+  "start": {
+    "ru": "начало",
+    "it": "inizio"
+  },
+  "steady": {
+    "ru": "стабильно",
+    "it": "stabile"
+  },
+  "steady session": {
+    "ru": "ровное занятие",
+    "it": "sessione regolare"
+  },
+  "still coming back": {
+    "ru": "ещё восстанавливается",
+    "it": "recupero in corso"
+  },
+  "still not back": {
+    "ru": "ещё не восстановился",
+    "it": "non ancora recuperato"
+  },
+  "stirred": {
+    "ru": "активация",
+    "it": "attivante"
+  },
+  "strap off — no usable signal": {
+    "ru": "ремень снят — нет пригодного сигнала",
+    "it": "fascia tolta — nessun segnale utile"
+  },
+  "strap off — recording paused": {
+    "ru": "ремень снят — запись приостановлена",
+    "it": "fascia tolta — registrazione in pausa"
+  },
+  "stress balance": {
+    "ru": "баланс стресса",
+    "it": "equilibrio dello stress"
+  },
+  "strong": {
+    "ru": "сильный",
+    "it": "forte"
+  },
+  "strong vagal  ≥ 2.0": {
+    "ru": "сильный вагусный эффект ≥ 2,0",
+    "it": "effetto vagale forte ≥ 2,0"
+  },
+  "strongly stirred": {
+    "ru": "сильная активация",
+    "it": "fortemente attivante"
+  },
+  "supine": {
+    "ru": "на спине",
+    "it": "supino"
+  },
+  "sustained": {
+    "ru": "устойчивость",
+    "it": "tenuta"
+  },
+  "sustained — systems agree": {
+    "ru": "устойчивость — системы согласованы",
+    "it": "tenuta — sistemi concordi"
+  },
+  "switched on fast": {
+    "ru": "быстро включился",
+    "it": "attivazione rapida"
+  },
+  "sympathetic": {
+    "ru": "симпатическая",
+    "it": "simpatica"
+  },
+  "systems agree": {
+    "ru": "системы согласованы",
+    "it": "sistemi concordi"
+  },
+  "systems disagree": {
+    "ru": "системы не согласованы",
+    "it": "sistemi discordi"
+  },
+  "target": {
+    "ru": "target",
+    "it": "target"
+  },
+  "tempo": {
+    "ru": "темповая",
+    "it": "ritmo"
+  },
+  "the gap = what it cost": {
+    "ru": "разрыв = стоимость",
+    "it": "divario = costo"
+  },
+  "the rest are reweighted to fill it)": {
+    "ru": "веса остальных пересчитаны)",
+    "it": "i pesi restanti vengono ricalcolati)"
+  },
+  "this one asks for real rest, not effort": {
+    "ru": "сейчас нужен настоящий отдых, а не усилие",
+    "it": "questo momento richiede vero riposo, non sforzo"
+  },
+  "threshold": {
+    "ru": "пороговая",
+    "it": "soglia"
+  },
+  "time": {
+    "ru": "время",
+    "it": "tempo"
+  },
+  "time asleep": {
+    "ru": "время сна",
+    "it": "tempo di sonno"
+  },
+  "today ": {
+    "ru": "сегодня ",
+    "it": "oggi "
+  },
+  "today vs 7-day": {
+    "ru": "сегодня к 7 дням",
+    "it": "oggi rispetto a 7 giorni"
+  },
+  "took its time": {
+    "ru": "включался постепенно",
+    "it": "attivazione graduale"
+  },
+  "took some absorbing": {
+    "ru": "потребовало восстановления",
+    "it": "ha richiesto recupero"
+  },
+  "trash": {
+    "ru": "trash",
+    "it": "trash"
+  },
+  "typical": {
+    "ru": "обычно",
+    "it": "tipico"
+  },
+  "ultra low frequency  ·  < 0.003 Hz  ·  10 min+ sessions": {
+    "ru": "сверхнизкая частота · < 0,003 Гц · записи от 10 мин",
+    "it": "frequenza ultrabassa · < 0,003 Hz · sessioni da 10 min"
+  },
+  "ultra-low-frequency power (ULF)": {
+    "ru": "мощность сверхнизких частот (ULF)",
+    "it": "potenza a frequenza ultrabassa (ULF)"
+  },
+  "unbroken": {
+    "ru": "непрерывный сон",
+    "it": "sonno continuo"
+  },
+  "vagal tone cannot be measured at all — and it is the better validated of the two, ": {
+    "ru": "вагусный тонус вообще не измеряется; из двух показателей этот лучше подтверждён, ",
+    "it": "il tono vagale non è misurabile; ed è il più validato dei due, "
+  },
+  "vagal tone held": {
+    "ru": "вагусный тонус сохранился",
+    "it": "tono vagale mantenuto"
+  },
+  "vagal tone spent": {
+    "ru": "расход вагусного тонуса",
+    "it": "tono vagale speso"
+  },
+  "val": {
+    "ru": "знач.",
+    "it": "val."
+  },
+  "very low frequency  ·  0.003–0.04 Hz": {
+    "ru": "очень низкая частота · 0,003–0,04 Гц",
+    "it": "frequenza molto bassa · 0,003–0,04 Hz"
+  },
+  "very-low-frequency power (VLF)": {
+    "ru": "мощность очень низких частот (VLF)",
+    "it": "potenza a frequenza molto bassa (VLF)"
+  },
+  "vs 2mo": {
+    "ru": "к 2 мес.",
+    "it": "rispetto a 2 mesi"
+  },
+  "vs 7-day": {
+    "ru": "к 7 дням",
+    "it": "rispetto a 7 giorni"
+  },
+  "waiting for stream…": {
+    "ru": "ожидание потока…",
+    "it": "in attesa del flusso…"
+  },
+  "waveform fault (%)": {
+    "ru": "дефект формы сигнала (%)",
+    "it": "difetto della forma d’onda (%)"
+  },
+  "week": {
+    "ru": "неделя",
+    "it": "settimana"
+  },
+  "well above your usual": {
+    "ru": "намного выше обычного",
+    "it": "molto oltre il tuo solito"
+  },
+  "well absorbed": {
+    "ru": "хорошо усвоено",
+    "it": "ben assorbito"
+  },
+  "well below your usual": {
+    "ru": "намного ниже обычного",
+    "it": "molto sotto il tuo solito"
+  },
+  "what you paid for it": {
+    "ru": "чего стоила нагрузка",
+    "it": "quanto ti è costato"
+  },
+  "where the work sat": {
+    "ru": "в какой зоне была работа",
+    "it": "in quale zona si è svolto il lavoro"
+  },
+  "white": {
+    "ru": "белой",
+    "it": "bianca"
+  },
+  "wind": {
+    "ru": "wind",
+    "it": "wind"
+  },
+  "with test-retest ICC up to 0.99.": {
+    "ru": "с воспроизводимостью ICC до 0,99.",
+    "it": "con ICC test-retest fino a 0,99."
+  },
+  "wythin": {
+    "ru": "wythin",
+    "it": "wythin"
+  },
+  "wythinLogoRefresh": {
+    "ru": "wythinLogoRefresh",
+    "it": "wythinLogoRefresh"
+  },
+  "yellow": {
+    "ru": "жёлтой",
+    "it": "gialla"
+  },
+  "you breathed faster in deep sleep than during your awake stretches — sleep breathing is regular rather than slow, and the awake minutes here are lying still": {
+    "ru": "в глубоком сне дыхание было чаще, чем во время бодрствования: во сне оно регулярное, а не обязательно медленное; минуты бодрствования здесь — лежание без движения",
+    "it": "respiravi più velocemente nel sonno profondo che nei periodi di veglia: nel sonno il respiro è regolare, non necessariamente lento, e qui la veglia è da sdraiati immobili"
+  },
+  "you've already used **a lot of it** — what's left is worth protecting.": {
+    "ru": "вы уже потратили **немалую часть** — остаток стоит поберечь.",
+    "it": "hai già usato **molte riserve**: vale la pena proteggere quelle rimaste."
+  },
+  "you've barely dipped below where you started — **most of the reserve is still there**.": {
+    "ru": "вы почти не опускались ниже исходного уровня — **большая часть запаса ещё с вами**.",
+    "it": "sei sceso di poco rispetto all’inizio: **quasi tutte le riserve sono ancora lì**."
+  },
+  "you've been spending it **steadily** rather than in spikes.": {
+    "ru": "вы расходовали силы **равномерно**, без резких всплесков.",
+    "it": "hai consumato le energie **con regolarità**, senza picchi."
+  },
+  "your breath ran slower in deep sleep than during your awake stretches": {
+    "ru": "в глубоком сне дыхание было медленнее, чем во время бодрствования",
+    "it": "il respiro era più lento nel sonno profondo rispetto ai periodi di veglia"
+  },
+  "your heart rate": {
+    "ru": "ваш пульс",
+    "it": "la tua frequenza cardiaca"
+  },
+  "your longest unbroken stretch of sleep": {
+    "ru": "самый длинный непрерывный отрезок сна",
+    "it": "il tuo tratto di sonno continuo più lungo"
+  },
+  "your resting heart rate": {
+    "ru": "ваш пульс покоя",
+    "it": "la tua frequenza cardiaca a riposo"
+  },
+  "your resting level": {
+    "ru": "ваш уровень покоя",
+    "it": "il tuo livello a riposo"
+  },
+  "your usual": {
+    "ru": "ваша норма",
+    "it": "il tuo solito"
+  },
+  "your vagal brake": {
+    "ru": "ваш вагусный тормоз",
+    "it": "il tuo freno vagale"
+  },
+  "your vagal tone rose during this session rather than being suppressed — there was no brake released to measure": {
+    "ru": "во время занятия вагусный тонус вырос, а не снизился — ослабления тормоза для измерения не было",
+    "it": "in questa sessione il tono vagale è salito invece di ridursi: non c’è stato rilascio del freno da misurare"
+  },
+  "zones vs taxed system": {
+    "ru": "зоны и задействованная система",
+    "it": "zone e sistema sollecitato"
+  },
+  "±110m": {
+    "ru": "±110 мин",
+    "it": "±110 min"
+  },
+  "±20m": {
+    "ru": "±20 мин",
+    "it": "±20 min"
+  },
+  "·": {
+    "ru": "·",
+    "it": "·"
+  },
+  "·  dashed line is the night average": {
+    "ru": "· пунктир — среднее за ночь",
+    "it": "· la linea tratteggiata è la media notturna"
+  },
+  "· %@": {
+    "ru": "· %@",
+    "it": "· %@"
+  },
+  "· artifacts · corrected · ECG": {
+    "ru": "· артефакты · исправления · ЭКГ",
+    "it": "· artefatti · corretti · ECG"
+  },
+  "× %@": {
+    "ru": "× %@",
+    "it": "× %@"
+  },
+  "×%lld": {
+    "ru": "×%lld",
+    "it": "×%lld"
+  },
+  "×%lld%%": {
+    "ru": "×%lld%%",
+    "it": "×%lld%%"
+  },
+  "—": {
+    "ru": "—",
+    "it": "—"
+  },
+  "— %@": {
+    "ru": "— %@",
+    "it": "— %@"
+  },
+  "•  %@": {
+    "ru": "• %@",
+    "it": "• %@"
+  },
+  "← %@ →": {
+    "ru": "← %@ →",
+    "it": "← %@ →"
+  },
+  "↩ <1m": {
+    "ru": "↩ <1 мин",
+    "it": "↩ <1 min"
+  },
+  "↩ ~%.0fm": {
+    "ru": "↩ ~%.0f мин",
+    "it": "↩ ~%.0f min"
+  },
+  "−20%": {
+    "ru": "−20%",
+    "it": "−20%"
+  },
+  "  (%@ not measured — ": {
+    "ru": "  (%@ не измерено — ",
+    "it": "  (%@ non misurato — "
+  },
+  "  🔥 %@d": {
+    "ru": "  🔥 %@ дн.",
+    "it": "  🔥 %@ g"
+  },
+  "%@ %@ to your next %@ crown": {
+    "ru": "До следующей короны (%3$@) — %1$@ %2$@",
+    "it": "%1$@ %2$@ alla prossima corona %3$@"
+  },
+  "%@ asleep": {
+    "ru": "%@ сна",
+    "it": "%@ di sonno"
+  },
+  "%@ bpm": {
+    "ru": "%@ уд/мин",
+    "it": "%@ bpm"
+  },
+  "%@ bpm at %@": {
+    "ru": "%@ уд/мин в %@",
+    "it": "%@ bpm alle %@"
+  },
+  "%@ bpm below onset": {
+    "ru": "на %@ уд/мин ниже начала",
+    "it": "%@ bpm sotto l’inizio"
+  },
+  "%@ bpm in the first minute": {
+    "ru": "%@ уд/мин за первую минуту",
+    "it": "%@ bpm nel primo minuto"
+  },
+  "%@ bpm shed": {
+    "ru": "снижение на %@ уд/мин",
+    "it": "calo di %@ bpm"
+  },
+  "%@ consecutive days of measurement": {
+    "ru": "Дней с измерениями подряд: %@",
+    "it": "Misurazioni per %@ giorni consecutivi"
+  },
+  "%@ days of measurement": {
+    "ru": "Дней с измерениями: %@",
+    "it": "Giorni di misurazione: %@"
+  },
+  "%@ did not %@ more than a tenth from where it started, so there is no rebound to time. That is a reading about the session, not a gap in the recording.": {
+    "ru": "%@: изменение «%@» не превысило одной десятой от исходного уровня, поэтому время возврата не оценивается. Это характеристика занятия, а не пропуск в записи.",
+    "it": "%@: la variazione «%@» non ha superato un decimo del livello iniziale, quindi non c’è un recupero da cronometrare. È un dato sulla sessione, non una lacuna nella registrazione."
+  },
+  "%@ hours in, %@": {
+    "ru": "За %@ ч: %@",
+    "it": "Dopo %@ ore, %@"
+  },
+  "%@ is your one weak read at %@ — %@, while everything else came in at or above normal.": {
+    "ru": "%@: единственный слабый показатель, %@ — %@; остальные не ниже нормы.",
+    "it": "%@: l’unica lettura debole, a %@ — %@, mentre tutte le altre sono almeno nella norma."
+  },
+  "%@ min": {
+    "ru": "%@ мин",
+    "it": "%@ min"
+  },
+  "%@ min at or above threshold": {
+    "ru": "%@ мин на пороге или выше",
+    "it": "%@ min alla soglia o sopra"
+  },
+  "%@ min avg": {
+    "ru": "среднее за %@ мин",
+    "it": "media su %@ min"
+  },
+  "%@ minutes %@": {
+    "ru": "%@ мин · %@",
+    "it": "%@ minuti · %@"
+  },
+  "%@ minutes at or above your aerobic threshold. That is real training, not just time on your feet.": {
+    "ru": "%@ мин на аэробном пороге или выше. Это настоящая тренировка, а не просто время на ногах.",
+    "it": "%@ minuti alla soglia aerobica o sopra. È allenamento vero, non solo tempo in movimento."
+  },
+  "%@ minutes in the severe domain. That is a large withdrawal to repay; keep it deliberate rather than accidental.": {
+    "ru": "%@ мин в предельной зоне. Это большой расход сил, который придётся восполнить: пусть он будет осознанным, а не случайным.",
+    "it": "%@ minuti nel dominio estremo. È un grande consumo da recuperare: rendilo intenzionale, non casuale."
+  },
+  "%@ more sessions to compare": {
+    "ru": "До сравнения осталось занятий: %@",
+    "it": "Altre %@ sessioni per il confronto"
+  },
+  "%@ moved most — %@ versus where you started.": {
+    "ru": "Самое заметное изменение — %@: %@ от исходного уровня.",
+    "it": "La variazione maggiore è in %@: %@ rispetto all’inizio."
+  },
+  "%@ ms at %@": {
+    "ru": "%@ мс в %@",
+    "it": "%@ ms alle %@"
+  },
+  "%@ ms · %@%% of usual": {
+    "ru": "%@ мс · %@%% от нормы",
+    "it": "%@ ms · %@%% del solito"
+  },
+  "%@ of %@": {
+    "ru": "%@ из %@",
+    "it": "%@ su %@"
+  },
+  "%@ of %@ %@ better than prior %@.": {
+    "ru": "%@ из %@ (%@) лучше, чем за предыдущий период (%@).",
+    "it": "%@ su %@ (%@) migliori del periodo precedente (%@)."
+  },
+  "%@ s": {
+    "ru": "%@ с",
+    "it": "%@ s"
+  },
+  "%@ to resting": {
+    "ru": "%@ к уровню покоя",
+    "it": "%@ al riposo"
+  },
+  "%@ vs %@ br/min": {
+    "ru": "%@ против %@ дых/мин",
+    "it": "%@ rispetto a %@ resp/min"
+  },
+  "%@ was %@ against that average — the clearest departure from your usual.": {
+    "ru": "%@ — %@ относительно среднего: самое заметное отклонение от вашей нормы.",
+    "it": "%@: %@ rispetto alla media, lo scostamento più netto dal tuo solito."
+  },
+  "%@ was already back at your resting level when you stopped.": {
+    "ru": "%@ уже вернулся к уровню покоя к окончанию занятия.",
+    "it": "%@ aveva già raggiunto il livello di riposo alla fine."
+  },
+  "%@ was already halfway back when you stopped.": {
+    "ru": "%@ уже восстановился наполовину к окончанию занятия.",
+    "it": "%@ aveva già recuperato metà della strada alla fine."
+  },
+  "%@ was back at your resting level %@ minutes after you stopped — the curve ends there.": {
+    "ru": "%@ вернулся к уровню покоя через %@ мин после окончания — здесь кривая заканчивается.",
+    "it": "%@ ha raggiunto il livello di riposo %@ minuti dopo la fine: la curva termina lì."
+  },
+  "%@ was still short of your resting level %@ minutes after you stopped, so the curve runs to the end of the recording.": {
+    "ru": "%@ ещё не достиг уровня покоя через %@ мин после окончания, поэтому кривая идёт до конца записи.",
+    "it": "%@ non aveva ancora raggiunto il riposo dopo %@ minuti, quindi la curva arriva alla fine della registrazione."
+  },
+  "%@ went the other way, %@. One metric drifting is normal; a pattern across sessions is the thing to watch.": {
+    "ru": "%@ изменился в другую сторону: %@. Отклонение одного показателя нормально; обращайте внимание на повторяющуюся картину.",
+    "it": "%@ è andato nella direzione opposta: %@. Una singola deviazione è normale; conta se si ripete fra sessioni."
+  },
+  "%@ · varies ±%@m": {
+    "ru": "%@ · разброс ±%@ мин",
+    "it": "%@ · varia di ±%@ min"
+  },
+  "%@%% of before": {
+    "ru": "%@%% от уровня до",
+    "it": "%@%% del valore iniziale"
+  },
+  "%@%% of the night": {
+    "ru": "%@%% ночи",
+    "it": "%@%% della notte"
+  },
+  "%@%% of vagal tone back at ten minutes": {
+    "ru": "%@%% вагусного тонуса вернулось за десять минут",
+    "it": "%@%% del tono vagale recuperato a dieci minuti"
+  },
+  "%@%% on your back": {
+    "ru": "%@%% на спине",
+    "it": "%@%% sulla schiena"
+  },
+  "%@%% through the night": {
+    "ru": "на %@%% ночи",
+    "it": "al %@%% della notte"
+  },
+  "%@%@%% calm after": {
+    "ru": "%@%@%% спокойствия после",
+    "it": "%@%@%% di calma dopo"
+  },
+  "%@+ — keep doing this": {
+    "ru": "%@+ — продолжайте",
+    "it": "%@+ — continua così"
+  },
+  "%@, %@, %@ minutes": {
+    "ru": "%@, %@, %@ мин",
+    "it": "%@, %@, %@ minuti"
+  },
+  "%@/DAY": {
+    "ru": "%@/ДЕНЬ",
+    "it": "%@/GIORNO"
+  },
+  "%@/MONTH": {
+    "ru": "%@/МЕСЯЦ",
+    "it": "%@/MESE"
+  },
+  "%@h %@m": {
+    "ru": "%@ ч %@ мин",
+    "it": "%@ h %@ min"
+  },
+  "%@h %@m in bed": {
+    "ru": "%@ ч %@ мин в постели",
+    "it": "%@ h %@ min a letto"
+  },
+  "%@h %@m need": {
+    "ru": "%@ ч %@ мин потребности",
+    "it": "%@ h %@ min necessari"
+  },
+  "%@h %@m of your ": {
+    "ru": "%@ ч %@ мин из ",
+    "it": "%@ h %@ min su "
+  },
+  "%@h %@m short": {
+    "ru": "не хватило %@ ч %@ мин",
+    "it": "mancano %@ h %@ min"
+  },
+  "%@m outside": {
+    "ru": "на %@ мин вне окна",
+    "it": "%@ min fuori fascia"
+  },
+  "%@s avg": {
+    "ru": "среднее за %@ с",
+    "it": "media su %@ s"
+  },
+  "%@–%@ — room to improve": {
+    "ru": "%@–%@ — есть куда расти",
+    "it": "%@–%@ — margine di miglioramento"
+  },
+  "+%@ bpm over resting": {
+    "ru": "+%@ уд/мин к покою",
+    "it": "+%@ bpm rispetto al riposo"
+  },
+  "+%@m": {
+    "ru": "+%@ мин",
+    "it": "+%@ min"
+  },
+  ">%@ min, not halfway": {
+    "ru": ">%@ мин, ещё не наполовину",
+    "it": ">%@ min, non ancora a metà"
+  },
+  "Connecting to %@": {
+    "ru": "Подключение к %@",
+    "it": "Connessione a %@"
+  },
+  "DFA alpha-1 held at **%@** through the work. Under 0.50 is the severe domain, 0.50 to 0.75 heavy, above 0.75 moderate — a read on which system was taxed, which is a different question from how hard your heart was beating.": {
+    "ru": "DFA alpha-1 держался на **%@** во время нагрузки. Ниже 0,50 — предельная зона, 0,50–0,75 — тяжёлая, выше 0,75 — умеренная. Это говорит о задействованной системе, а не о том, насколько быстро билось сердце.",
+    "it": "DFA alpha-1 è rimasto a **%@** durante il lavoro. Sotto 0,50 è il dominio estremo, da 0,50 a 0,75 impegnativo, sopra 0,75 moderato: indica il sistema sollecitato, non quanto forte batteva il cuore."
+  },
+  "Halfway back to your resting level %@ minutes after you stopped.": {
+    "ru": "Половина пути к уровню покоя пройдена через %@ мин после окончания.",
+    "it": "Metà recupero verso il riposo raggiunta %@ minuti dopo la fine."
+  },
+  "Load %@": {
+    "ru": "Нагрузка %@",
+    "it": "Carico %@"
+  },
+  "No prior %@ to compare yet.": {
+    "ru": "Пока нет предыдущего периода (%@) для сравнения.",
+    "it": "Non c’è ancora un periodo precedente (%@) da confrontare."
+  },
+  "Nothing came in below %@ — your weakest read today is %@, and it is still in the strong band.": {
+    "ru": "Ни один показатель не ниже %@. Самый слабый сегодня — %@, и он всё ещё в сильной зоне.",
+    "it": "Nessun valore sotto %@: la lettura più debole oggi è %@, ancora nella fascia forte."
+  },
+  "PULSE ROSE %@ BPM": {
+    "ru": "ПУЛЬС ВЫРОС НА %@ УД/МИН",
+    "it": "POLSO SALITO DI %@ BPM"
+  },
+  "Scored from the five minutes before you started — your beat-to-beat variability, resting pulse and vagal brake — each against where it sits in your own recent range, then averaged. %@. It is the only reading on this screen you could still have acted on.": {
+    "ru": "Оценка по пяти минутам перед началом: межударная вариабельность, пульс покоя и вагусный тормоз сравниваются с вашим недавним диапазоном и усредняются. %@. Только на этот показатель вы ещё могли повлиять перед занятием.",
+    "it": "Valutato sui cinque minuti prima dell’inizio: variabilità fra battiti, polso a riposo e freno vagale, ciascuno confrontato con il proprio intervallo recente e poi mediato. %@. È l’unica lettura su cui potevi ancora agire prima della sessione."
+  },
+  "Session score %@ out of 100. %@.": {
+    "ru": "Оценка занятия %@ из 100. %@.",
+    "it": "Punteggio della sessione %@ su 100. %@."
+  },
+  "Session score %@ out of 100. %@. Crowned.": {
+    "ru": "Оценка занятия %@ из 100. %@. Корона.",
+    "it": "Punteggio della sessione %@ su 100. %@. Corona ottenuta."
+  },
+  "Still less than halfway back %@ minutes after you stopped — this one is taking a while to clear.": {
+    "ru": "Через %@ мин после окончания восстановление ещё не достигло половины — в этот раз требуется больше времени.",
+    "it": "Dopo %@ minuti il recupero è ancora sotto la metà: questa volta richiede più tempo."
+  },
+  "WHAT %@ IS": {
+    "ru": "ЧТО ТАКОЕ %@",
+    "it": "COS’È %@"
+  },
+  "You beat your 2-month average on %@ of %@ metrics.": {
+    "ru": "Вы превысили своё среднее за 2 месяца по %@ из %@ показателей.",
+    "it": "Hai superato la tua media di 2 mesi in %@ misure su %@."
+  },
+  "You completed %@ minutes of steady aerobic work.": {
+    "ru": "Вы выполнили %@ мин ровной аэробной работы.",
+    "it": "Hai completato %@ minuti di lavoro aerobico costante."
+  },
+  "You were above your own 2-month average on %@ of %@ metrics.": {
+    "ru": "Вы были выше своего среднего за 2 месяца по %@ из %@ показателей.",
+    "it": "Hai superato la tua media di 2 mesi in %@ misure su %@."
+  },
+  "asleep %@": {
+    "ru": "засыпание %@",
+    "it": "addormentamento %@"
+  },
+  "based on %@ alone so far": {
+    "ru": "пока только по показателю %@",
+    "it": "per ora basato solo su %@"
+  },
+  "needs %@ sessions": {
+    "ru": "нужно %@ занятий",
+    "it": "servono %@ sessioni"
+  },
+  "not halfway in %@ min": {
+    "ru": "не восстановился наполовину за %@ мин",
+    "it": "metà recupero non raggiunta in %@ min"
+  },
+  "prior %@ avg": {
+    "ru": "среднее за предыдущий период (%@)",
+    "it": "media del periodo precedente (%@)"
+  },
+  "provisional · %@ of %@": {
+    "ru": "предварительно · %@ из %@",
+    "it": "provvisorio · %@ su %@"
+  },
+  "recovery · %@": {
+    "ru": "восстановление · %@",
+    "it": "recupero · %@"
+  },
+  "typical for %@: %@": {
+    "ru": "обычно для %@: %@",
+    "it": "tipico per %@: %@"
+  },
+  "under %@ — act on it": {
+    "ru": "ниже %@ — стоит заняться",
+    "it": "meno di %@ — intervieni"
+  },
+  "vagal tone at its strongest; it ran as low as %@ ms": {
+    "ru": "пик вагусного тонуса; минимум составлял %@ мс",
+    "it": "tono vagale al massimo; è sceso fino a %@ ms"
+  },
+  "vs your last %@": {
+    "ru": "к последним %@ занятиям",
+    "it": "rispetto alle ultime %@ sessioni"
+  },
+  "your lowest pulse — %@ bpm under the night's typical": {
+    "ru": "самый низкий пульс — на %@ уд/мин ниже обычного за ночь",
+    "it": "il polso più basso: %@ bpm sotto il valore tipico notturno"
+  },
+  "±%@m": {
+    "ru": "±%@ мин",
+    "it": "±%@ min"
+  },
+  "−%@m": {
+    "ru": "−%@ мин",
+    "it": "−%@ min"
+  },
+  "%@ %@": {
+    "ru": "%@ %@",
+    "it": "%@ %@"
+  },
+  "and": {
+    "ru": "и",
+    "it": "e"
+  },
+  "not measured — the rest are reweighted to fill it": {
+    "ru": "не измерено — веса остальных пересчитаны",
+    "it": "non misurato — i pesi restanti vengono ricalcolati"
+  },
+  "Sessions: %lld": {
+    "ru": "Занятий: %lld",
+    "it": "Sessioni: %lld"
+  },
+  "%@h %@m of your %@h %@m need": {
+    "ru": "%@ ч %@ мин из необходимых %@ ч %@ мин",
+    "it": "%@ h %@ min su %@ h %@ min necessari"
+  },
+  "REM": {
+    "ru": "REM",
+    "it": "REM"
+  },
+  "N1": {
+    "ru": "N1",
+    "it": "N1"
+  },
+  "W": {
+    "ru": "Н",
+    "it": "S"
+  },
+  "M": {
+    "ru": "М",
+    "it": "M"
+  },
+  "6M": {
+    "ru": "6М",
+    "it": "6M"
+  },
+  "30m": {
+    "ru": "30 мин",
+    "it": "30 min"
+  },
+  "2h": {
+    "ru": "2 ч",
+    "it": "2 h"
+  },
+  "24h": {
+    "ru": "24 ч",
+    "it": "24 h"
+  },
+  "MIN": {
+    "ru": "МИН",
+    "it": "MIN"
+  },
+  "H": {
+    "ru": "Ч",
+    "it": "H"
+  },
+  "H/DAY": {
+    "ru": "Ч/ДЕНЬ",
+    "it": "H/GIORNO"
+  },
+  "quiet": {
+    "ru": "спокойный сон",
+    "it": "sonno quieto"
+  },
+  "active": {
+    "ru": "активный сон",
+    "it": "sonno attivo"
+  },
+  "awake": {
+    "ru": "бодрствование",
+    "it": "veglia"
+  },
+  "based on sustained alone so far": {
+    "ru": "пока только по устойчивости",
+    "it": "per ora basato solo sulla tenuta"
+  },
+  "based on cost alone so far": {
+    "ru": "пока только по стоимости",
+    "it": "per ora basato solo sul costo"
+  },
+  "based on mobilized alone so far": {
+    "ru": "пока только по мобилизации",
+    "it": "per ora basato solo sulla mobilitazione"
+  },
+  "based on bounce-back alone so far": {
+    "ru": "пока только по скорости восстановления",
+    "it": "per ora basato solo sulla velocità di recupero"
+  },
+  "based on brake release alone so far": {
+    "ru": "пока только по ослаблению тормоза",
+    "it": "per ora basato solo sul rilascio del freno"
+  },
+  "based on efficiency alone so far": {
+    "ru": "пока только по эффективности",
+    "it": "per ora basato solo sull’efficienza"
+  },
+  "%@ did not fall more than a tenth from where it started, so there is no rebound to time. That is a reading about the session, not a gap in the recording.": {
+    "ru": "%@ не снизился более чем на десятую часть от исходного уровня, поэтому время возврата не оценивается. Это характеристика занятия, а не пробел в записи.",
+    "it": "%@ non ha mostrato un calo superiore a un decimo del livello iniziale, quindi non c’è un recupero da cronometrare. È un dato sulla sessione, non una lacuna nella registrazione."
+  },
+  "%@ did not rise more than a tenth from where it started, so there is no rebound to time. That is a reading about the session, not a gap in the recording.": {
+    "ru": "%@ не вырос более чем на десятую часть от исходного уровня, поэтому время возврата не оценивается. Это характеристика занятия, а не пробел в записи.",
+    "it": "%@ non ha mostrato un aumento superiore a un decimo del livello iniziale, quindi non c’è un recupero da cronometrare. È un dato sulla sessione, non una lacuna nella registrazione."
+  },
+  "The score is a weighted mean of the checkpoints that have arrived, renormalised over those present — **a checkpoint that has not landed is absent, never zero**, and one on its own never becomes the score. The two timing checkpoints are scored at halfway back, because a full return often falls outside the recording; the times above and the curves are the full return, to within a tenth of resting. Heart rate is routinely home while vagal tone is still well down, so the two channels carry equal weight and the gap between them stays visible rather than being averaged away. Under 12 bpm in the first minute is flagged in the literature, 20–30 healthy, 30–50 well-trained — from standardised treadmill tests, so a band to sit inside rather than a verdict. Autonomic recovery only: muscular recovery is not visible to a chest strap.": {
+    "ru": "Оценка — взвешенное среднее поступивших контрольных точек с пересчётом весов по имеющимся данным. **Отсутствующая точка не равна нулю**, а одна точка сама по себе не даёт оценку. Два временных показателя оцениваются по возвращению наполовину: полный возврат часто выходит за пределы записи. Время выше и кривые показывают полный возврат с допуском в одну десятую от уровня покоя. Пульс обычно уже восстановился, когда вагусный тонус ещё снижен; поэтому каналы имеют равный вес, а разница остаётся видимой. В литературе падение менее чем на 12 уд/мин за первую минуту требует внимания, 20–30 считается здоровым, 30–50 — признаком тренированности. Это данные стандартных тестов на дорожке: ориентир, а не вердикт. Здесь оценивается только вегетативное восстановление: мышцы нагрудному датчику не видны.",
+    "it": "Il punteggio è la media ponderata dei controlli disponibili, con pesi ricalcolati su quelli presenti: **un controllo non ancora arrivato è assente, mai zero**, e uno solo non diventa un punteggio. I due tempi vengono valutati al recupero di metà strada, perché il ritorno completo spesso supera la registrazione; tempi e curve sopra mostrano il ritorno completo, entro un decimo del riposo. Il polso è spesso già a riposo mentre il tono vagale è ancora basso: i canali hanno quindi lo stesso peso e il divario resta visibile. Un calo inferiore a 12 bpm nel primo minuto è segnalato in letteratura, 20–30 è sano, 30–50 indica allenamento: dati da test standardizzati sul tapis roulant, quindi riferimenti, non verdetti. Solo recupero autonomico: quello muscolare non è visibile alla fascia."
+  },
+  "%lld days to your next %@ crown": {
+    "ru": "До следующей %2$@ короны: %1$lld дн.",
+    "it": "%lld giorni alla prossima corona %@"
+  },
+  "1 day to your next %@ crown": {
+    "ru": "Один день до следующей %@ короны",
+    "it": "Un giorno alla prossima corona %@"
+  }
+}

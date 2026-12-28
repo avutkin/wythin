@@ -58,14 +58,14 @@ final class DayPotentialStore {
         func headline(band: PotentialBand?) -> String {
             switch self {
             case .waitingForStillness:
-                return "TODAY'S POTENTIAL · WAITING FOR A STILL MOMENT"
+                return L10n.text("TODAY'S POTENTIAL · WAITING FOR A STILL MOMENT")
             case .firstMorning:
-                return "MORNING READ · FIRST ONE LOGGED"
+                return L10n.text("MORNING READ · FIRST ONE LOGGED")
             case .notComparable:
-                return "LATER READ · NOT COMPARABLE TODAY"
+                return L10n.text("LATER READ · NOT COMPARABLE TODAY")
             case .scored(let provisional):
-                let base = "TODAY'S POTENTIAL · \((band?.label ?? "").uppercased())"
-                return provisional ? base + " · EARLY DAYS" : base
+                let base = L10n.format("TODAY'S POTENTIAL · %@", (band?.label ?? "").uppercased())
+                return provisional ? L10n.format("%@ · EARLY DAYS", base) : base
             }
         }
     }
@@ -76,8 +76,18 @@ final class DayPotentialStore {
     private(set) var loggedDays: Set<Date> = []
     private(set) var recent:     [Int] = []
     private(set) var state:      State = .waitingForStillness
-    var insight:  String?
-    var loadLine: String?
+    private var narrative: String?
+    private var narrativeLanguage = L10n.languageCode
+    var insight: String? {
+        get { narrativeLanguage == L10n.languageCode ? narrative : nil }
+        set { narrative = newValue; narrativeLanguage = L10n.languageCode }
+    }
+    private var summary: String?
+    private var summaryLanguage = L10n.languageCode
+    var loadLine: String? {
+        get { summaryLanguage == L10n.languageCode ? summary : nil }
+        set { summary = newValue; summaryLanguage = L10n.languageCode }
+    }
 
     private var generatedForDay: Date?
     private var inFlight = false
@@ -227,6 +237,7 @@ final class DayPotentialStore {
         let today = Calendar.current.startOfDay(for: Date())
         let timezone = TimeZone.autoupdatingCurrent.identifier
         let requestedDay = presentationDay
+        let language = L10n.languageCode
         guard !Task.isCancelled else { return }
         guard force || generatedForDay != today || insight == nil else { return }
         guard let anchor else { return }
@@ -267,8 +278,9 @@ final class DayPotentialStore {
             streakBest: streak?.best ?? 0,
             graceUsed: streak?.graceUsed ?? false)
 
-        if let response = try? await env.sync.client.generateDayPotentialInsight(payload) {
+        if let response = try? await env.sync.client.generateDayPotentialInsight(payload, language: language) {
             guard !Task.isCancelled, foreground, !suspended,
+                  language == L10n.languageCode,
                   presentationDay == requestedDay,
                   TimeZone.autoupdatingCurrent.identifier == timezone,
                   Calendar.current.startOfDay(for: Date()) == today else { return }

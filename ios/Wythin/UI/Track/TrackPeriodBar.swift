@@ -4,16 +4,18 @@ import SwiftUI
 /// resets paging to the current page — carrying an offset across periods
 /// would silently jump the user months away.
 struct TrackPeriodBar: View {
+    @Environment(\.locale) private var appLocale
     @Binding var period: TrackPeriod
     @Binding var offset: Int
     let label: String
 
     var body: some View {
+        let _ = appLocale
         VStack(spacing: 8) {
             HStack(spacing: 4) {
                 Spacer()
                 ForEach(TrackPeriod.allCases) { p in
-                    Button(p.rawValue) {
+                    Button(L10n.text(p.rawValue)) {
                         withAnimation(.easeInOut(duration: 0.15)) {
                             period = p
                             offset = 0

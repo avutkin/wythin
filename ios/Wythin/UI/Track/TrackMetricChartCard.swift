@@ -10,12 +10,14 @@ import Charts
 /// one per calendar week; any single day's own value is still readable by
 /// tapping its bar, which puts it in the header.
 struct TrackMetricChartCard: View {
+    @Environment(\.locale) private var appLocale
     let spec:   TrackMetricSpec
     let series: TrackSeries
     let period: TrackPeriod
     @Binding var selectedBucket: Date?
 
     var body: some View {
+        let _ = appLocale
         VStack(alignment: .leading, spacing: 10) {
             header
             chart
@@ -31,10 +33,10 @@ struct TrackMetricChartCard: View {
         HStack(alignment: .top) {
             VStack(alignment: .leading, spacing: 3) {
                 HStack(spacing: 6) {
-                    Text(spec.def.label.uppercased())
+                    Text(L10n.text(spec.def.label).uppercased())
                         .font(Theme.monoLabel)
                         .foregroundStyle(Theme.text)
-                    Text(spec.def.techFull.isEmpty ? spec.def.techLabel : spec.def.techFull)
+                    Text(L10n.text(spec.def.techFull.isEmpty ? spec.def.techLabel : spec.def.techFull))
                         .font(Theme.monoLabel)
                         .foregroundStyle(Theme.dim)
                         .lineLimit(2)
@@ -49,7 +51,7 @@ struct TrackMetricChartCard: View {
                         .font(Theme.mono(20))
                         .foregroundStyle(spec.color)
                     if !spec.def.unit.isEmpty {
-                        Text(spec.def.unit)
+                        Text(L10n.text(spec.def.unit))
                             .font(Theme.monoLabel)
                             .foregroundStyle(Theme.dim)
                     }
@@ -75,11 +77,12 @@ struct TrackMetricChartCard: View {
            let bar = series.bars.first(where: { $0.bucket.start == sel }) {
             return captionFormatter.string(from: bar.bucket.start).uppercased()
         }
-        return "AVERAGE"
+        return L10n.text("AVERAGE")
     }
 
     private var captionFormatter: DateFormatter {
         let f = DateFormatter()
+        f.locale = L10n.locale
         f.dateFormat = period == .sixMonth ? "MMM yyyy" : "EEE d MMM"
         return f
     }
@@ -230,7 +233,7 @@ struct TrackMetricChartCard: View {
                     if let d = value.as(Date.self),
                        let week = series.weekAverages.first(where: { $0.midDay == d }) {
                         AxisValueLabel {
-                            Text(week.value == nil ? "·" : week.label)
+                            Text(L10n.text(week.value == nil ? "·" : week.label))
                                 .font(.system(size: 9, design: .monospaced))
                                 .foregroundStyle(Theme.dim)
                                 // Without this the label is offered only the
@@ -250,7 +253,7 @@ struct TrackMetricChartCard: View {
                     if let d = value.as(Date.self),
                        let bar = series.bars.first(where: { $0.bucket.start == d }) {
                         AxisValueLabel {
-                            Text(bar.value == nil ? "·" : bar.bucket.label)
+                            Text(L10n.text(bar.value == nil ? "·" : bar.bucket.label))
                                 .font(.system(size: 9, design: .monospaced))
                                 .foregroundStyle(Theme.dim)
                         }
@@ -364,7 +367,7 @@ struct TrackMetricChartCard: View {
             Text(series.summary)
                 .font(Theme.monoLabel)
                 .foregroundStyle(Theme.text.opacity(0.85))
-            Text(spec.trendWhy)
+            Text(L10n.text(spec.trendWhy))
                 .font(.system(size: 10))
                 .foregroundStyle(Theme.dim)
                 .fixedSize(horizontal: false, vertical: true)

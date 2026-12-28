@@ -71,11 +71,15 @@ jobs:
           xcodebuild test \
             -project ios/Wythin.xcodeproj \
             -scheme Wythin \
+            -derivedDataPath "$RUNNER_TEMP/WythinDerivedData" \
             -destination "id=$SIM_UDID" \
             -resultBundlePath TestResults.xcresult \
             CODE_SIGN_IDENTITY="" \
             CODE_SIGNING_REQUIRED=NO \
             | xcpretty
+
+      - name: Check app translation coverage
+        run: python3 tools/localization_catalog.py --check --stringsdata "$RUNNER_TEMP/WythinDerivedData/Build/Intermediates.noindex"
 
       - name: Upload test results
         if: always()

@@ -27,8 +27,8 @@ enum CheckInKind: String, Equatable {
 
     var title: String {
         switch self {
-        case .moment:      return "How do you feel right now?"
-        case .previousDay: return "Yesterday, on average"
+        case .moment:      return L10n.text("How do you feel right now?")
+        case .previousDay: return L10n.text("Yesterday, on average")
         }
     }
 
@@ -36,8 +36,8 @@ enum CheckInKind: String, Equatable {
     /// enough never to wrap on the narrowest phone.
     var helper: String {
         switch self {
-        case .moment:      return "A few seconds. Skip any you like."
-        case .previousDay: return "The day as a whole, not its best moment."
+        case .moment:      return L10n.text("A few seconds. Skip any you like.")
+        case .previousDay: return L10n.text("The day as a whole, not its best moment.")
         }
     }
 }
@@ -51,34 +51,34 @@ enum FeltStateScaleKey: String, CaseIterable {
 
     var label: String {
         switch self {
-        case .mood:    return "FEEL"
-        case .focus:   return "FOCUS"
-        case .energy:  return "ENERGY"
-        case .anxiety: return "ANXIETY"
-        case .stress:  return "STRESS"
-        case .sleep:   return "LAST NIGHT'S SLEEP"
+        case .mood:    return L10n.text("FEEL")
+        case .focus:   return L10n.text("FOCUS")
+        case .energy:  return L10n.text("ENERGY")
+        case .anxiety: return L10n.text("ANXIETY")
+        case .stress:  return L10n.text("STRESS")
+        case .sleep:   return L10n.text("LAST NIGHT'S SLEEP")
         }
     }
 
     var leftAnchor: String {
         switch self {
-        case .mood:    return "low"
-        case .focus:   return "scattered"
-        case .energy:  return "depleted"
-        case .anxiety: return "calm"
-        case .stress:  return "easy"
-        case .sleep:   return "broken"
+        case .mood:    return L10n.text("low mood")
+        case .focus:   return L10n.text("scattered")
+        case .energy:  return L10n.text("depleted")
+        case .anxiety: return L10n.text("calm")
+        case .stress:  return L10n.text("easy")
+        case .sleep:   return L10n.text("broken")
         }
     }
 
     var rightAnchor: String {
         switch self {
-        case .mood:    return "great"
-        case .focus:   return "sharp"
-        case .energy:  return "charged"
-        case .anxiety: return "on edge"
-        case .stress:  return "under load"
-        case .sleep:   return "deep"
+        case .mood:    return L10n.text("great")
+        case .focus:   return L10n.text("sharp")
+        case .energy:  return L10n.text("charged")
+        case .anxiety: return L10n.text("on edge")
+        case .stress:  return L10n.text("under load")
+        case .sleep:   return L10n.text("deep")
         }
     }
 }
@@ -181,7 +181,10 @@ struct FeltStateScaleRow: View {
     private let knobSize: CGFloat = 28
     private let rowHeight: CGFloat = 30
 
+    @Environment(\.locale) private var appLocale
+
     var body: some View {
+        let _ = appLocale
         VStack(alignment: .leading, spacing: 6) {
             // The scale's name in white, a size up from a caption: it is
             // the question being answered, not a label on a chart.
@@ -231,6 +234,6 @@ struct FeltStateScaleRow: View {
         }
         .accessibilityElement(children: .combine)
         .accessibilityLabel(key.label)
-        .accessibilityValue(value.map { "\(Int($0.rounded())) of 100" } ?? "not set")
+        .accessibilityValue(value.map { L10n.format("%lld of 100", Int($0.rounded())) } ?? L10n.text("not set"))
     }
 }

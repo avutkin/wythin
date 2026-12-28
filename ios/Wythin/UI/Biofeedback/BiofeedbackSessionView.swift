@@ -35,10 +35,13 @@ struct BiofeedbackSessionView: View {
     @AppStorage("train.maxHR") private var maxHR: Double = 160
 
     private var titleText: String {
-        (subtype ?? activityType.rawValue).uppercased()
+        (subtype.map { activityType.displaySubtype($0) } ?? activityType.displayName).uppercased()
     }
 
+    @Environment(\.locale) private var appLocale
+
     var body: some View {
+        let _ = appLocale
         NavigationStack {
             ScrollView {
                 VStack(spacing: 16) {

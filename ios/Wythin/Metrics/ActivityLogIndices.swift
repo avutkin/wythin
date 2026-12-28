@@ -48,7 +48,7 @@ extension ActivityLog {
             verdict: value >= IndexBand.keepAbove ? "cheap for the work"
                    : value >= IndexBand.actBelow  ? "fair price"
                                                   : "expensive per beat",
-            detail: brake.map { String(format: "%.2f ms/beat", $0) } ?? "")
+            detail: brake.map { L10n.format("%.2f ms/beat", $0) } ?? "")
     }
 
     /// How fast the system came back, from the readings that survived.
@@ -86,15 +86,15 @@ extension ActivityLog {
         // fact for bookkeeping.
         let detail: String
         switch recoveryOutcome {
-        case let .reached(minutes):    detail = String(format: "halfway in %.1f min", minutes)
+        case let .reached(minutes):    detail = L10n.format("halfway in %.1f min", minutes)
         case let .notReached(observed):
             // Restored days can carry hours of samples after a session; quoting
             // "not halfway in 240 min" reads as an alarm rather than a bound.
             detail = observed > 30 ? "not halfway while recorded"
-                                   : "not halfway in \(Int(observed.rounded())) min"
+                                   : L10n.format("not halfway in %@ min", String(describing: Int(observed.rounded())))
         case .notObserved:
             detail = vagalExcursionScorable
-                ? (hrr60Bpm.map { "\(Int($0.rounded())) bpm shed" } ?? "")
+                ? (hrr60Bpm.map { L10n.format("%@ bpm shed", String(describing: Int($0.rounded()))) } ?? "")
                 : "brake barely dipped"
         }
 
@@ -133,13 +133,13 @@ extension ActivityLog {
         if let mb = mindBodyClass, mb != .workout {
             return [
                 (ReadinessScore.displayName, readinessIndex,
-                 "needs \(ReadinessScore.minimumPeers) sessions"),
+                 L10n.format("needs %@ sessions", String(describing: ReadinessScore.minimumPeers))),
                 ("Regulation", regulationIndex, "no after-window"),
             ]
         }
         return [
             (ReadinessScore.displayName, readinessIndex,
-             "needs \(ReadinessScore.minimumPeers) sessions"),
+             L10n.format("needs %@ sessions", String(describing: ReadinessScore.minimumPeers))),
             (MobilizedIndex.displayName, mobilizedIndex, "no pulse rise measured"),
             (SustainedIndex.displayName, sustainedIndex, "no intensity data"),
             ("Cost", costIndex,
@@ -203,7 +203,7 @@ extension ActivityLog {
             // context, so it states what it knows rather than estimating a
             // ceiling — the fraction belongs on the detail screen, which does.
             out.append(UngradedDose(name: "Peak",
-                                    value: "\(Int(Double(peak).rounded())) bpm",
+                                    value: L10n.format("%@ bpm", String(describing: Int(Double(peak).rounded()))),
                                     caption: "highest reached"))
         }
         return out
@@ -243,17 +243,16 @@ extension ActivityLog {
             // this app knew the meaning of.
             let clock = DateFormatter()
             clock.dateFormat = "HH:mm"
-            let went = "asleep \(clock.string(from: startedAt))"
+            let went = L10n.format("asleep %@", String(describing: clock.string(from: startedAt)))
             guard let sd = sleepBedtimeSDMin else { return went }
-            return "\(went) · varies ±\(Int(sd.rounded()))m"
+            return L10n.format("%@ · varies ±%@m", String(describing: went), String(describing: Int(sd.rounded())))
         case .duration:
             guard let m = sleepAsleepMinutes else { return "time asleep" }
             // The target beside the total. A duration score with no target is
             // a number out of a hundred with nothing behind it — the reader
             // cannot tell whether eight hours was plenty or short for them.
             let need = Int((SleepThresholds.defaultNeedSec / 60).rounded())
-            return "\(m / 60)h \(String(format: "%02d", m % 60))m of your "
-                + "\(need / 60)h \(String(format: "%02d", need % 60))m need"
+            return L10n.format("%@h %@m of your %@h %@m need", String(describing: m / 60), String(format: "%02d", m % 60), String(describing: need / 60), String(format: "%02d", need % 60))
         case .continuity:
             return sleepStageSummary ?? "how unbroken the night was"
         case .autonomic:

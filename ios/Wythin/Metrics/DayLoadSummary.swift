@@ -31,6 +31,6 @@ enum DayLoadSummary {
             tail = "you've already used **a lot of it** — what's left is worth protecting."
         }
 
-        return "\(hours) hours in, \(tail)"
+        return L10n.format("%@ hours in, %@", String(describing: hours), String(describing: L10n.text(tail)))
     }
 }

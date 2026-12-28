@@ -9,6 +9,7 @@ import SwiftUI
 /// Everything here is derived from what was measured, so it cannot contradict
 /// the score above it.
 struct RestorativeSummaryCard: View {
+    @Environment(\.locale) private var appLocale
     let entry:     ActivityLog
     /// Benefit-signed % change per metric, during vs before, in display order.
     let uplifts:   [Double?]
@@ -25,18 +26,18 @@ struct RestorativeSummaryCard: View {
     private var observations: [String] {
         var out: [String] = []
         if let best = extremes.best, best.1 > 0 {
-            out.append("\(best.0) moved most — \(signed(best.1)) versus where you started.")
+            out.append(L10n.format("%@ moved most — %@ versus where you started.", String(describing: L10n.text(best.0)), String(describing: signed(best.1))))
         }
         let beat = zip(labels, vsAverage).compactMap { l, v in v.map { (l, $0) } }
         if !beat.isEmpty {
             let above = beat.filter { $0.1 > 0 }
-            out.append("You were above your own 2-month average on \(above.count) of \(beat.count) metrics.")
+            out.append(L10n.format("You were above your own 2-month average on %@ of %@ metrics.", String(describing: above.count), String(describing: beat.count)))
             if let standout = above.max(by: { $0.1 < $1.1 }), standout.1 > 5 {
-                out.append("\(standout.0) was \(signed(standout.1)) against that average — the clearest departure from your usual.")
+                out.append(L10n.format("%@ was %@ against that average — the clearest departure from your usual.", String(describing: L10n.text(standout.0)), String(describing: signed(standout.1))))
             }
         }
         if let weakest = extremes.weakest, weakest.1 < 0 {
-            out.append("\(weakest.0) went the other way, \(signed(weakest.1)). One metric drifting is normal; a pattern across sessions is the thing to watch.")
+            out.append(L10n.format("%@ went the other way, %@. One metric drifting is normal; a pattern across sessions is the thing to watch.", String(describing: L10n.text(weakest.0)), String(describing: signed(weakest.1))))
         }
         return out
     }
@@ -69,12 +70,13 @@ struct RestorativeSummaryCard: View {
     }
 
     var body: some View {
+        let _ = appLocale
         VStack(alignment: .leading, spacing: 14) {
             Text("SUMMARY & REFLECTION")
                 .font(Theme.monoLabel)
                 .foregroundStyle(Theme.dim)
 
-            Text(reflection)
+            Text(L10n.text(reflection))
                 .font(.system(size: 12, design: .monospaced))
                 .foregroundStyle(Theme.text.opacity(0.9))
                 .fixedSize(horizontal: false, vertical: true)
@@ -89,19 +91,19 @@ struct RestorativeSummaryCard: View {
     }
 
     private func signed(_ v: Double) -> String {
-        String(format: "%+.0f%%", v)
+        String(format: "%+.0f%%", locale: L10n.locale, v)
     }
 
     private func group(_ title: String, _ lines: [String], _ tint: Color) -> some View {
         VStack(alignment: .leading, spacing: 7) {
-            Text(title)
+            Text(L10n.text(title))
                 .font(.system(size: 9, design: .monospaced))
                 .foregroundStyle(tint)
                 .tracking(1.1)
             ForEach(lines, id: \.self) { line in
                 HStack(alignment: .top, spacing: 8) {
                     Circle().fill(tint).frame(width: 4, height: 4).padding(.top, 6)
-                    Text(line)
+                    Text(L10n.text(line))
                         .font(.system(size: 12, design: .monospaced))
                         .foregroundStyle(Theme.text.opacity(0.9))
                         .fixedSize(horizontal: false, vertical: true)

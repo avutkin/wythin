@@ -1,0 +1,1522 @@
+{
+  "Done": {
+    "ru": "Готово",
+    "it": "Fine"
+  },
+  "%lld out of 10": {
+    "ru": "%lld из 10",
+    "it": "%lld su 10"
+  },
+  "not set": {
+    "ru": "не задано",
+    "it": "non impostato"
+  },
+  "HEIGHT & WEIGHT": {
+    "ru": "РОСТ И ВЕС",
+    "it": "ALTEZZA E PESO"
+  },
+  "What's shared": {
+    "ru": "Какие данные передаются",
+    "it": "Quali dati vengono condivisi"
+  },
+  "SETTINGS": {
+    "ru": "НАСТРОЙКИ",
+    "it": "IMPOSTAZIONI"
+  },
+  "SERVER SYNC": {
+    "ru": "СИНХРОНИЗАЦИЯ С СЕРВЕРОМ",
+    "it": "SINCRONIZZAZIONE SERVER"
+  },
+  "CLAUDE CODE ACCESS": {
+    "ru": "ДОСТУП ЧЕРЕЗ CLAUDE CODE",
+    "it": "ACCESSO DA CLAUDE CODE"
+  },
+  "DATA SHARING": {
+    "ru": "ПЕРЕДАЧА ДАННЫХ",
+    "it": "CONDIVISIONE DEI DATI"
+  },
+  "NUDGES": {
+    "ru": "НАПОМИНАНИЯ",
+    "it": "PROMEMORIA"
+  },
+  "ABOUT": {
+    "ru": "О ПРИЛОЖЕНИИ",
+    "it": "INFORMAZIONI"
+  },
+  "Use the  ⌁  icon on the Live tab to connect or switch devices.": {
+    "ru": "Используйте значок  ⌁  на вкладке «Сейчас», чтобы подключить или сменить устройство.",
+    "it": "Usa l’icona  ⌁  nella scheda In tempo reale per connettere o cambiare dispositivo."
+  },
+  "Status": {
+    "ru": "Статус",
+    "it": "Stato"
+  },
+  "Battery": {
+    "ru": "Заряд",
+    "it": "Batteria"
+  },
+  "Last ECG / motion / RR": {
+    "ru": "Последние ЭКГ / движение / RR",
+    "it": "Ultimi ECG / movimento / RR"
+  },
+  "Share recording diagnostics": {
+    "ru": "Поделиться диагностикой записи",
+    "it": "Condividi la diagnostica della registrazione"
+  },
+  "Download your synced history from the cloud into this phone? Existing local data is kept; only missing samples and activities are added.": {
+    "ru": "Загрузить синхронизированную историю из облака на этот телефон? Текущие данные на устройстве сохранятся; добавятся только отсутствующие измерения и занятия.",
+    "it": "Scaricare la cronologia sincronizzata dal cloud su questo telefono? I dati locali verranno conservati; saranno aggiunte solo le misurazioni e le attività mancanti."
+  },
+  "Server URL": {
+    "ru": "Адрес сервера",
+    "it": "URL del server"
+  },
+  "User ID": {
+    "ru": "ID пользователя",
+    "it": "ID utente"
+  },
+  "Restore history": {
+    "ru": "Восстановить историю",
+    "it": "Ripristina la cronologia"
+  },
+  "Cancel": {
+    "ru": "Отмена",
+    "it": "Annulla"
+  },
+  "Create a token to reach your own data from Claude Code. Your token is private — anyone who has it can read your data.": {
+    "ru": "Создайте токен для доступа к своим данным из Claude Code. Храните токен в тайне: любой, у кого он есть, сможет читать ваши данные.",
+    "it": "Crea un token per accedere ai tuoi dati da Claude Code. Il token è privato: chiunque lo possieda può leggere i tuoi dati."
+  },
+  "Metrics last uploaded: %@": {
+    "ru": "Последняя загрузка показателей: %@",
+    "it": "Ultimo caricamento delle metriche: %@"
+  },
+  "Raw packets waiting for upload: %lld chunks": {
+    "ru": "Пакеты исходных данных ожидают загрузки; блоков: %lld",
+    "it": "Pacchetti grezzi in attesa di caricamento; blocchi: %lld"
+  },
+  "Raw upload: %@": {
+    "ru": "Загрузка исходных данных: %@",
+    "it": "Caricamento dati grezzi: %@"
+  },
+  "Working…": {
+    "ru": "Обработка…",
+    "it": "Operazione in corso…"
+  },
+  "Create Access Token": {
+    "ru": "Создать токен доступа",
+    "it": "Crea un token di accesso"
+  },
+  "created %@ · last used %@": {
+    "ru": "создан %@ · последнее использование %@",
+    "it": "creato %@ · ultimo utilizzo %@"
+  },
+  "Revoke": {
+    "ru": "Отозвать",
+    "it": "Revoca"
+  },
+  "Sync my data to the cloud": {
+    "ru": "Синхронизировать данные с облаком",
+    "it": "Sincronizza i miei dati con il cloud"
+  },
+  "Syncs your metrics and technical recording diagnostics so Wythin support can investigate gaps. Diagnostics contain no signal recordings or metric values. Off stops new uploads.": {
+    "ru": "Синхронизирует показатели и техническую диагностику записи, чтобы поддержка Wythin могла выяснить причины пропусков. Диагностика не содержит записей сигналов или значений показателей. Отключение прекращает новые загрузки.",
+    "it": "Sincronizza le metriche e la diagnostica tecnica delle registrazioni per consentire all’assistenza Wythin di indagare sulle interruzioni. La diagnostica non contiene registrazioni dei segnali né valori delle metriche. Disattivando l’opzione, i nuovi caricamenti si interrompono."
+  },
+  "Archive full Polar signal": {
+    "ru": "Архивировать полный сигнал Polar",
+    "it": "Archivia il segnale Polar completo"
+  },
+  "Upload every ECG, motion and heart-rate packet to your private cloud archive. Requires cloud sync; recordings stay on this device until uploaded.": {
+    "ru": "Загружает все пакеты ЭКГ, движения и пульса в ваш личный облачный архив. Требуется синхронизация с облаком; записи остаются на устройстве до загрузки.",
+    "it": "Carica ogni pacchetto ECG, di movimento e di frequenza cardiaca nel tuo archivio cloud privato. Richiede la sincronizzazione cloud; le registrazioni restano su questo dispositivo fino al caricamento."
+  },
+  "Deleting…": {
+    "ru": "Удаление…",
+    "it": "Eliminazione…"
+  },
+  "Delete my cloud data": {
+    "ru": "Удалить мои данные из облака",
+    "it": "Elimina i miei dati dal cloud"
+  },
+  "Share with the Wythin team": {
+    "ru": "Делиться с командой Wythin",
+    "it": "Condividi con il team Wythin"
+  },
+  "Lets a coach review your sessions and adjust your guidance.": {
+    "ru": "Позволяет тренеру просматривать ваши занятия и корректировать рекомендации.",
+    "it": "Consente a un coach di esaminare le tue sessioni e adattare le indicazioni."
+  },
+  "Personalised guidance": {
+    "ru": "Персональные рекомендации",
+    "it": "Indicazioni personalizzate"
+  },
+  "Sends your metrics to %@ to write your insights. Off = no AI guidance.": {
+    "ru": "Отправляет ваши показатели в %@ для подготовки персональных выводов. При отключении рекомендации ИИ недоступны.",
+    "it": "Invia le tue metriche a %@ per elaborare le analisi. Se disattivato, non riceverai indicazioni dall’IA."
+  },
+  "What's shared?": {
+    "ru": "Какие данные передаются?",
+    "it": "Quali dati vengono condivisi?"
+  },
+  "WHAT I CAN SUGGEST": {
+    "ru": "ЧТО Я МОГУ ПРЕДЛОЖИТЬ",
+    "it": "COSA POSSO SUGGERIRE"
+  },
+  "Nudge me when my state shifts": {
+    "ru": "Напоминать при изменении состояния",
+    "it": "Avvisami quando cambia il mio stato"
+  },
+  "At most three a day, never between 10pm and 7am, and never while you're moving.": {
+    "ru": "Не больше трёх раз в день, только с 7:00 до 22:00 и только когда вы не двигаетесь.",
+    "it": "Al massimo tre volte al giorno, mai tra le 22:00 e le 7:00 e mai mentre sei in movimento."
+  },
+  "Right now": {
+    "ru": "Сейчас",
+    "it": "In questo momento"
+  },
+  "Arrives in 5 seconds — background the app to see the real banner and its buttons.": {
+    "ru": "Придёт через 5 секунд. Сверните приложение, чтобы увидеть уведомление и его кнопки.",
+    "it": "Arriva tra 5 secondi: metti l’app in secondo piano per vedere la notifica e i suoi pulsanti."
+  },
+  "Send a test nudge": {
+    "ru": "Отправить пробное напоминание",
+    "it": "Invia un promemoria di prova"
+  },
+  "Allow notifications": {
+    "ru": "Разрешить уведомления",
+    "it": "Consenti notifiche"
+  },
+  "%@ · %lld min": {
+    "ru": "%@ · %lld мин",
+    "it": "%@ · %lld min"
+  },
+  "Version": {
+    "ru": "Версия",
+    "it": "Versione"
+  },
+  "Device": {
+    "ru": "Устройство",
+    "it": "Dispositivo"
+  },
+  "ACCESS TOKEN": {
+    "ru": "ТОКЕН ДОСТУПА",
+    "it": "TOKEN DI ACCESSO"
+  },
+  "Save this now — it won't be shown again.": {
+    "ru": "Сохраните сейчас: больше он не будет показан.",
+    "it": "Salvalo ora: non verrà mostrato di nuovo."
+  },
+  "TOKEN": {
+    "ru": "ТОКЕН",
+    "it": "TOKEN"
+  },
+  "CLAUDE CODE SETUP": {
+    "ru": "НАСТРОЙКА CLAUDE CODE",
+    "it": "CONFIGURAZIONE DI CLAUDE CODE"
+  },
+  "Delete": {
+    "ru": "Удалить",
+    "it": "Elimina"
+  },
+  "Time": {
+    "ru": "Время",
+    "it": "Ora"
+  },
+  "APPLE HEALTH": {
+    "ru": "APPLE ЗДОРОВЬЕ",
+    "it": "APPLE SALUTE"
+  },
+  "Save Health data to Wythin cloud?": {
+    "ru": "Сохранять данные «Здоровья» в облаке Wythin?",
+    "it": "Salvare i dati di Salute nel cloud Wythin?"
+  },
+  "Delete imported Health data?": {
+    "ru": "Удалить импортированные данные «Здоровья»?",
+    "it": "Eliminare i dati importati da Salute?"
+  },
+  "Import saved workouts and available heart rate, HRV SDNN, energy, distance and steps. Compare measurements before, during and after each activity.": {
+    "ru": "Импортируйте сохранённые тренировки и доступные данные пульса, ВСР SDNN, энергии, расстояния и шагов. Сравнивайте показатели до, во время и после каждого занятия.",
+    "it": "Importa gli allenamenti salvati e i dati disponibili su frequenza cardiaca, HRV SDNN, energia, distanza e passi. Confronta le misurazioni prima, durante e dopo ogni attività."
+  },
+  "Last checked: %@": {
+    "ru": "Последняя проверка: %@",
+    "it": "Ultima verifica: %@"
+  },
+  "%lld changes waiting to upload": {
+    "ru": "Изменений ожидает загрузки: %lld",
+    "it": "Modifiche in attesa di caricamento: %lld"
+  },
+  "Read access is managed in Health → your profile → Apps → Wythin. Disconnecting here keeps your saved history. Background updates depend on iOS and may arrive later.": {
+    "ru": "Доступ на чтение настраивается в «Здоровье» → ваш профиль → «Приложения» → Wythin. Отключение здесь сохраняет историю. Фоновые обновления зависят от iOS и могут поступать с задержкой.",
+    "it": "L’accesso in lettura si gestisce in Salute → il tuo profilo → App → Wythin. La disconnessione da qui conserva la cronologia salvata. Gli aggiornamenti in background dipendono da iOS e possono arrivare in ritardo."
+  },
+  "HealthKit is unavailable on this device.": {
+    "ru": "HealthKit недоступен на этом устройстве.",
+    "it": "HealthKit non è disponibile su questo dispositivo."
+  },
+  "Workouts from Apple Watch and Health": {
+    "ru": "Тренировки из Apple Watch и «Здоровья»",
+    "it": "Allenamenti da Apple Watch e Salute"
+  },
+  "Syncing…": {
+    "ru": "Синхронизация…",
+    "it": "Sincronizzazione…"
+  },
+  "Sync now": {
+    "ru": "Синхронизировать",
+    "it": "Sincronizza ora"
+  },
+  "Disconnect Apple Health": {
+    "ru": "Отключить Apple Здоровье",
+    "it": "Disconnetti Apple Salute"
+  },
+  "Retry cloud deletion": {
+    "ru": "Повторить удаление из облака",
+    "it": "Riprova l’eliminazione dal cloud"
+  },
+  "Connect Apple Health": {
+    "ru": "Подключить Apple Здоровье",
+    "it": "Connetti Apple Salute"
+  },
+  "Save Health data to Wythin cloud": {
+    "ru": "Сохранять данные «Здоровья» в облаке Wythin",
+    "it": "Salva i dati di Salute nel cloud Wythin"
+  },
+  "Delete imported Health data": {
+    "ru": "Удалить импортированные данные «Здоровья»",
+    "it": "Elimina i dati importati da Salute"
+  },
+  "Keep on this iPhone": {
+    "ru": "Оставить на этом iPhone",
+    "it": "Conserva su questo iPhone"
+  },
+  "Allow cloud sync": {
+    "ru": "Разрешить синхронизацию с облаком",
+    "it": "Consenti la sincronizzazione cloud"
+  },
+  "Wythin will send imported workouts, measurements, source information and their analysis to %@ for storage. Your Apple Health permission alone does not enable this. This archive belongs to this iPhone installation. You can disable syncing or delete it here.": {
+    "ru": "Wythin будет отправлять импортированные тренировки, измерения, сведения об источниках и результаты анализа на %@ для хранения. Одного разрешения Apple Здоровье для этого недостаточно. Этот архив относится к текущей установке приложения на iPhone. Здесь можно отключить синхронизацию или удалить архив.",
+    "it": "Wythin invierà gli allenamenti importati, le misurazioni, le informazioni sulle fonti e le relative analisi a %@ per l’archiviazione. Il solo permesso di Apple Salute non abilita questa funzione. L’archivio appartiene a questa installazione su iPhone. Puoi disattivare la sincronizzazione o eliminarlo qui."
+  },
+  "Remove imported workouts and measurements from Wythin on this iPhone and its Health cloud archive, and stop syncing. Your records in Apple Health and manually logged Wythin activities remain. If offline, cloud deletion finishes when the connection returns.": {
+    "ru": "Удалить импортированные тренировки и измерения из Wythin на этом iPhone и из облачного архива «Здоровья», а также остановить синхронизацию. Записи в Apple Здоровье и занятия, добавленные в Wythin вручную, сохранятся. Без интернета удаление из облака завершится после восстановления связи.",
+    "it": "Rimuove da Wythin su questo iPhone e dal suo archivio cloud Salute gli allenamenti e le misurazioni importati, e interrompe la sincronizzazione. I dati in Apple Salute e le attività registrate manualmente in Wythin restano. Se sei offline, l’eliminazione dal cloud si completa al ripristino della connessione."
+  },
+  "Apple Health": {
+    "ru": "Apple Здоровье",
+    "it": "Apple Salute"
+  },
+  "ACTIVITY": {
+    "ru": "ЗАНЯТИЕ",
+    "it": "ATTIVITÀ"
+  },
+  "This imported workout is no longer available.": {
+    "ru": "Эта импортированная тренировка больше недоступна.",
+    "it": "Questo allenamento importato non è più disponibile."
+  },
+  "Observed values · %@. Gaps are not filled.%@": {
+    "ru": "Измеренные значения · %@. Пропуски не заполняются.%@",
+    "it": "Valori osservati · %@. Le lacune non vengono colmate.%@"
+  },
+  "Observed values · %@. Gaps are not filled.": {
+    "ru": "Измеренные значения · %@. Пропуски не заполняются.",
+    "it": "Valori osservati · %@. Le lacune non vengono colmate."
+  },
+  "Observed values · %@. Gaps are not filled. Chart shows a sample of observations; statistics use all data.": {
+    "ru": "Измеренные значения · %@. Пропуски не заполняются. На графике показана часть измерений; статистика учитывает все данные.",
+    "it": "Valori osservati · %@. Le lacune non vengono colmate. Il grafico mostra una selezione delle osservazioni; le statistiche usano tutti i dati."
+  },
+  "The after-window is still being collected.": {
+    "ru": "Данные за период после занятия ещё собираются.",
+    "it": "La raccolta dei dati successivi all’attività è ancora in corso."
+  },
+  "These saved statistics are waiting for updated measurements.": {
+    "ru": "Эти сохранённые статистические данные ожидают обновлённых измерений.",
+    "it": "Queste statistiche salvate sono in attesa di misurazioni aggiornate."
+  },
+  "Historical measurements are still importing.": {
+    "ru": "Импорт прошлых измерений ещё идёт.",
+    "it": "L’importazione delle misurazioni precedenti è ancora in corso."
+  },
+  "SDNN is shown as recorded by Health. Other HRV metrics require their own measurements.": {
+    "ru": "SDNN отображается так, как записано в «Здоровье». Для других показателей ВСР нужны отдельные измерения.",
+    "it": "SDNN viene mostrato come registrato da Salute. Le altre metriche HRV richiedono misurazioni proprie."
+  },
+  "Measurement": {
+    "ru": "Показатель",
+    "it": "Misurazione"
+  },
+  "Source": {
+    "ru": "Источник",
+    "it": "Fonte"
+  },
+  "View separately recorded Polar measurements": {
+    "ru": "Посмотреть отдельно записанные измерения Polar",
+    "it": "Visualizza le misurazioni Polar registrate separatamente"
+  },
+  "Apple Health · %@": {
+    "ru": "Apple Здоровье · %@",
+    "it": "Apple Salute · %@"
+  },
+  "%lld min active · %lld min elapsed": {
+    "ru": "%lld мин активности · %lld мин всего",
+    "it": "%lld min attivi · %lld min trascorsi"
+  },
+  "Start": {
+    "ru": "Начать",
+    "it": "Inizia"
+  },
+  "End": {
+    "ru": "Конец",
+    "it": "Fine"
+  },
+  "Your annotation": {
+    "ru": "Ваша заметка",
+    "it": "La tua annotazione"
+  },
+  "Workout name": {
+    "ru": "Название тренировки",
+    "it": "Nome dell’allenamento"
+  },
+  "Notes": {
+    "ru": "Заметки",
+    "it": "Note"
+  },
+  "Save annotation": {
+    "ru": "Сохранить заметку",
+    "it": "Salva annotazione"
+  },
+  "Existing Wythin activity": {
+    "ru": "Занятие, уже записанное в Wythin",
+    "it": "Attività Wythin esistente"
+  },
+  "Linked on this device": {
+    "ru": "Связано на этом устройстве",
+    "it": "Collegato su questo dispositivo"
+  },
+  "The linked activity is no longer available.": {
+    "ru": "Связанное занятие больше недоступно.",
+    "it": "L’attività collegata non è più disponibile."
+  },
+  "No matching finished exercise found.": {
+    "ru": "Подходящих завершённых тренировок не найдено.",
+    "it": "Nessun allenamento concluso corrispondente trovato."
+  },
+  "Same workout? Link a matching entry to open its measurements and notes.": {
+    "ru": "Та же тренировка? Свяжите подходящую запись, чтобы открывать её измерения и заметки.",
+    "it": "È lo stesso allenamento? Collega una voce corrispondente per aprire le sue misurazioni e note."
+  },
+  "Links stay on this device. Both entries and their notes remain in your journal.": {
+    "ru": "Связи сохраняются только на этом устройстве. Обе записи и заметки к ним остаются в дневнике.",
+    "it": "I collegamenti restano su questo dispositivo. Entrambe le voci e le relative note rimangono nel diario."
+  },
+  "Unlink records": {
+    "ru": "Разъединить записи",
+    "it": "Scollega le voci"
+  },
+  "Remove link": {
+    "ru": "Удалить связь",
+    "it": "Rimuovi collegamento"
+  },
+  "Link this workout": {
+    "ru": "Связать эту тренировку",
+    "it": "Collega questo allenamento"
+  },
+  "No measurements available": {
+    "ru": "Нет доступных измерений",
+    "it": "Nessuna misurazione disponibile"
+  },
+  "%lld observations · %@": {
+    "ru": "Измерений: %lld · %@",
+    "it": "Osservazioni: %lld · %@"
+  },
+  "%lld measurements cross this window and cannot be split reliably.": {
+    "ru": "Измерений, выходящих за границы периода и не поддающихся надёжному разделению: %lld.",
+    "it": "Misurazioni che attraversano questo intervallo e non possono essere suddivise in modo affidabile: %lld."
+  },
+  "Get Started": {
+    "ru": "Начать",
+    "it": "Inizia"
+  },
+  "Type your own…": {
+    "ru": "Введите свой вариант…",
+    "it": "Scrivi la tua risposta…"
+  },
+  "Wear the strap around your chest, just below the chest muscles, snug against the skin.": {
+    "ru": "Наденьте ремень вокруг груди, чуть ниже грудных мышц, плотно прижав к коже.",
+    "it": "Indossa la fascia intorno al torace, appena sotto i pettorali, ben aderente alla pelle."
+  },
+  "You can also do this later from the Live tab.": {
+    "ru": "Это можно сделать позже на вкладке «Сейчас».",
+    "it": "Puoi farlo anche più tardi dalla scheda In tempo reale."
+  },
+  "Searching…": {
+    "ru": "Поиск…",
+    "it": "Ricerca…"
+  },
+  "Connect device": {
+    "ru": "Подключить устройство",
+    "it": "Connetti dispositivo"
+  },
+  "That's your own heartbeat, live.": {
+    "ru": "Это ваше сердцебиение в реальном времени.",
+    "it": "È il battito del tuo cuore, in tempo reale."
+  },
+  "CONNECTED": {
+    "ru": "ПОДКЛЮЧЕНО",
+    "it": "CONNESSO"
+  },
+  "CONNECTED · %lld%% BATTERY": {
+    "ru": "ПОДКЛЮЧЕНО · ЗАРЯД %lld%%",
+    "it": "CONNESSO · BATTERIA %lld%%"
+  },
+  "Restore history from cloud": {
+    "ru": "Восстановить историю из облака",
+    "it": "Ripristina la cronologia dal cloud"
+  },
+  "Resume restore from cloud": {
+    "ru": "Продолжить восстановление из облака",
+    "it": "Riprendi il ripristino dal cloud"
+  },
+  "Restoring… %lld samples — keep the app open": {
+    "ru": "Восстановление… измерений: %lld — не закрывайте приложение",
+    "it": "Ripristino… misurazioni: %lld — tieni aperta l’app"
+  },
+  "Restored %lld samples, %lld activities": {
+    "ru": "Восстановлено измерений: %lld, занятий: %lld",
+    "it": "Ripristinati: %lld misurazioni, %lld attività"
+  },
+  "waiting for the strap": {
+    "ru": "ожидание датчика",
+    "it": "in attesa della fascia"
+  },
+  "you're mid-activity": {
+    "ru": "идёт занятие",
+    "it": "attività in corso"
+  },
+  "still learning your range": {
+    "ru": "изучаем ваш диапазон",
+    "it": "sto ancora imparando il tuo intervallo"
+  },
+  "warming up": {
+    "ru": "подготовка",
+    "it": "preparazione"
+  },
+  "quiet hours": {
+    "ru": "тихие часы",
+    "it": "ore di silenzio"
+  },
+  "done for today": {
+    "ru": "на сегодня всё",
+    "it": "per oggi è tutto"
+  },
+  "watching": {
+    "ru": "наблюдение",
+    "it": "in osservazione"
+  },
+  "Could not prepare diagnostics: %@": {
+    "ru": "Не удалось подготовить диагностику: %@",
+    "it": "Impossibile preparare la diagnostica: %@"
+  },
+  "Access token": {
+    "ru": "Токен доступа",
+    "it": "Token di accesso"
+  },
+  "never": {
+    "ru": "никогда",
+    "it": "mai"
+  },
+  "IDLE": {
+    "ru": "ОЖИДАНИЕ",
+    "it": "INATTIVO"
+  },
+  "SCANNING…": {
+    "ru": "ПОИСК…",
+    "it": "RICERCA…"
+  },
+  "CONNECTING %@": {
+    "ru": "ПОДКЛЮЧЕНИЕ %@",
+    "it": "CONNESSIONE A %@"
+  },
+  "OFF — %@": {
+    "ru": "ОТКЛЮЧЕНО — %@",
+    "it": "DISCONNESSO — %@"
+  },
+  "IDLE — STRAP OFF": {
+    "ru": "ОЖИДАНИЕ — ДАТЧИК СНЯТ",
+    "it": "INATTIVO — FASCIA RIMOSSA"
+  },
+  "NO PERMISSION": {
+    "ru": "НЕТ РАЗРЕШЕНИЯ",
+    "it": "PERMESSO MANCANTE"
+  },
+  "UNSUPPORTED": {
+    "ru": "НЕ ПОДДЕРЖИВАЕТСЯ",
+    "it": "NON SUPPORTATO"
+  },
+  "Couldn't create token. Check the server URL and try again.": {
+    "ru": "Не удалось создать токен. Проверьте адрес сервера и повторите попытку.",
+    "it": "Impossibile creare il token. Controlla l’URL del server e riprova."
+  },
+  "Couldn't revoke token.": {
+    "ru": "Не удалось отозвать токен.",
+    "it": "Impossibile revocare il token."
+  },
+  "Couldn't delete cloud data. Check the server URL and try again.": {
+    "ru": "Не удалось удалить данные из облака. Проверьте адрес сервера и повторите попытку.",
+    "it": "Impossibile eliminare i dati dal cloud. Controlla l’URL del server e riprova."
+  },
+  "Copy token": {
+    "ru": "Копировать токен",
+    "it": "Copia token"
+  },
+  "Copy command": {
+    "ru": "Копировать команду",
+    "it": "Copia comando"
+  },
+  "Improve sleep": {
+    "ru": "Улучшить сон",
+    "it": "Migliorare il sonno"
+  },
+  "Be more present": {
+    "ru": "Быть здесь и сейчас",
+    "it": "Essere più presente"
+  },
+  "More resilient to stress": {
+    "ru": "Лучше справляться со стрессом",
+    "it": "Resistere meglio allo stress"
+  },
+  "Reduce anxiety": {
+    "ru": "Снизить тревожность",
+    "it": "Ridurre l’ansia"
+  },
+  "Sharpen focus": {
+    "ru": "Улучшить концентрацию",
+    "it": "Migliorare la concentrazione"
+  },
+  "Boost energy": {
+    "ru": "Повысить энергию",
+    "it": "Aumentare l’energia"
+  },
+  "Meditation": {
+    "ru": "Медитация",
+    "it": "Meditazione"
+  },
+  "Breathwork": {
+    "ru": "Дыхательные практики",
+    "it": "Pratiche respiratorie"
+  },
+  "Yoga": {
+    "ru": "Йога",
+    "it": "Yoga"
+  },
+  "Gym": {
+    "ru": "Тренажёрный зал",
+    "it": "Palestra"
+  },
+  "Running": {
+    "ru": "Бег",
+    "it": "Corsa"
+  },
+  "Cold exposure": {
+    "ru": "Холодовые практики",
+    "it": "Esposizione al freddo"
+  },
+  "Walking": {
+    "ru": "Ходьба",
+    "it": "Camminata"
+  },
+  "What matters to you most right now?": {
+    "ru": "Что для вас сейчас важнее всего?",
+    "it": "Cosa conta di più per te in questo momento?"
+  },
+  "Your top three.": {
+    "ru": "Выберите три главных пункта.",
+    "it": "Le tue tre priorità."
+  },
+  "What practices do you do regularly?": {
+    "ru": "Чем вы занимаетесь регулярно?",
+    "it": "Quali pratiche svolgi regolarmente?"
+  },
+  "Pick all that apply.": {
+    "ru": "Выберите всё подходящее.",
+    "it": "Seleziona tutte le risposte pertinenti."
+  },
+  "What do you measure yourself with?": {
+    "ru": "Чем вы отслеживаете свои показатели?",
+    "it": "Con quali dispositivi monitori i tuoi parametri?"
+  },
+  "Anything you use to track performance or state.": {
+    "ru": "Любые устройства для отслеживания результатов или состояния.",
+    "it": "Qualsiasi dispositivo usi per monitorare le prestazioni o il tuo stato."
+  },
+  "How are you feeling today?": {
+    "ru": "Как вы себя чувствуете сегодня?",
+    "it": "Come ti senti oggi?"
+  },
+  "Drag each one. There are no wrong answers.": {
+    "ru": "Передвиньте каждый ползунок. Неправильных ответов нет.",
+    "it": "Sposta ogni cursore. Non ci sono risposte sbagliate."
+  },
+  "Continue": {
+    "ru": "Продолжить",
+    "it": "Continua"
+  },
+  "Focus": {
+    "ru": "Концентрация",
+    "it": "Concentrazione"
+  },
+  "SCATTERED": {
+    "ru": "РАССЕЯННОСТЬ",
+    "it": "DISPERSIONE"
+  },
+  "SHARP": {
+    "ru": "СОБРАННОСТЬ",
+    "it": "LUCIDITÀ"
+  },
+  "Anxiety": {
+    "ru": "Тревожность",
+    "it": "Ansia"
+  },
+  "CALM": {
+    "ru": "СПОКОЙСТВИЕ",
+    "it": "CALMA"
+  },
+  "ON EDGE": {
+    "ru": "НАПРЯЖЕНИЕ",
+    "it": "TENSIONE"
+  },
+  "Energy": {
+    "ru": "Энергия",
+    "it": "Energia"
+  },
+  "DEPLETED": {
+    "ru": "ИСТОЩЕНИЕ",
+    "it": "ESAURIMENTO"
+  },
+  "CHARGED": {
+    "ru": "БОДРОСТЬ",
+    "it": "PIENA ENERGIA"
+  },
+  "Sleep quality": {
+    "ru": "Качество сна",
+    "it": "Qualità del sonno"
+  },
+  "BROKEN": {
+    "ru": "ПРЕРЫВИСТЫЙ",
+    "it": "FRAMMENTATO"
+  },
+  "DEEP": {
+    "ru": "ГЛУБОКИЙ",
+    "it": "PROFONDO"
+  },
+  "Stress": {
+    "ru": "Стресс",
+    "it": "Stress"
+  },
+  "EASY": {
+    "ru": "ЛЁГКОСТЬ",
+    "it": "TRANQUILLITÀ"
+  },
+  "UNDER LOAD": {
+    "ru": "ПЕРЕГРУЗКА",
+    "it": "SOTTO PRESSIONE"
+  },
+  "ft": {
+    "ru": "фут",
+    "it": "ft"
+  },
+  "in": {
+    "ru": "дюйм",
+    "it": "in"
+  },
+  "cm": {
+    "ru": "см",
+    "it": "cm"
+  },
+  "lb": {
+    "ru": "фунт",
+    "it": "lb"
+  },
+  "kg": {
+    "ru": "кг",
+    "it": "kg"
+  },
+  "A name is letters only — at least two of them.": {
+    "ru": "Имя должно содержать только буквы — не меньше двух.",
+    "it": "Il nome deve contenere solo lettere, almeno due."
+  },
+  "That doesn't look like an email address.": {
+    "ru": "Это не похоже на адрес электронной почты.",
+    "it": "Non sembra un indirizzo email."
+  },
+  "A phone number needs at least seven digits.": {
+    "ru": "Номер телефона должен содержать не меньше семи цифр.",
+    "it": "Il numero di telefono deve contenere almeno sette cifre."
+  },
+  "All four are required to finish.": {
+    "ru": "Для завершения заполните все четыре поля.",
+    "it": "Per completare, compila tutti e quattro i campi."
+  },
+  "Tell us a bit more about you": {
+    "ru": "Расскажите немного о себе",
+    "it": "Raccontaci qualcosa in più su di te"
+  },
+  "So your coach knows who they're working with.": {
+    "ru": "Чтобы тренер знал, с кем работает.",
+    "it": "Così il tuo coach sa con chi sta lavorando."
+  },
+  "Finish": {
+    "ru": "Завершить",
+    "it": "Completa"
+  },
+  "First name": {
+    "ru": "Имя",
+    "it": "Nome"
+  },
+  "Last name": {
+    "ru": "Фамилия",
+    "it": "Cognome"
+  },
+  "With the Wythin team": {
+    "ru": "С командой Wythin",
+    "it": "Con il team Wythin"
+  },
+  "Your sessions and the metrics computed from them, so a coach can review your progress and adjust your guidance. They see your name and email because they may contact you.": {
+    "ru": "Ваши занятия и рассчитанные по ним показатели — чтобы тренер мог оценивать прогресс и корректировать рекомендации. Тренер видит ваше имя и электронную почту, чтобы при необходимости связаться с вами.",
+    "it": "Le tue sessioni e le metriche calcolate da esse, affinché un coach possa valutare i tuoi progressi e adattare le indicazioni. Il coach vede il tuo nome e la tua email per poterti contattare."
+  },
+  "With %@": {
+    "ru": "С %@",
+    "it": "Con %@"
+  },
+  "%@ runs the AI model that writes your guidance. Your metrics — heart-rate variability, breathing rate, session times — are sent to it so the wording can be specific to you.": {
+    "ru": "%@ предоставляет модель ИИ, которая составляет рекомендации. Ей отправляются ваши показатели — вариабельность сердечного ритма, частота дыхания и время занятий — чтобы текст учитывал ваши данные.",
+    "it": "%@ gestisce il modello di IA che scrive le tue indicazioni. Riceve le tue metriche — variabilità della frequenza cardiaca, frequenza respiratoria e orari delle sessioni — per personalizzare il testo."
+  },
+  "What is never sent to %@": {
+    "ru": "Что никогда не отправляется в %@",
+    "it": "Cosa non viene mai inviato a %@"
+  },
+  "Your name, phone number and email address. Your raw ECG. Anything from a session you deleted.": {
+    "ru": "Ваше имя, номер телефона и адрес электронной почты. Исходная запись ЭКГ. Любые данные удалённого вами занятия.",
+    "it": "Il tuo nome, numero di telefono e indirizzo email. Il tuo ECG grezzo. Qualsiasi dato di una sessione che hai eliminato."
+  },
+  "Why these aren't optional": {
+    "ru": "Почему без этого нельзя",
+    "it": "Perché non sono facoltativi"
+  },
+  "Wythin is a coached programme, not a solo tracker. Without your sessions reaching a coach, and without the guidance that's written from them, there is no programme to give you — so we ask you to agree rather than pretend it's a preference.": {
+    "ru": "Wythin — программа с сопровождением тренера, а не просто трекер. Без доступа тренера к занятиям и рекомендаций на их основе программа не сможет работать. Поэтому мы просим ваше согласие, а не представляем это как обычную настройку.",
+    "it": "Wythin è un programma seguito da un coach, non un semplice tracker individuale. Se le sessioni non arrivano al coach e non vengono usate per scrivere le indicazioni, non possiamo offrirti il programma: per questo chiediamo il tuo consenso, senza presentarlo come una semplice preferenza."
+  },
+  "Changing your mind": {
+    "ru": "Если вы передумали",
+    "it": "Se cambi idea"
+  },
+  "Both switches stay in Settings. Turning one off stops future sharing immediately, and ask us and we'll delete what was already sent — but it also turns off the coaching those switches pay for.": {
+    "ru": "Оба переключателя доступны в настройках. Отключение любого из них сразу прекращает дальнейшую передачу, а по вашему запросу мы удалим уже отправленные данные. При этом соответствующее сопровождение тренера также отключается.",
+    "it": "Entrambi gli interruttori restano nelle Impostazioni. Disattivandone uno, la condivisione futura si interrompe subito; su richiesta elimineremo anche i dati già inviati. Questo disattiva però anche il supporto del coach che dipende da quella condivisione."
+  },
+  "Other": {
+    "ru": "Другое",
+    "it": "Altro"
+  },
+  "Female": {
+    "ru": "Женский",
+    "it": "Femminile"
+  },
+  "Male": {
+    "ru": "Мужской",
+    "it": "Maschile"
+  },
+  "Non-binary": {
+    "ru": "Небинарный",
+    "it": "Non binario"
+  },
+  "Prefer not to say": {
+    "ru": "Предпочитаю не указывать",
+    "it": "Preferisco non rispondere"
+  },
+  "A bit about you": {
+    "ru": "Немного о вас",
+    "it": "Qualcosa su di te"
+  },
+  "This tailors your guidance.": {
+    "ru": "Это поможет подобрать рекомендации.",
+    "it": "Serve a personalizzare le tue indicazioni."
+  },
+  "AGE": {
+    "ru": "ВОЗРАСТ",
+    "it": "ETÀ"
+  },
+  "GENDER": {
+    "ru": "ГЕНДЕР",
+    "it": "GENERE"
+  },
+  "Connect your Polar H10": {
+    "ru": "Подключите Polar H10",
+    "it": "Connetti il tuo Polar H10"
+  },
+  "You're connected.": {
+    "ru": "Подключение установлено.",
+    "it": "La connessione è attiva."
+  },
+  "Your chest strap streams the heart data behind every reading.": {
+    "ru": "Нагрудный датчик передаёт данные сердца, на которых основаны все показатели.",
+    "it": "La fascia toracica trasmette i dati cardiaci alla base di ogni misurazione."
+  },
+  "That's the hard part done.": {
+    "ru": "Самое сложное позади.",
+    "it": "La parte più difficile è fatta."
+  },
+  "LIVE ECG": {
+    "ru": "ЭКГ В РЕАЛЬНОМ ВРЕМЕНИ",
+    "it": "ECG IN TEMPO REALE"
+  },
+  "BREATHING": {
+    "ru": "ДЫХАНИЕ",
+    "it": "RESPIRAZIONE"
+  },
+  "130 Hz": {
+    "ru": "130 Гц",
+    "it": "130 Hz"
+  },
+  "200 Hz · ACC Z": {
+    "ru": "200 Гц · ACC Z",
+    "it": "200 Hz · ACC Z"
+  },
+  "your Wythin server": {
+    "ru": "ваш сервер Wythin",
+    "it": "il tuo server Wythin"
+  },
+  "%.2f km": {
+    "ru": "%.2f км",
+    "it": "%.2f km"
+  },
+  "%.0f kcal": {
+    "ru": "%.0f ккал",
+    "it": "%.0f kcal"
+  },
+  "Heart rate decrease at 60 seconds: %.0f bpm": {
+    "ru": "Снижение пульса через 60 секунд: %.0f уд/мин",
+    "it": "Calo della frequenza cardiaca a 60 secondi: %.0f bpm"
+  },
+  "Heart rate": {
+    "ru": "Пульс",
+    "it": "Frequenza cardiaca"
+  },
+  "HRV · SDNN": {
+    "ru": "ВСР · SDNN",
+    "it": "HRV · SDNN"
+  },
+  "Active energy": {
+    "ru": "Активная энергия",
+    "it": "Energia attiva"
+  },
+  "Steps": {
+    "ru": "Шаги",
+    "it": "Passi"
+  },
+  "Distance": {
+    "ru": "Расстояние",
+    "it": "Distanza"
+  },
+  "Distance · walking and running": {
+    "ru": "Расстояние · ходьба и бег",
+    "it": "Distanza · camminata e corsa"
+  },
+  "Distance · cycling": {
+    "ru": "Расстояние · велосипед",
+    "it": "Distanza · ciclismo"
+  },
+  "Distance · swimming": {
+    "ru": "Расстояние · плавание",
+    "it": "Distanza · nuoto"
+  },
+  "count/min": {
+    "ru": "уд/мин",
+    "it": "battiti/min"
+  },
+  "ms": {
+    "ru": "мс",
+    "it": "ms"
+  },
+  "kcal": {
+    "ru": "ккал",
+    "it": "kcal"
+  },
+  "count": {
+    "ru": "шт.",
+    "it": "conteggio"
+  },
+  "m": {
+    "ru": "м",
+    "it": "m"
+  },
+  "Workout (%lld)": {
+    "ru": "Тренировка (%lld)",
+    "it": "Allenamento (%lld)"
+  },
+  "Before": {
+    "ru": "До",
+    "it": "Prima"
+  },
+  "During": {
+    "ru": "Во время",
+    "it": "Durante"
+  },
+  "After": {
+    "ru": "После",
+    "it": "Dopo"
+  },
+  "sum of contained samples": {
+    "ru": "сумма измерений внутри периода",
+    "it": "somma dei campioni compresi"
+  },
+  "time weighted intervals": {
+    "ru": "интервалы с взвешиванием по времени",
+    "it": "intervalli ponderati nel tempo"
+  },
+  "mean of observations": {
+    "ru": "среднее измерений",
+    "it": "media delle osservazioni"
+  },
+  "Health cloud request failed (HTTP %lld).": {
+    "ru": "Ошибка запроса к облаку «Здоровья» (HTTP %lld).",
+    "it": "Richiesta al cloud Salute non riuscita (HTTP %lld)."
+  },
+  "Health cloud requires a valid secure server address.": {
+    "ru": "Для облака «Здоровья» нужен корректный защищённый адрес сервера.",
+    "it": "Il cloud Salute richiede un indirizzo server sicuro e valido."
+  },
+  "Health cloud credential is unavailable or invalid.": {
+    "ru": "Данные доступа к облаку «Здоровья» недоступны или недействительны.",
+    "it": "Le credenziali del cloud Salute non sono disponibili o valide."
+  },
+  "Health cloud returned an invalid response.": {
+    "ru": "Облако «Здоровья» вернуло некорректный ответ.",
+    "it": "Il cloud Salute ha restituito una risposta non valida."
+  },
+  "Health cloud response exceeded the size limit.": {
+    "ru": "Ответ облака «Здоровья» превысил допустимый размер.",
+    "it": "La risposta del cloud Salute supera il limite di dimensione."
+  },
+  "Health cloud batch exceeded the size limit.": {
+    "ru": "Пакет данных облака «Здоровья» превысил допустимый размер.",
+    "it": "Il gruppo di dati del cloud Salute supera il limite di dimensione."
+  },
+  "Health cloud could not connect. Try again when online.": {
+    "ru": "Не удалось подключиться к облаку «Здоровья». Повторите попытку при наличии интернета.",
+    "it": "Impossibile connettersi al cloud Salute. Riprova quando sei online."
+  },
+  "Health cloud credential storage is unavailable (%lld).": {
+    "ru": "Хранилище данных доступа к облаку «Здоровья» недоступно (%lld).",
+    "it": "L’archivio delle credenziali del cloud Salute non è disponibile (%lld)."
+  },
+  "Not connected": {
+    "ru": "Не подключено",
+    "it": "Non connesso"
+  },
+  "Apple Health storage could not be opened. Your existing history is unchanged.": {
+    "ru": "Не удалось открыть хранилище Apple Здоровье. Существующая история не изменена.",
+    "it": "Impossibile aprire l’archivio Apple Salute. La cronologia esistente non è stata modificata."
+  },
+  "Apple Health is unavailable on this device.": {
+    "ru": "Apple Здоровье недоступно на этом устройстве.",
+    "it": "Apple Salute non è disponibile su questo dispositivo."
+  },
+  "Finish the pending cloud deletion before reconnecting.": {
+    "ru": "Завершите удаление из облака перед повторным подключением.",
+    "it": "Completa l’eliminazione dal cloud in sospeso prima di riconnetterti."
+  },
+  "The Apple Health connection could not be completed. Try again from this screen.": {
+    "ru": "Не удалось завершить подключение к Apple Здоровье. Повторите попытку на этом экране.",
+    "it": "Impossibile completare la connessione ad Apple Salute. Riprova da questa schermata."
+  },
+  "Disconnected · saved history remains": {
+    "ru": "Отключено · сохранённая история осталась",
+    "it": "Disconnesso · cronologia salvata conservata"
+  },
+  "Could not save the connection setting.": {
+    "ru": "Не удалось сохранить настройку подключения.",
+    "it": "Impossibile salvare l’impostazione di connessione."
+  },
+  "Delete or finish syncing the existing Health archive before changing its server.": {
+    "ru": "Перед сменой сервера удалите существующий архив «Здоровья» или завершите его синхронизацию.",
+    "it": "Elimina o completa la sincronizzazione dell’archivio Salute esistente prima di cambiarne il server."
+  },
+  "The cloud setting is saved locally. The server update will be retried when available.": {
+    "ru": "Настройка облака сохранена на устройстве. Обновление сервера будет повторено, когда он станет доступен.",
+    "it": "L’impostazione cloud è salvata localmente. L’aggiornamento del server verrà ritentato quando sarà disponibile."
+  },
+  "Checking for updates…": {
+    "ru": "Проверка обновлений…",
+    "it": "Verifica aggiornamenti…"
+  },
+  "Importing available history…": {
+    "ru": "Импорт доступной истории…",
+    "it": "Importazione della cronologia disponibile…"
+  },
+  "No accessible workouts yet. Check the data selected in Health.": {
+    "ru": "Пока нет доступных тренировок. Проверьте выбранные данные в «Здоровье».",
+    "it": "Ancora nessun allenamento accessibile. Controlla i dati selezionati in Salute."
+  },
+  "Up to date": {
+    "ru": "Всё обновлено",
+    "it": "Aggiornato"
+  },
+  "Apple Health could not be read right now. Unlock your iPhone and try again. Saved data will be retried.": {
+    "ru": "Сейчас не удалось прочитать Apple Здоровье. Разблокируйте iPhone и повторите попытку. Обработка сохранённых данных будет повторена.",
+    "it": "Impossibile leggere Apple Salute in questo momento. Sblocca l’iPhone e riprova. I dati salvati verranno elaborati di nuovo."
+  },
+  "Waiting to retry": {
+    "ru": "Ожидание повторной попытки",
+    "it": "In attesa di riprovare"
+  },
+  "Deletion is not complete. Reopen this screen to retry.": {
+    "ru": "Удаление не завершено. Откройте этот экран снова, чтобы повторить попытку.",
+    "it": "L’eliminazione non è completa. Riapri questa schermata per riprovare."
+  },
+  "Could not remove this imported workout.": {
+    "ru": "Не удалось удалить эту импортированную тренировку.",
+    "it": "Impossibile rimuovere questo allenamento importato."
+  },
+  "Use at most 200 characters for the title and 10,000 for notes. Nothing was saved.": {
+    "ru": "Допустимо не более 200 символов в названии и 10 000 в заметках. Ничего не сохранено.",
+    "it": "Usa al massimo 200 caratteri per il titolo e 10.000 per le note. Non è stato salvato nulla."
+  },
+  "Could not save the workout note.": {
+    "ru": "Не удалось сохранить заметку о тренировке.",
+    "it": "Impossibile salvare la nota dell’allenamento."
+  },
+  "Measurements could not be restored yet. Reopen this activity when online.": {
+    "ru": "Измерения пока не удалось восстановить. Откройте занятие снова при наличии интернета.",
+    "it": "Le misurazioni non sono ancora state ripristinate. Riapri questa attività quando sei online."
+  },
+  "Imported data deleted": {
+    "ru": "Импортированные данные удалены",
+    "it": "Dati importati eliminati"
+  },
+  "Health cloud access was rejected. Uploading is paused; your local data remains saved.": {
+    "ru": "Доступ к облаку «Здоровья» отклонён. Загрузка приостановлена; данные на устройстве сохранены.",
+    "it": "Accesso al cloud Salute rifiutato. Il caricamento è sospeso; i dati locali restano salvati."
+  },
+  "Deleted from this iPhone. Cloud deletion is pending; reconnect to finish.": {
+    "ru": "Удалено с этого iPhone. Удаление из облака ожидает подключения; восстановите связь для завершения.",
+    "it": "Eliminato da questo iPhone. L’eliminazione dal cloud è in sospeso: riconnettiti per completarla."
+  },
+  "Saved on this iPhone. Cloud sync will retry when available.": {
+    "ru": "Сохранено на этом iPhone. Синхронизация с облаком повторится при наличии связи.",
+    "it": "Salvato su questo iPhone. La sincronizzazione cloud verrà ritentata quando sarà disponibile."
+  },
+  "Cloud deletion pending": {
+    "ru": "Ожидается удаление из облака",
+    "it": "Eliminazione dal cloud in sospeso"
+  },
+  "Understand your nervous system,\none breath at a time.": {
+    "ru": "Понимайте свою нервную систему —\nс каждым вдохом.",
+    "it": "Comprendi il tuo sistema nervoso,\nun respiro alla volta."
+  },
+  "": {
+    "ru": "",
+    "it": ""
+  },
+  "—": {
+    "ru": "—",
+    "it": "—"
+  },
+  "POLAR H10": {
+    "ru": "POLAR H10",
+    "it": "POLAR H10"
+  },
+  "%lld%%": {
+    "ru": "%lld%%",
+    "it": "%lld%%"
+  },
+  "http://your-server:8000": {
+    "ru": "http://your-server:8000",
+    "it": "http://your-server:8000"
+  },
+  "%@ · %@": {
+    "ru": "%@ · %@",
+    "it": "%@ · %@"
+  },
+  "%@–%@": {
+    "ru": "%@–%@",
+    "it": "%@–%@"
+  },
+  "WYTHIN": {
+    "ru": "WYTHIN",
+    "it": "WYTHIN"
+  },
+  "Oura Ring": {
+    "ru": "Oura Ring",
+    "it": "Oura Ring"
+  },
+  "Whoop": {
+    "ru": "Whoop",
+    "it": "Whoop"
+  },
+  "Apple Watch": {
+    "ru": "Apple Watch",
+    "it": "Apple Watch"
+  },
+  "Garmin": {
+    "ru": "Garmin",
+    "it": "Garmin"
+  },
+  "Fitbit": {
+    "ru": "Fitbit",
+    "it": "Fitbit"
+  },
+  "(555) 123-4567": {
+    "ru": "(555) 123-4567",
+    "it": "(555) 123-4567"
+  },
+  "you@example.com": {
+    "ru": "you@example.com",
+    "it": "you@example.com"
+  },
+  "18–24": {
+    "ru": "18–24",
+    "it": "18–24"
+  },
+  "25–34": {
+    "ru": "25–34",
+    "it": "25–34"
+  },
+  "35–44": {
+    "ru": "35–44",
+    "it": "35–44"
+  },
+  "45–54": {
+    "ru": "45–54",
+    "it": "45–54"
+  },
+  "55+": {
+    "ru": "55+",
+    "it": "55+"
+  },
+  "American football": {
+    "ru": "Американский футбол",
+    "it": "Football americano"
+  },
+  "Archery": {
+    "ru": "Стрельба из лука",
+    "it": "Tiro con l’arco"
+  },
+  "Australian football": {
+    "ru": "Австралийский футбол",
+    "it": "Football australiano"
+  },
+  "Badminton": {
+    "ru": "Бадминтон",
+    "it": "Badminton"
+  },
+  "Baseball": {
+    "ru": "Бейсбол",
+    "it": "Baseball"
+  },
+  "Basketball": {
+    "ru": "Баскетбол",
+    "it": "Pallacanestro"
+  },
+  "Bowling": {
+    "ru": "Боулинг",
+    "it": "Bowling"
+  },
+  "Boxing": {
+    "ru": "Бокс",
+    "it": "Pugilato"
+  },
+  "Climbing": {
+    "ru": "Скалолазание",
+    "it": "Arrampicata"
+  },
+  "Cricket": {
+    "ru": "Крикет",
+    "it": "Cricket"
+  },
+  "Cross training": {
+    "ru": "Кросс-тренинг",
+    "it": "Allenamento misto"
+  },
+  "Curling": {
+    "ru": "Кёрлинг",
+    "it": "Curling"
+  },
+  "Cycling": {
+    "ru": "Велосипед",
+    "it": "Ciclismo"
+  },
+  "Dance": {
+    "ru": "Танцы",
+    "it": "Danza"
+  },
+  "Dance training": {
+    "ru": "Танцевальная тренировка",
+    "it": "Allenamento di danza"
+  },
+  "Elliptical": {
+    "ru": "Эллиптический тренажёр",
+    "it": "Ellittica"
+  },
+  "Equestrian sports": {
+    "ru": "Конный спорт",
+    "it": "Sport equestri"
+  },
+  "Fencing": {
+    "ru": "Фехтование",
+    "it": "Scherma"
+  },
+  "Fishing": {
+    "ru": "Рыбалка",
+    "it": "Pesca"
+  },
+  "Functional strength training": {
+    "ru": "Функциональная силовая тренировка",
+    "it": "Allenamento di forza funzionale"
+  },
+  "Golf": {
+    "ru": "Гольф",
+    "it": "Golf"
+  },
+  "Gymnastics": {
+    "ru": "Гимнастика",
+    "it": "Ginnastica"
+  },
+  "Handball": {
+    "ru": "Гандбол",
+    "it": "Pallamano"
+  },
+  "Hiking": {
+    "ru": "Пеший поход",
+    "it": "Escursionismo"
+  },
+  "Hockey": {
+    "ru": "Хоккей",
+    "it": "Hockey"
+  },
+  "Hunting": {
+    "ru": "Охота",
+    "it": "Caccia"
+  },
+  "Lacrosse": {
+    "ru": "Лакросс",
+    "it": "Lacrosse"
+  },
+  "Martial arts": {
+    "ru": "Боевые искусства",
+    "it": "Arti marziali"
+  },
+  "Mind and body": {
+    "ru": "Тело и разум",
+    "it": "Mente e corpo"
+  },
+  "Mixed cardio": {
+    "ru": "Смешанное кардио",
+    "it": "Cardio misto"
+  },
+  "Paddle sports": {
+    "ru": "Гребля с веслом",
+    "it": "Sport con pagaia"
+  },
+  "Play": {
+    "ru": "Подвижные игры",
+    "it": "Gioco"
+  },
+  "Preparation and recovery": {
+    "ru": "Подготовка и восстановление",
+    "it": "Preparazione e recupero"
+  },
+  "Racquetball": {
+    "ru": "Ракетбол",
+    "it": "Racquetball"
+  },
+  "Rowing": {
+    "ru": "Гребля",
+    "it": "Canottaggio"
+  },
+  "Rugby": {
+    "ru": "Регби",
+    "it": "Rugby"
+  },
+  "Sailing": {
+    "ru": "Парусный спорт",
+    "it": "Vela"
+  },
+  "Skating": {
+    "ru": "Катание на коньках",
+    "it": "Pattinaggio"
+  },
+  "Snow sports": {
+    "ru": "Зимние виды спорта",
+    "it": "Sport sulla neve"
+  },
+  "Soccer": {
+    "ru": "Футбол",
+    "it": "Calcio"
+  },
+  "Softball": {
+    "ru": "Софтбол",
+    "it": "Softball"
+  },
+  "Squash": {
+    "ru": "Сквош",
+    "it": "Squash"
+  },
+  "Stair climbing": {
+    "ru": "Подъём по лестнице",
+    "it": "Salita delle scale"
+  },
+  "Surfing": {
+    "ru": "Сёрфинг",
+    "it": "Surf"
+  },
+  "Swimming": {
+    "ru": "Плавание",
+    "it": "Nuoto"
+  },
+  "Table tennis": {
+    "ru": "Настольный теннис",
+    "it": "Tennistavolo"
+  },
+  "Tennis": {
+    "ru": "Теннис",
+    "it": "Tennis"
+  },
+  "Track and field": {
+    "ru": "Лёгкая атлетика",
+    "it": "Atletica leggera"
+  },
+  "Strength training": {
+    "ru": "Силовая тренировка",
+    "it": "Allenamento di forza"
+  },
+  "Volleyball": {
+    "ru": "Волейбол",
+    "it": "Pallavolo"
+  },
+  "Water fitness": {
+    "ru": "Аквафитнес",
+    "it": "Fitness in acqua"
+  },
+  "Water polo": {
+    "ru": "Водное поло",
+    "it": "Pallanuoto"
+  },
+  "Water sports": {
+    "ru": "Водные виды спорта",
+    "it": "Sport acquatici"
+  },
+  "Wrestling": {
+    "ru": "Борьба",
+    "it": "Lotta"
+  },
+  "Barre": {
+    "ru": "Барре",
+    "it": "Barre"
+  },
+  "Core training": {
+    "ru": "Тренировка мышц корпуса",
+    "it": "Allenamento del core"
+  },
+  "Cross-country skiing": {
+    "ru": "Беговые лыжи",
+    "it": "Sci di fondo"
+  },
+  "Downhill skiing": {
+    "ru": "Горные лыжи",
+    "it": "Sci alpino"
+  },
+  "Flexibility": {
+    "ru": "Гибкость",
+    "it": "Flessibilità"
+  },
+  "High-intensity interval training": {
+    "ru": "Высокоинтенсивная интервальная тренировка",
+    "it": "Allenamento a intervalli ad alta intensità"
+  },
+  "Jump rope": {
+    "ru": "Скакалка",
+    "it": "Salto della corda"
+  },
+  "Kickboxing": {
+    "ru": "Кикбоксинг",
+    "it": "Kickboxing"
+  },
+  "Pilates": {
+    "ru": "Пилатес",
+    "it": "Pilates"
+  },
+  "Snowboarding": {
+    "ru": "Сноуборд",
+    "it": "Snowboard"
+  },
+  "Stairs": {
+    "ru": "Лестница",
+    "it": "Scale"
+  },
+  "Step training": {
+    "ru": "Степ-тренировка",
+    "it": "Allenamento con step"
+  },
+  "Wheelchair walk pace": {
+    "ru": "Коляска: прогулочный темп",
+    "it": "Sedia a rotelle, ritmo di camminata"
+  },
+  "Wheelchair run pace": {
+    "ru": "Коляска: беговой темп",
+    "it": "Sedia a rotelle, ritmo di corsa"
+  },
+  "Tai chi": {
+    "ru": "Тайцзи",
+    "it": "Tai chi"
+  },
+  "Hand cycling": {
+    "ru": "Ручной велосипед",
+    "it": "Handbike"
+  },
+  "Disc sports": {
+    "ru": "Спорт с летающим диском",
+    "it": "Sport con disco"
+  },
+  "Fitness gaming": {
+    "ru": "Фитнес-игры",
+    "it": "Videogiochi fitness"
+  },
+  "Cardio dance": {
+    "ru": "Танцевальное кардио",
+    "it": "Danza cardio"
+  },
+  "Social dance": {
+    "ru": "Социальные танцы",
+    "it": "Ballo sociale"
+  },
+  "Pickleball": {
+    "ru": "Пиклбол",
+    "it": "Pickleball"
+  },
+  "Cooldown": {
+    "ru": "Заминка",
+    "it": "Defaticamento"
+  },
+  "Swim, bike, run": {
+    "ru": "Плавание, велосипед, бег",
+    "it": "Nuoto, bici, corsa"
+  },
+  "Transition": {
+    "ru": "Переход",
+    "it": "Transizione"
+  },
+  "Underwater diving": {
+    "ru": "Подводное плавание",
+    "it": "Immersioni subacquee"
+  },
+  "Other workout": {
+    "ru": "Другая тренировка",
+    "it": "Altro allenamento"
+  }
+}

@@ -31,6 +31,13 @@ enum HealthWorkoutMapping {
         return names[code] ?? "Workout (\(code))"
     }
 
+    /// Presentation only: imported names and cloud payloads retain their canonical values.
+    static func displayName(for code: UInt) -> String {
+        let name = activityName(for: code)
+        if name == "Workout (\(code))" { return L10n.format("Workout (%lld)", Int64(code)) }
+        return L10n.text(name)
+    }
+
     static func workout(_ raw: HKWorkout) -> HealthWorkout {
         let energy = raw.statistics(for: HKQuantityType(.activeEnergyBurned))?.sumQuantity()
             ?? raw.totalEnergyBurned

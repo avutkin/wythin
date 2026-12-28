@@ -1,0 +1,2066 @@
+{
+  "%.1fs": {
+    "ru": "%.1fс",
+    "it": "%.1fs"
+  },
+  "%.1fs cycle": {
+    "ru": "цикл %.1fс",
+    "it": "ciclo di %.1fs"
+  },
+  "%.2g/min": {
+    "ru": "%.2g/мин",
+    "it": "%.2g/min"
+  },
+  "%@ each way": {
+    "ru": "по %@ на вдох и выдох",
+    "it": "%@ per fase"
+  },
+  "%@ held · %@ in total": {
+    "ru": "%@ задержки · всего %@",
+    "it": "%@ in apnea · %@ in totale"
+  },
+  "%@ · %@": {
+    "ru": "%@ · %@",
+    "it": "%@ · %@"
+  },
+  "%lld": {
+    "ru": "%lld",
+    "it": "%lld"
+  },
+  "%lld BPM": {
+    "ru": "%lld уд/мин",
+    "it": "%lld BPM"
+  },
+  "%lld MIN": {
+    "ru": "%lld МИН",
+    "it": "%lld MIN"
+  },
+  "%lld MIN · %@ EACH WAY": {
+    "ru": "%lld МИН · ПО %@",
+    "it": "%lld MIN · %@ PER FASE"
+  },
+  "%lld MIN · %@ · %lld BPM": {
+    "ru": "%lld МИН · %@ · %lld УД/МИН",
+    "it": "%lld MIN · %@ · %lld BPM"
+  },
+  "%lld MIN · %lld–%lld · %@ · %lld BPM": {
+    "ru": "%lld МИН · %lld–%lld · %@ · %lld УД/МИН",
+    "it": "%lld MIN · %lld–%lld · %@ · %lld BPM"
+  },
+  "%lld bpm": {
+    "ru": "%lld уд/мин",
+    "it": "%lld bpm"
+  },
+  "%lld h %02lld min": {
+    "ru": "%lld ч %02lld мин",
+    "it": "%lld h %02lld min"
+  },
+  "%lld min": {
+    "ru": "%lld мин",
+    "it": "%lld min"
+  },
+  "%lld ms RMSSD": {
+    "ru": "RMSSD %lld мс",
+    "it": "RMSSD %lld ms"
+  },
+  "%lld of 100": {
+    "ru": "%lld из 100",
+    "it": "%lld su 100"
+  },
+  "%lld sets · %@ held": {
+    "ru": "%lld подходов · %@ задержки",
+    "it": "%lld serie · %@ in apnea"
+  },
+  "%llds": {
+    "ru": "%lldс",
+    "it": "%llds"
+  },
+  "%llds cycle": {
+    "ru": "цикл %lldс",
+    "it": "ciclo di %llds"
+  },
+  "%llds each way": {
+    "ru": "по %lldс на вдох и выдох",
+    "it": "%llds per fase"
+  },
+  "%llds × %lld": {
+    "ru": "%lldс × %lld",
+    "it": "%llds × %lld"
+  },
+  "+%lld": {
+    "ru": "+%lld",
+    "it": "+%lld"
+  },
+  "/%lld": {
+    "ru": "/%lld",
+    "it": "/%lld"
+  },
+  "/min": {
+    "ru": "/мин",
+    "it": "/min"
+  },
+  "15–30s total": {
+    "ru": "всего 15–30с",
+    "it": "15–30s in totale"
+  },
+  "1:2 Breathing 4×8": {
+    "ru": "Дыхание 1:2 4×8",
+    "it": "Respirazione 1:2 4×8"
+  },
+  "1:2 Ratio": {
+    "ru": "Соотношение 1:2",
+    "it": "Rapporto 1:2"
+  },
+  "4-7-8": {
+    "ru": "4-7-8",
+    "it": "4-7-8"
+  },
+  "4-7-8 Breathing": {
+    "ru": "Дыхание 4-7-8",
+    "it": "Respirazione 4-7-8"
+  },
+  "60–120/min": {
+    "ru": "60–120/мин",
+    "it": "60–120/min"
+  },
+  "90 sec": {
+    "ru": "90 сек",
+    "it": "90 sec"
+  },
+  "90-Second Breathing Reset": {
+    "ru": "Дыхательная перезагрузка за 90 секунд",
+    "it": "Reset respiratorio di 90 secondi"
+  },
+  "A few seconds, five sliders. Tap to answer.": {
+    "ru": "Несколько секунд, пять шкал. Нажмите, чтобы ответить.",
+    "it": "Pochi secondi, cinque cursori. Tocca per rispondere."
+  },
+  "A few seconds. Skip any you like.": {
+    "ru": "Всего несколько секунд. Можно пропускать вопросы.",
+    "it": "Pochi secondi. Salta ciò che vuoi."
+  },
+  "ACTIVE": {
+    "ru": "НАГРУЗКА",
+    "it": "ATTIVITÀ"
+  },
+  "ALL THE WAY IN": {
+    "ru": "ПОЛНЫЙ ВДОХ",
+    "it": "INSPIRA A FONDO"
+  },
+  "ALL THE WAY OUT": {
+    "ru": "ПОЛНЫЙ ВЫДОХ",
+    "it": "ESPIRA A FONDO"
+  },
+  "ANXIETY": {
+    "ru": "ТРЕВОГА",
+    "it": "ANSIA"
+  },
+  "AUTONOMIC BALANCE": {
+    "ru": "ВЕГЕТАТИВНЫЙ БАЛАНС",
+    "it": "EQUILIBRIO AUTONOMICO"
+  },
+  "Absorbing": {
+    "ru": "Погружение",
+    "it": "Coinvolgente"
+  },
+  "Activation": {
+    "ru": "Активация",
+    "it": "Attivazione"
+  },
+  "Activation Breath": {
+    "ru": "Активирующее дыхание",
+    "it": "Respiro attivante"
+  },
+  "Acute Anxiety": {
+    "ru": "Острая тревога",
+    "it": "Ansia acuta"
+  },
+  "Advanced": {
+    "ru": "Продвинутый уровень",
+    "it": "Avanzata"
+  },
+  "After A Spike": {
+    "ru": "После всплеска",
+    "it": "Dopo un picco"
+  },
+  "Airway Resistance": {
+    "ru": "Сопротивление дыханию",
+    "it": "Resistenza delle vie aeree"
+  },
+  "Alcohol": {
+    "ru": "Алкоголь",
+    "it": "Alcol"
+  },
+  "Alert Calm": {
+    "ru": "Спокойная собранность",
+    "it": "Calma vigile"
+  },
+  "All": {
+    "ru": "Все",
+    "it": "Tutte"
+  },
+  "Alternate Nostril": {
+    "ru": "Попеременное дыхание",
+    "it": "Narici alternate"
+  },
+  "Anapanasati": {
+    "ru": "Анапанасати",
+    "it": "Anapanasati"
+  },
+  "Anxiety": {
+    "ru": "Тревожность",
+    "it": "Ansia"
+  },
+  "Arousal Regulation": {
+    "ru": "Регуляция возбуждения",
+    "it": "Regolazione dell'attivazione"
+  },
+  "Attention": {
+    "ru": "Внимание",
+    "it": "Attenzione"
+  },
+  "Autonomic transition — extend rest": {
+    "ru": "Переход вегетативного состояния — отдохните дольше",
+    "it": "Transizione autonomica: prolunga il riposo"
+  },
+  "BASELINE": {
+    "ru": "ИСХОДНЫЙ УРОВЕНЬ",
+    "it": "VALORE DI BASE"
+  },
+  "BREATH": {
+    "ru": "ДЫХАНИЕ",
+    "it": "RESPIRO"
+  },
+  "BREATH %llds": {
+    "ru": "ДЫХАНИЕ %lldс",
+    "it": "RESPIRO %llds"
+  },
+  "BREATHE": {
+    "ru": "ДЫШИТЕ",
+    "it": "RESPIRA"
+  },
+  "Balanced": {
+    "ru": "В равновесии",
+    "it": "In equilibrio"
+  },
+  "Balances blood chemistry to physically reduce the fight-or-flight response.": {
+    "ru": "Нормализует химический состав крови, ослабляя реакцию «бей или беги».",
+    "it": "Equilibra la chimica del sangue per ridurre la risposta di attacco o fuga."
+  },
+  "Balancing": {
+    "ru": "Баланс",
+    "it": "Equilibrio"
+  },
+  "Baroreflex Sensitivity": {
+    "ru": "Чувствительность барорефлекса",
+    "it": "Sensibilità del baroriflesso"
+  },
+  "Base": {
+    "ru": "Исходный уровень",
+    "it": "Base"
+  },
+  "Bedtime": {
+    "ru": "Перед сном",
+    "it": "Prima di dormire"
+  },
+  "Beer": {
+    "ru": "Пиво",
+    "it": "Birra"
+  },
+  "Before you start": {
+    "ru": "Прежде чем начать",
+    "it": "Prima di iniziare"
+  },
+  "Belly, ribs, chest — then let it go": {
+    "ru": "Живот, рёбра, грудь — затем выдох",
+    "it": "Addome, costole, torace, poi lascia andare"
+  },
+  "Bhramari": {
+    "ru": "Бхрамари",
+    "it": "Bhramari"
+  },
+  "Body Scan": {
+    "ru": "Сканирование тела",
+    "it": "Scansione corporea"
+  },
+  "Both Ends": {
+    "ru": "На вдохе и выдохе",
+    "it": "Entrambe le fasi"
+  },
+  "Box Breathing": {
+    "ru": "Квадратное дыхание",
+    "it": "Respirazione quadrata"
+  },
+  "Boxing": {
+    "ru": "Бокс",
+    "it": "Pugilato"
+  },
+  "Breakfast": {
+    "ru": "Завтрак",
+    "it": "Colazione"
+  },
+  "Breath Awareness": {
+    "ru": "Наблюдение за дыханием",
+    "it": "Consapevolezza del respiro"
+  },
+  "Breath Hold": {
+    "ru": "Задержка дыхания",
+    "it": "Apnea"
+  },
+  "Breath Retention": {
+    "ru": "Задержки дыхания",
+    "it": "Ritenzione del respiro"
+  },
+  "Breath Retention 15×15": {
+    "ru": "Задержки дыхания 15×15",
+    "it": "Ritenzione del respiro 15×15"
+  },
+  "Breath Stacking": {
+    "ru": "Ступенчатый вдох",
+    "it": "Inspirazione a più riprese"
+  },
+  "Breathe at 5–6 /min to maximize RSA recovery": {
+    "ru": "Дышите 5–6 раз в минуту для лучшего восстановления RSA",
+    "it": "Respira 5–6 volte/min per massimizzare il recupero RSA"
+  },
+  "Breathe in, no further than comfortable": {
+    "ru": "Вдохните, пока вам комфортно",
+    "it": "Inspira, senza superare il tuo comfort"
+  },
+  "Breathe through a narrowed throat": {
+    "ru": "Дыхание с сужением горла",
+    "it": "Respira restringendo la gola"
+  },
+  "Breathwork": {
+    "ru": "Дыхательные практики",
+    "it": "Pratiche respiratorie"
+  },
+  "CALIBRATING": {
+    "ru": "КАЛИБРОВКА",
+    "it": "CALIBRAZIONE"
+  },
+  "CO2 Regulation": {
+    "ru": "Регуляция CO2",
+    "it": "Regolazione della CO2"
+  },
+  "CO2 Tolerance": {
+    "ru": "Переносимость CO2",
+    "it": "Tolleranza alla CO2"
+  },
+  "COHER": {
+    "ru": "КОГЕР",
+    "it": "COER"
+  },
+  "COHERENCE": {
+    "ru": "КОГЕРЕНТНОСТЬ",
+    "it": "COERENZA"
+  },
+  "CO₂": {
+    "ru": "CO₂",
+    "it": "CO₂"
+  },
+  "CO₂ Build-up": {
+    "ru": "Накопление CO₂",
+    "it": "Accumulo di CO₂"
+  },
+  "CYCLE": {
+    "ru": "ЦИКЛ",
+    "it": "CICLO"
+  },
+  "Calm": {
+    "ru": "Спокойствие",
+    "it": "Calma"
+  },
+  "Chest Opening": {
+    "ru": "Раскрытие грудной клетки",
+    "it": "Apertura del torace"
+  },
+  "City Walk": {
+    "ru": "Прогулка по городу",
+    "it": "Passeggiata in città"
+  },
+  "Clarity": {
+    "ru": "Ясность",
+    "it": "Lucidità"
+  },
+  "Climbing": {
+    "ru": "Скалолазание",
+    "it": "Arrampicata"
+  },
+  "Close": {
+    "ru": "Закрыть",
+    "it": "Chiudi"
+  },
+  "Cocktail": {
+    "ru": "Коктейль",
+    "it": "Cocktail"
+  },
+  "Coffee": {
+    "ru": "Кофе",
+    "it": "Caffè"
+  },
+  "Coherence": {
+    "ru": "Когерентность",
+    "it": "Coerenza"
+  },
+  "Coherent Breathing": {
+    "ru": "Когерентное дыхание",
+    "it": "Respirazione coerente"
+  },
+  "Coherent Breathing 5×5": {
+    "ru": "Когерентное дыхание 5×5",
+    "it": "Respirazione coerente 5×5"
+  },
+  "Coherent HRV training increases baroreflex gain for better blood pressure regulation.": {
+    "ru": "Тренировка когерентности ВСР усиливает барорефлекс для лучшей регуляции давления.",
+    "it": "L'allenamento della coerenza HRV aumenta il guadagno baroriflesso per regolare meglio la pressione."
+  },
+  "Cold Brew": {
+    "ru": "Колд-брю",
+    "it": "Cold brew"
+  },
+  "Cold Exposure": {
+    "ru": "Воздействие холода",
+    "it": "Esposizione al freddo"
+  },
+  "Cold Plunge": {
+    "ru": "Холодное погружение",
+    "it": "Immersione fredda"
+  },
+  "Cold Shower": {
+    "ru": "Холодный душ",
+    "it": "Doccia fredda"
+  },
+  "Collecting 30 s resting baseline…": {
+    "ru": "Записываем 30 секунд покоя…",
+    "it": "Rilevamento di 30 s a riposo…"
+  },
+  "Composure": {
+    "ru": "Самообладание",
+    "it": "Padronanza di sé"
+  },
+  "Connect Device": {
+    "ru": "Подключить устройство",
+    "it": "Connetti dispositivo"
+  },
+  "Connect Sensor": {
+    "ru": "Подключить датчик",
+    "it": "Connetti sensore"
+  },
+  "Connect your Polar H10 to see your current nervous system state.": {
+    "ru": "Подключите Polar H10, чтобы увидеть текущее состояние нервной системы.",
+    "it": "Connetti Polar H10 per vedere lo stato attuale del tuo sistema nervoso."
+  },
+  "Control": {
+    "ru": "Контроль",
+    "it": "Controllo"
+  },
+  "Controlled breathing cycles can shift the nervous system from dorsal to ventral vagal state.": {
+    "ru": "Управляемые дыхательные циклы могут перевести нервную систему из дорсального в вентральное вагусное состояние.",
+    "it": "Cicli respiratori controllati possono spostare il sistema nervoso dallo stato vagale dorsale a quello ventrale."
+  },
+  "Cooling": {
+    "ru": "Охлаждение",
+    "it": "Raffrescamento"
+  },
+  "Couldn't save your answers. Please try again.": {
+    "ru": "Не удалось сохранить ответы. Попробуйте ещё раз.",
+    "it": "Impossibile salvare le risposte. Riprova."
+  },
+  "Creative": {
+    "ru": "Творчество",
+    "it": "Creatività"
+  },
+  "CrossFit": {
+    "ru": "CrossFit",
+    "it": "CrossFit"
+  },
+  "Cryotherapy": {
+    "ru": "Криотерапия",
+    "it": "Crioterapia"
+  },
+  "Custom": {
+    "ru": "Своё занятие",
+    "it": "Personalizzata"
+  },
+  "Cyclic Sighing": {
+    "ru": "Циклические вздохи",
+    "it": "Sospiri ciclici"
+  },
+  "Cycling": {
+    "ru": "Велосипед",
+    "it": "Ciclismo"
+  },
+  "DORSAL VAGAL": {
+    "ru": "ДОРСАЛЬНОЕ ВАГУСНОЕ",
+    "it": "VAGALE DORSALE"
+  },
+  "Decaf": {
+    "ru": "Кофе без кофеина",
+    "it": "Decaffeinato"
+  },
+  "Deep Work": {
+    "ru": "Сосредоточенная работа",
+    "it": "Lavoro concentrato"
+  },
+  "Diaphragm": {
+    "ru": "Диафрагма",
+    "it": "Diaframma"
+  },
+  "Dinner": {
+    "ru": "Ужин",
+    "it": "Cena"
+  },
+  "Diving Response": {
+    "ru": "Нырятельный рефлекс",
+    "it": "Riflesso d'immersione"
+  },
+  "Done": {
+    "ru": "Готово",
+    "it": "Fine"
+  },
+  "Down-regulate": {
+    "ru": "Снижение возбуждения",
+    "it": "Riduzione dell'attivazione"
+  },
+  "Draw the air in cool": {
+    "ru": "Вдох прохладного воздуха",
+    "it": "Inspira aria fresca"
+  },
+  "Drinks": {
+    "ru": "Напитки",
+    "it": "Bevande"
+  },
+  "ELAPSED": {
+    "ru": "ПРОШЛО",
+    "it": "TRASCORSO"
+  },
+  "END TRAINING": {
+    "ru": "ЗАВЕРШИТЬ ТРЕНИРОВКУ",
+    "it": "TERMINA ALLENAMENTO"
+  },
+  "ENERGY": {
+    "ru": "ЭНЕРГИЯ",
+    "it": "ENERGIA"
+  },
+  "EVIDENCE": {
+    "ru": "ИССЛЕДОВАНИЯ",
+    "it": "EVIDENZE"
+  },
+  "EXHALE": {
+    "ru": "ВЫДОХ",
+    "it": "ESPIRA"
+  },
+  "Easy": {
+    "ru": "Легко",
+    "it": "Facile"
+  },
+  "Easy Run": {
+    "ru": "Лёгкий бег",
+    "it": "Corsa leggera"
+  },
+  "Easy positions you can hold and relax into — supported, never straining. Let the stretch happen rather than forcing it.": {
+    "ru": "Удобные позы, в которых можно расслабиться, с опорой и без усилия. Позвольте мышцам растягиваться, не тяните их силой.",
+    "it": "Posizioni facili da mantenere rilassandoti, con sostegno e senza sforzo. Lascia avvenire l'allungamento, senza forzarlo."
+  },
+  "Elevated": {
+    "ru": "Повышенное возбуждение",
+    "it": "Attivazione elevata"
+  },
+  "Email": {
+    "ru": "Электронная почта",
+    "it": "Email"
+  },
+  "Espresso": {
+    "ru": "Эспрессо",
+    "it": "Espresso"
+  },
+  "Even in, even held, even out, even held": {
+    "ru": "Равные вдох, пауза, выдох и пауза",
+    "it": "Inspira, trattieni, espira, trattieni: tutto alla pari"
+  },
+  "Even in, even out, set in seconds": {
+    "ru": "Равные вдох и выдох, темп в секундах",
+    "it": "Inspiro ed espiro uguali, impostati in secondi"
+  },
+  "Exercise": {
+    "ru": "Тренировка",
+    "it": "Esercizio"
+  },
+  "Eyes Open": {
+    "ru": "С открытыми глазами",
+    "it": "Occhi aperti"
+  },
+  "FEATURED": {
+    "ru": "РЕКОМЕНДУЕМ",
+    "it": "IN EVIDENZA"
+  },
+  "FEEL": {
+    "ru": "САМОЧУВСТВИЕ",
+    "it": "UMORE"
+  },
+  "FOCUS": {
+    "ru": "КОНЦЕНТРАЦИЯ",
+    "it": "CONCENTRAZIONE"
+  },
+  "Fast": {
+    "ru": "Быстро",
+    "it": "Veloce"
+  },
+  "Fast Breaking": {
+    "ru": "Выход из голодания",
+    "it": "Fine del digiuno"
+  },
+  "Fast Relief": {
+    "ru": "Быстрое облегчение",
+    "it": "Sollievo rapido"
+  },
+  "Fewer": {
+    "ru": "Свернуть",
+    "it": "Meno opzioni"
+  },
+  "Fifteen Seconds": {
+    "ru": "Пятнадцать секунд",
+    "it": "Quindici secondi"
+  },
+  "Fifteen full, fifteen empty": {
+    "ru": "Пятнадцать на вдохе, пятнадцать на выдохе",
+    "it": "Quindici a polmoni pieni, quindici vuoti"
+  },
+  "Fifteen seconds held full and fifteen empty. CO₂ accumulation is a panic-provocation model and belongs in the supervised branch.": {
+    "ru": "Пятнадцать секунд задержки на вдохе и пятнадцать на выдохе. Накопление CO₂ используется как модель провокации паники, поэтому практика требует наблюдения.",
+    "it": "Quindici secondi in apnea a polmoni pieni e quindici vuoti. L'accumulo di CO₂ è un modello di provocazione del panico: questa pratica richiede supervisione."
+  },
+  "Fifteen seconds to close a spike": {
+    "ru": "Пятнадцать секунд после всплеска",
+    "it": "Quindici secondi per chiudere un picco"
+  },
+  "Filter Coffee": {
+    "ru": "Фильтр-кофе",
+    "it": "Caffè filtro"
+  },
+  "Findings are summarised as reported. Tap a study to read it in full.": {
+    "ru": "Результаты изложены так, как их описали авторы. Нажмите на исследование, чтобы прочитать его целиком.",
+    "it": "I risultati sono riassunti come riportati. Tocca uno studio per leggerlo per intero."
+  },
+  "Five Minutes": {
+    "ru": "Пять минут",
+    "it": "Cinque minuti"
+  },
+  "Five counts in, five out, eyes open": {
+    "ru": "Пять на вдох, пять на выдох, глаза открыты",
+    "it": "Cinque tempi dentro, cinque fuori, occhi aperti"
+  },
+  "Flare the ribs — one quick push out": {
+    "ru": "Расширьте рёбра одним быстрым движением",
+    "it": "Allarga le costole con una spinta rapida"
+  },
+  "Focus": {
+    "ru": "Концентрация",
+    "it": "Concentrazione"
+  },
+  "Forced and fast — carbon dioxide falls. The opposite of everything above, and not to be mixed with it.": {
+    "ru": "Частое форсированное дыхание снижает CO₂. Механизм противоположен описанным выше, смешивать их нельзя.",
+    "it": "Forzato e rapido: l'anidride carbonica scende. È l'opposto delle pratiche precedenti e non va mescolato a esse."
+  },
+  "Forced hyperventilation. Drives CO₂ down, causes light-headedness by design, and carries real contraindications.": {
+    "ru": "Форсированная гипервентиляция снижает CO₂ и по самому механизму вызывает головокружение. Есть реальные противопоказания.",
+    "it": "Iperventilazione forzata. Abbassa la CO₂, provoca stordimento per sua natura e presenta vere controindicazioni."
+  },
+  "Foundation": {
+    "ru": "Основа",
+    "it": "Fondamenta"
+  },
+  "Four counts in, eight counts out": {
+    "ru": "Четыре на вдох, восемь на выдох",
+    "it": "Quattro tempi dentro, otto fuori"
+  },
+  "Four counts in, six counts out": {
+    "ru": "Четыре на вдох, шесть на выдох",
+    "it": "Quattro tempi dentro, sei fuori"
+  },
+  "Full Cycle": {
+    "ru": "Полный цикл",
+    "it": "Ciclo completo"
+  },
+  "Full Inflation": {
+    "ru": "Полное наполнение",
+    "it": "Espansione completa"
+  },
+  "Full Yogic Breath": {
+    "ru": "Полное йоговское дыхание",
+    "it": "Respirazione yogica completa"
+  },
+  "GENTLE STRETCHES": {
+    "ru": "МЯГКАЯ РАСТЯЖКА",
+    "it": "ALLUNGAMENTI DOLCI"
+  },
+  "Guided": {
+    "ru": "С сопровождением",
+    "it": "Guidata"
+  },
+  "HIIT": {
+    "ru": "HIIT",
+    "it": "HIIT"
+  },
+  "HOLD": {
+    "ru": "ЗАДЕРЖКА",
+    "it": "TRATTIENI"
+  },
+  "HOLD %llds": {
+    "ru": "ЗАДЕРЖКА %lldс",
+    "it": "APNEA %llds"
+  },
+  "HOW IT WORKS": {
+    "ru": "КАК ЭТО РАБОТАЕТ",
+    "it": "COME FUNZIONA"
+  },
+  "HR": {
+    "ru": "ЧСС",
+    "it": "FC"
+  },
+  "HR RECOVERY  (5 MIN)": {
+    "ru": "ВОССТАНОВЛЕНИЕ ЧСС (5 МИН)",
+    "it": "RECUPERO FC (5 MIN)"
+  },
+  "HRV very low — consider stopping": {
+    "ru": "ВСР очень низкая — подумайте об остановке",
+    "it": "HRV molto bassa: valuta di fermarti"
+  },
+  "Hands Busy": {
+    "ru": "Работа руками",
+    "it": "Mani impegnate"
+  },
+  "Heart-Breath Coupling": {
+    "ru": "Связь сердца и дыхания",
+    "it": "Accoppiamento cuore-respiro"
+  },
+  "High vagal tone supports executive function, focus, and emotional regulation.": {
+    "ru": "Высокий тонус блуждающего нерва поддерживает исполнительные функции, концентрацию и регуляцию эмоций.",
+    "it": "Un tono vagale elevato sostiene funzioni esecutive, concentrazione e regolazione emotiva."
+  },
+  "Hiking": {
+    "ru": "Пеший поход",
+    "it": "Escursionismo"
+  },
+  "Hold": {
+    "ru": "Задержка",
+    "it": "Apnea"
+  },
+  "Hold Breath": {
+    "ru": "Задержка на выдохе",
+    "it": "Trattieni il respiro"
+  },
+  "Holds on empty, in sets": {
+    "ru": "Подходы с задержкой на выдохе",
+    "it": "Serie di apnee a polmoni vuoti"
+  },
+  "Holotropic": {
+    "ru": "Холотропное дыхание",
+    "it": "Olotropica"
+  },
+  "Hook Breath": {
+    "ru": "Дыхание «хук»",
+    "it": "Respiro «hook»"
+  },
+  "How do you feel right now?": {
+    "ru": "Как вы себя чувствуете сейчас?",
+    "it": "Come ti senti in questo momento?"
+  },
+  "Hum the whole way out": {
+    "ru": "Гудите на протяжении всего выдоха",
+    "it": "Emetti un ronzio per tutta l'espirazione"
+  },
+  "Humming": {
+    "ru": "Гудение",
+    "it": "Ronzio"
+  },
+  "INHALE": {
+    "ru": "ВДОХ",
+    "it": "INSPIRA"
+  },
+  "INHALE : EXHALE": {
+    "ru": "ВДОХ : ВЫДОХ",
+    "it": "INSPIRO : ESPIRO"
+  },
+  "Ice Bath": {
+    "ru": "Ледяная ванна",
+    "it": "Bagno di ghiaccio"
+  },
+  "Improve Sleep": {
+    "ru": "Улучшить сон",
+    "it": "Migliorare il sonno"
+  },
+  "In for four, hold seven, out for eight": {
+    "ru": "Вдох на четыре, задержка на семь, выдох на восемь",
+    "it": "Inspira per quattro, trattieni sette, espira per otto"
+  },
+  "In, pump, top up, release": {
+    "ru": "Вдох, расширение, довдох, выдох",
+    "it": "Inspira, espandi, completa, rilascia"
+  },
+  "Increased energy · Better focus": {
+    "ru": "Больше энергии · Лучше концентрация",
+    "it": "Più energia · Migliore concentrazione"
+  },
+  "Infrared Sauna": {
+    "ru": "Инфракрасная сауна",
+    "it": "Sauna a infrarossi"
+  },
+  "Intervals": {
+    "ru": "Интервалы",
+    "it": "Intervalli"
+  },
+  "Irritability": {
+    "ru": "Раздражительность",
+    "it": "Irritabilità"
+  },
+  "Kapalabhati": {
+    "ru": "Капалабхати",
+    "it": "Kapalabhati"
+  },
+  "LAST NIGHT'S SLEEP": {
+    "ru": "СОН ПРОШЛОЙ НОЧЬЮ",
+    "it": "SONNO DELLA SCORSA NOTTE"
+  },
+  "LEFT": {
+    "ru": "ОСТАЛОСЬ",
+    "it": "RIMANENTE"
+  },
+  "LIBRARY": {
+    "ru": "БИБЛИОТЕКА",
+    "it": "LIBRERIA"
+  },
+  "Latte": {
+    "ru": "Латте",
+    "it": "Latte macchiato"
+  },
+  "Let it go, slowly": {
+    "ru": "Медленно выдохните",
+    "it": "Lascia andare, lentamente"
+  },
+  "Log it": {
+    "ru": "Записать",
+    "it": "Registra"
+  },
+  "Logged to your activities.": {
+    "ru": "Сохранено в ваших занятиях.",
+    "it": "Salvato nelle tue attività."
+  },
+  "Long Run": {
+    "ru": "Длительный бег",
+    "it": "Corsa lunga"
+  },
+  "Longer Exhale": {
+    "ru": "Удлинённый выдох",
+    "it": "Espirazione prolungata"
+  },
+  "Loving-Kindness": {
+    "ru": "Любящая доброта",
+    "it": "Gentilezza amorevole"
+  },
+  "Low": {
+    "ru": "Низкий",
+    "it": "Basso"
+  },
+  "Lunch": {
+    "ru": "Обед",
+    "it": "Pranzo"
+  },
+  "MAX  %lld bpm": {
+    "ru": "МАКС. %lld уд/мин",
+    "it": "MAX  %lld bpm"
+  },
+  "Maintain Coherence": {
+    "ru": "Поддержать когерентность",
+    "it": "Mantieni la coerenza"
+  },
+  "Manage Stress": {
+    "ru": "Справиться со стрессом",
+    "it": "Gestire lo stress"
+  },
+  "Mantra": {
+    "ru": "Мантра",
+    "it": "Mantra"
+  },
+  "Martial Arts": {
+    "ru": "Боевые искусства",
+    "it": "Arti marziali"
+  },
+  "Max": {
+    "ru": "Макс.",
+    "it": "Max"
+  },
+  "Maximal holds on empty lungs, in sets.": {
+    "ru": "Максимальные задержки на пустых лёгких, по подходам.",
+    "it": "Serie di apnee massimali a polmoni vuoti."
+  },
+  "Meal": {
+    "ru": "Приём пищи",
+    "it": "Pasto"
+  },
+  "Meditation": {
+    "ru": "Медитация",
+    "it": "Meditazione"
+  },
+  "Meetings": {
+    "ru": "Встречи",
+    "it": "Riunioni"
+  },
+  "Moderate": {
+    "ru": "Умеренно",
+    "it": "Moderata"
+  },
+  "Movement": {
+    "ru": "Движение",
+    "it": "Movimento"
+  },
+  "NEXT · %@": {
+    "ru": "ДАЛЕЕ · %@",
+    "it": "POI · %@"
+  },
+  "NOTE": {
+    "ru": "НОТА",
+    "it": "NOTA"
+  },
+  "Nadi Shodhana": {
+    "ru": "Нади шодхана",
+    "it": "Nadi Shodhana"
+  },
+  "Nap": {
+    "ru": "Дневной сон",
+    "it": "Sonnellino"
+  },
+  "Nature Walk": {
+    "ru": "Прогулка на природе",
+    "it": "Passeggiata nella natura"
+  },
+  "No baseline in the five minutes before you started, so there is nothing to compare against.": {
+    "ru": "Нет исходных данных за пять минут до начала, поэтому сравнение невозможно.",
+    "it": "Non ci sono valori di base nei cinque minuti precedenti l'inizio, quindi manca un riferimento per il confronto."
+  },
+  "No reading during the session itself.": {
+    "ru": "Нет показаний во время самого занятия.",
+    "it": "Nessuna lettura durante la sessione."
+  },
+  "No reading either before or during the session.": {
+    "ru": "Нет показаний ни до, ни во время занятия.",
+    "it": "Nessuna lettura prima o durante la sessione."
+  },
+  "Not now": {
+    "ru": "Не сейчас",
+    "it": "Non ora"
+  },
+  "Nothing to count and nothing to change. Just notice each breath arriving and leaving.": {
+    "ru": "Ничего не считайте и не меняйте. Просто замечайте каждый вдох и выдох.",
+    "it": "Niente da contare e niente da cambiare. Nota soltanto ogni respiro che arriva e se ne va."
+  },
+  "Observation": {
+    "ru": "Наблюдение",
+    "it": "Osservazione"
+  },
+  "Ocean Breath": {
+    "ru": "Дыхание океана",
+    "it": "Respiro oceanico"
+  },
+  "One nostril at a time": {
+    "ru": "Дыхание через одну ноздрю",
+    "it": "Una narice alla volta"
+  },
+  "One strong push — all of it out": {
+    "ru": "Один сильный толчок — выдохните всё",
+    "it": "Una spinta decisa: fuori tutta l'aria"
+  },
+  "One strong sip, right to the top": {
+    "ru": "Один сильный довдох до конца",
+    "it": "Un'inspirazione decisa, fino in fondo"
+  },
+  "Open Awareness": {
+    "ru": "Открытое осознавание",
+    "it": "Consapevolezza aperta"
+  },
+  "Optimal": {
+    "ru": "Оптимально",
+    "it": "Ottimale"
+  },
+  "Over-breathing": {
+    "ru": "Гипервентиляция",
+    "it": "Iperventilazione"
+  },
+  "Oxygen Delivery": {
+    "ru": "Доставка кислорода",
+    "it": "Apporto di ossigeno"
+  },
+  "PACE": {
+    "ru": "РИТМ",
+    "it": "RITMO"
+  },
+  "PUMP": {
+    "ru": "РАСШИРЬТЕ РЁБРА",
+    "it": "ESPANDI"
+  },
+  "Pair your Polar H10 to get personalized real-time recommendations.": {
+    "ru": "Подключите Polar H10 для персональных рекомендаций в реальном времени.",
+    "it": "Associa Polar H10 per ricevere suggerimenti personalizzati in tempo reale."
+  },
+  "Parasympathetic brake ON — good time to push": {
+    "ru": "Парасимпатический тормоз включён — можно дать нагрузку",
+    "it": "Freno parasimpatico attivo: è il momento di spingere"
+  },
+  "Physiological Sigh": {
+    "ru": "Физиологический вздох",
+    "it": "Sospiro fisiologico"
+  },
+  "Pilates": {
+    "ru": "Пилатес",
+    "it": "Pilates"
+  },
+  "Power Lifting": {
+    "ru": "Пауэрлифтинг",
+    "it": "Powerlifting"
+  },
+  "Power Nap": {
+    "ru": "Короткий дневной сон",
+    "it": "Sonnellino breve"
+  },
+  "Pranayama": {
+    "ru": "Пранаяма",
+    "it": "Pranayama"
+  },
+  "Prefrontal Engagement": {
+    "ru": "Активация префронтальной коры",
+    "it": "Coinvolgimento prefrontale"
+  },
+  "Quiet": {
+    "ru": "Затишье",
+    "it": "Quiete"
+  },
+  "RATE": {
+    "ru": "ЧАСТОТА",
+    "it": "FREQUENZA"
+  },
+  "READY TO PUSH": {
+    "ru": "ГОТОВНОСТЬ К НАГРУЗКЕ",
+    "it": "PRONTO A SPINGERE"
+  },
+  "RECALIBRATE": {
+    "ru": "ПОВТОРИТЬ КАЛИБРОВКУ",
+    "it": "RICALIBRA"
+  },
+  "RECOVERING": {
+    "ru": "ВОССТАНОВЛЕНИЕ",
+    "it": "RECUPERO"
+  },
+  "RESONANCE": {
+    "ru": "РЕЗОНАНС",
+    "it": "RISONANZA"
+  },
+  "RIBS WIDE": {
+    "ru": "РАСШИРЬТЕ РЁБРА",
+    "it": "COSTOLE APERTE"
+  },
+  "RMSSD": {
+    "ru": "RMSSD",
+    "it": "RMSSD"
+  },
+  "RMSSD  (5 MIN)": {
+    "ru": "RMSSD (5 МИН)",
+    "it": "RMSSD (5 MIN)"
+  },
+  "RSA": {
+    "ru": "RSA",
+    "it": "RSA"
+  },
+  "RSA Amplification": {
+    "ru": "Усиление RSA",
+    "it": "Amplificazione RSA"
+  },
+  "RSA BIOFEEDBACK": {
+    "ru": "БИООБРАТНАЯ СВЯЗЬ RSA",
+    "it": "BIOFEEDBACK RSA"
+  },
+  "Reading": {
+    "ru": "Чтение",
+    "it": "Lettura"
+  },
+  "Reading...": {
+    "ru": "Измерение...",
+    "it": "Lettura..."
+  },
+  "Ready": {
+    "ru": "Готово",
+    "it": "Pronto"
+  },
+  "Real-time guidance": {
+    "ru": "Рекомендации в реальном времени",
+    "it": "Guida in tempo reale"
+  },
+  "Recovery": {
+    "ru": "Восстановление",
+    "it": "Recupero"
+  },
+  "Recovery Move": {
+    "ru": "Приём для восстановления",
+    "it": "Manovra di recupero"
+  },
+  "Reduce Anxiety": {
+    "ru": "Снизить тревогу",
+    "it": "Ridurre l'ansia"
+  },
+  "Reduced arousal · Improved HRV": {
+    "ru": "Меньше возбуждения · Лучше ВСР",
+    "it": "Meno attivazione · HRV migliore"
+  },
+  "Relaxing Breathing": {
+    "ru": "Расслабляющее дыхание",
+    "it": "Respirazione rilassante"
+  },
+  "Relaxing Breathing 4×6": {
+    "ru": "Расслабляющее дыхание 4×6",
+    "it": "Respirazione rilassante 4×6"
+  },
+  "Release": {
+    "ru": "Расслабление",
+    "it": "Rilascio"
+  },
+  "Remind me when the app is closed": {
+    "ru": "Напоминать, когда приложение закрыто",
+    "it": "Ricordamelo quando l'app è chiusa"
+  },
+  "Resistance": {
+    "ru": "Сопротивление",
+    "it": "Resistenza"
+  },
+  "Resonance": {
+    "ru": "Резонанс",
+    "it": "Risonanza"
+  },
+  "Resonance Breathing": {
+    "ru": "Резонансное дыхание",
+    "it": "Respirazione di risonanza"
+  },
+  "Rest": {
+    "ru": "Покой",
+    "it": "Riposo"
+  },
+  "Rest RMSSD": {
+    "ru": "RMSSD в покое",
+    "it": "RMSSD a riposo"
+  },
+  "Rhythmic diaphragmatic movement improves venous return and cerebral oxygenation.": {
+    "ru": "Ритмичное движение диафрагмы улучшает венозный возврат и снабжение мозга кислородом.",
+    "it": "Il movimento ritmico del diaframma migliora il ritorno venoso e l'ossigenazione cerebrale."
+  },
+  "Rounds": {
+    "ru": "Раунды",
+    "it": "Cicli"
+  },
+  "Rowing": {
+    "ru": "Гребля",
+    "it": "Canottaggio"
+  },
+  "Run": {
+    "ru": "Бег",
+    "it": "Corsa"
+  },
+  "SET": {
+    "ru": "ПОДХОД",
+    "it": "SERIE"
+  },
+  "SETS": {
+    "ru": "ПОДХОДЫ",
+    "it": "SERIE"
+  },
+  "SQUEEZE": {
+    "ru": "ВЫЖМИТЕ ВОЗДУХ",
+    "it": "SPINGI FUORI"
+  },
+  "START TRAINING": {
+    "ru": "НАЧАТЬ ТРЕНИРОВКУ",
+    "it": "INIZIA ALLENAMENTO"
+  },
+  "STRESS": {
+    "ru": "СТРЕСС",
+    "it": "STRESS"
+  },
+  "SYMPATHETIC": {
+    "ru": "СИМПАТИЧЕСКОЕ",
+    "it": "SIMPATICO"
+  },
+  "Sauna": {
+    "ru": "Сауна",
+    "it": "Sauna"
+  },
+  "Sensory": {
+    "ru": "Ощущения",
+    "it": "Sensoriale"
+  },
+  "Set up %@": {
+    "ru": "Настроить: %@",
+    "it": "Configura %@"
+  },
+  "Sharp out, passive in": {
+    "ru": "Резкий выдох, пассивный вдох",
+    "it": "Espiro deciso, inspiro passivo"
+  },
+  "Sharpen Focus": {
+    "ru": "Повысить концентрацию",
+    "it": "Aumentare la concentrazione"
+  },
+  "Sharpness": {
+    "ru": "Ясность ума",
+    "it": "Lucidità"
+  },
+  "Short bursts of fast breathing temporarily increase arousal and alertness.": {
+    "ru": "Короткие серии быстрого дыхания временно повышают возбуждение и бодрость.",
+    "it": "Brevi serie di respiri rapidi aumentano temporaneamente attivazione e vigilanza."
+  },
+  "Sit empty. Let the urge come and pass": {
+    "ru": "Останьтесь на выдохе. Позвольте позыву прийти и уйти",
+    "it": "Resta a polmoni vuoti. Lascia che lo stimolo arrivi e passi"
+  },
+  "Sit full. Jaw and shoulders loose": {
+    "ru": "Останьтесь на вдохе. Расслабьте челюсть и плечи",
+    "it": "Resta a polmoni pieni. Mascella e spalle rilassate"
+  },
+  "Sitali": {
+    "ru": "Ситали",
+    "it": "Sitali"
+  },
+  "Sitali / Sitkari": {
+    "ru": "Ситали / Ситкари",
+    "it": "Sitali / Sitkari"
+  },
+  "Skip": {
+    "ru": "Пропустить",
+    "it": "Salta"
+  },
+  "Sleep": {
+    "ru": "Сон",
+    "it": "Sonno"
+  },
+  "Slow breathing at resonance maximizes respiratory sinus arrhythmia amplitude.": {
+    "ru": "Медленное резонансное дыхание максимизирует амплитуду дыхательной синусовой аритмии.",
+    "it": "Il respiro lento alla risonanza massimizza l'ampiezza dell'aritmia sinusale respiratoria."
+  },
+  "Snack": {
+    "ru": "Перекус",
+    "it": "Spuntino"
+  },
+  "Something else": {
+    "ru": "Другой вариант",
+    "it": "Qualcos'altro"
+  },
+  "Spirits": {
+    "ru": "Крепкий алкоголь",
+    "it": "Superalcolici"
+  },
+  "Stacked inhales raise intrathoracic pressure and are held at the top.": {
+    "ru": "Ступенчатые вдохи повышают внутригрудное давление и заканчиваются задержкой.",
+    "it": "Le inspirazioni successive aumentano la pressione intratoracica e terminano con una ritenzione."
+  },
+  "Start": {
+    "ru": "Начать",
+    "it": "Inizia"
+  },
+  "Start %@": {
+    "ru": "Начать: %@",
+    "it": "Inizia %@"
+  },
+  "Start Activation": {
+    "ru": "Начать активацию",
+    "it": "Avvia attivazione"
+  },
+  "Start Breathing Reset": {
+    "ru": "Начать дыхательную перезагрузку",
+    "it": "Avvia reset respiratorio"
+  },
+  "Start Breathing Session": {
+    "ru": "Начать дыхательное занятие",
+    "it": "Avvia sessione di respirazione"
+  },
+  "Start Resonance": {
+    "ru": "Начать резонансное дыхание",
+    "it": "Avvia risonanza"
+  },
+  "Start Session": {
+    "ru": "Начать занятие",
+    "it": "Avvia sessione"
+  },
+  "Start shorter than you think. A hold on empty is far harder than the same seconds on full.": {
+    "ru": "Начните с более короткой задержки, чем планируете. На выдохе она гораздо труднее, чем такая же по времени на вдохе.",
+    "it": "Inizia con meno secondi di quanto pensi. Un'apnea a polmoni vuoti è molto più difficile della stessa durata a polmoni pieni."
+  },
+  "Steady": {
+    "ru": "Ровно",
+    "it": "Costante"
+  },
+  "Steam Room": {
+    "ru": "Парная",
+    "it": "Bagno turco"
+  },
+  "Stimulates the parasympathetic system to signal your body to relax.": {
+    "ru": "Стимулирует парасимпатическую систему, подавая телу сигнал расслабиться.",
+    "it": "Stimola il sistema parasimpatico per segnalare al corpo di rilassarsi."
+  },
+  "Stop": {
+    "ru": "Остановить",
+    "it": "Interrompi"
+  },
+  "Stress": {
+    "ru": "Стресс",
+    "it": "Stress"
+  },
+  "Stretching": {
+    "ru": "Растяжка",
+    "it": "Stretching"
+  },
+  "Sustained HRV · Peak focus": {
+    "ru": "Стабильная ВСР · Максимальная концентрация",
+    "it": "HRV sostenuta · Concentrazione ottimale"
+  },
+  "Swimming": {
+    "ru": "Плавание",
+    "it": "Nuoto"
+  },
+  "Sympathetic Activation": {
+    "ru": "Симпатическая активация",
+    "it": "Attivazione simpatica"
+  },
+  "Sympathetic dominant — complete your set": {
+    "ru": "Преобладает симпатическая активность — завершите подход",
+    "it": "Predominio simpatico: completa la serie"
+  },
+  "Synchronizes heart and breath rhythms to improve stress resilience.": {
+    "ru": "Синхронизирует ритмы сердца и дыхания для повышения устойчивости к стрессу.",
+    "it": "Sincronizza cuore e respiro per migliorare la resilienza allo stress."
+  },
+  "TAP WHEN YOU ARE READY": {
+    "ru": "НАЖМИТЕ, КОГДА БУДЕТЕ ГОТОВЫ",
+    "it": "TOCCA QUANDO SEI PRONTO"
+  },
+  "TEMPO": {
+    "ru": "ТЕМП",
+    "it": "TEMPO"
+  },
+  "TIME": {
+    "ru": "ВРЕМЯ",
+    "it": "DURATA"
+  },
+  "TOP UP": {
+    "ru": "ДОВДОХ",
+    "it": "COMPLETA"
+  },
+  "TRANSITIONING": {
+    "ru": "ПЕРЕХОД",
+    "it": "TRANSIZIONE"
+  },
+  "Tempo Run": {
+    "ru": "Темповый бег",
+    "it": "Corsa a ritmo sostenuto"
+  },
+  "The baseline was zero, so a percentage change is undefined.": {
+    "ru": "Исходное значение равно нулю, поэтому процентное изменение не определено.",
+    "it": "Il valore di base era zero, quindi la variazione percentuale non è definita."
+  },
+  "The day as a whole, not its best moment.": {
+    "ru": "Весь день в целом, а не его лучший момент.",
+    "it": "La giornata nel suo insieme, non il momento migliore."
+  },
+  "Thermal": {
+    "ru": "Температурные процедуры",
+    "it": "Pratiche termiche"
+  },
+  "Tick": {
+    "ru": "Отсчёт",
+    "it": "Istante"
+  },
+  "Trail Run": {
+    "ru": "Бег по пересечённой местности",
+    "it": "Trail running"
+  },
+  "Transcendental": {
+    "ru": "Трансцендентальная",
+    "it": "Trascendentale"
+  },
+  "Treadmill": {
+    "ru": "Беговая дорожка",
+    "it": "Tapis roulant"
+  },
+  "Tummo": {
+    "ru": "Туммо",
+    "it": "Tummo"
+  },
+  "Two breaths in, one long breath out": {
+    "ru": "Два вдоха, один долгий выдох",
+    "it": "Due inspirazioni, una lunga espirazione"
+  },
+  "Ujjayi": {
+    "ru": "Уджайи",
+    "it": "Ujjayi"
+  },
+  "Unpaced": {
+    "ru": "Без заданного ритма",
+    "it": "Senza ritmo imposto"
+  },
+  "Use energizing breath cycles to raise arousal and increase engagement.": {
+    "ru": "Используйте бодрящие дыхательные циклы для повышения тонуса и вовлечённости.",
+    "it": "Usa cicli respiratori energizzanti per aumentare attivazione e coinvolgimento."
+  },
+  "VENTRAL VAGAL": {
+    "ru": "ВЕНТРАЛЬНОЕ ВАГУСНОЕ",
+    "it": "VAGALE VENTRALE"
+  },
+  "Vagal Tone": {
+    "ru": "Вагусный тонус",
+    "it": "Tono vagale"
+  },
+  "Vagus Nerve Activation": {
+    "ru": "Активация блуждающего нерва",
+    "it": "Attivazione del nervo vago"
+  },
+  "Vipassana": {
+    "ru": "Випассана",
+    "it": "Vipassana"
+  },
+  "WATCH YOUR BREATH": {
+    "ru": "НАБЛЮДАЙТЕ ЗА ДЫХАНИЕМ",
+    "it": "OSSERVA IL RESPIRO"
+  },
+  "Waiting for HRV data…": {
+    "ru": "Ожидание данных ВСР…",
+    "it": "In attesa dei dati HRV…"
+  },
+  "Walk": {
+    "ru": "Ходьба",
+    "it": "Camminata"
+  },
+  "Watch the breath. Change nothing.": {
+    "ru": "Наблюдайте за дыханием. Ничего не меняйте.",
+    "it": "Osserva il respiro. Non cambiare nulla."
+  },
+  "Wim Hof": {
+    "ru": "Вим Хоф",
+    "it": "Wim Hof"
+  },
+  "Wine": {
+    "ru": "Вино",
+    "it": "Vino"
+  },
+  "Work": {
+    "ru": "Работа",
+    "it": "Lavoro"
+  },
+  "YOUR PACE": {
+    "ru": "ВАШ РИТМ",
+    "it": "IL TUO RITMO"
+  },
+  "Yesterday, on average": {
+    "ru": "Вчера, в среднем",
+    "it": "Ieri, in media"
+  },
+  "Yoga": {
+    "ru": "Йога",
+    "it": "Yoga"
+  },
+  "Yoga Nidra": {
+    "ru": "Йога-нидра",
+    "it": "Yoga Nidra"
+  },
+  "You're in a great state. A short resonance session will deepen and sustain this.": {
+    "ru": "Вы в хорошем состоянии. Короткое занятие резонансным дыханием поможет его углубить и сохранить.",
+    "it": "Sei in un ottimo stato. Una breve sessione di risonanza lo renderà più profondo e duraturo."
+  },
+  "Your body is responding to stress. Your nervous system is in an activated state right now.": {
+    "ru": "Ваше тело реагирует на стресс. Сейчас нервная система находится в состоянии возбуждения.",
+    "it": "Il tuo corpo risponde allo stress. In questo momento il sistema nervoso è in uno stato di attivazione."
+  },
+  "Your nervous system appears quiet or fatigued. Energy and engagement are low.": {
+    "ru": "Нервная система выглядит заторможенной или уставшей. Энергия и вовлечённость снижены.",
+    "it": "Il sistema nervoso appare quieto o affaticato. Energia e coinvolgimento sono bassi."
+  },
+  "Your nervous system is calm and regulated. You're ready to focus or connect.": {
+    "ru": "Ваша нервная система спокойна и сбалансирована. Вы готовы к концентрации и общению.",
+    "it": "Il sistema nervoso è calmo e regolato. Sei pronto a concentrarti o a entrare in relazione."
+  },
+  "Zen": {
+    "ru": "Дзен",
+    "it": "Zen"
+  },
+  "avg of %lld/%lld metrics": {
+    "ru": "среднее по %lld/%lld показателям",
+    "it": "media di %lld/%lld metriche"
+  },
+  "bpm": {
+    "ru": "уд/мин",
+    "it": "bpm"
+  },
+  "br/min": {
+    "ru": "дых/мин",
+    "it": "resp/min"
+  },
+  "broken": {
+    "ru": "прерывистый",
+    "it": "interrotto"
+  },
+  "calm": {
+    "ru": "спокойно",
+    "it": "calma"
+  },
+  "charged": {
+    "ru": "полон сил",
+    "it": "carica"
+  },
+  "cm / kg": {
+    "ru": "см / кг",
+    "it": "cm / kg"
+  },
+  "deep": {
+    "ru": "глубокий",
+    "it": "profondo"
+  },
+  "depleted": {
+    "ru": "истощение",
+    "it": "esaurimento"
+  },
+  "easy": {
+    "ru": "легко",
+    "it": "tranquillo"
+  },
+  "ft / lb": {
+    "ru": "футы / фунты",
+    "it": "piedi / lb"
+  },
+  "great": {
+    "ru": "отлично",
+    "it": "ottimo"
+  },
+  "low": {
+    "ru": "низко",
+    "it": "basso"
+  },
+  "max": {
+    "ru": "макс.",
+    "it": "max"
+  },
+  "ms": {
+    "ru": "мс",
+    "it": "ms"
+  },
+  "not changed": {
+    "ru": "без изменений",
+    "it": "invariata"
+  },
+  "not set": {
+    "ru": "не задано",
+    "it": "non impostato"
+  },
+  "on edge": {
+    "ru": "на пределе",
+    "it": "tensione"
+  },
+  "ready": {
+    "ru": "готово",
+    "it": "pronto"
+  },
+  "rest": {
+    "ru": "покой",
+    "it": "riposo"
+  },
+  "scattered": {
+    "ru": "рассеянность",
+    "it": "dispersa"
+  },
+  "set-based": {
+    "ru": "по подходам",
+    "it": "in serie"
+  },
+  "sharp": {
+    "ru": "ясность",
+    "it": "lucida"
+  },
+  "stacked, not cyclic": {
+    "ru": "ступенчатое, не циклическое",
+    "it": "a più riprese, non ciclica"
+  },
+  "under load": {
+    "ru": "под нагрузкой",
+    "it": "sotto pressione"
+  },
+  "~%.2g–%.2g/min": {
+    "ru": "~%.2g–%.2g/мин",
+    "it": "~%.2g–%.2g/min"
+  },
+  "~2 min": {
+    "ru": "~2 мин",
+    "it": "~2 min"
+  },
+  "~5 min": {
+    "ru": "~5 мин",
+    "it": "~5 min"
+  },
+  "·": {
+    "ru": "·",
+    "it": "·"
+  },
+  "—": {
+    "ru": "—",
+    "it": "—"
+  },
+  " It needs %@ of steady signal before it can be computed at all.": {
+    "ru": " Для расчёта требуется %@ стабильного сигнала.",
+    "it": " Per calcolarlo servono %@ di segnale stabile."
+  },
+  "A double in-breath and one long out-breath, repeated. The fastest route down that has been trialled.": {
+    "ru": "Повторяйте двойной вдох и один длинный выдох. Самый быстрый изученный способ снизить возбуждение.",
+    "it": "Un'inspirazione doppia e una lunga espirazione, ripetute. La via più rapida per ridurre l'attivazione tra quelle studiate."
+  },
+  "A doubled exhale is slow going at first. If the last counts feel forced, shorten the whole cycle rather than breaking the ratio — the ratio is what you are practising.": {
+    "ru": "Поначалу удвоенный выдох даётся непросто. Если последние счёты требуют усилия, сократите весь цикл, сохранив соотношение: именно его вы и тренируете.",
+    "it": "All'inizio, un'espirazione doppia può sembrare lunga. Se gli ultimi tempi richiedono sforzo, accorcia l'intero ciclo senza cambiare il rapporto: è quello che stai allenando."
+  },
+  "A hold also brings on the diving response — the heart slows and the spleen squeezes a reserve of red cells into circulation — and repeating it is the stimulus the adaptations are built on.": {
+    "ru": "Задержка также запускает нырятельный рефлекс: сердце замедляется, а селезёнка выбрасывает запас эритроцитов в кровоток. Повторение этого служит стимулом для адаптации.",
+    "it": "L'apnea attiva anche il riflesso d'immersione: il cuore rallenta e la milza immette in circolo una riserva di globuli rossi. La ripetizione è lo stimolo su cui si costruiscono gli adattamenti."
+  },
+  "A hold also triggers the diving response — the heart slows and the spleen squeezes a reserve of red cells into circulation. Repeating it is the stimulus the adaptations are built on.": {
+    "ru": "Задержка также запускает нырятельный рефлекс: сердце замедляется, а селезёнка выбрасывает запас эритроцитов в кровоток. Повторение этого служит стимулом для адаптации.",
+    "it": "L'apnea attiva anche il riflesso d'immersione: il cuore rallenta e la milza immette in circolo una riserva di globuli rossi. La ripetizione è lo stimolo su cui si costruiscono gli adattamenti."
+  },
+  "A large inflation loads the stretch receptors in the lungs and the slow exhale that follows unloads them. That rise-and-release is a strong version of the swing every slow breath makes, which is why the exhale here is the part to take your time over.": {
+    "ru": "Сильное наполнение лёгких нагружает рецепторы растяжения, а последующий медленный выдох снимает эту нагрузку. Этот подъём и отпускание усиливают колебание, возникающее при каждом медленном вдохе и выдохе. Поэтому здесь особенно важно не торопить выдох.",
+    "it": "Una grande inspirazione stimola i recettori di stiramento nei polmoni; la lenta espirazione successiva li scarica. Questo aumento e rilascio amplifica l'oscillazione di ogni respiro lento: per questo è soprattutto l'espirazione a richiedere tempo."
+  },
+  "A month-long randomised trial of three breathwork practices against mindfulness. Box breathing improved mood and lowered anxiety — though exhale-focused breathing improved mood more.": {
+    "ru": "Месячное рандомизированное исследование сравнивало три дыхательные практики с осознанностью. Квадратное дыхание улучшало настроение и снижало тревогу, хотя дыхание с акцентом на выдохе улучшало настроение сильнее.",
+    "it": "Uno studio randomizzato di un mese ha confrontato tre pratiche respiratorie con la mindfulness. La respirazione quadrata migliorava l'umore e riduceva l'ansia, ma quella centrata sull'espirazione migliorava maggiormente l'umore."
+  },
+  "A narrowed airway or a closed nostril. The resistance is the intervention; the rate follows from it.": {
+    "ru": "Сужение дыхательных путей или закрытая ноздря. Воздействие создаёт сопротивление, а частота дыхания меняется вслед за ним.",
+    "it": "Vie aeree ristrette o una narice chiusa. L'intervento è la resistenza; la frequenza ne consegue."
+  },
+  "A rising CO₂ is also what makes this one to approach carefully. Air hunger is the sensation, and for some people it is the trigger rather than the remedy — if the hold brings on alarm rather than settling, stop and use an even breath instead.": {
+    "ru": "Рост CO₂ требует осторожного подхода. Возникает чувство нехватки воздуха, и для некоторых оно становится провокатором, а не средством облегчения. Если задержка вызывает тревогу вместо спокойствия, остановитесь и перейдите к ровному дыханию.",
+    "it": "L'aumento della CO₂ richiede anche cautela. La sensazione è fame d'aria e per alcuni è un fattore scatenante, non un rimedio. Se l'apnea provoca allarme anziché calma, fermati e passa a un respiro regolare."
+  },
+  "A seven-count hold on a full breath. CO₂ accumulation is a recognised panic-provocation model, so this stays outside the measured comparison set.": {
+    "ru": "Задержка на семь счётов с полными лёгкими. Накопление CO₂ — признанная модель провокации паники, поэтому практика не входит в измеряемый набор для сравнения.",
+    "it": "Una ritenzione di sette tempi a polmoni pieni. L'accumulo di CO₂ è un modello riconosciuto di provocazione del panico: questa pratica resta fuori dall'insieme di confronto misurato."
+  },
+  "A short guided breathing cycle to activate your parasympathetic nervous system and lower arousal.": {
+    "ru": "Короткий управляемый дыхательный цикл для активации парасимпатической нервной системы и снижения возбуждения.",
+    "it": "Un breve ciclo respiratorio guidato per attivare il sistema nervoso parasimpatico e ridurre l'attivazione."
+  },
+  "A short, firm inhale, then a forceful exhale against a braced trunk — the sound is a sharp \"hook\". Two or three of them, fifteen to thirty seconds in total, and then you go back to breathing normally. It is a move, not a session.": {
+    "ru": "Короткий уверенный вдох, затем сильный выдох при напряжённом корпусе со звуком резкого «хук». Повторите два-три раза, всего пятнадцать–тридцать секунд, затем вернитесь к обычному дыханию. Это отдельный приём, а не полноценное занятие.",
+    "it": "Un'inspirazione breve e decisa, poi un'espirazione forzata con il tronco contratto: il suono è un «hook» secco. Due o tre ripetizioni, per quindici-trenta secondi in tutto, poi torna a respirare normalmente. È una manovra, non una sessione."
+  },
+  "About six cycles a minute, no holds: the breath meets the slow wave already running in your blood pressure.": {
+    "ru": "Около шести циклов в минуту, без задержек: дыхание совпадает с медленной волной, уже существующей в артериальном давлении.",
+    "it": "Circa sei cicli al minuto, senza apnee: il respiro incontra l'onda lenta già presente nella pressione arteriosa."
+  },
+  "Across the literature, breathing under about ten a minute shifts autonomic balance toward the parasympathetic side and is associated with reduced anxiety.": {
+    "ru": "В исследованиях дыхание с частотой менее примерно десяти раз в минуту смещает вегетативный баланс в парасимпатическую сторону и связано со снижением тревоги.",
+    "it": "Nella letteratura, respirare meno di circa dieci volte al minuto sposta l'equilibrio autonomico verso il parasimpatico ed è associato a una riduzione dell'ansia."
+  },
+  "An even breath in and out with nothing held at either end, at the classic five-and-a-half-second cadence — about five and a half breaths a minute. Set the pace in seconds a side, anywhere from three to eight, in halves. The ring shows the whole cycle and the beat keeps you on it.": {
+    "ru": "Ровные вдох и выдох без задержек, в классическом ритме по пять с половиной секунд — примерно пять с половиной дыханий в минуту. Задайте длительность каждой фазы от трёх до восьми секунд с шагом в полсекунды. Кольцо показывает весь цикл, а удары помогают держать ритм.",
+    "it": "Inspiro ed espiro regolari, senza apnee, alla cadenza classica di cinque secondi e mezzo per fase: circa cinque respiri e mezzo al minuto. Imposta ogni fase da tre a otto secondi, a passi di mezzo secondo. L'anello mostra l'intero ciclo e il battito ti aiuta a seguirlo."
+  },
+  "An even four-part breath used by people who need to stay level under load. A metronome counts each beat so you can keep the rhythm with your eyes closed, and the box on screen shows exactly where you are in the cycle. Set the time, pace and tempo at the bottom of the session.": {
+    "ru": "Ровное четырёхчастное дыхание для тех, кому важно сохранять спокойствие под нагрузкой. Метроном отсчитывает каждый удар, позволяя держать ритм с закрытыми глазами, а квадрат на экране показывает ваше место в цикле. Длительность, ритм и темп настраиваются внизу экрана занятия.",
+    "it": "Un respiro regolare in quattro fasi per chi deve restare stabile sotto pressione. Il metronomo scandisce ogni tempo, così puoi mantenere il ritmo a occhi chiusi, mentre il quadrato mostra il punto esatto del ciclo. Imposta durata, ritmo e tempo in fondo alla schermata della sessione."
+  },
+  "Attention rests on the breath where you feel it most clearly — at the nostrils, or in the belly — and the breath is left entirely alone. Long or short, rough or smooth, you note it and let it be. There is no pacer here and there is not meant to be: the instant you start steering the breath, this becomes a different practice.": {
+    "ru": "Направьте внимание на дыхание там, где оно ощущается яснее всего: у ноздрей или в животе. Само дыхание оставьте в покое. Длинное или короткое, неровное или плавное — замечайте и позволяйте ему быть. Здесь намеренно нет задающего ритм сигнала: как только вы начинаете управлять дыханием, это уже другая практика.",
+    "it": "Porta l'attenzione dove senti meglio il respiro, alle narici o nell'addome, e lascialo del tutto libero. Lungo o corto, ruvido o fluido: lo noti e lo lasci essere. Qui non c'è un ritmo guidato, volutamente: appena inizi a dirigere il respiro, diventa un'altra pratica."
+  },
+  "Because the rhythm is not steady, a cycles-per-minute figure only loosely describes it — expect somewhere around five to eight. That is worth knowing before comparing its variability numbers with a metronome-paced practice.": {
+    "ru": "Ритм здесь непостоянный, поэтому число циклов в минуту описывает его лишь приблизительно: ожидайте около пяти–восьми. Это стоит учитывать перед сравнением показателей ВСР с практикой под метроном.",
+    "it": "Poiché il ritmo non è costante, i cicli al minuto lo descrivono solo approssimativamente: aspettati circa cinque-otto. Tienilo presente prima di confrontarne la variabilità con una pratica scandita dal metronomo."
+  },
+  "Between about five and six seconds each way, the breath falls into step with the baroreflex — the loop that corrects blood pressure beat to beat — and heart rate swings furthest with each breath.": {
+    "ru": "При длительности около пяти–шести секунд на каждую фазу дыхание синхронизируется с барорефлексом — контуром, корректирующим давление от удара к удару, — и колебания пульса с каждым дыханием становятся максимальными.",
+    "it": "Con circa cinque-sei secondi per fase, il respiro si sincronizza con il baroriflesso, il circuito che corregge la pressione a ogni battito, e la frequenza cardiaca oscilla al massimo a ogni respiro."
+  },
+  "Blood pressure and heart rate carry a slow oscillation at roughly a tenth of a hertz — the wave Ludwig Traube and Ewald Hering described in the 1860s, still called the Traube–Hering wave. Five seconds each way is a ten-second cycle, which is exactly a tenth of a hertz, so this breath lands on that wave rather than beside it.": {
+    "ru": "В давлении и пульсе есть медленное колебание около одной десятой герца — волна, описанная Людвигом Траубе и Эвальдом Герингом в 1860-х и до сих пор называемая волной Траубе–Геринга. По пять секунд на вдох и выдох дают десятисекундный цикл, то есть ровно одну десятую герца. Такое дыхание совпадает с этой волной.",
+    "it": "Pressione e frequenza cardiaca presentano un'oscillazione lenta di circa un decimo di hertz: l'onda descritta da Ludwig Traube ed Ewald Hering negli anni 1860, ancora chiamata onda di Traube-Hering. Cinque secondi per fase fanno un ciclo di dieci secondi, esattamente un decimo di hertz: questo respiro si colloca su quell'onda."
+  },
+  "Breathe in and out through the nose with the back of the throat slightly closed, as if fogging a window with the mouth shut. The sound is soft and oceanic and should be even in both directions. The narrowing slows the breath by itself — expect something in the five-to-eight range without counting.": {
+    "ru": "Вдыхайте и выдыхайте через нос, слегка сужая заднюю часть горла, словно запотеваете стекло с закрытым ртом. Звук мягкий, похожий на шум океана, одинаковый в обоих направлениях. Сужение само замедляет дыхание: без счёта получится примерно пять–восемь раз в минуту.",
+    "it": "Inspira ed espira dal naso restringendo leggermente la gola, come per appannare un vetro a bocca chiusa. Il suono è morbido, simile al mare, e uniforme nelle due direzioni. La restrizione rallenta da sola il respiro: aspettati circa cinque-otto respiri al minuto senza contare."
+  },
+  "Breathe in as you normally would. Hold what you have and widen the ribs against it — a pump rather than more air. Then take one more sip right to the top, and let the whole thing go slowly. Each round reaches a fuller chest than a single breath gets to on its own. Sit upright, work at the edge of comfortable rather than past it, and stop if you feel light-headed.": {
+    "ru": "Вдохните как обычно. Удерживая воздух, расширьте рёбра — это движение грудной клетки, а не дополнительный вдох. Затем сделайте один довдох до конца и медленно выдохните всё. Каждый цикл наполняет грудь полнее, чем одиночный вдох. Сидите прямо, оставайтесь в пределах комфорта и остановитесь при головокружении.",
+    "it": "Inspira normalmente. Trattieni l'aria e allarga le costole: un'espansione, non altra aria. Poi aggiungi un'ultima inspirazione fino in fondo e lascia uscire tutto lentamente. Ogni ciclo riempie il torace più di un singolo respiro. Siedi eretto, resta entro il comfort e fermati se senti stordimento."
+  },
+  "Breathe in naturally and sit full for fifteen. Take one more sip at the top, let it go, and sit empty for fifteen. Then press out the last of it and let the next breath come in on its own. Both ends of the breath are held, and both are finished a step past where the breath wanted to stop. Sit or lie down on land — never in or near water — and let a round go if the urge to breathe turns sharp.": {
+    "ru": "Вдохните естественно и задержитесь на вдохе на пятнадцать секунд. Сделайте довдох, выдохните и задержитесь на выдохе на пятнадцать. Затем выжмите остаток воздуха и позвольте следующему вдоху прийти самому. Оба конца дыхания удерживаются и завершаются чуть дальше естественной точки остановки. Сидите или лежите на суше, никогда в воде или рядом с ней; прервите цикл, если позыв вдохнуть станет резким.",
+    "it": "Inspira naturalmente e resta a polmoni pieni per quindici secondi. Aggiungi un ultimo sorso d'aria, espira e resta a polmoni vuoti per quindici. Poi spingi fuori l'ultima aria e lascia arrivare da sola l'inspirazione successiva. Entrambe le estremità del respiro sono trattenute e completate poco oltre il punto naturale di arresto. Siedi o sdraiati sulla terraferma, mai in acqua o vicino all'acqua, e interrompi il ciclo se lo stimolo a respirare diventa forte."
+  },
+  "Breathe in normally through the nose, then hum on the way out — a steady, low bee-like sound held until the breath runs out. Ears lightly closed with the fingers makes the sound fill your head, which is most of the point. The humming stretches the exhale on its own, so the rate settles somewhere around five to seven a minute without being counted.": {
+    "ru": "Обычно вдохните через нос, затем гудите на выдохе ровным низким звуком, похожим на жужжание пчелы, пока воздух не закончится. Если слегка закрыть уши пальцами, звук заполнит голову — в этом и состоит большая часть смысла. Гудение само удлиняет выдох, и без счёта частота устанавливается примерно на пяти–семи дыханиях в минуту.",
+    "it": "Inspira normalmente dal naso, poi espira con un ronzio basso e costante, simile a un'ape, finché l'aria finisce. Chiudere leggermente le orecchie con le dita fa riempire la testa di suono: è gran parte dello scopo. Il ronzio prolunga da solo l'espirazione e la frequenza si assesta intorno a cinque-sette respiri al minuto senza contare."
+  },
+  "Breathe in through the nose, then — without breathing out — take a second, shorter sip of air on top. Then let it all go slowly through the mouth, longer than both inhales together. Repeat. Five minutes is the tested dose, and it is the whole session; this is not a practice you sit in for twenty.": {
+    "ru": "Вдохните через нос и, не выдыхая, сделайте второй, более короткий довдох. Затем медленно выдохните всё через рот; выдох должен быть длиннее обоих вдохов вместе. Повторяйте. Изученная длительность — пять минут, это всё занятие; эта практика не рассчитана на двадцать минут.",
+    "it": "Inspira dal naso e, senza espirare, aggiungi una seconda inspirazione più breve. Poi lascia uscire lentamente tutta l'aria dalla bocca, più a lungo delle due inspirazioni insieme. Ripeti. La dose studiata è di cinque minuti e costituisce l'intera sessione: non è una pratica da prolungare per venti minuti."
+  },
+  "Close the right nostril and breathe in through the left; close the left and breathe out through the right; in through the right, out through the left. That is one round. The hand does the switching, so the breath is unhurried by necessity — four to six cycles a minute is typical.": {
+    "ru": "Закройте правую ноздрю и вдохните через левую; закройте левую и выдохните через правую; вдохните через правую, выдохните через левую. Это один круг. Переключение рукой само делает дыхание неторопливым; обычно получается четыре–шесть циклов в минуту.",
+    "it": "Chiudi la narice destra e inspira dalla sinistra; chiudi la sinistra ed espira dalla destra; inspira dalla destra ed espira dalla sinistra. Questo è un giro. La mano gestisce il cambio, rendendo il respiro necessariamente lento: sono tipici quattro-sei cicli al minuto."
+  },
+  "Counting to a click rather than watching a clock gives attention something concrete to hold, and the accented click opens each phase, so the turn is heard rather than read.": {
+    "ru": "Счёт под щелчки даёт вниманию конкретную опору вместо наблюдения за часами. Акцентированный щелчок начинает каждую фазу, поэтому переход можно услышать, а не увидеть.",
+    "it": "Contare seguendo un clic, anziché guardare un orologio, dà all'attenzione un appiglio concreto. Un clic accentato apre ogni fase, così il cambio si sente invece di leggerlo."
+  },
+  "Curl the tongue into a tube and breathe in through it — or, if your tongue does not curl, draw the air in through lightly clenched teeth with the lips parted. That is Sitkari, and it works the same way. Breathe out through the nose. The air arrives noticeably cool.": {
+    "ru": "Сверните язык трубочкой и вдыхайте через неё. Если язык не сворачивается, вдыхайте сквозь слегка сомкнутые зубы, разомкнув губы: это Ситкари, и механизм тот же. Выдыхайте через нос. Воздух ощущается заметно прохладным.",
+    "it": "Arrotola la lingua a tubo e inspira attraverso di essa. Se non riesci, inspira tra i denti leggermente serrati con le labbra aperte: è Sitkari e funziona allo stesso modo. Espira dal naso. L'aria risulta sensibilmente fresca."
+  },
+  "Deep, slow breathing before a business-case task raised heart rate variability and produced markedly more correct answers than normal breathing. The task measured decision quality, not creativity.": {
+    "ru": "Глубокое медленное дыхание перед решением бизнес-кейса повышало ВСР и давало заметно больше правильных ответов, чем обычное дыхание. Задание измеряло качество решений, а не творческие способности.",
+    "it": "Il respiro lento e profondo prima di un caso aziendale aumentava la variabilità cardiaca e portava a molte più risposte corrette rispetto al respiro normale. Il compito misurava la qualità delle decisioni, non la creatività."
+  },
+  "Drawing air across a wet tongue cools it by evaporation. The sensation is unmistakable and immediate, which is most of what this practice offers: a strong, novel sensory anchor that is hard to think past.": {
+    "ru": "Проходя над влажным языком, воздух охлаждается за счёт испарения. Это ощущается сразу и отчётливо. Именно это практика в основном и даёт: сильную, непривычную сенсорную опору, которую трудно игнорировать мыслями.",
+    "it": "Il passaggio dell'aria sulla lingua umida la raffredda per evaporazione. La sensazione è immediata e inconfondibile: è gran parte di ciò che offre questa pratica, un'ancora sensoriale forte e nuova, difficile da ignorare con i pensieri."
+  },
+  "Equal counts give the in-breath as much room as the out-breath. Heart rate climbs through each inhale as the vagal brake eases and falls through each exhale as it comes back on, so the swing is large and symmetrical — the rousing half and the calming half in equal measure. That balance is what the sharpness is made of.": {
+    "ru": "Равный счёт отводит вдоху столько же времени, сколько выдоху. На вдохе вагусный тормоз ослабевает и пульс растёт, на выдохе вновь включается и пульс снижается. Колебание становится большим и симметричным: бодрящая и успокаивающая половины уравновешены. Эта ясность и рождается из баланса.",
+    "it": "Tempi uguali danno all'inspiro lo stesso spazio dell'espiro. La frequenza cardiaca sale a ogni inspirazione quando il freno vagale si allenta, e scende a ogni espirazione quando si riattiva. L'oscillazione è ampia e simmetrica, con la metà attivante e quella calmante in uguale misura. Da questo equilibrio nasce la lucidità."
+  },
+  "Every other practice in this catalogue changes your breathing rate, and almost every heart-rate-variability number moves mechanically with that rate. This one does not change it — which is what makes it the measuring stick the others are read against.": {
+    "ru": "Все остальные практики каталога меняют частоту дыхания, а почти каждый показатель ВСР механически зависит от неё. Эта практика частоту не меняет, поэтому служит точкой отсчёта для сравнения остальных.",
+    "it": "Ogni altra pratica del catalogo modifica la frequenza respiratoria e quasi ogni valore di variabilità cardiaca cambia meccanicamente con essa. Questa non la modifica: per questo è il riferimento con cui leggere le altre."
+  },
+  "Filed as calming, but the mechanism is not the one the even-breath practices use. At three cycles a minute with a seven-count hold, carbon dioxide rises between breaths; the breath is nowhere near the ten-second wave that resonance breathing is built to meet. Grouping it with Coherent Breathing because both are slow would be grouping them by their labels.": {
+    "ru": "Практика относится к успокаивающим, но её механизм отличается от ровного дыхания. При трёх циклах в минуту и задержке на семь счётов CO₂ растёт между вдохами; до десятисекундной волны, на которую нацелено резонансное дыхание, здесь далеко. Объединять её с когерентным дыханием только из-за медленного темпа — значит группировать по названиям.",
+    "it": "È classificata come calmante, ma il meccanismo è diverso da quello del respiro regolare. A tre cicli al minuto, con una ritenzione di sette tempi, la CO₂ aumenta tra i respiri; si è lontani dall'onda di dieci secondi cercata dalla respirazione di risonanza. Accostarla alla respirazione coerente solo perché entrambe sono lente significherebbe raggrupparle per etichetta."
+  },
+  "Fill from the bottom up: the belly first, then the ribs widening sideways, then the upper chest. Let it out in the reverse order, unhurried and complete. Nothing is held. A full breath takes long enough that the rate lands around four to six a minute on its own.": {
+    "ru": "Наполняйтесь снизу вверх: сначала живот, затем рёбра расходятся в стороны, затем верх груди. Выдыхайте в обратном порядке, медленно и полностью. Задержек нет. Полный вдох занимает достаточно времени, чтобы частота сама снизилась примерно до четырёх–шести раз в минуту.",
+    "it": "Riempi dal basso: prima l'addome, poi le costole che si allargano ai lati, infine la parte alta del torace. Espira nell'ordine inverso, lentamente e del tutto. Nessuna ritenzione. Un respiro completo dura abbastanza da portare spontaneamente la frequenza a circa quattro-sei al minuto."
+  },
+  "Five counts in, five counts out, one count a second. An even breath with no weight on either side — and unlike most slow breathing, it is meant to sharpen rather than settle you. Do it with your eyes open, looking at something: keeping the visual field engaged is what keeps the session alert, and the same breath with the eyes closed drifts toward a wind-down. The tempo, what a count is worth, and each phase's count are all yours to set; the seconds fall out of the three.": {
+    "ru": "Пять счётов на вдох, пять на выдох, один счёт в секунду. Ровное дыхание без акцента на какой-либо фазе, направленное, в отличие от большинства медленных практик, на ясность, а не сонливость. Держите глаза открытыми и смотрите на что-нибудь: участие зрения сохраняет бодрость, тогда как тот же ритм с закрытыми глазами скорее успокаивает. Темп, длительность одного счёта и число счётов каждой фазы задаёте вы; из них получается время в секундах.",
+    "it": "Cinque tempi dentro, cinque fuori, un tempo al secondo. Un respiro regolare, senza favorire una fase, pensato per renderti più lucido anziché più quieto. Tieni gli occhi aperti e guarda qualcosa: coinvolgere il campo visivo mantiene vigile la sessione, mentre lo stesso respiro a occhi chiusi tende al rilassamento. Puoi impostare tempo, valore di ogni conteggio e numero di tempi per fase; da questi tre derivano i secondi."
+  },
+  "Four counts in, eight counts out — the out-breath twice the length of the in-breath, at one count a second. A twelve-second cycle, so five breaths a minute. This is the one to reach for when arousal is already high and the even breaths feel like too much work to hold.": {
+    "ru": "Четыре счёта на вдох, восемь на выдох, один счёт в секунду: выдох вдвое длиннее вдоха. Двенадцатисекундный цикл даёт пять дыханий в минуту. Попробуйте этот ритм, когда возбуждение уже высокое и держать равные вдох и выдох кажется слишком трудно.",
+    "it": "Quattro tempi dentro, otto fuori, un tempo al secondo: l'espirazione dura il doppio dell'inspirazione. Un ciclo di dodici secondi, quindi cinque respiri al minuto. È il ritmo a cui ricorrere quando l'attivazione è già alta e mantenere fasi uguali sembra troppo faticoso."
+  },
+  "Four counts in, six counts out, one count a second. The out-breath is half as long again as the in-breath — prolonged exhalation, and the shape that turns slow breathing into a way down. Expect the pulse to settle within the first minute or two and the edge to come off; ten minutes leaves most people calmer than it found them. Eyes closed is fine.": {
+    "ru": "Четыре счёта на вдох, шесть на выдох, один счёт в секунду. Выдох в полтора раза длиннее вдоха — такая форма превращает медленное дыхание в способ успокоиться. В первые одну-две минуты пульс обычно выравнивается и напряжение спадает; после десяти минут большинство чувствует больше спокойствия. Глаза можно закрыть.",
+    "it": "Quattro tempi dentro, sei fuori, un tempo al secondo. L'espirazione dura una volta e mezza l'inspirazione: è la forma che rende il respiro lento una via verso la calma. Aspettati che il polso si assesti e la tensione diminuisca nei primi uno-due minuti; dopo dieci minuti la maggior parte delle persone si sente più calma. Puoi tenere gli occhi chiusi."
+  },
+  "Half the airway at a time roughly doubles the resistance, which slows the breath and deepens it without any counting. Most of the measurable effect is likely this, and it is the part that is not in dispute.": {
+    "ru": "Использование половины дыхательного пути примерно удваивает сопротивление, замедляя и углубляя дыхание без счёта. Вероятно, именно этим объясняется большая часть измеримого эффекта, и эта часть не вызывает споров.",
+    "it": "Usare metà delle vie aeree alla volta raddoppia all'incirca la resistenza, rallentando e approfondendo il respiro senza contare. È probabilmente la maggior parte dell'effetto misurabile ed è la parte non controversa."
+  },
+  "Heart rate falls on every out-breath, as the vagal brake comes back on. Weighting the exhale spends more of each cycle on that side of the swing, so the pulse settles and vagally-mediated heart rate variability rises — the two markers that move first when arousal comes down.": {
+    "ru": "На каждом выдохе вагусный тормоз вновь включается и пульс падает. Удлиняя выдох, вы проводите больше времени на этой стороне колебания: пульс успокаивается, а вагусно-опосредованная ВСР растёт. Именно эти два показателя первыми меняются при снижении возбуждения.",
+    "it": "A ogni espirazione il freno vagale si riattiva e la frequenza cardiaca scende. Dare più spazio all'espiro prolunga questa parte dell'oscillazione: il polso si assesta e aumenta la variabilità cardiaca mediata dal vago, i primi due segnali della riduzione dell'attivazione."
+  },
+  "Heart rate falls through every out-breath as the vagal brake re-engages. Spending two-thirds of each cycle there is the most exhale-weighted shape most people can hold for ten minutes without straining.": {
+    "ru": "На каждом выдохе вагусный тормоз снова включается и пульс снижается. Две трети цикла на выдох — самое выраженное смещение, которое большинство может поддерживать десять минут без напряжения.",
+    "it": "La frequenza cardiaca scende durante ogni espirazione mentre il freno vagale si riattiva. Dedicarvi due terzi del ciclo è il maggior peso sull'espiro che molte persone riescono a mantenere per dieci minuti senza sforzo."
+  },
+  "Holding on empty lets carbon dioxide climb faster than a hold on full would. The urge to breathe is a response to that CO2, not to running out of oxygen, so this trains the tolerance rather than the supply.": {
+    "ru": "Задержка на пустых лёгких позволяет CO2 расти быстрее, чем на полных. Позыв вдохнуть возникает в ответ на этот CO2, а не на нехватку кислорода, поэтому здесь тренируется переносимость, а не запас.",
+    "it": "L'apnea a polmoni vuoti fa salire la CO2 più rapidamente rispetto a quella a polmoni pieni. Lo stimolo a respirare risponde a questa CO2, non all'esaurimento dell'ossigeno: si allena la tolleranza, non la scorta."
+  },
+  "Holding on full and on empty raises carbon dioxide, and the urge to breathe is a response to that rather than to running out of oxygen. Meeting the urge without acting on it is the thing being trained; the fifteen seconds is only the container.": {
+    "ru": "Задержки и на вдохе, и на выдохе повышают CO2; позыв дышать — ответ на него, а не на исчерпание кислорода. Тренируется способность встретить позыв, не следуя ему сразу; пятнадцать секунд лишь задают рамку.",
+    "it": "Trattenere a polmoni pieni e vuoti aumenta la CO2, e lo stimolo a respirare risponde a questo, non all'esaurimento dell'ossigeno. Si allena l'incontro con lo stimolo senza reagire subito; i quindici secondi sono solo la cornice."
+  },
+  "Holding the breath produced a stronger spleen contraction and a stronger cardiovascular diving response than breathing a stale gas mix — so it is the apnoea itself doing the work, not merely the falling oxygen.": {
+    "ru": "Задержка дыхания вызывала более сильное сокращение селезёнки и более выраженную сердечно-сосудистую нырятельную реакцию, чем дыхание отработанной газовой смесью. Значит, действует само апноэ, а не только снижение кислорода.",
+    "it": "L'apnea produceva una contrazione splenica e una risposta cardiovascolare d'immersione più forti rispetto al respiro di una miscela di gas già espirata: l'effetto dipende dall'apnea stessa, non soltanto dalla diminuzione dell'ossigeno."
+  },
+  "Holding the count near a handful of breaths a minute tips the autonomic balance toward the parasympathetic side: heart rate variability rises and physical arousal drops.": {
+    "ru": "Частота в несколько дыханий в минуту смещает вегетативный баланс в парасимпатическую сторону: ВСР растёт, а физическое возбуждение снижается.",
+    "it": "Mantenere pochi respiri al minuto sposta l'equilibrio autonomico verso il parasimpatico: aumenta la variabilità cardiaca e diminuisce l'attivazione fisica."
+  },
+  "Holds on both ends. Breath-holding and the CO₂ it accumulates are a recognised laboratory model for provoking panic, so this sits outside the measured comparison set.": {
+    "ru": "Задержки на обоих концах дыхания. Задержка и связанное с ней накопление CO₂ — признанная лабораторная модель провокации паники, поэтому практика не входит в измеряемый набор для сравнения.",
+    "it": "Ritenzioni in entrambe le fasi. L'apnea e la CO₂ che accumula sono un modello di laboratorio riconosciuto per provocare il panico: questa pratica resta fuori dall'insieme di confronto misurato."
+  },
+  "Holds, or a rate low enough that carbon dioxide rises between breaths. A different mechanism from resonance, whatever it is called.": {
+    "ru": "Задержки или настолько низкая частота, что CO₂ растёт между вдохами. Как бы ни называлась практика, это иной механизм, чем резонанс.",
+    "it": "Apnee o una frequenza abbastanza bassa da far aumentare la CO₂ tra i respiri. Qualunque sia il nome, il meccanismo è diverso dalla risonanza."
+  },
+  "Honest limits: \"activating\" here describes that breath-by-breath swing and how people report the state, not a measured rise in sympathetic tone, and no trial has compared eyes open against eyes closed for this breath. What is well evidenced is the autonomic effect of breathing at this rate, and that slow breathing before a demanding task improves how well the task goes.": {
+    "ru": "Границы доказательств: «активирующее» здесь описывает колебания от вдоха к выдоху и субъективные ощущения, а не измеренный рост симпатического тонуса. Открытые и закрытые глаза для этого ритма в исследованиях не сравнивали. Хорошо подтверждены вегетативный эффект такой частоты дыхания и улучшение выполнения сложной задачи после медленного дыхания.",
+    "it": "Limiti delle evidenze: «attivante» descrive qui l'oscillazione respiro per respiro e lo stato riferito dalle persone, non un aumento misurato del tono simpatico. Nessuno studio ha confrontato occhi aperti e chiusi per questo respiro. Sono ben documentati l'effetto autonomico a questa frequenza e il miglioramento delle prestazioni in un compito impegnativo dopo il respiro lento."
+  },
+  "Honest limits: a longer exhale is better evidenced for how it feels — mood, anxiety, perceived calm — than for producing a larger heart-rate-variability number than an even breath would. Take the ratio as the reliable route to the state, not as a bigger reading.": {
+    "ru": "Границы доказательств: для длинного выдоха лучше подтверждены изменения самочувствия — настроения, тревоги, ощущения спокойствия, — чем больший рост ВСР по сравнению с равным дыханием. Считайте соотношение надёжным путём к состоянию, а не к более высокой цифре.",
+    "it": "Limiti delle evidenze: per l'espirazione lunga sono meglio documentati gli effetti percepiti, su umore, ansia e calma, che un valore HRV superiore a quello del respiro regolare. Considera il rapporto una via affidabile verso lo stato, non verso un numero più alto."
+  },
+  "Honest limits: cited here for what the mechanism plainly does — slow the breath — using the general slow-breathing evidence. No trial in this catalogue tested ujjayi against an unrestricted breath at the same rate, which is the comparison that would show whether the resistance adds anything.": {
+    "ru": "Границы доказательств: здесь используются общие данные о медленном дыхании, поскольку именно его и создаёт этот механизм. Ни одно исследование в каталоге не сравнивало уджайи с дыханием без сужения при той же частоте. Именно такое сравнение показало бы, добавляет ли сопротивление что-либо.",
+    "it": "Limiti delle evidenze: si citano i dati generali sul respiro lento per ciò che il meccanismo fa chiaramente, cioè rallentarlo. Nessuno studio nel catalogo ha confrontato l'ujjayi con un respiro libero alla stessa frequenza: sarebbe il confronto necessario per capire se la resistenza aggiunge qualcosa."
+  },
+  "Honest limits: cited on the general slow-breathing evidence, which is about the rate this produces rather than about the layered technique specifically.": {
+    "ru": "Границы доказательств: приведены общие данные о медленном дыхании, относящиеся к получаемой частоте, а не конкретно к послойной технике.",
+    "it": "Limiti delle evidenze: i riferimenti generali sul respiro lento riguardano la frequenza ottenuta, non la tecnica a strati in sé."
+  },
+  "Honest limits: cited on the slow-breathing evidence, which covers the rate but not the alternation. Take the laterality claims as untested here rather than as supported.": {
+    "ru": "Границы доказательств: данные о медленном дыхании подтверждают эффект частоты, но не чередования ноздрей. Утверждения об эффекте стороны здесь следует считать непроверенными.",
+    "it": "Limiti delle evidenze: i dati sul respiro lento coprono la frequenza, non l'alternanza. Le affermazioni sugli effetti del lato vanno considerate non verificate qui."
+  },
+  "Honest limits: essentially untrialled as a discrete intervention. It is in the catalogue as a distinct mechanism worth measuring, not as a technique with evidence behind it.": {
+    "ru": "Границы доказательств: как отдельное воздействие практика почти не изучена. Она включена в каталог как особый механизм, который стоит измерять, а не как доказанная техника.",
+    "it": "Limiti delle evidenze: questa pratica è quasi priva di studi come intervento distinto. È nel catalogo come meccanismo specifico da misurare, non come tecnica sostenuta da evidenze."
+  },
+  "Honest limits: exhale-weighted breathing is better evidenced for how it feels than for producing a larger variability number than an even breath at the same rate. Take the shape as the route to the state, not as a bigger reading.": {
+    "ru": "Границы доказательств: для акцента на выдохе лучше подтверждено улучшение самочувствия, чем более высокая ВСР по сравнению с ровным дыханием той же частоты. Рассматривайте форму как путь к состоянию, а не к большей цифре.",
+    "it": "Limiti delle evidenze: il respiro centrato sull'espiro è meglio documentato per gli effetti percepiti che per una variabilità superiore al respiro regolare alla stessa frequenza. Considera la forma una via verso lo stato, non un numero più alto."
+  },
+  "Honest limits: not suitable during pregnancy, with uncontrolled high blood pressure, glaucoma, epilepsy, or a recent abdominal surgery, and not to be done standing or in water. No controlled trial is cited here because the ones in this catalogue are all about slow breathing, which this is not.": {
+    "ru": "Границы применения: не подходит при беременности, неконтролируемой гипертонии, глаукоме, эпилепсии или после недавней операции на животе; нельзя выполнять стоя или в воде. Контролируемых исследований здесь нет: все работы в каталоге посвящены медленному дыханию, а это другая практика.",
+    "it": "Limiti di utilizzo: non adatta in gravidanza, con ipertensione non controllata, glaucoma, epilessia o dopo un recente intervento addominale; non va eseguita in piedi o in acqua. Non si cita uno studio controllato perché quelli nel catalogo riguardano tutti il respiro lento, che è un'altra cosa."
+  },
+  "Honest limits: stacked inhalation is well established as a clinical technique for people who cannot fill their lungs unaided, where it is used to improve inspiratory volume and cough. Its use as a wellbeing practice in healthy adults borrows that mechanic without a trial behind it. The slow exhale is the part with the evidence.": {
+    "ru": "Границы доказательств: ступенчатые вдохи хорошо известны как клиническая техника для людей, которые не могут самостоятельно наполнить лёгкие; она увеличивает объём вдоха и эффективность кашля. Использование у здоровых взрослых для самочувствия заимствует этот механизм без подтверждающего исследования. Доказательства относятся к медленному выдоху.",
+    "it": "Limiti delle evidenze: le inspirazioni successive sono una tecnica clinica consolidata per chi non riesce a riempire i polmoni senza aiuto, usata per migliorare il volume inspiratorio e la tosse. L'impiego per il benessere di adulti sani ne riprende il meccanismo senza uno studio a sostegno. La parte documentata è l'espirazione lenta."
+  },
+  "Honest limits: the adaptations documented below come from divers holding far longer than this, and the review raises open questions about very heavy long-term practice. Short holds are where the risk-to-benefit sits well.": {
+    "ru": "Границы доказательств: описанные ниже адаптации наблюдались у ныряльщиков с гораздо более длительными задержками. Обзор также поднимает нерешённые вопросы об интенсивной многолетней практике. Короткие задержки дают более благоприятное соотношение риска и пользы.",
+    "it": "Limiti delle evidenze: gli adattamenti descritti sotto derivano da apneisti che trattengono il respiro molto più a lungo, e la rassegna solleva domande aperte sulla pratica molto intensa e prolungata. Le apnee brevi offrono il rapporto rischio-beneficio più favorevole."
+  },
+  "Honest limits: the evidence for attention-on-breath meditation is a separate literature from the slow-breathing evidence the paced practices rest on, and the two should not be borrowed across. Nothing is cited here for a physiological effect, because the point of this practice in this app is to have none.": {
+    "ru": "Границы доказательств: исследования медитации с вниманием к дыханию — отдельная область, отличная от данных о медленном дыхании, на которых основаны ритмические практики. Переносить доказательства между ними не следует. Физиологический эффект здесь не подкреплён ссылками, поскольку назначение этой практики в приложении — не создавать такого воздействия.",
+    "it": "Limiti delle evidenze: la meditazione sul respiro ha una letteratura distinta da quella sul respiro lento che sostiene le pratiche ritmate, e le evidenze non vanno trasferite dall'una all'altra. Qui non si citano effetti fisiologici, perché in questa app lo scopo della pratica è non introdurre quel tipo di intervento."
+  },
+  "Honest limits: the headline trial is a single month-long study with self-reported mood as the primary outcome. It is the freshest and best-controlled evidence in this catalogue, and it is still one study.": {
+    "ru": "Границы доказательств: основная работа — одно месячное исследование, где главным результатом было настроение по самоотчёту. Это самые свежие и лучше всего контролируемые данные в каталоге, но всё ещё только одно исследование.",
+    "it": "Limiti delle evidenze: lo studio principale è un'unica ricerca di un mese, con l'umore autoriferito come esito primario. È l'evidenza più recente e meglio controllata del catalogo, ma resta un solo studio."
+  },
+  "Honest limits: the training adaptations come from divers holding far longer than this, and the review below raises open questions about very heavy long-term practice. Short sets are where the risk-to-benefit sits well.": {
+    "ru": "Границы доказательств: тренировочные адаптации изучены у ныряльщиков, задерживающих дыхание гораздо дольше. Обзор ниже поднимает нерешённые вопросы об очень интенсивной многолетней практике. Короткие подходы дают более благоприятное соотношение риска и пользы.",
+    "it": "Limiti delle evidenze: gli adattamenti derivano da apneisti che trattengono il respiro molto più a lungo, e la rassegna sotto solleva domande aperte sulla pratica molto intensa nel lungo periodo. Le serie brevi offrono il rapporto rischio-beneficio più favorevole."
+  },
+  "Honest limits: the trial literature is small, mostly unblinded and mostly from a single region. Treat this as a technique with a clear mechanism for slowing the exhale and thin clinical evidence for the rest.": {
+    "ru": "Границы доказательств: исследований мало, большинство без ослепления и из одного региона. Рассматривайте это как технику с понятным механизмом удлинения выдоха и слабыми клиническими доказательствами остальных эффектов.",
+    "it": "Limiti delle evidenze: gli studi sono pochi, perlopiù non in cieco e concentrati in una sola regione. Considerala una tecnica con un meccanismo chiaro per rallentare l'espirazione e poche evidenze cliniche per il resto."
+  },
+  "Honest limits: this pattern is widely taught and thinly trialled. There is no controlled study in this catalogue supporting 4-7-8 specifically, and none is cited here rather than borrowing one about slow breathing in general — which is a different thing at a different rate.": {
+    "ru": "Границы доказательств: этот ритм широко преподают, но мало изучают. В каталоге нет контролируемого исследования, подтверждающего именно 4-7-8, поэтому ссылка не приводится: заимствовать данные об обычном медленном дыхании было бы неверно, ведь это другое воздействие с другой частотой.",
+    "it": "Limiti delle evidenze: questo schema è molto insegnato ma poco studiato. Nel catalogo non c'è uno studio controllato sul 4-7-8 in particolare e non se ne cita uno sul respiro lento generale, che è un intervento diverso a una frequenza diversa."
+  },
+  "Honest limits: untested here, and in the catalogue as a recovery hypothesis to be measured rather than a practice to be recommended.": {
+    "ru": "Границы доказательств: здесь практика не проверена и включена в каталог как гипотеза о восстановлении для измерения, а не как рекомендация.",
+    "it": "Limiti delle evidenze: non verificata qui; è nel catalogo come ipotesi di recupero da misurare, non come pratica da raccomandare."
+  },
+  "Humming narrows the airway at the vocal folds. The out-breath is slowed by the resistance rather than by a count, so the practice produces a long exhale without anyone having to hold one deliberately.": {
+    "ru": "Гудение сужает дыхательный путь на уровне голосовых складок. Выдох замедляется за счёт сопротивления, а не счёта, поэтому получается длинным без намеренного удержания.",
+    "it": "Il ronzio restringe le vie aeree alle corde vocali. L'espirazione rallenta per la resistenza, non per il conteggio, e si allunga senza doverla mantenere deliberatamente."
+  },
+  "In the trial below, five minutes a day of this beat both the other breathwork patterns tested and mindfulness meditation on mood improvement and on lowering resting breathing rate, over a month.": {
+    "ru": "В приведённом ниже месячном исследовании пять минут в день улучшали настроение и снижали частоту дыхания в покое сильнее, чем другие проверенные дыхательные ритмы и медитация осознанности.",
+    "it": "Nello studio di un mese riportato sotto, cinque minuti al giorno miglioravano l'umore e riducevano la frequenza respiratoria a riposo più degli altri schemi respiratori e della meditazione mindfulness esaminati."
+  },
+  "In through the nose for four counts, hold for seven, out through the mouth for eight. A nineteen-second cycle — a shade over three breaths a minute, which is roughly half the rate of the resonance practices. Usually done in four to eight cycles rather than for a set number of minutes, and most often at bedtime.": {
+    "ru": "Вдох через нос на четыре счёта, задержка на семь, выдох через рот на восемь. Девятнадцатисекундный цикл даёт чуть больше трёх дыханий в минуту — примерно вдвое реже резонансных практик. Обычно делают четыре–восемь циклов, а не заданное число минут, чаще всего перед сном.",
+    "it": "Inspira dal naso per quattro tempi, trattieni per sette, espira dalla bocca per otto. Un ciclo di diciannove secondi: poco più di tre respiri al minuto, circa metà della frequenza delle pratiche di risonanza. Di solito si eseguono quattro-otto cicli, non un numero fisso di minuti, spesso prima di dormire."
+  },
+  "It works on the session, not on the month — vagal activity rises while you are doing it, so a few minutes is a real intervention rather than a down payment.": {
+    "ru": "Эффект возникает в самом занятии, а не через месяц: вагусная активность растёт уже во время практики. Поэтому несколько минут — полноценное воздействие, а не только вклад в будущее.",
+    "it": "L'effetto riguarda la sessione, non il mese: l'attività vagale aumenta mentre pratichi. Pochi minuti sono quindi già un intervento reale, non soltanto un investimento futuro."
+  },
+  "Keep the effort in the throat, not the jaw or the face. Strain in this practice shows up as tension, and tension is the thing it is meant to be dissolving.": {
+    "ru": "Усилие должно оставаться в горле, а не в челюсти или лице. Перенапряжение здесь проявляется зажатостью, а именно её практика и призвана отпускать.",
+    "it": "Mantieni l'azione nella gola, non nella mascella o nel viso. Lo sforzo eccessivo si manifesta come tensione, proprio ciò che la pratica dovrebbe sciogliere."
+  },
+  "Learn this one lying down with a hand on the belly and a hand on the ribs before trying to apply it to anything paced. The pacer practices get easier once this is automatic.": {
+    "ru": "Сначала освойте это лёжа, положив одну руку на живот, а другую на рёбра, и лишь затем переносите навык в ритмические практики. Когда движение станет привычным, дыхание под задаваемый ритм будет легче.",
+    "it": "Imparala prima da sdraiato, con una mano sull'addome e una sulle costole, poi applicala alle pratiche ritmate. Quando diventa automatica, seguire un ritmo guidato risulta più facile."
+  },
+  "Nasal humming markedly raises nasal nitric oxide, which is a well-replicated measurement. What that does for anxiety or sleep is a separate question and much less settled; the two are often run together in claims about this practice, and they should not be.": {
+    "ru": "Гудение через нос заметно повышает уровень оксида азота в носовой полости — это многократно воспроизведённое измерение. Что это даёт для тревоги или сна, отдельный и гораздо менее решённый вопрос. В утверждениях о практике эти вещи часто смешивают, хотя не должны.",
+    "it": "Il ronzio nasale aumenta nettamente l'ossido nitrico nel naso: è una misura ben replicata. Gli effetti su ansia o sonno sono una questione distinta e molto meno chiara. Le due cose vengono spesso fuse nelle affermazioni sulla pratica, ma non dovrebbero esserlo."
+  },
+  "Nothing is held at either end and the inhale is unforced, which is what makes ten or twenty minutes sustainable where a more strenuous pattern would not be.": {
+    "ru": "Ни на одном конце нет задержки, а вдох остаётся свободным. Это позволяет заниматься десять–двадцать минут там, где более напряжённый ритм было бы трудно поддерживать.",
+    "it": "Non ci sono ritenzioni e l'inspirazione non è forzata. Questo rende sostenibili dieci-venti minuti, mentre uno schema più impegnativo non lo sarebbe."
+  },
+  "Nothing is held at either end, so the breath stays even and unforced, which is what makes ten or twenty minutes of it sustainable.": {
+    "ru": "Задержек нет ни на вдохе, ни на выдохе, поэтому дыхание остаётся ровным и ненапряжённым, и его можно поддерживать десять–двадцать минут.",
+    "it": "Non ci sono ritenzioni in nessuna fase: il respiro resta regolare e non forzato, rendendo sostenibili dieci-venti minuti di pratica."
+  },
+  "Pooling the trials, deliberately slowing the breath raises vagally-mediated heart rate variability — during the practice and afterwards.": {
+    "ru": "Объединённые результаты исследований показывают, что намеренное замедление дыхания повышает вагусно-опосредованную ВСР как во время практики, так и после неё.",
+    "it": "Mettendo insieme gli studi, rallentare volontariamente il respiro aumenta la variabilità cardiaca mediata dal vago, durante la pratica e dopo."
+  },
+  "Practically: if you catch yourself lengthening the exhale because it feels better, you have left the practice. Note it, and hand the breath back.": {
+    "ru": "На практике: если вы заметили, что удлиняете выдох ради приятного ощущения, вы уже вышли из этой практики. Заметьте это и снова отпустите дыхание.",
+    "it": "In pratica: se noti che stai allungando l'espirazione perché ti fa sentire meglio, sei uscito dalla pratica. Riconoscilo e restituisci libertà al respiro."
+  },
+  "Reviews what repeated breath-hold training does: larger spleen volume, more myoglobin, better tolerance of a rising CO2. It also flags open questions on cognitive, renal and bone health in career divers — worth reading before treating long holds as free.": {
+    "ru": "Обзор последствий регулярной тренировки задержек дыхания: больший объём селезёнки, больше миоглобина и лучшая переносимость роста CO2. Он также отмечает нерешённые вопросы о когнитивном состоянии, почках и костях у профессиональных ныряльщиков; с ним стоит ознакомиться, прежде чем считать длительные задержки безвредными.",
+    "it": "La rassegna descrive gli effetti dell'allenamento ripetuto in apnea: maggiore volume splenico, più mioglobina e migliore tolleranza all'aumento della CO2. Segnala anche domande aperte su salute cognitiva, renale e ossea negli apneisti professionisti: vale la pena leggerla prima di considerare senza costo le apnee lunghe."
+  },
+  "Seconds, not minutes — a move to end a stress response rather than a session to sit through.": {
+    "ru": "Секунды, а не минуты: приём для завершения стрессовой реакции, а не полноценное занятие.",
+    "it": "Secondi, non minuti: una manovra per concludere la risposta allo stress, non una sessione prolungata."
+  },
+  "Short, sharp exhales driven by the abdominal wall, with the in-breath left to happen by itself between them. One to two a second, in rounds of twenty to thirty, resting fully between rounds. This is the one practice here that speeds the breath up rather than slowing it.": {
+    "ru": "Короткие резкие выдохи за счёт мышц живота; вдох между ними происходит сам. Один-два раза в секунду, сериями по двадцать–тридцать с полным отдыхом между сериями. Это единственная практика здесь, которая ускоряет дыхание, а не замедляет его.",
+    "it": "Espirazioni brevi e secche prodotte dalla parete addominale, lasciando che l'inspirazione avvenga da sola tra l'una e l'altra. Una-due al secondo, in serie di venti-trenta, con recupero completo tra le serie. È l'unica pratica qui che accelera il respiro invece di rallentarlo."
+  },
+  "Sit or lie down, on land, away from water. Holding on empty lungs can make you light-headed or make you faint, and fainting in water drowns people. Breathe whenever you want to — the timer is a suggestion, not an instruction.": {
+    "ru": "Сядьте или лягте на суше, вдали от воды. Задержка на пустых лёгких может вызвать головокружение или обморок, а потеря сознания в воде приводит к утоплению. Дышите, когда хотите: таймер лишь ориентир, а не команда.",
+    "it": "Siedi o sdraiati sulla terraferma, lontano dall'acqua. L'apnea a polmoni vuoti può causare stordimento o svenimento, e svenire in acqua può far annegare. Respira quando vuoi: il timer è un suggerimento, non un ordine."
+  },
+  "Six breaths a minute raised cardiac vagal activity at every session length tested, from five minutes up — but longer sessions left the resting breathing rate lower afterwards.": {
+    "ru": "Шесть дыханий в минуту повышали сердечную вагусную активность при каждой изученной длительности от пяти минут и выше. При этом после более длинных занятий частота дыхания в покое оставалась ниже.",
+    "it": "Sei respiri al minuto aumentavano l'attività vagale cardiaca a tutte le durate studiate, da cinque minuti in su; le sessioni più lunghe lasciavano però una frequenza respiratoria a riposo più bassa in seguito."
+  },
+  "Sixty to a hundred and twenty breaths a minute drives carbon dioxide down — the exact opposite of every other practice in this catalogue, which either leave it alone or let it rise. That is why it must never be measured in the same session as the calming techniques: pooled, the two mechanisms cancel and the results mean nothing.": {
+    "ru": "Шестьдесят–сто двадцать дыханий в минуту снижают CO₂ — в отличие от всех остальных практик каталога, которые либо не меняют его, либо позволяют ему расти. Поэтому эту практику нельзя измерять в одном занятии с успокаивающими техниками: при объединении противоположные механизмы взаимно скрывают эффекты, и результаты теряют смысл.",
+    "it": "Sessanta-centoventi respiri al minuto fanno scendere la CO₂, l'opposto delle altre pratiche del catalogo, che la lasciano invariata o la fanno salire. Per questo non va misurata nella stessa sessione delle tecniche calmanti: combinati, i due meccanismi si annullano e i risultati perdono significato."
+  },
+  "Slow, with the weight on the out-breath. Whether that beats an even breath is the open question.": {
+    "ru": "Медленное дыхание с акцентом на выдохе. Превосходит ли оно ровное дыхание — открытый вопрос.",
+    "it": "Respiro lento, con più spazio all'espirazione. Se sia migliore del respiro regolare resta una domanda aperta."
+  },
+  "Stacking one inhale on another reaches an inflation an ordinary breath does not, which opens parts of the lungs that quiet breathing leaves under-used and puts a real stretch through the ribs and diaphragm.": {
+    "ru": "Наложение одного вдоха на другой наполняет лёгкие сильнее обычного, раскрывая участки, мало используемые при спокойном дыхании, и заметно растягивая рёбра и диафрагму.",
+    "it": "Sovrapporre un'inspirazione all'altra raggiunge un'espansione che un respiro normale non ottiene, aprendo zone polmonari poco usate nel respiro tranquillo e allungando davvero costole e diaframma."
+  },
+  "Ten seconds a cycle is six breaths a minute. That is the slow-breathing band where the shift toward the parasympathetic side is best documented, and where the effect carries past the end of the session rather than stopping with it.": {
+    "ru": "Десятисекундный цикл — это шесть дыханий в минуту. В этом диапазоне медленного дыхания лучше всего подтверждено смещение в парасимпатическую сторону; эффект сохраняется и после завершения занятия.",
+    "it": "Dieci secondi per ciclo equivalgono a sei respiri al minuto. È la fascia di respiro lento in cui lo spostamento verso il parasimpatico è meglio documentato e l'effetto prosegue oltre la fine della sessione."
+  },
+  "That is tested as a pairing, not as a session — stressor then twenty minutes of ordinary breathing, against stressor then this then ordinary breathing, comparing the final minutes where both are breathing the same way. Anything else confounds the move with the rest.": {
+    "ru": "Проверять это нужно попарно: стрессор и двадцать минут обычного дыхания против стрессора, приёма и затем обычного дыхания. Сравнивают последние минуты, когда обе группы дышат одинаково. Иначе эффект приёма смешивается с остальным.",
+    "it": "Va verificata in coppia: fattore di stress seguito da venti minuti di respiro normale, contro fattore di stress, manovra e poi respiro normale. Si confrontano gli ultimi minuti, quando entrambi respirano allo stesso modo. Altrimenti l'effetto della manovra si confonde con il resto."
+  },
+  "That is the point of the pace rather than a side effect: the rate that maximises the swing is the same one that raises vagally-mediated heart rate variability. It is why this band has a name at all.": {
+    "ru": "Это цель заданного ритма, а не побочный эффект: частота, максимально усиливающая колебания, одновременно повышает вагусно-опосредованную ВСР. Именно поэтому этот диапазон получил собственное название.",
+    "it": "È lo scopo del ritmo, non un effetto collaterale: la frequenza che massimizza l'oscillazione è la stessa che aumenta la variabilità cardiaca mediata dal vago. È il motivo per cui questa fascia ha un nome proprio."
+  },
+  "The alternation itself is the interesting claim: that left and right nostrils bias the nervous system differently. Nasal airflow really does alternate through the day on its own — the nasal cycle is a real and measured phenomenon — but that a person can shift autonomic balance by choosing a side is a much larger claim resting on much smaller studies.": {
+    "ru": "Интерес представляет само чередование: предполагается, что левая и правая ноздри по-разному влияют на нервную систему. Носовой поток действительно сам меняется в течение дня — носовой цикл реален и измерен. Но возможность управлять вегетативным балансом выбором стороны — гораздо более сильное утверждение, опирающееся на намного меньшие исследования.",
+    "it": "La parte interessante è l'alternanza: l'idea che narice sinistra e destra influenzino diversamente il sistema nervoso. Il flusso nasale cambia davvero spontaneamente durante il giorno: il ciclo nasale è reale e misurato. Ma poter modificare l'equilibrio autonomico scegliendo un lato è un'affermazione molto più ampia, basata su studi molto più piccoli."
+  },
+  "The bracing raises intrathoracic pressure briefly, which is a real haemodynamic event rather than a relaxation technique. Expect it to feel like effort.": {
+    "ru": "Напряжение корпуса кратко повышает внутригрудное давление. Это реальное гемодинамическое воздействие, а не техника расслабления, поэтому ожидайте ощущения усилия.",
+    "it": "La contrazione del tronco aumenta brevemente la pressione intratoracica: è un evento emodinamico reale, non una tecnica di rilassamento. Aspettati una sensazione di sforzo."
+  },
+  "The breath is watched, not changed — the only practices whose rate is not manipulated.": {
+    "ru": "За дыханием наблюдают, не меняя его. Это единственные практики, в которых частота не задаётся.",
+    "it": "Il respiro viene osservato, non modificato: sono le uniche pratiche in cui la frequenza non viene manipolata."
+  },
+  "The constriction is a flow restrictor. It lengthens both phases evenly, which makes this the resistance practice closest in shape to an even paced breath — and the one whose effects are hardest to separate from simply breathing slowly.": {
+    "ru": "Сужение ограничивает поток и одинаково удлиняет обе фазы. Поэтому среди практик с сопротивлением эта ближе всего по форме к ровному ритмическому дыханию, и её эффект труднее всего отделить от простого замедления.",
+    "it": "La costrizione limita il flusso e allunga entrambe le fasi in modo uniforme. È quindi la pratica con resistenza più simile al respiro regolare guidato, e quella il cui effetto è più difficile distinguere dal semplice rallentamento."
+  },
+  "The diaphragm's downward travel is also what drives the pressure swing the vagal brake reads. A breath that only moves the chest produces a much smaller swing at the same rate — so technique, not just tempo, is doing work here.": {
+    "ru": "Движение диафрагмы вниз также создаёт колебание давления, на которое реагирует вагусный тормоз. Дыхание только грудью при той же частоте создаёт гораздо меньшее колебание. Поэтому здесь работает техника, а не только темп.",
+    "it": "La discesa del diaframma genera anche l'oscillazione di pressione a cui risponde il freno vagale. Un respiro che muove solo il torace produce un'oscillazione molto minore alla stessa frequenza: qui conta la tecnica, non soltanto il tempo."
+  },
+  "The double inhale is not a flourish. It reinflates alveoli that have collapsed, which is what a spontaneous sigh does perhaps a dozen times an hour without you noticing — this practice simply does it deliberately and repeatedly.": {
+    "ru": "Двойной вдох — не украшение. Он вновь раскрывает спавшиеся альвеолы, как это делает спонтанный вздох, возможно, с десяток раз в час незаметно для вас. Эта практика лишь повторяет его намеренно.",
+    "it": "L'inspirazione doppia non è un'aggiunta decorativa. Riapre gli alveoli collassati, come fa un sospiro spontaneo forse una dozzina di volte l'ora senza che tu lo noti. La pratica lo ripete semplicemente in modo deliberato."
+  },
+  "The falling CO₂ constricts cerebral blood vessels, which is where the light-headedness and the tingling in the hands come from. Those are the mechanism showing itself, not a sign the practice is working especially well.": {
+    "ru": "Снижение CO₂ сужает сосуды мозга, вызывая головокружение и покалывание в руках. Это проявление самого механизма, а не признак особенно эффективной практики.",
+    "it": "La diminuzione della CO₂ restringe i vasi cerebrali, causando stordimento e formicolio alle mani. Sono manifestazioni del meccanismo, non segni di una pratica particolarmente efficace."
+  },
+  "The long exhale does engage the vagal brake, and the hold does concentrate attention. Both are real. What the pattern is not is a slower version of a resonance breath.": {
+    "ru": "Долгий выдох действительно включает вагусный тормоз, а задержка сосредотачивает внимание. Оба эффекта реальны. Но этот ритм не является просто замедленной версией резонансного дыхания.",
+    "it": "L'espirazione lunga attiva davvero il freno vagale e la ritenzione concentra l'attenzione. Entrambi gli effetti sono reali. Questo schema, però, non è una versione più lenta del respiro di risonanza."
+  },
+  "The long, unhurried exhale that follows is where heart rate falls. The combination is why the effect arrives in minutes rather than over a course of weeks.": {
+    "ru": "Пульс снижается на следующем за вдохами длинном неторопливом выдохе. Благодаря этому сочетанию эффект приходит за минуты, а не за недели.",
+    "it": "È durante la lunga e lenta espirazione successiva che la frequenza cardiaca scende. Questa combinazione fa arrivare l'effetto in pochi minuti, non nel corso di settimane."
+  },
+  "The narrow opening also restricts flow, so the in-breath lengthens and the rate falls to somewhere around six to eight a minute without being counted.": {
+    "ru": "Узкое отверстие также ограничивает поток: вдох удлиняется, а частота без счёта снижается примерно до шести–восьми раз в минуту.",
+    "it": "L'apertura stretta limita anche il flusso: l'inspirazione si allunga e la frequenza scende a circa sei-otto respiri al minuto senza contare."
+  },
+  "The natural breath between the holds is deliberately not counted. Chasing a pace immediately after a retention is how people end up over-breathing, so the guide waits on you there instead.": {
+    "ru": "Естественное дыхание между задержками намеренно не отсчитывается. Попытка сразу после задержки догнать ритм может привести к избыточному дыханию, поэтому в этот момент руководство ждёт вас.",
+    "it": "Il respiro naturale tra le apnee non viene contato di proposito. Inseguire un ritmo subito dopo una ritenzione può portare a respirare troppo; per questo la guida, in quel punto, aspetta te."
+  },
+  "The point is the recovery, not the heroics. What you are practising is meeting an uncomfortable signal without panicking and then returning to a normal breath, which is the same move under any other kind of load.": {
+    "ru": "Смысл в восстановлении, а не в рекордах. Вы учитесь встречать неприятный сигнал без паники и затем возвращаться к обычному дыханию — это тот же навык, который нужен при любой другой нагрузке.",
+    "it": "Lo scopo è il recupero, non l'eroismo. Ti alleni a incontrare un segnale scomodo senza panico e poi a tornare al respiro normale: la stessa capacità utile sotto qualsiasi altro carico."
+  },
+  "The pump is what makes it a practice rather than a big breath: holding the air and widening the chest against it is a movement, and doing it deliberately is how the ribcage keeps the range it otherwise loses.": {
+    "ru": "Расширение рёбер делает это практикой, а не просто глубоким вдохом. Удерживать воздух и расширять грудь — отдельное движение; выполняя его осознанно, вы сохраняете подвижность грудной клетки, которую иначе можно потерять.",
+    "it": "È l'espansione a renderla una pratica, non soltanto un grande respiro. Trattenere l'aria e allargare il torace è un movimento; eseguirlo deliberatamente aiuta la gabbia toracica a conservare l'ampiezza che altrimenti perde."
+  },
+  "The ratio is the whole point. Its sibling in this catalogue, Relaxing Breathing 4×6, runs at the same six cycles a minute as the resonance practices, so a difference between those two is hard to read. This one runs at five, with a doubled exhale, and is the cleaner test of whether the ratio or the slowing is doing the work.": {
+    "ru": "Всё дело в соотношении. Родственная практика «Расслабляющее дыхание 4×6» идёт с теми же шестью циклами в минуту, что и резонансные, поэтому различия между ними трудно трактовать. Здесь пять циклов и удвоенный выдох: так проще проверить, что действует — соотношение или замедление.",
+    "it": "Il punto è il rapporto. La pratica affine, Respirazione rilassante 4×6, ha gli stessi sei cicli al minuto delle pratiche di risonanza, rendendo difficile interpretarne le differenze. Qui i cicli sono cinque, con espiro doppio: è una verifica più chiara di quanto contino il rapporto o il rallentamento."
+  },
+  "The sip at the top and the squeeze at the bottom are the working part of each end. Going one step past where the breath would have stopped is what makes the range the practice trains, rather than simply waiting out a clock.": {
+    "ru": "Довдох вверху и выжимание воздуха внизу — активная часть каждого конца дыхания. Небольшой выход за естественную точку остановки тренирует диапазон, а не просто ожидание сигнала таймера.",
+    "it": "L'ultimo sorso d'aria in alto e la spinta finale in basso sono la parte attiva delle due estremità. Andare poco oltre il punto naturale di arresto allena l'ampiezza, anziché limitarsi ad aspettare il timer."
+  },
+  "The sound gives attention a continuous object, which is why this is the breath used to hold a long posture sequence together rather than a breath practised on its own.": {
+    "ru": "Звук даёт вниманию непрерывную опору. Поэтому этим дыханием сопровождают длинные последовательности поз, а не только практикуют его отдельно.",
+    "it": "Il suono offre all'attenzione un oggetto continuo. Per questo il respiro viene usato per sostenere lunghe sequenze di posizioni, non soltanto come pratica autonoma."
+  },
+  "The switching also occupies the hands and requires tracking where you are in the round, which is a genuine attentional load. For some people that is the practice's advantage; for others it is what makes it impossible to settle into.": {
+    "ru": "Переключение также занимает руки и требует помнить, на каком этапе круга вы находитесь: это реальная нагрузка на внимание. Для одних в этом преимущество практики, другим именно это мешает успокоиться.",
+    "it": "Il cambio impegna anche le mani e richiede di seguire il punto del giro: è un vero carico attentivo. Per alcuni è il vantaggio della pratica; per altri è ciò che impedisce di rilassarsi."
+  },
+  "The two holds make the rhythm countable. Attention gets something concrete to return to, which is easier than being told to stop thinking.": {
+    "ru": "Две задержки делают ритм удобным для счёта. У внимания появляется конкретная опора, к которой можно вернуться, что легче, чем просто пытаться перестать думать.",
+    "it": "Le due ritenzioni rendono il ritmo contabile. L'attenzione ha un appiglio concreto a cui tornare, più facile che sentirsi dire di smettere di pensare."
+  },
+  "The vibration is also a sensory object — an unusually absorbing one, which is why this is often the practice that works for people who cannot settle into a counted breath.": {
+    "ru": "Вибрация тоже служит сенсорной опорой, необычно захватывающей. Поэтому практика часто подходит тем, кому не удаётся успокоиться при дыхании под счёт.",
+    "it": "Anche la vibrazione è un oggetto sensoriale, particolarmente coinvolgente. Per questo la pratica funziona spesso per chi non riesce a stabilizzarsi nel respiro contato."
+  },
+  "The work is entirely in the abdominal wall on the exhale. If the shoulders are lifting or the in-breath is being pulled, the pattern has become plain fast breathing.": {
+    "ru": "Всю работу на выдохе выполняет брюшная стенка. Если плечи поднимаются или вдох приходится втягивать, практика превратилась в обычное быстрое дыхание.",
+    "it": "Il lavoro avviene tutto nella parete addominale durante l'espirazione. Se le spalle si sollevano o l'aria viene tirata dentro, lo schema è diventato semplice respiro rapido."
+  },
+  "This does not belong in the row of practices you sit down and do. Its question is a different one: whether a brief intervention immediately after a stressor speeds the return to baseline compared with simply waiting.": {
+    "ru": "Это не практика, ради которой садятся на отдельное занятие. Вопрос другой: ускоряет ли короткое воздействие сразу после стрессора возвращение к исходному уровню по сравнению с обычным ожиданием.",
+    "it": "Non è una pratica a cui dedicare una sessione seduta. La domanda è diversa: un breve intervento subito dopo un fattore di stress accelera il ritorno ai valori di base rispetto alla semplice attesa?"
+  },
+  "This is the foundation the other practices assume you already have. Most people breathe shallowly into the upper chest; using the diaphragm properly moves considerably more air per breath, which is what makes a slow rate comfortable rather than a struggle.": {
+    "ru": "Это основа, которую остальные практики предполагают уже освоенной. Многие дышат поверхностно верхом груди; правильная работа диафрагмы перемещает значительно больше воздуха за вдох, делая медленное дыхание комфортным, а не трудным.",
+    "it": "È la base che le altre pratiche danno già per acquisita. Molte persone respirano superficialmente nella parte alta del torace; usare bene il diaframma muove molta più aria per respiro, rendendo confortevole il ritmo lento invece che faticoso."
+  },
+  "This is the pattern to reach for after something stressful, or when anxious arousal is higher than the situation calls for. In the month-long trial below, breathwork weighted toward the exhale improved mood more than the other breathing patterns tested — and lowered anxiety along with it.": {
+    "ru": "Выбирайте этот ритм после стресса или когда тревожное возбуждение сильнее, чем требует ситуация. В месячном исследовании ниже дыхание с акцентом на выдохе улучшало настроение сильнее других проверенных ритмов и одновременно снижало тревогу.",
+    "it": "È lo schema a cui ricorrere dopo uno stress o quando l'attivazione ansiosa supera ciò che la situazione richiede. Nello studio di un mese riportato sotto, il respiro centrato sull'espiro migliorava l'umore più degli altri schemi esaminati e riduceva anche l'ansia."
+  },
+  "Traditionally used for heat and irritability. The cooling is real at the mouth; a claim that it lowers body temperature is a much bigger one and is not supported here.": {
+    "ru": "Традиционно используется при жаре и раздражительности. Охлаждение во рту реально; утверждение о снижении температуры всего тела гораздо сильнее и здесь не подтверждено.",
+    "it": "Tradizionalmente usata per caldo e irritabilità. Il raffreddamento nella bocca è reale; affermare che abbassi la temperatura corporea è molto di più e non è sostenuto qui."
+  },
+  "Trained volunteers using cyclic breathing with breath retention raised their own adrenaline and blunted the inflammatory response to an injected endotoxin — the clearest demonstration that a breathing practice can reach systems long assumed involuntary. The training also included cold exposure and meditation, so the holds cannot be credited alone.": {
+    "ru": "Обученные добровольцы с помощью циклического дыхания с задержками повышали собственный адреналин и ослабляли воспалительную реакцию на введённый эндотоксин. Это яркая демонстрация влияния дыхательной практики на системы, долго считавшиеся непроизвольными. Обучение включало также холод и медитацию, поэтому эффект нельзя приписать одним задержкам.",
+    "it": "Volontari addestrati alla respirazione ciclica con ritenzioni aumentavano la propria adrenalina e attenuavano la risposta infiammatoria a un'endotossina iniettata: una chiara dimostrazione che una pratica respiratoria può influire su sistemi a lungo ritenuti involontari. L'addestramento comprendeva anche freddo e meditazione, quindi il merito non può essere attribuito solo alle apnee."
+  },
+  "Two paced breaths, then hold with your lungs empty, then do it again. You set the hold and the number of sets; the session counts you in with a rising tone, marks each hold with a beep either end, and shows the clock so you never have to. Sit or lie down on land — never in or near water.": {
+    "ru": "Две фазы дыхания под ритм, затем задержка с пустыми лёгкими — и повтор. Вы задаёте длительность задержки и число подходов; нарастающий тон ведёт вас к началу, короткие сигналы отмечают начало и конец каждой задержки, а экран показывает время. Сидите или лежите на суше, никогда в воде или рядом с ней.",
+    "it": "Due fasi respiratorie guidate, poi trattieni a polmoni vuoti e ripeti. Imposti durata dell'apnea e numero di serie; un tono crescente ti prepara, un segnale ne indica inizio e fine e il timer resta visibile. Siedi o sdraiati sulla terraferma, mai in acqua o vicino all'acqua."
+  },
+  "What is left when the rate is held constant is the effect of attention itself: sitting still, eyes closed, mind on one object. That effect is real and it is not nothing, and it is exactly the part that a paced practice cannot claim credit for.": {
+    "ru": "Если частоту не менять, остаётся эффект самого внимания: неподвижное сидение, закрытые глаза, ум на одном объекте. Этот эффект реален и значим, и именно его нельзя приписывать заданному дыхательному ритму.",
+    "it": "Quando la frequenza resta invariata, rimane l'effetto dell'attenzione stessa: stare fermi, occhi chiusi, mente su un solo oggetto. L'effetto è reale e significativo, ed è proprio la parte che una pratica ritmata non può attribuirsi."
+  },
+  "%.1f br/min": {
+    "ru": "%.1f дых/мин",
+    "it": "%.1f resp/min"
+  },
+  "SNS": {
+    "ru": "СНС",
+    "it": "SNS"
+  },
+  "PNS": {
+    "ru": "ПНС",
+    "it": "SNP"
+  }
+}

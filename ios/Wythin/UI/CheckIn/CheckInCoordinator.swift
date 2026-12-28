@@ -142,6 +142,12 @@ final class CheckInCoordinator {
         evaluate(now: now)
     }
 
+    /// Refresh pending copy without changing its fire time or the survey ledger.
+    func languageDidChange() {
+        invalidateNotification()
+        schedulePendingNotification(now: clock())
+    }
+
     /// All lifecycle triggers share one uploader, including its in-flight
     /// coalescing and cloud-sync preference checks.
     func requestSync(now: Date? = nil) {

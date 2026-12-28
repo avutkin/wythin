@@ -75,7 +75,7 @@ enum MindBodyResponse {
             verdict: value >= IndexBand.keepAbove ? "settled you"
                    : value >= IndexBand.actBelow  ? "left you level"
                                                   : "left you activated",
-            detail: "\(deltaPct >= 0 ? "+" : "")\(deltaPct)% calm after")
+            detail: L10n.format("%@%@%% calm after", String(describing: deltaPct >= 0 ? "+" : ""), String(describing: deltaPct)))
     }
 }
 

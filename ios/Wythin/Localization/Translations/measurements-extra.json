@@ -1,0 +1,2410 @@
+{
+  "\n%@": {
+    "ru": "\n%@",
+    "it": "\n%@"
+  },
+  "  %+.0f%%": {
+    "ru": "  %+.0f%%",
+    "it": "  %+.0f%%"
+  },
+  "  %@": {
+    "ru": "  %@",
+    "it": "  %@"
+  },
+  "  ·  high ": {
+    "ru": "  ·  высокий ",
+    "it": "  ·  alto "
+  },
+  "  ·  typical ": {
+    "ru": "  ·  обычный ",
+    "it": "  ·  tipico "
+  },
+  " %@": {
+    "ru": " %@",
+    "it": " %@"
+  },
+  " The return is timed against how far the brake FELL, so a session that ": {
+    "ru": " Время возврата отсчитывается относительно того, насколько ОСЛАБ тормоз, поэтому занятие, которое ",
+    "it": " Il ritorno è misurato rispetto a quanto il freno è CALATO, quindi una sessione che "
+  },
+  "% of beats invalid or corrected": {
+    "ru": "% недействительных или исправленных ударов",
+    "it": "% di battiti non validi o corretti"
+  },
+  "% of beats replaced (missed / extra beat)": {
+    "ru": "% заменённых ударов (пропущенный / лишний удар)",
+    "it": "% di battiti sostituiti (mancanti / extra)"
+  },
+  "% successive RR diff > 50 ms": {
+    "ru": "% последовательных разностей RR > 50 мс",
+    "it": "% di differenze RR successive > 50 ms"
+  },
+  "% used": {
+    "ru": "% использовано",
+    "it": "% utilizzata"
+  },
+  "%.0f min total": {
+    "ru": "Всего %.0f мин",
+    "it": "%.0f min totali"
+  },
+  "%.0f%% easy · %.0f%% tempo · %.0f%% hard. Zones are how hard your heart worked; the bar above is which system was taxed.": {
+    "ru": "%.0f%% легко · %.0f%% темп · %.0f%% тяжело. Зоны показывают, насколько интенсивно работало сердце; шкала выше — какая система несла нагрузку.",
+    "it": "%.0f%% facile · %.0f%% ritmo sostenuto · %.0f%% intenso. Le zone indicano quanto ha lavorato il cuore; la barra sopra mostra quale sistema è stato sollecitato."
+  },
+  "%.1f min to halfway": {
+    "ru": "%.1f мин до половины",
+    "it": "%.1f min fino a metà"
+  },
+  "%.2f ms/beat": {
+    "ru": "%.2f мс/удар",
+    "it": "%.2f ms/battito"
+  },
+  "%02d:%02d:%02d": {
+    "ru": "%02d:%02d:%02d",
+    "it": "%02d:%02d:%02d"
+  },
+  "%04d-%02d-%02d": {
+    "ru": "%04d-%02d-%02d",
+    "it": "%04d-%02d-%02d"
+  },
+  "%@ %+.0f%%": {
+    "ru": "%@ %+.0f%%",
+    "it": "%@ %+.0f%%"
+  },
+  "%@ %.0f%% vs prior %@": {
+    "ru": "%@ %.0f%% к предыдущему периоду %@",
+    "it": "%@ %.0f%% rispetto al precedente %@"
+  },
+  "%@ %lldm": {
+    "ru": "%@ %lld мин",
+    "it": "%@ %lld min"
+  },
+  "%@ · %02d:%02d · %d MIN STILL": {
+    "ru": "%@ · %02d:%02d · %d МИН БЕЗ ДВИЖЕНИЯ",
+    "it": "%@ · %02d:%02d · %d MIN FERMO"
+  },
+  "%@ · %@": {
+    "ru": "%@ · %@",
+    "it": "%@ · %@"
+  },
+  "%lld": {
+    "ru": "%lld",
+    "it": "%lld"
+  },
+  "%lld dBm  ·  %@": {
+    "ru": "%lld дБм  ·  %@",
+    "it": "%lld dBm  ·  %@"
+  },
+  "%lld min %@": {
+    "ru": "%lld мин %@",
+    "it": "%lld min %@"
+  },
+  "%lld min avg": {
+    "ru": "В среднем %lld мин",
+    "it": "%lld min in media"
+  },
+  "%lld of %lld readings moved the right way, counting during and after separately.": {
+    "ru": "В нужную сторону изменились %lld из %lld показателей; значения во время и после занятия учитываются отдельно.",
+    "it": "Sono migliorate %lld misurazioni su %lld, contando separatamente quelle durante e dopo."
+  },
+  "%lld%%": {
+    "ru": "%lld%%",
+    "it": "%lld%%"
+  },
+  "%lld%% above your usual": {
+    "ru": "На %lld%% выше вашего обычного",
+    "it": "%lld%% sopra il tuo solito"
+  },
+  "%lld%% below your usual": {
+    "ru": "На %lld%% ниже вашего обычного",
+    "it": "%lld%% sotto il tuo solito"
+  },
+  "%lld%% of this section": {
+    "ru": "%lld%% этого раздела",
+    "it": "%lld%% di questa sezione"
+  },
+  "%lld/9 improved": {
+    "ru": "Улучшилось %lld/9",
+    "it": "%lld/9 migliorati"
+  },
+  "%llds avg": {
+    "ru": "В среднем %lld с",
+    "it": "%lld s in media"
+  },
+  "+ Custom": {
+    "ru": "+ Своё",
+    "it": "+ Personalizzato"
+  },
+  "+20%": {
+    "ru": "+20%",
+    "it": "+20%"
+  },
+  "/ 100": {
+    "ru": "/ 100",
+    "it": "/ 100"
+  },
+  "/ 100 · %@": {
+    "ru": "/ 100 · %@",
+    "it": "/ 100 · %@"
+  },
+  "0": {
+    "ru": "0",
+    "it": "0"
+  },
+  "1 day of measurement": {
+    "ru": "1 день измерений",
+    "it": "1 giorno di misurazioni"
+  },
+  "1 more session to compare": {
+    "ru": "Ещё 1 занятие для сравнения",
+    "it": "Ancora 1 sessione per confrontare"
+  },
+  "1.0  unsteady": {
+    "ru": "1.0  нестабильно",
+    "it": "1.0  instabile"
+  },
+  "1.9  steady": {
+    "ru": "1.9  стабильно",
+    "it": "1.9  stabile"
+  },
+  "10 min": {
+    "ru": "10 мин",
+    "it": "10 min"
+  },
+  "100  broad": {
+    "ru": "100  широкий",
+    "it": "100  ampio"
+  },
+  "100 bpm": {
+    "ru": "100 уд/мин",
+    "it": "100 bpm"
+  },
+  "100 bpm  elevated": {
+    "ru": "100 уд/мин  повышенный",
+    "it": "100 bpm  elevato"
+  },
+  "100·(1 − RMSSD index) (SNS %)": {
+    "ru": "100·(1 − индекс RMSSD) (СНС %)",
+    "it": "100·(1 − indice RMSSD) (SNS %)"
+  },
+  "12  rest": {
+    "ru": "12  покой",
+    "it": "12  riposo"
+  },
+  "130 Hz · last 4 s · µV": {
+    "ru": "130 Гц · последние 4 с · мкВ",
+    "it": "130 Hz · ultimi 4 s · µV"
+  },
+  "15–45 min": {
+    "ru": "15–45 мин",
+    "it": "15–45 min"
+  },
+  "18 bpm": {
+    "ru": "18 вдохов/мин",
+    "it": "18 respiri/min"
+  },
+  "20  fast": {
+    "ru": "20  быстро",
+    "it": "20  veloce"
+  },
+  "20  narrow": {
+    "ru": "20  узкий",
+    "it": "20  ristretto"
+  },
+  "20%  poor": {
+    "ru": "20%  низкое качество",
+    "it": "20%  scarsa qualità"
+  },
+  "22–23h": {
+    "ru": "22–23 ч",
+    "it": "22–23 h"
+  },
+  "2h30m short": {
+    "ru": "Не хватает 2 ч 30 мин",
+    "it": "Mancano 2 h 30 min"
+  },
+  "2mo %+.0f%%": {
+    "ru": "2 мес. %+.0f%%",
+    "it": "2 mesi %+.0f%%"
+  },
+  "2mo %@": {
+    "ru": "2 мес. %@",
+    "it": "2 mesi %@"
+  },
+  "30  choppy": {
+    "ru": "30  прерывисто",
+    "it": "30  irregolare"
+  },
+  "3h": {
+    "ru": "3 ч",
+    "it": "3 h"
+  },
+  "3h out": {
+    "ru": "Через 3 ч",
+    "it": "Dopo 3 h"
+  },
+  "45m": {
+    "ru": "45 мин",
+    "it": "45 min"
+  },
+  "46  throttle-led": {
+    "ru": "46  преобладает ускорение",
+    "it": "46  prevale l’acceleratore"
+  },
+  "5 min": {
+    "ru": "5 мин",
+    "it": "5 min"
+  },
+  "5%  acceptable": {
+    "ru": "5%  допустимо",
+    "it": "5%  accettabile"
+  },
+  "50  even": {
+    "ru": "50  ровно",
+    "it": "50  uniforme"
+  },
+  "50  steady": {
+    "ru": "50  стабильно",
+    "it": "50  stabile"
+  },
+  "50  typical": {
+    "ru": "50  обычно",
+    "it": "50  tipico"
+  },
+  "54  brake-led": {
+    "ru": "54  преобладает торможение",
+    "it": "54  prevale il freno"
+  },
+  "5–15 min": {
+    "ru": "5–15 мин",
+    "it": "5–15 min"
+  },
+  "6  resonance": {
+    "ru": "6  резонанс",
+    "it": "6  risonanza"
+  },
+  "6 bpm": {
+    "ru": "6 вдохов/мин",
+    "it": "6 respiri/min"
+  },
+  "6 months": {
+    "ru": "6 месяцев",
+    "it": "6 mesi"
+  },
+  "60 bpm": {
+    "ru": "60 уд/мин",
+    "it": "60 bpm"
+  },
+  "60 bpm  resting": {
+    "ru": "60 уд/мин  в покое",
+    "it": "60 bpm  a riposo"
+  },
+  "60 bpm: about 1000 ms\n70 bpm: about 860 ms\n80 bpm: about 750 ms\nVery fit (50 bpm): about 1200 ms": {
+    "ru": "60 уд/мин: около 1000 мс\n70 уд/мин: около 860 мс\n80 уд/мин: около 750 мс\nПри высокой тренированности (50 уд/мин): около 1200 мс",
+    "it": "60 bpm: circa 1000 ms\n70 bpm: circa 860 ms\n80 bpm: circa 750 ms\nMolto allenato (50 bpm): circa 1200 ms"
+  },
+  "60,000 divided by the average RR interval (in ms) across the current window, recomputed every ~2 seconds.": {
+    "ru": "60 000, делённые на средний интервал RR (в мс) за текущее окно; пересчёт примерно каждые 2 секунды.",
+    "it": "60.000 diviso per l’intervallo RR medio (in ms) nella finestra attuale, ricalcolato ogni 2 secondi circa."
+  },
+  "7d ": {
+    "ru": "7 дн. ",
+    "it": "7 g "
+  },
+  "80 bpm": {
+    "ru": "80 уд/мин",
+    "it": "80 bpm"
+  },
+  "80 bpm  moderate": {
+    "ru": "80 уд/мин  умеренный",
+    "it": "80 bpm  moderato"
+  },
+  "?": {
+    "ru": "?",
+    "it": "?"
+  },
+  "A Welch power spectrum of the chest accelerometer's Z axis. The dominant peak in the breathing band is your rate, refined between bins by parabolic interpolation; a peak must clearly rise above the band's average power — otherwise no value is shown rather than a guess.": {
+    "ru": "Спектр мощности по методу Уэлча для оси Z нагрудного акселерометра. Доминирующий пик в дыхательном диапазоне определяет частоту; положение между частотными отсчётами уточняется параболической интерполяцией. Пик должен заметно превышать среднюю мощность диапазона, иначе значение не показывается, чтобы не выдавать предположение за измерение.",
+    "it": "Spettro di potenza di Welch dell’asse Z dell’accelerometro toracico. Il picco dominante nella banda respiratoria indica la frequenza, affinata tra gli intervalli con interpolazione parabolica; il picco deve superare chiaramente la potenza media della banda, altrimenti non viene mostrato alcun valore anziché una stima incerta."
+  },
+  "A double in-breath then a long sigh out, which shifts how you feel faster than anything else this short.": {
+    "ru": "Двойной вдох и длинный выдох-вздох меняют самочувствие быстрее любой другой столь короткой практики.",
+    "it": "Un doppio inspiro seguito da un lungo sospiro in espirazione: cambia come ti senti più rapidamente di qualsiasi altra pratica così breve."
+  },
+  "A flat line means an electrode isn't touching your skin. A spiky, maxed-out line means you were moving. Either way, the strap needs attention.": {
+    "ru": "Ровная линия означает, что электрод не касается кожи. Резкие пики до предела шкалы означают, что вы двигались. В обоих случаях проверьте датчик.",
+    "it": "Una linea piatta indica che un elettrodo non tocca la pelle. Una linea piena di picchi al massimo indica movimento. In entrambi i casi, controlla la fascia."
+  },
+  "A great live signal while breathing: watch the gap stretch on each exhale and shrink on each inhale. Big, smooth waves mean you've found your rhythm.": {
+    "ru": "Отличный сигнал для наблюдения во время дыхания: следите, как интервал удлиняется на выдохе и сокращается на вдохе. Большие плавные волны означают, что вы нашли свой ритм.",
+    "it": "Un ottimo segnale da seguire mentre respiri: osserva l’intervallo allungarsi a ogni espirazione e accorciarsi a ogni inspirazione. Onde ampie e fluide indicano che hai trovato il tuo ritmo."
+  },
+  "A healthy heartbeat isn't perfectly regular — it has layered, ever-shifting patterns. This measures how much of that healthy complexity is present.": {
+    "ru": "Здоровое сердцебиение не бывает идеально равномерным: в нём сочетаются постоянно меняющиеся ритмы разных уровней. Этот показатель оценивает, насколько выражена такая здоровая сложность.",
+    "it": "Un battito sano non è perfettamente regolare: contiene schemi sovrapposti e in continuo cambiamento. Questa misura indica quanta di quella complessità sana è presente."
+  },
+  "A higher number means your 'brakes' are strong: you handle stress better, recover faster, and tend to sleep and feel better. A low number is a nudge to rest and downshift.": {
+    "ru": "Чем выше число, тем сильнее ваши «тормоза»: вы лучше справляетесь со стрессом, быстрее восстанавливаетесь и обычно лучше спите и чувствуете себя. Низкое значение — повод отдохнуть и снизить темп.",
+    "it": "Un valore più alto indica “freni” forti: gestisci meglio lo stress, recuperi più in fretta e tendi a dormire e sentirti meglio. Un valore basso invita a riposare e rallentare."
+  },
+  "A moderate amount is completely normal. High choppiness points to a nervous system that isn't coordinating smoothly — often from stress, poor sleep, or being run-down.": {
+    "ru": "Умеренная прерывистость совершенно нормальна. Высокая указывает на то, что нервная система работает несогласованно — часто из-за стресса, плохого сна или истощения.",
+    "it": "Una moderata irregolarità è del tutto normale. Un’irregolarità elevata suggerisce che il sistema nervoso non si coordina bene, spesso per stress, sonno scarso o stanchezza."
+  },
+  "A nice, noise-resistant companion to your other calm metrics. It should rise during slow-breathing sessions and improve over weeks of practice.": {
+    "ru": "Полезное и устойчивое к шуму дополнение к другим показателям спокойствия. Он должен расти во время медленного дыхания и улучшаться за недели практики.",
+    "it": "Un utile complemento, resistente al rumore, alle altre metriche della calma. Dovrebbe salire durante le sessioni di respirazione lenta e migliorare con settimane di pratica."
+  },
+  "A second signal-quality check that looks at the raw heartbeat waveform itself. 0% is clean; 100% means the strap has lost contact with your skin.": {
+    "ru": "Вторая проверка качества сигнала, которая оценивает исходную форму сердечной волны. 0% — чистый сигнал; 100% — датчик потерял контакт с кожей.",
+    "it": "Un secondo controllo di qualità che esamina direttamente la forma d’onda cardiaca grezza. 0% indica un segnale pulito; 100% significa che la fascia ha perso il contatto con la pelle."
+  },
+  "A short walk": {
+    "ru": "Короткая прогулка",
+    "it": "Una breve camminata"
+  },
+  "A simple 0–100 stress dial: higher means more revved-up and alert, lower means calmer. It's built so that slow, calming breathing actually reads as calmer.": {
+    "ru": "Простая шкала стресса от 0 до 100: выше — больше возбуждения и готовности действовать, ниже — спокойнее. Она устроена так, чтобы медленное успокаивающее дыхание действительно отражалось как спокойствие.",
+    "it": "Una semplice scala dello stress da 0 a 100: più alta significa maggiore attivazione e vigilanza, più bassa maggiore calma. È costruita perché la respirazione lenta e calmante risulti davvero più calma."
+  },
+  "A single big artifact inflates it more than any other metric here, since one wrong interval enters the sum squared. Trust it most where the Signal Artifacts chart below is low.": {
+    "ru": "Один крупный артефакт завышает этот показатель сильнее остальных: ошибочный интервал входит в сумму в квадрате. Больше доверяйте ему, когда график артефактов сигнала ниже показывает низкие значения.",
+    "it": "Un singolo grande artefatto lo gonfia più di qualsiasi altra metrica, perché un intervallo errato entra nella somma al quadrato. Fidati soprattutto quando il grafico degli artefatti del segnale qui sotto è basso."
+  },
+  "A slow, background rhythm in your heartbeat that plays out over minutes. It reflects deep, long-running regulation rather than anything you feel moment to moment.": {
+    "ru": "Медленный фоновый ритм сердца, который разворачивается в течение минут. Он отражает глубокую долговременную регуляцию, а не то, что ощущается каждую секунду.",
+    "it": "Un ritmo lento e di fondo del battito che si sviluppa nell’arco di minuti. Riflette la regolazione profonda e duratura, più che sensazioni istantanee."
+  },
+  "A strong brake means you bounce back faster after stress, fall asleep more easily, and stay calmer under pressure. A weak one is a sign you're stuck in 'go mode' too often.": {
+    "ru": "Сильный тормоз помогает быстрее приходить в себя после стресса, легче засыпать и сохранять спокойствие под давлением. Слабый — признак того, что организм слишком часто застревает в режиме действия.",
+    "it": "Un freno forte aiuta a riprendersi più rapidamente dallo stress, addormentarsi più facilmente e restare calmi sotto pressione. Un freno debole indica che resti troppo spesso in modalità d’azione."
+  },
+  "A wide spread means your nervous system has room to move: it speeds up, slows down, and responds to what the day asks of it. A narrow one means something is holding the heart to a fixed rhythm — stress, illness, alcohol, or hard training you haven't recovered from.": {
+    "ru": "Широкий разброс означает, что нервная система может гибко реагировать: ускорять и замедлять сердце в ответ на требования дня. Узкий означает, что что-то удерживает сердце в фиксированном ритме — стресс, болезнь, алкоголь или тяжёлая тренировка, после которой вы ещё не восстановились.",
+    "it": "Una dispersione ampia indica che il sistema nervoso ha spazio per adattarsi: accelera, rallenta e risponde alle richieste della giornata. Una dispersione stretta indica che qualcosa mantiene il cuore su un ritmo fisso: stress, malattia, alcol o allenamento intenso da cui non hai recuperato."
+  },
+  "ACC Z — BREATHING": {
+    "ru": "ACC Z — ДЫХАНИЕ",
+    "it": "ACC Z — RESPIRAZIONE"
+  },
+  "ACTIVITIES": {
+    "ru": "ЗАНЯТИЯ",
+    "it": "ATTIVITÀ"
+  },
+  "AFT": {
+    "ru": "ПОСЛЕ",
+    "it": "DOPO"
+  },
+  "AFT — 10 min after": {
+    "ru": "ПОСЛЕ — 10 мин после",
+    "it": "DOPO — 10 min successivi"
+  },
+  "AFTER": {
+    "ru": "ПОСЛЕ",
+    "it": "DOPO"
+  },
+  "AI guidance is off, so this night has not been read. Turn it on in Settings.": {
+    "ru": "Рекомендации ИИ отключены, поэтому эта ночь ещё не проанализирована. Включите их в настройках.",
+    "it": "Le indicazioni dell’IA sono disattivate, quindi questa notte non è stata analizzata. Attivale nelle Impostazioni."
+  },
+  "ASLEEP": {
+    "ru": "ВО СНЕ",
+    "it": "NEL SONNO"
+  },
+  "AT": {
+    "ru": "В",
+    "it": "ALLE"
+  },
+  "AUTONOMIC COST": {
+    "ru": "ВЕГЕТАТИВНАЯ ЦЕНА",
+    "it": "COSTO AUTONOMICO"
+  },
+  "AVERAGE": {
+    "ru": "СРЕДНЕЕ",
+    "it": "MEDIA"
+  },
+  "About the recording, not your body. A small repaired share is routine; a large one means the metrics are leaning on reconstructed beats.": {
+    "ru": "Это о записи, а не о вашем организме. Небольшая доля исправленных ударов обычна; большая означает, что показатели опираются на восстановленные удары.",
+    "it": "Riguarda la registrazione, non il corpo. Una piccola quota di battiti corretti è normale; una quota elevata indica che le metriche si basano su battiti ricostruiti."
+  },
+  "Acceleration Capacity (AC)": {
+    "ru": "Способность к ускорению (AC)",
+    "it": "Capacità di accelerazione (AC)"
+  },
+  "Acceleration is the vagal brake easing off, plus sympathetic drive on top. A system with range has both a strong brake and a strong throttle. A throttle that is strong while the brake is weak is the signature of a body stuck in go-mode; both weak means range has gone altogether.": {
+    "ru": "Ускорение происходит, когда вагусный тормоз ослабевает и добавляется симпатическая стимуляция. У гибкой системы сильны и тормоз, и ускорение. Сильное ускорение при слабом тормозе — признак застревания в режиме действия; слабость обоих означает утрату диапазона реакций.",
+    "it": "L’accelerazione deriva dall’allentamento del freno vagale, con l’aggiunta della spinta simpatica. Un sistema flessibile ha sia un freno forte sia un acceleratore forte. Acceleratore forte e freno debole indicano un corpo bloccato in modalità d’azione; se entrambi sono deboli, il margine di risposta è scomparso."
+  },
+  "Active sleep": {
+    "ru": "Активный сон",
+    "it": "Sonno attivo"
+  },
+  "Adaptive Capacity": {
+    "ru": "Адаптивность",
+    "it": "Capacità adattiva"
+  },
+  "Adaptive Capacity (Refined Composite Multiscale Entropy) reflects how flexible your system is across timescales. A gradual rise over days suggests your system is adapting well to your routine; a steady decline can signal accumulating strain.": {
+    "ru": "Адаптивность (уточнённая составная многомасштабная энтропия) отражает гибкость системы на разных временных масштабах. Постепенный рост за несколько дней говорит о хорошей адаптации к режиму; устойчивое снижение может указывать на накопление нагрузки.",
+    "it": "La capacità adattiva (entropia multiscala composita raffinata) riflette la flessibilità del sistema su diverse scale temporali. Una crescita graduale nei giorni suggerisce un buon adattamento alla routine; un calo costante può indicare tensione accumulata."
+  },
+  "Adaptive Capacity (Refined Composite Multiscale Entropy) reflects how flexible your system is across timescales. Higher signals a resilient, responsive heart; expect a modest rise with calm focus.": {
+    "ru": "Адаптивность (уточнённая составная многомасштабная энтропия) отражает гибкость системы на разных временных масштабах. Высокие значения указывают на устойчивое, отзывчивое сердце; при спокойной сосредоточенности ожидается небольшой рост.",
+    "it": "La capacità adattiva (entropia multiscala composita raffinata) riflette la flessibilità del sistema su diverse scale temporali. Valori più alti indicano un cuore resiliente e reattivo; con una concentrazione calma è atteso un lieve aumento."
+  },
+  "After each beat your heart muscle has to recharge before it can beat again. That recharge takes a few tenths of a second, and it should take about the same time every beat. This measures how much that time drifts.": {
+    "ru": "После каждого удара сердечная мышца должна восстановить электрический заряд перед следующим. Это занимает несколько десятых секунды и должно длиться примерно одинаково от удара к удару. Показатель оценивает колебания этой длительности.",
+    "it": "Dopo ogni battito, il muscolo cardiaco deve ricaricarsi prima di battere di nuovo. Servono pochi decimi di secondo e il tempo dovrebbe essere simile a ogni battito. Questa misura indica quanto varia quella durata."
+  },
+  "Against your need": {
+    "ru": "Относительно вашей потребности",
+    "it": "Rispetto al tuo fabbisogno"
+  },
+  "Aim for an exhale about 1.5–2× your inhale. Try 4 seconds in and 6 out (that's 1.5), or 4 in and 8 out (that's 2.0). Ease into it — don't strain for a long exhale.": {
+    "ru": "Стремитесь к выдоху примерно в 1,5–2 раза длиннее вдоха. Попробуйте вдох 4 секунды и выдох 6 секунд (соотношение 1,5) или вдох 4 и выдох 8 (2,0). Удлиняйте постепенно, без усилия.",
+    "it": "Punta a un’espirazione lunga circa 1,5–2 volte l’inspirazione. Prova 4 secondi dentro e 6 fuori (rapporto 1,5), oppure 4 dentro e 8 fuori (2,0). Procedi gradualmente, senza forzare l’espirazione."
+  },
+  "Allow Bluetooth in iPhone Settings": {
+    "ru": "Разрешите Bluetooth в настройках iPhone",
+    "it": "Consenti Bluetooth nelle Impostazioni di iPhone"
+  },
+  "Almost all of this sat below threshold. If it was meant to be easy, that is exactly right — if not, there is room to push.": {
+    "ru": "Почти всё занятие прошло ниже порога. Если оно задумывалось лёгким — именно так и нужно. Если нет, нагрузку можно увеличить.",
+    "it": "Quasi tutta la sessione è rimasta sotto soglia. Se doveva essere facile, è esattamente giusto; altrimenti c’è margine per spingere."
+  },
+  "Almost everything settled together, which is what a practice landing properly looks like. Worth remembering what the conditions were.": {
+    "ru": "Почти все показатели успокоились вместе — так выглядит практика, которая сработала. Стоит запомнить, в каких условиях она проходила.",
+    "it": "Quasi tutto si è stabilizzato insieme: è il segno di una pratica riuscita. Vale la pena ricordare in quali condizioni si è svolta."
+  },
+  "An old-school 'stress ratio' isn't shown here because it misleads during breathwork — this dial is the app's stress signal.": {
+    "ru": "Устаревшее «соотношение стресса» здесь не показано: при дыхательных практиках оно вводит в заблуждение. Эта шкала — показатель стресса в приложении.",
+    "it": "Il vecchio “rapporto dello stress” non è mostrato perché può ingannare durante le pratiche di respirazione: questa scala è il segnale dello stress dell’app."
+  },
+  "Autonomic": {
+    "ru": "Вегетативная система",
+    "it": "Sistema autonomico"
+  },
+  "Autonomic cost": {
+    "ru": "Вегетативная цена",
+    "it": "Costo autonomico"
+  },
+  "Average improvement %+.0f%% across both phases — full marks is +%.0f%% on a metric.": {
+    "ru": "Среднее улучшение %+.0f%% по обеим фазам — максимальная оценка соответствует +%.0f%% по показателю.",
+    "it": "Miglioramento medio %+.0f%% nelle due fasi: il punteggio pieno corrisponde a +%.0f%% per metrica."
+  },
+  "Awake": {
+    "ru": "Бодрствование",
+    "it": "Veglia"
+  },
+  "BATTERY BELOW 5%": {
+    "ru": "ЗАРЯД НИЖЕ 5%",
+    "it": "BATTERIA SOTTO IL 5%"
+  },
+  "BEFORE": {
+    "ru": "ДО",
+    "it": "PRIMA"
+  },
+  "BLUETOOTH": {
+    "ru": "BLUETOOTH",
+    "it": "BLUETOOTH"
+  },
+  "BPM": {
+    "ru": "УД/МИН",
+    "it": "BPM"
+  },
+  "BR": {
+    "ru": "ЧД",
+    "it": "FR"
+  },
+  "Balance of activation vs rest": {
+    "ru": "Баланс активации и отдыха",
+    "it": "Equilibrio tra attivazione e riposo"
+  },
+  "Beat-to-beat fragmentation — rises with stress and fatigue": {
+    "ru": "Фрагментация от удара к удару — растёт при стрессе и усталости",
+    "it": "Frammentazione tra battiti: aumenta con stress e stanchezza"
+  },
+  "Bedtime spread": {
+    "ru": "Разброс времени отхода ко сну",
+    "it": "Variabilità dell’orario di sonno"
+  },
+  "Between changes of direction, your heart rate travels in short runs. This asks how long those runs are: a steady rhythm moves in long sweeps, a fragmented one in constant tiny reversals.": {
+    "ru": "Между сменами направления пульс движется короткими последовательностями. Показатель оценивает их длину: устойчивый ритм меняется длинными плавными волнами, а фрагментированный — постоянными мелкими разворотами.",
+    "it": "Tra un cambio di direzione e l’altro, la frequenza cardiaca procede per brevi sequenze. Questa misura ne valuta la lunghezza: un ritmo stabile si muove con ampie oscillazioni, uno frammentato con continui piccoli cambi di direzione."
+  },
+  "Bluetooth Unavailable": {
+    "ru": "Bluetooth недоступен",
+    "it": "Bluetooth non disponibile"
+  },
+  "Body position is read from the direction of gravity in the strap's accelerometer, and appears on nights recorded from now on. Earlier nights collapsed the three axes to a rotation-invariant magnitude before storing, so supine and on-your-side were literally identical on disk and cannot be recovered. Left versus right depends on which way round the strap was fastened; supine, prone and upright do not.": {
+    "ru": "Положение тела определяется по направлению силы тяжести в акселерометре датчика и доступно для ночей, записанных начиная с этого момента. В старых записях три оси перед сохранением сводились к величине, не зависящей от поворота: на спине и на боку данные были буквально одинаковыми, поэтому восстановить положение невозможно. Левый и правый бок зависят от ориентации ремня; положения на спине, на животе и вертикально — нет.",
+    "it": "La posizione del corpo si legge dalla direzione della gravità nell’accelerometro della fascia ed è disponibile per le notti registrate da ora in poi. Nelle notti precedenti i tre assi venivano ridotti a un’ampiezza indipendente dalla rotazione: supino e sul fianco erano identici nei dati salvati e non sono recuperabili. Destra e sinistra dipendono dall’orientamento della fascia; supino, prono e verticale no."
+  },
+  "Both lines rise as you work. Where the blue sits above the orange, you were spending more vagal tone than the effort alone accounts for — that gap is the cost.": {
+    "ru": "Обе линии растут с нагрузкой. Когда синяя выше оранжевой, вагусный тонус снижался сильнее, чем можно объяснить одним усилием. Эта разница и есть цена нагрузки.",
+    "it": "Entrambe le linee salgono con lo sforzo. Dove la blu supera l’arancione, hai speso più tono vagale di quanto giustifichi il solo sforzo: quella distanza è il costo."
+  },
+  "Bounce-back": {
+    "ru": "Возврат к норме",
+    "it": "Ripresa"
+  },
+  "Box breathing": {
+    "ru": "Квадратное дыхание",
+    "it": "Respirazione quadrata"
+  },
+  "Brake Bias": {
+    "ru": "Преобладание торможения",
+    "it": "Prevalenza del freno"
+  },
+  "Brake floor": {
+    "ru": "Минимум торможения",
+    "it": "Livello minimo del freno"
+  },
+  "Brake release": {
+    "ru": "Ослабление тормоза",
+    "it": "Rilascio del freno"
+  },
+  "Breath Rate": {
+    "ru": "Частота дыхания",
+    "it": "Frequenza respiratoria"
+  },
+  "Breath Rate is how fast you are breathing — the one measure on this screen you can change on purpose, right now. Slower gives the vagal brake more of each out-breath to work with; expect it to fall toward about 6 br/min as a paced practice lands.": {
+    "ru": "Частота дыхания показывает, как быстро вы дышите. Это единственный показатель на экране, который можно намеренно изменить прямо сейчас. Медленное дыхание даёт вагусному тормозу больше времени на каждом выдохе; при успешной ритмичной практике ожидается снижение примерно до 6 вдохов в минуту.",
+    "it": "La frequenza respiratoria indica quanto velocemente respiri: è l’unica misura su questa schermata che puoi cambiare volontariamente, ora. Respirare più lentamente dà al freno vagale più tempo a ogni espirazione; durante una pratica ritmata efficace dovrebbe scendere verso circa 6 respiri/min."
+  },
+  "Breath is the bridge which connects life to consciousness, which unites your body to your thoughts.": {
+    "ru": "Дыхание — мост, соединяющий жизнь с сознанием, тело с мыслями.",
+    "it": "Il respiro è il ponte che collega la vita alla coscienza e unisce il corpo ai pensieri."
+  },
+  "Breath is the king of mind.": {
+    "ru": "Дыхание — царь ума.",
+    "it": "Il respiro è il re della mente."
+  },
+  "Breath is the most powerful drug we have. Learning to use it is one of the greatest gifts you can give yourself.": {
+    "ru": "Дыхание — самое сильное лекарство, которое у нас есть. Научиться им пользоваться — один из лучших подарков самому себе.",
+    "it": "Il respiro è il farmaco più potente che abbiamo. Imparare a usarlo è uno dei doni più grandi che puoi farti."
+  },
+  "Breathe deeply, until sweet air extinguishes the burn of fear in your lungs and every breath is a beautiful refusal to become anything less than infinite.": {
+    "ru": "Дышите глубоко, пока сладкий воздух не погасит жжение страха в лёгких и каждый вдох не станет прекрасным отказом быть чем-то меньшим, чем бесконечность.",
+    "it": "Respira profondamente finché l’aria dolce spegne il bruciore della paura nei polmoni e ogni respiro diventa un magnifico rifiuto di essere meno che infinito."
+  },
+  "Breathe in and your heart speeds up a little; breathe out and it slows. This measures the size of that wave — bigger waves mean your breath is having a bigger calming effect.": {
+    "ru": "На вдохе сердце немного ускоряется, на выдохе замедляется. Показатель измеряет амплитуду этой волны: чем она больше, тем сильнее успокаивающее влияние дыхания.",
+    "it": "Inspirando il cuore accelera leggermente; espirando rallenta. Questa misura indica l’ampiezza dell’onda: onde più grandi significano un maggiore effetto calmante del respiro."
+  },
+  "Breathe in deeply to bring your mind home to your body.": {
+    "ru": "Вдохните глубоко, чтобы вернуть ум домой — в тело.",
+    "it": "Inspira profondamente per riportare la mente a casa, nel corpo."
+  },
+  "Breathing I:E Ratio": {
+    "ru": "Соотношение вдоха и выдоха",
+    "it": "Rapporto inspirazione/espirazione"
+  },
+  "Breathing at about six a minute is the pace your heart rhythm swings widest at, which settles the whole system.": {
+    "ru": "При дыхании примерно шесть раз в минуту колебания сердечного ритма становятся наиболее широкими, что успокаивает всю систему.",
+    "it": "Respirare circa sei volte al minuto è il ritmo a cui il cuore oscilla più ampiamente, calmando l’intero sistema."
+  },
+  "Breathing correctly is the foundation of any practice of self-cultivation.": {
+    "ru": "Правильное дыхание — основа любой практики самосовершенствования.",
+    "it": "Respirare correttamente è la base di ogni pratica di crescita personale."
+  },
+  "Breathing held its rhythm": {
+    "ru": "Дыхание сохраняло ритм",
+    "it": "Il respiro ha mantenuto il ritmo"
+  },
+  "Breathing in gently speeds the heart; breathing out slows it. So the longer your exhale, the more you engage your body's natural brake.": {
+    "ru": "Вдох мягко ускоряет сердце, выдох замедляет его. Поэтому чем длиннее выдох, тем активнее работает естественный тормоз организма.",
+    "it": "L’inspirazione accelera dolcemente il cuore; l’espirazione lo rallenta. Più lunga è l’espirazione, più attivi il freno naturale del corpo."
+  },
+  "Breathing in, I calm my body and mind. Breathing out, I smile. Dwelling in the present moment, I know this is the only moment.": {
+    "ru": "Вдыхая, я успокаиваю тело и ум. Выдыхая, я улыбаюсь. Пребывая в настоящем, я знаю: это единственный момент.",
+    "it": "Inspirando, calmo il corpo e la mente. Espirando, sorrido. Dimorando nel presente, so che questo è l’unico momento."
+  },
+  "Breathing is the first act of life and the last. Our very life depends on it.": {
+    "ru": "Дыхание — первое действие в жизни и последнее. От него зависит сама наша жизнь.",
+    "it": "Respirare è il primo atto della vita e l’ultimo. La nostra stessa vita ne dipende."
+  },
+  "Breathing steadiness comes from how tightly your breath rate holds its own rhythm, measured on a rolling five-minute window. It is not an apnea index and carries no event rate.\n\n": {
+    "ru": "Ровность дыхания определяется тем, насколько устойчиво его частота сохраняет собственный ритм, в скользящем пятиминутном окне. Это не индекс апноэ и не частота дыхательных событий.\n\n",
+    "it": "La regolarità respiratoria deriva da quanto saldamente la frequenza mantiene il proprio ritmo, misurata su una finestra mobile di cinque minuti. Non è un indice di apnea e non esprime una frequenza di eventi.\n\n"
+  },
+  "Breaths per minute (br/min)": {
+    "ru": "Вдохов в минуту",
+    "it": "Respiri al minuto (respiri/min)"
+  },
+  "Brief dips to near zero are normal — for example right after a breath-hold or a sudden change in posture.": {
+    "ru": "Краткие падения почти до нуля нормальны, например сразу после задержки дыхания или резкой смены положения.",
+    "it": "Brevi cali vicino allo zero sono normali, per esempio subito dopo un’apnea volontaria o un cambio improvviso di postura."
+  },
+  "Brimming": {
+    "ru": "Полнота сил",
+    "it": "Pieno di energia"
+  },
+  "Bucket": {
+    "ru": "Интервал",
+    "it": "Intervallo"
+  },
+  "Building your baseline — check back in a few days.": {
+    "ru": "Формируем ваш базовый уровень — загляните через несколько дней.",
+    "it": "Stiamo definendo il tuo riferimento: torna tra qualche giorno."
+  },
+  "Building: under 4.5\nTypical:  around 6\nStrong:   10+\nHigher = more calm-and-recover capacity.\n(Short readings aren't directly comparable to overnight ones.)": {
+    "ru": "Формируется: ниже 4,5\nОбычно: около 6\nСильный: 10+\nВыше = больше возможностей для спокойствия и восстановления.\n(Короткие измерения нельзя напрямую сравнивать с ночными.)",
+    "it": "In sviluppo: sotto 4,5\nTipico: circa 6\nForte: 10+\nPiù alto = maggiore capacità di calma e recupero.\n(Le letture brevi non sono direttamente confrontabili con quelle notturne.)"
+  },
+  "Builds slowly with steady aerobic training and breathing practice — think weeks to months. Best read as a trend, not a single reading.": {
+    "ru": "Растёт медленно при регулярных аэробных тренировках и дыхательных практиках — за недели и месяцы. Лучше оценивать тенденцию, а не отдельное значение.",
+    "it": "Cresce lentamente con allenamento aerobico regolare e pratiche di respirazione, nell’arco di settimane o mesi. È più utile come tendenza che come singola lettura."
+  },
+  "COACH": {
+    "ru": "ТРЕНЕР",
+    "it": "COACH"
+  },
+  "CONNECT": {
+    "ru": "ПОДКЛЮЧИТЬ",
+    "it": "CONNETTI"
+  },
+  "CONSISTENCY": {
+    "ru": "РЕГУЛЯРНОСТЬ",
+    "it": "REGOLARITÀ"
+  },
+  "COST": {
+    "ru": "ЦЕНА",
+    "it": "COSTO"
+  },
+  "CURRENT STATE": {
+    "ru": "ТЕКУЩЕЕ СОСТОЯНИЕ",
+    "it": "STATO ATTUALE"
+  },
+  "CUSTOM NAME": {
+    "ru": "СВОЁ НАЗВАНИЕ",
+    "it": "NOME PERSONALIZZATO"
+  },
+  "Calm & Alert": {
+    "ru": "Спокойствие и бодрость",
+    "it": "Calmo e vigile"
+  },
+  "Calm Power": {
+    "ru": "Сила спокойствия",
+    "it": "Potenza della calma"
+  },
+  "Calm Power (RMSSD) is your core beat-to-beat variability — the headline marker of recovery and vagal tone. A trend climbing over days points to a system that's recovering well; a sustained dip is a cue to prioritise rest.": {
+    "ru": "Сила спокойствия (RMSSD) — основная вариабельность от удара к удару, ключевой показатель восстановления и вагусного тонуса. Рост за несколько дней говорит о хорошем восстановлении; устойчивый спад — повод уделить больше внимания отдыху.",
+    "it": "La potenza della calma (RMSSD) è la variabilità di base tra battiti, il principale indicatore di recupero e tono vagale. Una tendenza in crescita nei giorni indica un buon recupero; un calo persistente invita a dare priorità al riposo."
+  },
+  "Calm Power (RMSSD) is your core beat-to-beat variability — the headline marker of recovery and vagal tone. Higher signals a rested, adaptable system; expect it to rise during restful practice.": {
+    "ru": "Сила спокойствия (RMSSD) — основная вариабельность от удара к удару, ключевой показатель восстановления и вагусного тонуса. Высокие значения указывают на отдохнувшую, гибкую систему; при спокойной практике ожидается рост.",
+    "it": "La potenza della calma (RMSSD) è la variabilità di base tra battiti, il principale indicatore di recupero e tono vagale. Valori più alti indicano un sistema riposato e adattabile; dovrebbe salire durante una pratica riposante."
+  },
+  "Calm Power at 10 min": {
+    "ru": "Сила спокойствия через 10 мин",
+    "it": "Potenza della calma dopo 10 min"
+  },
+  "Calm power (RMSSD)": {
+    "ru": "Сила спокойствия (RMSSD)",
+    "it": "Potenza della calma (RMSSD)"
+  },
+  "Calm:      under 45%\nBalanced:  45–65%\nRevved-up: over 65%\nLower is calmer.": {
+    "ru": "Спокойствие: ниже 45%\nБаланс: 45–65%\nВозбуждение: выше 65%\nНиже — спокойнее.",
+    "it": "Calma: sotto il 45%\nEquilibrio: 45–65%\nAttivazione: oltre il 65%\nPiù basso significa più calmo."
+  },
+  "Calm:     under 45%\nTypical:  around 55%\nElevated: over 70%\nLower is calmer.": {
+    "ru": "Спокойствие: ниже 45%\nОбычно: около 55%\nПовышенный: выше 70%\nНиже — спокойнее.",
+    "it": "Calma: sotto il 45%\nTipico: circa 55%\nElevato: oltre il 70%\nPiù basso significa più calmo."
+  },
+  "Cancel": {
+    "ru": "Отмена",
+    "it": "Annulla"
+  },
+  "Carrying A Lot": {
+    "ru": "Большая нагрузка",
+    "it": "Sotto un forte carico"
+  },
+  "Changes slowly — read it as a trend over days and weeks. It needs a couple of minutes of clean signal to show a value.": {
+    "ru": "Меняется медленно — оценивайте тенденцию за дни и недели. Для появления значения нужно несколько минут чистого сигнала.",
+    "it": "Cambia lentamente: leggilo come tendenza su giorni e settimane. Per mostrare un valore servono un paio di minuti di segnale pulito."
+  },
+  "Changes with every breath and every shift in posture or stress. Very live.": {
+    "ru": "Меняется с каждым вдохом, сменой позы или уровня стресса. Очень живой показатель.",
+    "it": "Cambia a ogni respiro e a ogni variazione di postura o stress. È molto immediato."
+  },
+  "Changes within seconds — posture, stress, caffeine, a warm room, or a big breath all move it. For a clean baseline, measure at rest.": {
+    "ru": "Меняется за секунды: на него влияют поза, стресс, кофеин, тепло в комнате и глубокий вдох. Для чистого базового уровня измеряйте в покое.",
+    "it": "Cambia in pochi secondi: postura, stress, caffeina, una stanza calda o un respiro profondo lo modificano. Per un riferimento pulito, misura a riposo."
+  },
+  "Check and replace HR monitor batteries that are low": {
+    "ru": "Проверяйте и заменяйте разряженные батарейки пульсометра",
+    "it": "Controlla e sostituisci le batterie scariche del cardiofrequenzimetro"
+  },
+  "Check and replace worn-out chest straps": {
+    "ru": "Проверяйте и заменяйте изношенные нагрудные ремни",
+    "it": "Controlla e sostituisci le fasce toraciche usurate"
+  },
+  "Check it each morning after a few minutes of rest as a recovery score. A sharp drop means you're not fully recovered. It climbs over months with regular cardio and slow-breathing practice.": {
+    "ru": "Проверяйте каждое утро после нескольких минут покоя как показатель восстановления. Резкое снижение означает неполное восстановление. При регулярных кардиотренировках и медленном дыхании он растёт за месяцы.",
+    "it": "Controllalo ogni mattina dopo qualche minuto di riposo come indicatore di recupero. Un calo netto indica che non hai recuperato del tutto. Cresce nei mesi con cardio regolare e respirazione lenta."
+  },
+  "Check it first thing after waking as a recovery gauge. If it's 5+ beats above your usual, your body may still be recovering, run-down, or fighting something off. Regular cardio lowers it over weeks.": {
+    "ru": "Проверяйте сразу после пробуждения как ориентир восстановления. Если значение выше обычного на 5 и более ударов, организм может ещё восстанавливаться, быть истощённым или бороться с болезнью. Регулярное кардио снижает его за недели.",
+    "it": "Controllalo appena sveglio per valutare il recupero. Se supera il tuo solito di almeno 5 battiti, il corpo potrebbe essere ancora in recupero, affaticato o impegnato a contrastare una malattia. Il cardio regolare lo abbassa nel corso delle settimane."
+  },
+  "Chest movement does not track this kind of work, so there is nothing to measure the cost against.": {
+    "ru": "Движение грудной клетки не отражает такой вид работы, поэтому не с чем сопоставить её цену.",
+    "it": "Il movimento del torace non riflette questo tipo di lavoro, quindi non c’è un riferimento con cui confrontarne il costo."
+  },
+  "Clean: 0%\nMoving / noisy: around 50%\nStrap not connected: 100% (reseat it)": {
+    "ru": "Чистый: 0%\nДвижение / шум: около 50%\nНет контакта датчика: 100% (поправьте его)",
+    "it": "Pulito: 0%\nMovimento / rumore: circa 50%\nFascia senza contatto: 100% (riposizionala)"
+  },
+  "Clear And Calm": {
+    "ru": "Ясность и спокойствие",
+    "it": "Lucido e calmo"
+  },
+  "Coherence Score": {
+    "ru": "Оценка согласованности",
+    "it": "Punteggio di coerenza"
+  },
+  "Collecting coherence data…": {
+    "ru": "Сбор данных согласованности…",
+    "it": "Raccolta dei dati di coerenza…"
+  },
+  "Coming Back": {
+    "ru": "Возвращение сил",
+    "it": "In ripresa"
+  },
+  "Conscious Breathing": {
+    "ru": "Осознанное дыхание",
+    "it": "Respirazione consapevole"
+  },
+  "Conscious Breathing (Respiratory Sinus Arrhythmia) is the swing of heart rate with each breath — the clearest sign of vagal tone. A trend climbing over days suggests your breathing practice is taking hold; a flat line means it hasn't shown up yet in daily life.": {
+    "ru": "Осознанное дыхание (дыхательная синусовая аритмия) — колебание пульса с каждым дыхательным циклом, самый явный признак вагусного тонуса. Рост за несколько дней говорит о закреплении эффекта дыхательной практики; ровная линия — о том, что он пока не проявился в повседневной жизни.",
+    "it": "La respirazione consapevole (aritmia sinusale respiratoria) è l’oscillazione della frequenza cardiaca a ogni respiro, il segno più chiaro del tono vagale. Una crescita nei giorni suggerisce che la pratica sta avendo effetto; una linea piatta indica che non si riflette ancora nella vita quotidiana."
+  },
+  "Conscious Breathing (Respiratory Sinus Arrhythmia) is the swing of heart rate with each breath — the clearest sign of vagal tone. Higher means slow, deep breathing is landing; expect it to rise with paced diaphragmatic breaths.": {
+    "ru": "Осознанное дыхание (дыхательная синусовая аритмия) — колебание пульса с каждым дыхательным циклом, самый явный признак вагусного тонуса. Высокие значения означают, что медленное глубокое дыхание действует; при ритмичном диафрагмальном дыхании ожидается рост.",
+    "it": "La respirazione consapevole (aritmia sinusale respiratoria) è l’oscillazione della frequenza cardiaca a ogni respiro, il segno più chiaro del tono vagale. Valori più alti indicano che il respiro lento e profondo ha effetto; dovrebbe salire con respiri diaframmatici ritmati."
+  },
+  "Continuity": {
+    "ru": "Непрерывность",
+    "it": "Continuità"
+  },
+  "Control of the breath is the supreme form of self-discipline.": {
+    "ru": "Управление дыханием — высшая форма самодисциплины.",
+    "it": "Il controllo del respiro è la forma suprema di autodisciplina."
+  },
+  "Cost": {
+    "ru": "Цена",
+    "it": "Costo"
+  },
+  "Couldn't reach the coach. Open this night again when you're back online.": {
+    "ru": "Не удалось связаться с тренером. Откройте эту ночь снова, когда появится интернет.",
+    "it": "Impossibile contattare il coach. Riapri questa notte quando torni online."
+  },
+  "Custom": {
+    "ru": "Своё занятие",
+    "it": "Personalizzata"
+  },
+  "Custom Color (HRV)": {
+    "ru": "Свой цвет (ВСР)",
+    "it": "Colore personalizzato (HRV)"
+  },
+  "DAY AVERAGE": {
+    "ru": "СРЕДНЕЕ ЗА ДЕНЬ",
+    "it": "MEDIA GIORNALIERA"
+  },
+  "DESCRIPTION": {
+    "ru": "ОПИСАНИЕ",
+    "it": "DESCRIZIONE"
+  },
+  "DUR": {
+    "ru": "ВО ВРЕМЯ",
+    "it": "DURANTE"
+  },
+  "DUR — during": {
+    "ru": "ВО ВРЕМЯ — в ходе занятия",
+    "it": "DURANTE — durante la sessione"
+  },
+  "DURATION": {
+    "ru": "ДЛИТЕЛЬНОСТЬ",
+    "it": "DURATA"
+  },
+  "DURING": {
+    "ru": "ВО ВРЕМЯ",
+    "it": "DURANTE"
+  },
+  "Deceleration Capacity (DC)": {
+    "ru": "Способность к замедлению (DC)",
+    "it": "Capacità di decelerazione (DC)"
+  },
+  "Deceleration Capacity (DC) · ms": {
+    "ru": "Способность к замедлению (DC) · мс",
+    "it": "Capacità di decelerazione (DC) · ms"
+  },
+  "Deceleration Capacity (DC), in milliseconds — not RMSSD. DC is the vagal brake ": {
+    "ru": "Способность к замедлению (DC), в миллисекундах — не RMSSD. DC — это вагусный тормоз ",
+    "it": "Capacità di decelerazione (DC), in millisecondi, non RMSSD. La DC è il freno vagale "
+  },
+  "Deeply Tired": {
+    "ru": "Глубокая усталость",
+    "it": "Profondamente stanco"
+  },
+  "Default Glow": {
+    "ru": "Стандартное свечение",
+    "it": "Bagliore predefinito"
+  },
+  "Delete": {
+    "ru": "Удалить",
+    "it": "Elimina"
+  },
+  "Depleted": {
+    "ru": "Истощение",
+    "it": "Senza energie"
+  },
+  "Depleted & Numb": {
+    "ru": "Истощение и оцепенение",
+    "it": "Esausto e intorpidito"
+  },
+  "Detrended Fluctuation Analysis (DFA α1)": {
+    "ru": "Флуктуационный анализ без тренда (DFA α1)",
+    "it": "Analisi delle fluttuazioni detrendizzate (DFA α1)"
+  },
+  "Detrended Fluctuation Analysis (Peng et al., 1995): the RR series is integrated, cut into boxes of 4–16 beats, each box detrended, and α1 is the slope of fluctuation size versus box size on log–log axes.": {
+    "ru": "Флуктуационный анализ без тренда (Peng et al., 1995): ряд RR интегрируется и делится на окна по 4–16 ударов; в каждом удаляется тренд. α1 — наклон зависимости величины флуктуаций от размера окна в двойных логарифмических координатах.",
+    "it": "Analisi delle fluttuazioni detrendizzate (Peng et al., 1995): la serie RR viene integrata e suddivisa in blocchi di 4–16 battiti, da ogni blocco si rimuove il trend e α1 è la pendenza dell’ampiezza delle fluttuazioni rispetto alla dimensione del blocco su assi logaritmici."
+  },
+  "Different Waveform Styles": {
+    "ru": "Разные стили сигнала",
+    "it": "Diversi stili della forma d’onda"
+  },
+  "Disconnect": {
+    "ru": "Отключить",
+    "it": "Disconnetti"
+  },
+  "Disconnected": {
+    "ru": "Отключено",
+    "it": "Disconnesso"
+  },
+  "Discover the Universe Inside You": {
+    "ru": "Откройте вселенную внутри себя",
+    "it": "Scopri l’universo dentro di te"
+  },
+  "Do this next time: add five minutes of easy warm-up before the first hard effort.": {
+    "ru": "В следующий раз добавьте пять минут лёгкой разминки перед первым интенсивным усилием.",
+    "it": "La prossima volta aggiungi cinque minuti di riscaldamento facile prima del primo sforzo intenso."
+  },
+  "Do this next time: keep the last ten minutes easy instead of finishing hard.": {
+    "ru": "В следующий раз проведите последние десять минут легко, вместо интенсивного финиша.",
+    "it": "La prossima volta mantieni facili gli ultimi dieci minuti, invece di finire intensamente."
+  },
+  "Do this next time: keep the load the same and lengthen the rests.": {
+    "ru": "В следующий раз сохраните нагрузку и увеличьте отдых.",
+    "it": "La prossima volta mantieni lo stesso carico e allunga i recuperi."
+  },
+  "Do this next time: repeat the session and see whether the reading holds.": {
+    "ru": "В следующий раз повторите занятие и посмотрите, сохранится ли результат.",
+    "it": "La prossima volta ripeti la sessione e verifica se il risultato si conferma."
+  },
+  "Do this next time: start the session slower and hold that pace to the end.": {
+    "ru": "В следующий раз начните медленнее и сохраняйте этот темп до конца.",
+    "it": "La prossima volta inizia più lentamente e mantieni quel ritmo fino alla fine."
+  },
+  "Do this next time: train this session on a day you have slept well.": {
+    "ru": "В следующий раз проведите это занятие после хорошего сна.",
+    "it": "La prossima volta svolgi questa sessione in un giorno in cui hai dormito bene."
+  },
+  "Do this next time: walk easily for two minutes between sets.": {
+    "ru": "В следующий раз спокойно походите две минуты между подходами.",
+    "it": "La prossima volta cammina lentamente per due minuti tra le serie."
+  },
+  "Done": {
+    "ru": "Готово",
+    "it": "Fine"
+  },
+  "Dreaming sleep. The heart behaves much as it does awake, which is why it is the stage a cardiac signal reads least confidently.": {
+    "ru": "Сон со сновидениями. Сердце ведёт себя почти как при бодрствовании, поэтому по сердечному сигналу эта стадия определяется наименее уверенно.",
+    "it": "Sonno con sogni. Il cuore si comporta quasi come da svegli, perciò è la fase che il segnale cardiaco riconosce con meno certezza."
+  },
+  "Drifting": {
+    "ru": "Дрейф",
+    "it": "Alla deriva"
+  },
+  "Drifting (too random): under 0.75\nIn balance:            0.75–1.5  (aim here)\nIdeal:                 around 1.0\nStrained (too rigid):  over 1.5": {
+    "ru": "Дрейф (слишком случайно): ниже 0,75\nБаланс: 0,75–1,5 (цель)\nОптимум: около 1,0\nНапряжение (слишком жёстко): выше 1,5",
+    "it": "Deriva (troppo casuale): sotto 0,75\nEquilibrio: 0,75–1,5 (obiettivo)\nIdeale: circa 1,0\nTensione (troppo rigido): oltre 1,5"
+  },
+  "Duration": {
+    "ru": "Длительность",
+    "it": "Durata"
+  },
+  "EARLY DAYS": {
+    "ru": "ПЕРВЫЕ ДНИ",
+    "it": "PRIMI GIORNI"
+  },
+  "ECG": {
+    "ru": "ЭКГ",
+    "it": "ECG"
+  },
+  "ECG + ACC streaming": {
+    "ru": "Трансляция ЭКГ + ACC",
+    "it": "Trasmissione ECG + ACC"
+  },
+  "ECG Signal": {
+    "ru": "Сигнал ЭКГ",
+    "it": "Segnale ECG"
+  },
+  "ECG Waveform - Empty State": {
+    "ru": "График ЭКГ — нет данных",
+    "it": "Forma d’onda ECG — nessun dato"
+  },
+  "ECG Waveform - With Data": {
+    "ru": "График ЭКГ — с данными",
+    "it": "Forma d’onda ECG — con dati"
+  },
+  "ECG Waveform Preview": {
+    "ru": "Предпросмотр графика ЭКГ",
+    "it": "Anteprima della forma d’onda ECG"
+  },
+  "ECG Waveform with Glow": {
+    "ru": "График ЭКГ со свечением",
+    "it": "Forma d’onda ECG con bagliore"
+  },
+  "ECG waveform": {
+    "ru": "График ЭКГ",
+    "it": "Forma d’onda ECG"
+  },
+  "EDIT ACTIVITY": {
+    "ru": "ИЗМЕНИТЬ ЗАНЯТИЕ",
+    "it": "MODIFICA ATTIVITÀ"
+  },
+  "EFFICIENCY": {
+    "ru": "ЭФФЕКТИВНОСТЬ",
+    "it": "EFFICIENZA"
+  },
+  "ELAPSED": {
+    "ru": "ПРОШЛО",
+    "it": "TRASCORSO"
+  },
+  "END": {
+    "ru": "КОНЕЦ",
+    "it": "FINE"
+  },
+  "END TIME": {
+    "ru": "ВРЕМЯ ОКОНЧАНИЯ",
+    "it": "ORA DI FINE"
+  },
+  "Each beat pushes blood around your body. At rest, a lower number usually means your heart is working efficiently.": {
+    "ru": "Каждый удар прокачивает кровь по телу. В покое более низкое значение обычно означает, что сердце работает эффективно.",
+    "it": "Ogni battito spinge il sangue nel corpo. A riposo, un valore più basso indica in genere un cuore che lavora in modo efficiente."
+  },
+  "Each dot is one moment. Vagal tone runs up the side, work runs across. A steeper fall means more vagal tone spent for the same work.": {
+    "ru": "Каждая точка — один момент. По вертикали — вагусный тонус, по горизонтали — работа. Более крутой спад означает большую потерю вагусного тонуса при той же работе.",
+    "it": "Ogni punto è un momento. Il tono vagale è sull’asse verticale, il lavoro su quello orizzontale. Un calo più ripido indica più tono vagale speso per lo stesso lavoro."
+  },
+  "Each dot is one moment. Vagal tone runs up the side, work runs across. Here the line rises: your vagal tone went up as you worked, which is what a genuinely restorative session looks like.": {
+    "ru": "Каждая точка — один момент. По вертикали — вагусный тонус, по горизонтали — работа. Здесь линия растёт: тонус повышался с работой — так выглядит занятие, которое действительно восстанавливает.",
+    "it": "Ogni punto è un momento. Il tono vagale è sull’asse verticale, il lavoro su quello orizzontale. Qui la linea sale: il tono vagale è aumentato mentre lavoravi, segno di una sessione realmente rigenerante."
+  },
+  "Easy positions you hold and relax into — supported, never straining. Straining does the opposite.": {
+    "ru": "Удобные положения, в которых можно задержаться и расслабиться: с опорой, без усилия. Напряжение даёт обратный эффект.",
+    "it": "Posizioni comode da mantenere e in cui rilassarsi: con sostegno, senza forzare. Lo sforzo produce l’effetto opposto."
+  },
+  "Edit": {
+    "ru": "Изменить",
+    "it": "Modifica"
+  },
+  "Efficiency": {
+    "ru": "Эффективность",
+    "it": "Efficienza"
+  },
+  "Elapsed time": {
+    "ru": "Прошедшее время",
+    "it": "Tempo trascorso"
+  },
+  "Electrode contact and movement are graded each tick from the raw ECG waveform's noise floor and the accelerometer: good, fair or poor. It grades the recording, not your body.": {
+    "ru": "Контакт электродов и движение оцениваются на каждом шаге по уровню шума исходной ЭКГ и акселерометру: хорошо, средне или плохо. Это оценка записи, а не организма.",
+    "it": "Il contatto degli elettrodi e il movimento vengono valutati a ogni rilevazione dal rumore dell’ECG grezzo e dall’accelerometro: buono, discreto o scarso. Il giudizio riguarda la registrazione, non il corpo."
+  },
+  "Engaged & Performing": {
+    "ru": "Вовлечённость и продуктивность",
+    "it": "Coinvolto e produttivo"
+  },
+  "Enhanced Bloom": {
+    "ru": "Усиленное сияние",
+    "it": "Bagliore accentuato"
+  },
+  "Ensure the chest strap is moist": {
+    "ru": "Убедитесь, что нагрудный ремень увлажнён",
+    "it": "Assicurati che la fascia toracica sia umida"
+  },
+  "Ensure the strap is tightened appropriately": {
+    "ru": "Убедитесь, что ремень достаточно затянут",
+    "it": "Assicurati che la fascia sia stretta correttamente"
+  },
+  "Equal counts in, hold, out, hold — easy to remember and you can do it without anyone noticing.": {
+    "ru": "Одинаковый счёт на вдох, задержку, выдох и задержку — легко запомнить и можно выполнять незаметно.",
+    "it": "Tempi uguali per inspirare, trattenere, espirare e trattenere: facile da ricordare e da fare senza farsi notare."
+  },
+  "Establishing connection…": {
+    "ru": "Установка соединения…",
+    "it": "Connessione in corso…"
+  },
+  "Even Keel": {
+    "ru": "Ровное состояние",
+    "it": "In equilibrio"
+  },
+  "Even:            1.0 (in = out)\nCalming:         1.5 or more\nDeeply calming:  2.0 or more\nSweet spot:      2.0–2.5": {
+    "ru": "Ровно: 1,0 (вдох = выдох)\nУспокаивает: 1,5 и выше\nГлубоко успокаивает: 2,0 и выше\nОптимум: 2,0–2,5",
+    "it": "Uniforme: 1,0 (inspiro = espiro)\nCalmante: 1,5 o più\nProfondamente calmante: 2,0 o più\nIntervallo ideale: 2,0–2,5"
+  },
+  "Every RR interval is screened for plausibility — impossibly short or long beats, or jumps too far from their neighbours. This is the share of beats in the window that failed: dropped plus repaired.": {
+    "ru": "Каждый RR-интервал проверяется на правдоподобие: невозможную краткость или длину и слишком большие скачки относительно соседних. Это доля не прошедших проверку ударов в окне — удалённых и исправленных.",
+    "it": "Ogni intervallo RR viene controllato per plausibilità: battiti impossibilmente brevi o lunghi, o salti eccessivi rispetto ai vicini. Questa è la quota dei battiti nella finestra che non ha superato il controllo: scartati più corretti."
+  },
+  "Every heartbeat has two halves: the squeeze, and the electrical reset that readies the muscle for the next one. Every other chart here watches the squeeze being scheduled. This one watches the reset — and how much it wobbles from beat to beat.": {
+    "ru": "У каждого сердечного удара две половины: сокращение и электрическое восстановление мышцы перед следующим ударом. Все остальные графики отслеживают, когда назначается сокращение. Этот — восстановление и то, насколько оно колеблется от удара к удару.",
+    "it": "Ogni battito ha due parti: la contrazione e il ripristino elettrico che prepara il muscolo al successivo. Gli altri grafici osservano quando viene programmata la contrazione. Questo osserva il ripristino e quanto varia da un battito all’altro."
+  },
+  "Every time your heart eases off slightly between beats, that's your rest-and-recover system tapping the brake. This tracks how big and consistent those braking moments are.": {
+    "ru": "Каждый раз, когда сердце немного замедляется между ударами, система отдыха и восстановления нажимает на тормоз. Показатель отслеживает силу и устойчивость этих торможений.",
+    "it": "Ogni volta che il cuore rallenta leggermente tra i battiti, il sistema di riposo e recupero sta premendo il freno. Questa misura segue l’ampiezza e la costanza di quei momenti di frenata."
+  },
+  "FINISH": {
+    "ru": "ЗАВЕРШИТЬ",
+    "it": "TERMINA"
+  },
+  "FINISH NOW": {
+    "ru": "ЗАВЕРШИТЬ СЕЙЧАС",
+    "it": "TERMINA ORA"
+  },
+  "Fairly steady — needs a few minutes of continuous wear and is far more useful as a trend than a one-off number.": {
+    "ru": "Довольно устойчивый показатель: нужно несколько минут непрерывного ношения, и тенденция гораздо полезнее разового числа.",
+    "it": "Abbastanza stabile: richiede qualche minuto di uso continuo ed è molto più utile come tendenza che come numero isolato."
+  },
+  "Feelings come and go like clouds in a windy sky. Conscious breathing is my anchor.": {
+    "ru": "Чувства приходят и уходят, как облака в ветреном небе. Осознанное дыхание — мой якорь.",
+    "it": "Le emozioni vanno e vengono come nuvole in un cielo ventoso. Il respiro consapevole è la mia ancora."
+  },
+  "Firing Well": {
+    "ru": "Полная отдача",
+    "it": "In piena efficienza"
+  },
+  "For breath is life, and if you breathe well you will live long on earth.": {
+    "ru": "Дыхание есть жизнь: дыши хорошо — и проживёшь долго на земле.",
+    "it": "Il respiro è vita e, se respiri bene, vivrai a lungo sulla terra."
+  },
+  "Forget saved device": {
+    "ru": "Забыть сохранённое устройство",
+    "it": "Dimentica il dispositivo salvato"
+  },
+  "Four sections, each worth a quarter. Every one is scored against your own baseline, never a population threshold.": {
+    "ru": "Четыре раздела, каждый даёт четверть оценки. Все сравниваются с вашим базовым уровнем, а не с общей нормой.",
+    "it": "Quattro sezioni, ciascuna vale un quarto. Ognuna è valutata rispetto al tuo riferimento personale, mai a una soglia della popolazione."
+  },
+  "Fourteen nights at six hours leaves you performing like someone awake for a day and a night, and the deficit keeps growing rather than levelling off. People cannot feel it — at six hours they rate themselves about as sleepy as at four, while their measured performance keeps falling.": {
+    "ru": "Четырнадцать ночей по шесть часов сна снижают работоспособность до уровня человека, не спавшего сутки, и дефицит продолжает расти. Люди этого не замечают: при шести часах они оценивают сонливость примерно так же, как при четырёх, хотя измеряемая работоспособность продолжает падать.",
+    "it": "Quattordici notti da sei ore portano a prestazioni simili a quelle di chi è sveglio da un giorno e una notte, e il deficit continua a crescere. Le persone non se ne accorgono: con sei ore si giudicano assonnate quasi quanto con quattro, mentre le prestazioni misurate continuano a calare."
+  },
+  "Fr": {
+    "ru": "Пт",
+    "it": "Ven"
+  },
+  "Fully Charged": {
+    "ru": "Полный заряд",
+    "it": "Completamente carico"
+  },
+  "Fully in your control — even a half-second longer exhale shows up here right away.": {
+    "ru": "Полностью под вашим контролем: даже удлинение выдоха на полсекунды сразу здесь отражается.",
+    "it": "È completamente sotto il tuo controllo: anche mezzo secondo in più di espirazione si vede subito."
+  },
+  "GOOD": {
+    "ru": "ХОРОШО",
+    "it": "BUONO"
+  },
+  "Gentle stretches": {
+    "ru": "Мягкая растяжка",
+    "it": "Stretching leggero"
+  },
+  "Good mechanical economy — more work done per unit of autonomic cost than usual.": {
+    "ru": "Хорошая механическая экономичность: больше работы на единицу вегетативной цены, чем обычно.",
+    "it": "Buona economia meccanica: più lavoro per unità di costo autonomico del solito."
+  },
+  "Great: under 2%\nFine: 2–5%\nShaky: 5–20%\nUnreliable: over 20% (fix the strap)": {
+    "ru": "Отлично: ниже 2%\nНормально: 2–5%\nНестабильно: 5–20%\nНенадёжно: выше 20% (поправьте датчик)",
+    "it": "Ottimo: sotto il 2%\nBene: 2–5%\nInstabile: 5–20%\nInaffidabile: oltre il 20% (sistema la fascia)"
+  },
+  "H": {
+    "ru": "Ч",
+    "it": "H"
+  },
+  "H/DAY": {
+    "ru": "Ч/ДЕНЬ",
+    "it": "H/GIORNO"
+  },
+  "HEART RATE": {
+    "ru": "ПУЛЬС",
+    "it": "FREQUENZA CARDIACA"
+  },
+  "HIGHLIGHTS FROM YOUR NIGHT": {
+    "ru": "ГЛАВНОЕ ЗА НОЧЬ",
+    "it": "PUNTI SALIENTI DELLA NOTTE"
+  },
+  "HOW IT'S CALCULATED": {
+    "ru": "КАК РАССЧИТЫВАЕТСЯ",
+    "it": "COME SI CALCOLA"
+  },
+  "HOW MUCH you did stays ungraded — this scores how COHERENTLY you held it": {
+    "ru": "ОБЪЁМ работы не оценивается — оценивается, насколько СОГЛАСОВАННО вы её выполняли",
+    "it": "La QUANTITÀ non viene valutata: si valuta con quanta COERENZA l’hai sostenuta"
+  },
+  "HOW THE DAY HAS GONE SO FAR": {
+    "ru": "КАК ПРОШЁЛ ДЕНЬ К ЭТОМУ МОМЕНТУ",
+    "it": "COME È ANDATA FINORA LA GIORNATA"
+  },
+  "HOW THE SCORE WAS BUILT": {
+    "ru": "ИЗ ЧЕГО СЛОЖИЛАСЬ ОЦЕНКА",
+    "it": "COME È STATO CALCOLATO IL PUNTEGGIO"
+  },
+  "HOW THE STAGES WERE READ": {
+    "ru": "КАК ОПРЕДЕЛЕНЫ СТАДИИ",
+    "it": "COME SONO STATE LETTE LE FASI"
+  },
+  "HOW THIS WAS MEASURED": {
+    "ru": "КАК ЭТО ИЗМЕРЕНО",
+    "it": "COME È STATO MISURATO"
+  },
+  "HR": {
+    "ru": "ЧСС",
+    "it": "FC"
+  },
+  "HRV POWER SPECTRUM": {
+    "ru": "СПЕКТР МОЩНОСТИ ВСР",
+    "it": "SPETTRO DI POTENZA HRV"
+  },
+  "Halfway": {
+    "ru": "На полпути",
+    "it": "A metà"
+  },
+  "Harmony": {
+    "ru": "Гармония",
+    "it": "Armonia"
+  },
+  "Harmony (DFA α1) is the fractal balance of your heartbeat, with ~1.0 the healthy sweet spot. A trend settling near 1.0 signals well-organised regulation, while days drifting further from it in either direction are worth a closer look.": {
+    "ru": "Гармония (DFA α1) — фрактальный баланс сердцебиения; здоровый оптимум находится около 1,0. Тенденция к 1,0 говорит о хорошо организованной регуляции; если значения несколько дней удаляются от неё в любую сторону, стоит присмотреться.",
+    "it": "L’armonia (DFA α1) è l’equilibrio frattale del battito, con un valore ideale intorno a 1,0. Una tendenza verso 1,0 indica una regolazione ben organizzata; giorni di allontanamento in una delle due direzioni meritano attenzione."
+  },
+  "Harmony (DFA α1) is the fractal balance of your heartbeat, with ~1.0 the healthy sweet spot. Moving toward 1.0 signals well-organised regulation; expect it to approach 1.0 as you relax.": {
+    "ru": "Гармония (DFA α1) — фрактальный баланс сердцебиения; здоровый оптимум находится около 1,0. Движение к 1,0 означает хорошо организованную регуляцию; при расслаблении ожидается приближение к этому значению.",
+    "it": "L’armonia (DFA α1) è l’equilibrio frattale del battito, con un valore ideale intorno a 1,0. Avvicinarsi a 1,0 indica una regolazione ben organizzata; dovrebbe accadere mentre ti rilassi."
+  },
+  "Healthy long-term regulation shows up as solid activity here. Persistently low levels can reflect a run-down, poorly-regulated system. Think of it as a background health marker, not a moment-to-moment one.": {
+    "ru": "Здоровая долговременная регуляция проявляется здесь устойчивой активностью. Постоянно низкие значения могут отражать истощение и слабую регуляцию. Это фоновый показатель здоровья, а не сиюминутного состояния.",
+    "it": "Una buona regolazione a lungo termine si riflette in un’attività solida qui. Livelli persistentemente bassi possono indicare un sistema affaticato e poco regolato. Consideralo un indicatore di fondo della salute, non del singolo momento."
+  },
+  "Heart Rate (HR)": {
+    "ru": "Частота сердечных сокращений (ЧСС)",
+    "it": "Frequenza cardiaca (HR)"
+  },
+  "Heart Rate Asymmetry (Guzik's Index)": {
+    "ru": "Асимметрия сердечного ритма (индекс Гузика)",
+    "it": "Asimmetria della frequenza cardiaca (indice di Guzik)"
+  },
+  "Heart rate": {
+    "ru": "Пульс",
+    "it": "Frequenza cardiaca"
+  },
+  "Heart rate drop": {
+    "ru": "Снижение пульса",
+    "it": "Calo della frequenza cardiaca"
+  },
+  "Heart rate return": {
+    "ru": "Возврат пульса",
+    "it": "Ritorno della frequenza cardiaca"
+  },
+  "Heart rate · bpm": {
+    "ru": "Пульс · уд/мин",
+    "it": "Frequenza cardiaca · bpm"
+  },
+  "Heart-rate fragmentation (Costa et al., 2017): the percentage of beats where the RR series flips direction. A flowing rhythm has few inflection points; an erratic one flips constantly. Needs at least 30 clean beats.": {
+    "ru": "Фрагментация сердечного ритма (Costa et al., 2017): доля ударов, на которых ряд RR меняет направление. В плавном ритме точек перегиба мало, в хаотичном направление постоянно меняется. Нужно не менее 30 чистых ударов.",
+    "it": "Frammentazione della frequenza cardiaca (Costa et al., 2017): percentuale di battiti in cui la serie RR cambia direzione. Un ritmo fluido ha pochi punti d’inflessione; uno irregolare cambia continuamente. Servono almeno 30 battiti puliti."
+  },
+  "High sync is the sweet spot where slow breathing pays off most — the largest, smoothest heart-rate waves and the strongest relaxation response.": {
+    "ru": "Высокая синхронизация — состояние, в котором медленное дыхание даёт наибольший эффект: самые широкие и плавные волны пульса и наиболее сильный ответ расслабления.",
+    "it": "Una sincronizzazione elevata è il punto in cui la respirazione lenta rende di più: onde cardiache ampie e fluide e la risposta di rilassamento più forte."
+  },
+  "Higher complexity goes with resilience and good health. When the body is stressed, exhausted, or aging poorly, the rhythm gets simpler and more repetitive — and this drops.": {
+    "ru": "Высокая сложность связана с устойчивостью и хорошим здоровьем. При стрессе, истощении или неблагоприятном старении ритм упрощается, становится повторяющимся, и показатель падает.",
+    "it": "Una maggiore complessità accompagna resilienza e buona salute. Quando il corpo è stressato, esausto o invecchia male, il ritmo diventa più semplice e ripetitivo e il valore scende."
+  },
+  "Home": {
+    "ru": "Главная",
+    "it": "Home"
+  },
+  "Hour you fell asleep": {
+    "ru": "Время засыпания",
+    "it": "Ora di addormentamento"
+  },
+  "How balanced your heart rhythm is between too-random and too-rigid. Right in the middle — around 1.0 — is the sweet spot of a healthy, adaptable heart.": {
+    "ru": "Насколько сердечный ритм сбалансирован между излишней случайностью и жёсткостью. Середина — около 1,0 — оптимальна для здорового, гибкого сердца.",
+    "it": "Quanto il ritmo cardiaco è equilibrato tra eccessiva casualità e rigidità. Il centro, intorno a 1,0, è il punto ideale di un cuore sano e adattabile."
+  },
+  "How choppy and jittery your heartbeat pattern is. Some choppiness is normal; a lot of it tends to show up with stress, fatigue, or poor recovery. Lower is calmer.": {
+    "ru": "Насколько прерывист и дёрган сердечный ритм. Небольшая прерывистость нормальна; выраженная часто связана со стрессом, усталостью или слабым восстановлением. Ниже — спокойнее.",
+    "it": "Quanto il battito è frammentato e irrequieto. Un po’ di irregolarità è normale; molta tende a comparire con stress, stanchezza o scarso recupero. Più basso significa più calmo."
+  },
+  "How far the pulse fell and when, then vagal tone against your own recent nights.": {
+    "ru": "Насколько и когда снизился пульс, затем — вагусный тонус относительно ваших недавних ночей.",
+    "it": "Di quanto e quando è sceso il polso, poi il tono vagale rispetto alle tue notti recenti."
+  },
+  "How far your pulse fell": {
+    "ru": "Насколько снизился пульс",
+    "it": "Di quanto è sceso il polso"
+  },
+  "How far your pulse fell overnight and when it bottomed out, then your vagal tone against your own recent nights.": {
+    "ru": "Насколько снизился пульс за ночь и когда достиг минимума, затем — вагусный тонус относительно ваших недавних ночей.",
+    "it": "Di quanto è sceso il polso durante la notte e quando ha raggiunto il minimo, poi il tono vagale rispetto alle tue notti recenti."
+  },
+  "How fast you're breathing": {
+    "ru": "Как быстро вы дышите",
+    "it": "Quanto velocemente respiri"
+  },
+  "How flexibly your system adapts across timescales": {
+    "ru": "Насколько гибко система адаптируется на разных временных масштабах",
+    "it": "Quanto il sistema si adatta su diverse scale temporali"
+  },
+  "How long you spent in each effort zone — moderate is conversational, heavy is above your aerobic threshold, severe is all-out.": {
+    "ru": "Время в каждой зоне усилия: в умеренной можно разговаривать, тяжёлая — выше аэробного порога, предельная — максимальное усилие.",
+    "it": "Quanto tempo trascorri in ogni zona di sforzo: in quella moderata puoi parlare, quella pesante è sopra la soglia aerobica e quella estrema è al massimo."
+  },
+  "How long your exhale is compared with your inhale. A longer out-breath is the simplest lever you have for calming your body down.": {
+    "ru": "Насколько выдох длиннее вдоха. Удлинение выдоха — самый простой способ успокоить организм.",
+    "it": "Quanto è lunga l’espirazione rispetto all’inspirazione. Espirare più a lungo è il modo più semplice per calmare il corpo."
+  },
+  "How many breaths you take per minute. It's the one signal on this screen you can change on purpose, right now, just by breathing differently.": {
+    "ru": "Сколько вдохов вы делаете в минуту. Это единственный сигнал на экране, который можно намеренно изменить прямо сейчас, просто изменив дыхание.",
+    "it": "Quanti respiri fai al minuto. È l’unico segnale qui che puoi cambiare volontariamente, ora, semplicemente respirando in modo diverso."
+  },
+  "How much of the heartbeat signal was messy and had to be cleaned up. Think of it as a static meter for your recording — lower means a cleaner, more trustworthy reading.": {
+    "ru": "Какая доля сердечного сигнала была зашумлена и потребовала очистки. Это как индикатор помех в записи: ниже — чище и надёжнее.",
+    "it": "Quanta parte del segnale cardiaco era disturbata e ha richiesto correzioni. È come un misuratore d’interferenza della registrazione: meno significa una lettura più pulita e affidabile."
+  },
+  "How much of the rhythm holds together": {
+    "ru": "Какая доля ритма сохраняет целостность",
+    "it": "Quanta parte del ritmo resta continua"
+  },
+  "How much of your heart rhythm runs in sustained stretches rather than being chopped into very short pieces. Higher means the rhythm holds a line; lower means it keeps breaking up.": {
+    "ru": "Какая доля сердечного ритма состоит из устойчивых последовательностей, а не дробится на короткие фрагменты. Выше — ритм сохраняет линию, ниже — постоянно прерывается.",
+    "it": "Quanta parte del ritmo procede per tratti sostenuti invece di frammentarsi in pezzi brevi. Più alto indica continuità; più basso indica continue interruzioni."
+  },
+  "How much the gap between one heartbeat and the next drifts over the whole stretch you're looking at — not just from beat to beat, but across minutes.": {
+    "ru": "Насколько меняется промежуток между ударами сердца за весь рассматриваемый период — не только от удара к удару, но и на протяжении минут.",
+    "it": "Quanto varia l’intervallo tra battiti nell’intero tratto osservato, non solo da un battito all’altro ma nell’arco di minuti."
+  },
+  "How much your heart rate rises and falls with each breath. It's the live signature of your breathing actually reaching your nervous system.": {
+    "ru": "Насколько пульс повышается и снижается с каждым дыхательным циклом. Это живой признак того, что дыхание действительно воздействует на нервную систему.",
+    "it": "Quanto la frequenza cardiaca sale e scende a ogni respiro. È il segno in tempo reale che il respiro sta raggiungendo il sistema nervoso."
+  },
+  "How often your heartbeat makes a noticeable jump from one beat to the next — a simple, robust sign of an active calming system.": {
+    "ru": "Как часто между соседними ударами возникает заметный скачок — простой и устойчивый признак активной успокаивающей системы.",
+    "it": "Quanto spesso il battito cambia sensibilmente da un colpo all’altro: un segno semplice e robusto di un sistema calmante attivo."
+  },
+  "How ordered vs random your heart rhythm is": {
+    "ru": "Насколько сердечный ритм упорядочен или случаен",
+    "it": "Quanto il ritmo cardiaco è ordinato o casuale"
+  },
+  "How rich and flexible your heart rhythm is across many timescales at once. A more intricate, less repetitive pattern is a sign of a healthy, adaptable system.": {
+    "ru": "Насколько богат и гибок сердечный ритм на разных временных масштабах одновременно. Более сложный и менее повторяющийся рисунок — признак здоровой, адаптивной системы.",
+    "it": "Quanto il ritmo cardiaco è ricco e flessibile su più scale temporali insieme. Uno schema più articolato e meno ripetitivo indica un sistema sano e adattabile."
+  },
+  "How sharply your heart can speed up": {
+    "ru": "Насколько резко сердце может ускоряться",
+    "it": "Quanto rapidamente il cuore può accelerare"
+  },
+  "How steadily the heart muscle resets": {
+    "ru": "Насколько стабильно восстанавливается сердечная мышца",
+    "it": "Quanto stabilmente il muscolo cardiaco si ripristina"
+  },
+  "How strongly your body can hit the brakes and relax — your heart's ability to slow itself down, which is the engine behind calming, recovering, and winding down.": {
+    "ru": "Насколько сильно организм может затормозить и расслабиться: способность сердца замедляться лежит в основе успокоения, восстановления и перехода к отдыху.",
+    "it": "Quanto il corpo riesce a frenare e rilassarsi: la capacità del cuore di rallentare è alla base di calma, recupero e riposo."
+  },
+  "How well your heartbeat and your breathing are moving in sync, from 0 to 1. High sync is the 'in the zone' state of a good breathing session.": {
+    "ru": "Насколько согласованы сердцебиение и дыхание, от 0 до 1. Высокая согласованность — состояние потока в хорошей дыхательной практике.",
+    "it": "Quanto battito e respiro sono sincronizzati, da 0 a 1. Un’alta sincronizzazione è lo stato di piena sintonia di una buona sessione respiratoria."
+  },
+  "How your breath moves your heart rate": {
+    "ru": "Как дыхание меняет пульс",
+    "it": "Come il respiro modifica la frequenza cardiaca"
+  },
+  "I:E ratio": {
+    "ru": "Соотношение вдоха и выдоха",
+    "it": "Rapporto I:E"
+  },
+  "If I had to limit my advice on healthier living to just one tip, it would be simply to breathe properly.": {
+    "ru": "Если бы я мог дать лишь один совет для более здоровой жизни, он был бы прост: дышите правильно.",
+    "it": "Se dovessi limitare i consigli per una vita più sana a uno solo, sarebbe semplicemente respirare bene."
+  },
+  "If it creeps up, it's almost always the strap. Dampen the electrode pads, snug the strap just under your chest muscles, and stay still. That drives it back toward 0%.": {
+    "ru": "Если показатель растёт, почти всегда дело в датчике. Увлажните электроды, плотно закрепите ремень чуть ниже грудных мышц и не двигайтесь. Это вернёт значение к 0%.",
+    "it": "Se sale, quasi sempre dipende dalla fascia. Inumidisci gli elettrodi, stringi la fascia appena sotto i pettorali e resta fermo. Il valore tornerà verso lo 0%."
+  },
+  "If it's high, fix the hardware: dampen the electrode pads, tighten and reposition the strap just under your chest muscles, and move less. It falls to 0% once contact is solid.": {
+    "ru": "При высоком значении проверьте оборудование: увлажните электроды, затяните и поправьте ремень чуть ниже грудных мышц, меньше двигайтесь. При хорошем контакте значение падает до 0%.",
+    "it": "Se è alto, sistema l’attrezzatura: inumidisci gli elettrodi, stringi e riposiziona la fascia sotto i pettorali e muoviti meno. Con un contatto stabile scende allo 0%."
+  },
+  "Immediate — it follows your very next breath. It's also the easiest metric here to change deliberately.": {
+    "ru": "Мгновенно: следует за следующим же вдохом. Это также самый простой показатель для намеренного изменения.",
+    "it": "Immediato: segue già il prossimo respiro. È anche la metrica più facile da modificare volontariamente."
+  },
+  "Improves with regular cardio and breathing practice — track it over weeks. Heavy exertion or high stress can pull it out of the ideal band for a while.": {
+    "ru": "Улучшается при регулярном кардио и дыхательных практиках — следите неделями. Сильная нагрузка или стресс могут временно вывести его из оптимального диапазона.",
+    "it": "Migliora con cardio regolare e pratiche respiratorie: seguilo per settimane. Sforzi intensi o stress elevato possono portarlo temporaneamente fuori dall’intervallo ideale."
+  },
+  "Improving signal quality": {
+    "ru": "Улучшение качества сигнала",
+    "it": "Migliorare la qualità del segnale"
+  },
+  "In 60,977 people the most regular quintile carried an all-cause mortality hazard of 0.70 against the least regular. Head to head it beat duration: adding hours slept to a model that already knew your regularity added nothing measurable. So consistency carries most of this, and the hour itself the rest.": {
+    "ru": "Среди 60 977 человек у самой регулярной пятой части риск смерти от всех причин составлял 0,70 относительно наименее регулярной. В прямом сравнении регулярность оказалась важнее длительности: добавление часов сна в модель, уже учитывавшую регулярность, не дало измеримого улучшения. Поэтому основную долю оценки даёт постоянство, а остальную — само время сна.",
+    "it": "Tra 60.977 persone, il quinto più regolare aveva un rischio di mortalità per tutte le cause pari a 0,70 rispetto al meno regolare. Nel confronto diretto ha superato la durata: aggiungere le ore di sonno a un modello che già conosceva la regolarità non migliorava nulla di misurabile. Per questo la regolarità pesa di più e l’orario completa la valutazione."
+  },
+  "In Harmony": {
+    "ru": "В гармонии",
+    "it": "In armonia"
+  },
+  "In The Zone": {
+    "ru": "В потоке",
+    "it": "In piena sintonia"
+  },
+  "In the middle of difficulty lies opportunity — find it in the breath.": {
+    "ru": "В самой трудности скрыта возможность — найдите её в дыхании.",
+    "it": "Nel mezzo della difficoltà si trova un’opportunità: cercala nel respiro."
+  },
+  "In the practice of meditation, the breath is your anchor, your home, the place you can always return to.": {
+    "ru": "В медитации дыхание — ваш якорь, ваш дом, место, куда всегда можно вернуться.",
+    "it": "Nella meditazione il respiro è la tua ancora, la tua casa, il luogo a cui puoi sempre tornare."
+  },
+  "Inhalation brings the sound 'Sah', exhalation carries the sound 'Ham'. So-Ham is the breath's own mantra.": {
+    "ru": "Вдох приносит звук «Сах», выдох несёт «Хам». Со-Хам — собственная мантра дыхания.",
+    "it": "L’inspirazione porta il suono “Sah”, l’espirazione il suono “Ham”. So-Ham è il mantra stesso del respiro."
+  },
+  "Inhale the future, exhale the past.": {
+    "ru": "Вдыхайте будущее, выдыхайте прошлое.",
+    "it": "Inspira il futuro, espira il passato."
+  },
+  "Inner Noise": {
+    "ru": "Внутренний шум",
+    "it": "Rumore interno"
+  },
+  "Inner Noise (Percentage of Inflection Points) captures beat-to-beat jitter — erratic, non-restorative variability. A downward trend across days points to calmer regulation taking hold; a sustained climb is worth watching.": {
+    "ru": "Внутренний шум (доля точек перегиба) отражает дрожание от удара к удару — хаотичную вариабельность, не связанную с восстановлением. Снижение за несколько дней говорит о закреплении спокойной регуляции; устойчивый рост стоит отслеживать.",
+    "it": "Il rumore interno (percentuale dei punti d’inflessione) rileva oscillazioni irregolari tra battiti, non legate al recupero. Una tendenza in calo nei giorni suggerisce una regolazione più calma; una crescita persistente merita attenzione."
+  },
+  "Inner Noise (Percentage of Inflection Points) captures beat-to-beat jitter — erratic, non-restorative variability. Lower means a cleaner, calmer signal; expect it to fall as you relax.": {
+    "ru": "Внутренний шум (доля точек перегиба) отражает дрожание от удара к удару — хаотичную вариабельность, не связанную с восстановлением. Ниже — чище и спокойнее сигнал; при расслаблении ожидается снижение.",
+    "it": "Il rumore interno (percentuale dei punti d’inflessione) rileva oscillazioni irregolari tra battiti, non legate al recupero. Più basso indica un segnale più pulito e calmo; dovrebbe diminuire mentre ti rilassi."
+  },
+  "It counts the share of back-to-back beats where the timing changed by more than a blink (50 ms). More of these little jumps means a livelier, more relaxed rhythm.": {
+    "ru": "Подсчитывает долю соседних ударов, между которыми длительность изменилась более чем на 50 мс. Больше таких небольших скачков означает более живой и расслабленный ритм.",
+    "it": "Conta la quota di battiti consecutivi il cui intervallo è cambiato di oltre 50 ms. Più piccoli salti indicano un ritmo più vivace e rilassato."
+  },
+  "It measures how often your heart keeps flip-flopping between speeding up and slowing down beat to beat. More constant flip-flopping means a more fragmented, less settled rhythm.": {
+    "ru": "Измеряет, как часто сердце переключается между ускорением и замедлением от удара к удару. Частые переключения означают более фрагментированный, менее спокойный ритм.",
+    "it": "Misura quanto spesso il cuore alterna accelerazione e rallentamento tra battiti. Cambi continui indicano un ritmo più frammentato e meno stabile."
+  },
+  "It's based on how relaxed your heartbeat is moment to moment — a calm, variable heartbeat reads low, a tense, flat one reads high.": {
+    "ru": "Основан на том, насколько расслаблено сердцебиение в каждый момент: спокойный, вариабельный ритм даёт низкие значения, напряжённый и ровный — высокие.",
+    "it": "Si basa su quanto è rilassato il battito momento per momento: un ritmo calmo e variabile dà valori bassi, uno teso e piatto valori alti."
+  },
+  "It's built from how much your heartbeat naturally varies from beat to beat — a hallmark of a relaxed, well-regulated body.": {
+    "ru": "Основан на естественных изменениях сердцебиения от удара к удару — характерном признаке расслабленного, хорошо регулируемого организма.",
+    "it": "Si basa su quanto il battito varia naturalmente da un colpo all’altro, caratteristica di un corpo rilassato e ben regolato."
+  },
+  "It's the most direct real-time sign that your calming system is engaged. Big, steady waves are linked to better emotional control and faster recovery.": {
+    "ru": "Самый прямой признак работы успокаивающей системы в реальном времени. Большие устойчивые волны связаны с лучшей эмоциональной регуляцией и более быстрым восстановлением.",
+    "it": "È il segno più diretto in tempo reale dell’attivazione del sistema calmante. Onde ampie e stabili sono associate a un migliore controllo emotivo e a un recupero più rapido."
+  },
+  "Just watch your breath": {
+    "ru": "Просто наблюдайте за дыханием",
+    "it": "Osserva soltanto il respiro"
+  },
+  "LATER READ": {
+    "ru": "ПОЗДНИЙ АНАЛИЗ",
+    "it": "ANALISI SUCCESSIVA"
+  },
+  "LIVE": {
+    "ru": "СЕЙЧАС",
+    "it": "IN TEMPO REALE"
+  },
+  "LIVE ACTIVITY": {
+    "ru": "ТЕКУЩЕЕ ЗАНЯТИЕ",
+    "it": "ATTIVITÀ IN CORSO"
+  },
+  "LOAD": {
+    "ru": "НАГРУЗКА",
+    "it": "CARICO"
+  },
+  "LOG PAST ACTIVITY": {
+    "ru": "ЗАПИСАТЬ ПРОШЛОЕ ЗАНЯТИЕ",
+    "it": "REGISTRA UN’ATTIVITÀ PASSATA"
+  },
+  "Lanes run Awake at the top to N3 at the bottom; every stage has the same height, so depth is position rather than mass.": {
+    "ru": "Дорожки идут от бодрствования сверху до N3 снизу; все стадии одинаковы по высоте, поэтому глубину показывает положение, а не объём.",
+    "it": "Le corsie vanno dalla veglia in alto a N3 in basso; ogni fase ha la stessa altezza, quindi la profondità è indicata dalla posizione e non dalla massa."
+  },
+  "Left side": {
+    "ru": "Левый бок",
+    "it": "Fianco sinistro"
+  },
+  "Level": {
+    "ru": "Уровень",
+    "it": "Livello"
+  },
+  "Life is not measured by the number of breaths we take, but by the moments that take our breath away.": {
+    "ru": "Жизнь измеряется не числом вдохов, а мгновениями, от которых захватывает дух.",
+    "it": "La vita non si misura dal numero di respiri, ma dai momenti che ci tolgono il fiato."
+  },
+  "Limit movement during measurement": {
+    "ru": "Ограничьте движение во время измерения",
+    "it": "Limita i movimenti durante la misurazione"
+  },
+  "Listen to the inner sound that arises beyond all breath — the unstruck note that echoes in silence.": {
+    "ru": "Прислушайтесь к внутреннему звуку за пределами дыхания — нерождённой ноте, отзывающейся в тишине.",
+    "it": "Ascolta il suono interiore che nasce oltre il respiro, la nota non percossa che risuona nel silenzio."
+  },
+  "Live ECG Stream": {
+    "ru": "ЭКГ в реальном времени",
+    "it": "ECG in tempo reale"
+  },
+  "Live View - Connected": {
+    "ru": "Экран «Сейчас» — подключено",
+    "it": "Schermata In tempo reale — connesso"
+  },
+  "Live and personal — big swings within a day are normal; compare against your own usual range, not other people's.": {
+    "ru": "Живой и индивидуальный показатель: большие колебания в течение дня нормальны. Сравнивайте со своим обычным диапазоном, а не с другими людьми.",
+    "it": "Immediato e personale: ampie variazioni nella giornata sono normali. Confrontalo con il tuo intervallo abituale, non con quello degli altri."
+  },
+  "Live readings · updated as measurements arrive.": {
+    "ru": "Текущие значения · обновляются по мере поступления измерений.",
+    "it": "Letture in tempo reale · aggiornate all’arrivo delle misurazioni."
+  },
+  "Load": {
+    "ru": "Нагрузка",
+    "it": "Carico"
+  },
+  "Load is how big the session was; brake release is what it cost your calming system to do it. They are shown together and never combined — a large session bought cheaply and a small one bought dearly are different results, and one blended number would call them the same.\n": {
+    "ru": "Нагрузка показывает объём занятия; ослабление тормоза — сколько оно стоило успокаивающей системе. Они показываются рядом и не объединяются: большое занятие с низкой ценой и маленькое с высокой — разные результаты, которые одна общая оценка сделала бы одинаковыми.\n",
+    "it": "Il carico indica quanto è stata grande la sessione; il rilascio del freno indica quanto è costata al sistema calmante. Sono mostrati insieme ma mai combinati: una grande sessione a basso costo e una piccola a caro prezzo sono risultati diversi, che un unico numero renderebbe uguali.\n"
+  },
+  "Locked In": {
+    "ru": "Полная сосредоточенность",
+    "it": "Piena concentrazione"
+  },
+  "Longer, freely-changing gaps at rest are a sign of a calm, adaptable nervous system. Short, rigid, unchanging gaps point to stress or strain.": {
+    "ru": "Длинные, свободно меняющиеся интервалы в покое — признак спокойной и гибкой нервной системы. Короткие, жёсткие и неизменные указывают на стресс или напряжение.",
+    "it": "Intervalli lunghi e liberamente variabili a riposo indicano un sistema nervoso calmo e adattabile. Intervalli brevi, rigidi e costanti suggeriscono stress o tensione."
+  },
+  "Longest unbroken stretch": {
+    "ru": "Самый длинный непрерывный отрезок",
+    "it": "Tratto continuo più lungo"
+  },
+  "Longest unbroken stretch, how many times it broke, and how steadily you breathed.": {
+    "ru": "Самый длинный непрерывный отрезок, число прерываний и ровность дыхания.",
+    "it": "Il tratto continuo più lungo, quante volte si è interrotto e quanto regolarmente hai respirato."
+  },
+  "Looking for Polar H10…": {
+    "ru": "Поиск Polar H10…",
+    "it": "Ricerca di Polar H10…"
+  },
+  "Low Ebb": {
+    "ru": "Упадок сил",
+    "it": "Energie al minimo"
+  },
+  "Low:       under 0.30\nModerate:  0.30–0.60\nGood:      0.60–0.80\nExcellent: 0.80+\nPeak:      0.90+  (rare — perfect sync)": {
+    "ru": "Низкая: ниже 0,30\nУмеренная: 0,30–0,60\nХорошая: 0,60–0,80\nОтличная: 0,80+\nПик: 0,90+ (редко — идеальная синхронизация)",
+    "it": "Bassa: sotto 0,30\nModerata: 0,30–0,60\nBuona: 0,60–0,80\nOttima: 0,80+\nPicco: 0,90+ (raro, sincronia perfetta)"
+  },
+  "Low:       under 10 ms\nModerate:  10–30 ms\nGood:      30–60 ms\nStrong:    60–90 ms\nExcellent: 90+ ms": {
+    "ru": "Низкая: меньше 10 мс\nУмеренная: 10–30 мс\nХорошая: 30–60 мс\nСильная: 60–90 мс\nОтличная: 90+ мс",
+    "it": "Bassa: sotto 10 ms\nModerata: 10–30 ms\nBuona: 30–60 ms\nForte: 60–90 ms\nOttima: 90+ ms"
+  },
+  "Low:      under 20 ms\nModerate: 20–40 ms\nHealthy:  40–65 ms\nHigh:     65+ ms\nHigher is better — against your own baseline.": {
+    "ru": "Низкая: меньше 20 мс\nУмеренная: 20–40 мс\nЗдоровая: 40–65 мс\nВысокая: 65+ мс\nВыше — лучше относительно вашего базового уровня.",
+    "it": "Bassa: sotto 20 ms\nModerata: 20–40 ms\nSana: 40–65 ms\nAlta: 65+ ms\nPiù alta è meglio, rispetto al tuo riferimento."
+  },
+  "Lying awake, in bed. Brief arousals are normal — several an hour is ordinary and not something to fix.": {
+    "ru": "Бодрствование лёжа в постели. Короткие пробуждения нормальны: несколько в час — обычное явление, которое не нужно исправлять.",
+    "it": "Sveglio, a letto. Brevi risvegli sono normali: diversi all’ora sono comuni e non qualcosa da correggere."
+  },
+  "MACRO READ": {
+    "ru": "ОБЩИЙ АНАЛИЗ",
+    "it": "ANALISI GENERALE"
+  },
+  "MEASURES": {
+    "ru": "ИЗМЕРЕНИЯ",
+    "it": "MISURE"
+  },
+  "METRICS HISTORY": {
+    "ru": "ИСТОРИЯ ПОКАЗАТЕЛЕЙ",
+    "it": "CRONOLOGIA DELLE METRICHE"
+  },
+  "MIN": {
+    "ru": "МИН",
+    "it": "MIN"
+  },
+  "MOBILISED": {
+    "ru": "МОБИЛИЗАЦИЯ",
+    "it": "MOBILITATO"
+  },
+  "MORNING READ": {
+    "ru": "УТРЕННИЙ АНАЛИЗ",
+    "it": "ANALISI DEL MATTINO"
+  },
+  "MOVEMENT": {
+    "ru": "ДВИЖЕНИЕ",
+    "it": "MOVIMENTO"
+  },
+  "Meaningful values come from long (24-hour) recordings; short-session numbers here aren't comparable to those.": {
+    "ru": "Содержательные значения получаются из длительных, 24-часовых записей; показатели коротких занятий с ними несопоставимы.",
+    "it": "Valori significativi derivano da registrazioni lunghe, di 24 ore; i numeri delle sessioni brevi qui non sono confrontabili."
+  },
+  "Measured from body movement, so walking, driving, or fidgeting can be mistaken for breathing. Trust it most when you're still.": {
+    "ru": "Измеряется по движениям тела, поэтому ходьба, езда или ёрзание могут быть приняты за дыхание. Надёжнее всего в неподвижности.",
+    "it": "Si misura dal movimento del corpo, quindi camminare, guidare o agitarsi può essere scambiato per respiro. È più affidabile quando sei fermo."
+  },
+  "Measured, but you never held one position for two minutes together, so there is no stretch long enough to draw.": {
+    "ru": "Измерение выполнено, но ни одна поза не удерживалась две минуты подряд, поэтому нет достаточно длинного отрезка для графика.",
+    "it": "Misurato, ma non hai mantenuto una posizione per due minuti consecutivi: manca un tratto abbastanza lungo da disegnare."
+  },
+  "Metrics Charts": {
+    "ru": "Графики показателей",
+    "it": "Grafici delle metriche"
+  },
+  "Minutes": {
+    "ru": "Минуты",
+    "it": "Minuti"
+  },
+  "Mo": {
+    "ru": "Пн",
+    "it": "Lun"
+  },
+  "Mobilized": {
+    "ru": "Мобилизация",
+    "it": "Mobilitato"
+  },
+  "Moderately responsive to your state, and steadier than the complexity metrics on short recordings.": {
+    "ru": "Умеренно реагирует на состояние и стабильнее показателей сложности на коротких записях.",
+    "it": "Risponde moderatamente al tuo stato ed è più stabile delle metriche di complessità nelle registrazioni brevi."
+  },
+  "Moderately responsive — and, unlike older stress ratios, it isn't thrown off by how slowly you breathe.": {
+    "ru": "Умеренно отзывчивый показатель; в отличие от старых соотношений стресса, медленное дыхание не искажает его.",
+    "it": "Moderatamente reattivo e, a differenza dei vecchi rapporti dello stress, non viene alterato dalla lentezza del respiro."
+  },
+  "More settled than not. Mixed sessions are the normal case — the useful question is whether the same metrics keep lagging.": {
+    "ru": "Спокойствия было больше, чем напряжения. Смешанные результаты — норма; полезнее понять, отстают ли раз за разом одни и те же показатели.",
+    "it": "Più stabilità che instabilità. Le sessioni miste sono normali: la domanda utile è se sono sempre le stesse metriche a restare indietro."
+  },
+  "Most stress scores get fooled by slow breathing and spike as if you were stressed. This one is designed to avoid that trap, so paced breathing correctly shows up as calm.": {
+    "ru": "Большинство оценок стресса обманываются медленным дыханием и растут, будто вы напряжены. Этот показатель создан, чтобы избежать такой ошибки: ритмичное дыхание правильно отражается как спокойствие.",
+    "it": "Molti punteggi dello stress sono ingannati dalla respirazione lenta e salgono come se fossi stressato. Questo è progettato per evitarlo, così il respiro ritmato risulta correttamente calmo."
+  },
+  "Mostly reflects your calming (vagal) system. It rises during slow breathing, relaxation, and sleep, and falls under stress or exertion.": {
+    "ru": "В основном отражает работу успокаивающей, вагусной системы. Растёт при медленном дыхании, расслаблении и сне, падает при стрессе и нагрузке.",
+    "it": "Riflette soprattutto il sistema calmante vagale. Sale con respiro lento, rilassamento e sonno, e scende con stress o sforzo."
+  },
+  "Motion": {
+    "ru": "Движение",
+    "it": "Movimento"
+  },
+  "Movement": {
+    "ru": "Движение",
+    "it": "Movimento"
+  },
+  "Multiscale Sample Entropy (RCMSE)": {
+    "ru": "Многомасштабная выборочная энтропия (RCMSE)",
+    "it": "Entropia campionaria multiscala (RCMSE)"
+  },
+  "N2 (light)": {
+    "ru": "N2 (лёгкий)",
+    "it": "N2 (leggero)"
+  },
+  "N2 and N3 are measured — the depth axis is coherence, variability and heart rate, ranked within this night. N1 is positional: it marks the light sleep either side of a wake bout, which is what N1 physiologically is. ECG quality is not the limit here (86% of ticks top-tier, invalid-RR 0.0); N1 simply has no cardiac signature — human scorers reading EEG agree on it at κ 0.24. Stage totals are cut at typical adult shares, so read the shape rather than the minutes.": {
+    "ru": "N2 и N3 измеряются: ось глубины определяется согласованностью, вариабельностью и пульсом, ранжированными внутри этой ночи. N1 определяется положением: это лёгкий сон по обе стороны эпизода бодрствования, что соответствует физиологии N1. Качество ЭКГ здесь не ограничивает точность (86% отсчётов высшего качества, недействительных RR — 0,0); у N1 просто нет сердечной подписи — специалисты по ЭЭГ согласуются по ней лишь на уровне κ 0,24. Суммарные длительности стадий ограничены типичными долями для взрослых, поэтому оценивайте рисунок, а не минуты.",
+    "it": "N2 e N3 sono misurati: l’asse della profondità usa coerenza, variabilità e frequenza cardiaca, ordinate all’interno della notte. N1 è posizionale: segna il sonno leggero ai lati di una veglia, come da fisiologia. La qualità ECG non è il limite (86% delle rilevazioni di prima qualità, RR non validi 0,0); N1 non ha una firma cardiaca e gli esperti EEG concordano solo con κ 0,24. I totali delle fasi sono limitati alle quote adulte tipiche: leggi la forma, non i minuti."
+  },
+  "N3 (deep)": {
+    "ru": "N3 (глубокий)",
+    "it": "N3 (profondo)"
+  },
+  "NEAREST": {
+    "ru": "БЛИЖАЙШЕЕ",
+    "it": "PIÙ VICINO"
+  },
+  "NEXT": {
+    "ru": "ДАЛЕЕ",
+    "it": "AVANTI"
+  },
+  "NEXT STEP": {
+    "ru": "СЛЕДУЮЩИЙ ШАГ",
+    "it": "PROSSIMO PASSO"
+  },
+  "NIGHT SCORE": {
+    "ru": "ОЦЕНКА НОЧИ",
+    "it": "PUNTEGGIO DELLA NOTTE"
+  },
+  "NO COST — BRAKE STAYED ON": {
+    "ru": "БЕЗ ЗАТРАТ — ТОРМОЗ ОСТАВАЛСЯ АКТИВНЫМ",
+    "it": "NESSUN COSTO — IL FRENO È RIMASTO ATTIVO"
+  },
+  "NO PULSE RISE": {
+    "ru": "ПУЛЬС НЕ ВЫРОС",
+    "it": "NESSUN AUMENTO DEL POLSO"
+  },
+  "NOT ENOUGH CHECKPOINTS YET TO SCORE": {
+    "ru": "ПОКА НЕДОСТАТОЧНО КОНТРОЛЬНЫХ ТОЧЕК ДЛЯ ОЦЕНКИ",
+    "it": "ANCORA TROPPI POCHI CONTROLLI PER UN PUNTEGGIO"
+  },
+  "NOT GRADED — HOW MUCH YOU DID, NOT HOW WELL": {
+    "ru": "БЕЗ ОЦЕНКИ — ОБЪЁМ, А НЕ КАЧЕСТВО",
+    "it": "NON VALUTATO — QUANTO HAI FATTO, NON QUANTO BENE"
+  },
+  "NOT UPDATING": {
+    "ru": "НЕ ОБНОВЛЯЕТСЯ",
+    "it": "NON SI AGGIORNA"
+  },
+  "NOTES": {
+    "ru": "ЗАМЕТКИ",
+    "it": "NOTE"
+  },
+  "Nearly an hour without moving. Ten minutes outside — ideally daylight — resets more than you'd expect.": {
+    "ru": "Почти час без движения. Десять минут на улице, лучше при дневном свете, восстанавливают больше, чем кажется.",
+    "it": "Quasi un’ora senza muoverti. Dieci minuti fuori, meglio alla luce del giorno, rigenerano più di quanto pensi."
+  },
+  "Need 30+ RR intervals": {
+    "ru": "Нужно не менее 30 RR-интервалов",
+    "it": "Servono almeno 30 intervalli RR"
+  },
+  "Needs a couple of minutes of clean signal. Artifacts inflate fragmentation directly, so trust it least where the Signal Artifacts chart below is high.": {
+    "ru": "Нужно несколько минут чистого сигнала. Артефакты напрямую завышают фрагментацию, поэтому при высоких значениях на графике артефактов ниже показатель менее надёжен.",
+    "it": "Servono un paio di minuti di segnale pulito. Gli artefatti gonfiano direttamente la frammentazione: fidati meno quando il grafico degli artefatti qui sotto è alto."
+  },
+  "Needs about 5 minutes of data to compute. It reads near zero in short sessions — that's normal, not an error.": {
+    "ru": "Для расчёта нужно около 5 минут данных. В коротких занятиях значение близко к нулю — это нормально, не ошибка.",
+    "it": "Per il calcolo servono circa 5 minuti di dati. Nelle sessioni brevi il valore è vicino a zero: è normale, non un errore."
+  },
+  "Needs at least 100 clean beats before it reports at all, and moves slowly after that. Distance from 50 is the signal; small wanders around it are noise.": {
+    "ru": "Для первого значения нужно не менее 100 чистых ударов; затем меняется медленно. Значим отход от 50, а небольшие колебания вокруг него — шум.",
+    "it": "Servono almeno 100 battiti puliti prima di mostrare un valore, che poi cambia lentamente. Conta la distanza da 50; piccole oscillazioni intorno a quel valore sono rumore."
+  },
+  "Next time add two or three intervals above threshold, keeping everything between them genuinely easy.": {
+    "ru": "В следующий раз добавьте два-три интервала выше порога, сохраняя действительно лёгкую нагрузку между ними.",
+    "it": "La prossima volta aggiungi due o tre intervalli sopra soglia, mantenendo davvero facile tutto ciò che sta in mezzo."
+  },
+  "Ninety minutes of steady output, and your recovery signal is drifting down with it. Ten minutes away from the screen restores more than pushing through does.": {
+    "ru": "Девяносто минут непрерывной работы, и сигнал восстановления постепенно снижается. Десять минут вдали от экрана восстановят больше, чем работа через силу.",
+    "it": "Novanta minuti di lavoro continuo e il segnale di recupero sta scendendo. Dieci minuti lontano dallo schermo ripristinano più che continuare a spingere."
+  },
+  "No Bluetooth Permission": {
+    "ru": "Нет разрешения на Bluetooth",
+    "it": "Permesso Bluetooth mancante"
+  },
+  "No data": {
+    "ru": "Нет данных",
+    "it": "Nessun dato"
+  },
+  "No data connected": {
+    "ru": "Нет подключённых данных",
+    "it": "Nessun dato collegato"
+  },
+  "No data for this day": {
+    "ru": "Нет данных за этот день",
+    "it": "Nessun dato per questo giorno"
+  },
+  "No data for this window": {
+    "ru": "Нет данных за это окно",
+    "it": "Nessun dato per questa finestra"
+  },
+  "No data this period.": {
+    "ru": "Нет данных за этот период.",
+    "it": "Nessun dato in questo periodo."
+  },
+  "No matter what you eat, how much you exercise, or how resilient your genes are, none of it matters unless you're breathing correctly.": {
+    "ru": "Неважно, что вы едите, сколько тренируетесь и насколько сильны ваши гены: всё это не имеет значения без правильного дыхания.",
+    "it": "Non importa cosa mangi, quanto ti alleni o quanto siano resistenti i tuoi geni: nulla conta se non respiri correttamente."
+  },
+  "No pacing, no counting — just following the breath. Works anywhere, including in a meeting.": {
+    "ru": "Без заданного ритма и счёта — просто следите за дыханием. Подходит везде, даже на совещании.",
+    "it": "Nessun ritmo imposto, nessun conteggio: segui soltanto il respiro. Funziona ovunque, anche durante una riunione."
+  },
+  "No recent reading — connect your strap to see your current state.": {
+    "ru": "Нет недавнего измерения. Подключите датчик, чтобы увидеть текущее состояние.",
+    "it": "Nessuna lettura recente: connetti la fascia per vedere il tuo stato attuale."
+  },
+  "Not Connected": {
+    "ru": "Не подключено",
+    "it": "Non connesso"
+  },
+  "Not a dial to move in a session. It is a slow, whole-system marker: read it across weeks, and read a change as a question rather than an answer.": {
+    "ru": "Не шкала, которую нужно сдвинуть за занятие. Это медленный показатель всей системы: смотрите на недели, а изменение воспринимайте как вопрос, а не готовый ответ.",
+    "it": "Non è una scala da spostare in una sessione. È un indicatore lento dell’intero sistema: leggilo sulle settimane e considera un cambiamento come una domanda, non una risposta."
+  },
+  "Not enough recording after this session to see recovery.": {
+    "ru": "После занятия записано недостаточно данных, чтобы оценить восстановление.",
+    "it": "La registrazione dopo questa sessione è insufficiente per osservare il recupero."
+  },
+  "Not enough recording after this session to see the return.": {
+    "ru": "После занятия записано недостаточно данных, чтобы увидеть возврат.",
+    "it": "La registrazione dopo questa sessione è insufficiente per osservare il ritorno."
+  },
+  "Not enough signal from this session to reflect on.": {
+    "ru": "Недостаточно сигнала за занятие для анализа.",
+    "it": "Il segnale di questa sessione è insufficiente per un’analisi."
+  },
+  "Not now": {
+    "ru": "Не сейчас",
+    "it": "Non ora"
+  },
+  "Not recorded on this night. The strap stored only the strength of movement, not its direction, so which way you lay was never on disk — it cannot be recovered by re-reading the night.": {
+    "ru": "В эту ночь не записано. Датчик сохранял только силу движения, а не направление, поэтому положение тела не попало в данные и повторный анализ ночи его не восстановит.",
+    "it": "Non registrato questa notte. La fascia salvava solo l’intensità del movimento, non la direzione: la posizione non è mai stata memorizzata e non si può recuperare rileggendo la notte."
+  },
+  "Not something you change in the moment. It improves over months with consistent exercise, good sleep, and lower chronic stress. Needs 5+ minute recordings to mean anything.": {
+    "ru": "Не меняется за один момент. Улучшается за месяцы регулярных тренировок, хорошего сна и снижения хронического стресса. Для содержательного значения нужна запись не короче 5 минут.",
+    "it": "Non cambia sul momento. Migliora nei mesi con esercizio regolare, buon sonno e meno stress cronico. Per essere significativo richiede registrazioni di almeno 5 minuti."
+  },
+  "Nothing to train — if it climbs, treat it like Signal Artifacts: dampen the pads and snug the strap.": {
+    "ru": "Тренировать нечего: если растёт, действуйте как с артефактами сигнала — увлажните электроды и плотнее закрепите ремень.",
+    "it": "Non c’è nulla da allenare: se sale, trattalo come gli artefatti del segnale, inumidendo gli elettrodi e stringendo la fascia."
+  },
+  "OFF-BODY": {
+    "ru": "ДАТЧИК СНЯТ",
+    "it": "NON INDOSSATO"
+  },
+  "OKAY": {
+    "ru": "НОРМАЛЬНО",
+    "it": "DISCRETO"
+  },
+  "OTHER CHANNELS": {
+    "ru": "ДРУГИЕ КАНАЛЫ",
+    "it": "ALTRI CANALI"
+  },
+  "Of every heart-rate-variability measure tested against cardiovascular events in 1,784 people, only deceleration capacity and heart-rate fragmentation survived correction — every classical HRV number did not. So DC carries more of this than RMSSD does.": {
+    "ru": "Среди всех показателей вариабельности ритма, проверенных на связь с сердечно-сосудистыми событиями у 1784 человек, после поправки значимыми остались только способность к замедлению и фрагментация ритма; ни один классический показатель ВСР — нет. Поэтому DC здесь весит больше, чем RMSSD.",
+    "it": "Tra tutte le misure di variabilità cardiaca testate rispetto agli eventi cardiovascolari in 1.784 persone, solo la capacità di decelerazione e la frammentazione del ritmo sono rimaste significative dopo la correzione; nessuna metrica HRV classica lo è stata. Per questo la DC pesa più dell’RMSSD."
+  },
+  "On The Mend": {
+    "ru": "На поправку",
+    "it": "In via di ripresa"
+  },
+  "One four-hour block is not eight thirty-minute ones at the same total. Fragmenting sleep degrades next-day function even when the hours are unchanged.": {
+    "ru": "Один четырёхчасовой отрезок сна не равен восьми получасовым при той же общей длительности. Дробление сна ухудшает работоспособность на следующий день, даже если число часов не меняется.",
+    "it": "Un blocco di quattro ore non equivale a otto da mezz’ora, pur con lo stesso totale. Frammentare il sonno peggiora il funzionamento del giorno dopo anche se le ore non cambiano."
+  },
+  "Only shows up in long or overnight recordings. If you wear the sensor for hours, its trend over weeks reflects improving sleep and daily-rhythm health.": {
+    "ru": "Появляется только в длительных или ночных записях. При многочасовом ношении датчика тенденция за недели отражает улучшение сна и суточных ритмов.",
+    "it": "Compare solo nelle registrazioni lunghe o notturne. Se indossi il sensore per ore, la tendenza nelle settimane riflette i miglioramenti del sonno e dei ritmi quotidiani."
+  },
+  "Over a 30m or 2h window\nNarrow:  under 20 ms\nTypical: 20–80 ms\nBroad:   80+ ms\n\nThe familiar clinical cut-offs (50 ms, 100 ms) are 24-hour numbers and do not apply to a short window.": {
+    "ru": "Для окна 30 мин или 2 ч\nУзкий: меньше 20 мс\nОбычный: 20–80 мс\nШирокий: 80+ мс\n\nПривычные клинические пороги (50 мс, 100 мс) относятся к 24 часам и неприменимы к короткому окну.",
+    "it": "Su una finestra di 30 min o 2 h\nRistretto: sotto 20 ms\nTipico: 20–80 ms\nAmpio: 80+ ms\n\nLe comuni soglie cliniche (50 ms, 100 ms) si riferiscono a 24 ore e non si applicano a una finestra breve."
+  },
+  "Over full-day recordings this is a powerful long-term health signal, capturing daily rhythms no short measurement can. It isn't meaningful for a quick session.": {
+    "ru": "В суточных записях это сильный показатель долгосрочного здоровья: он улавливает дневные ритмы, недоступные коротким измерениям. Для короткого занятия он неинформативен.",
+    "it": "Nelle registrazioni di un’intera giornata è un forte indicatore di salute a lungo termine, capace di cogliere ritmi quotidiani invisibili alle misure brevi. Non è significativo in una sessione rapida."
+  },
+  "Overall Variability": {
+    "ru": "Общая вариабельность",
+    "it": "Variabilità complessiva"
+  },
+  "Overall Variability (SDNN) is the day's total beat-to-beat spread — the classic 24-hour HRV measure, meaningful precisely because it is averaged over the whole day rather than a moment. A rising trend across weeks means broader autonomic range; a sustained fall under steady routine is worth a lighter week.": {
+    "ru": "Общая вариабельность (SDNN) — суммарный разброс интервалов между ударами за день, классический суточный показатель ВСР. Он значим именно потому, что усредняется за целый день, а не за момент. Рост за недели означает более широкий вегетативный диапазон; устойчивое снижение при привычном режиме — повод облегчить неделю.",
+    "it": "La variabilità complessiva (SDNN) è la dispersione totale degli intervalli tra battiti nella giornata, la classica misura HRV di 24 ore. È significativa proprio perché mediata sull’intero giorno. Una crescita nelle settimane indica più margine autonomico; un calo persistente con routine stabile suggerisce una settimana più leggera."
+  },
+  "Overall Variability (SDNN) is the total spread of your beat-to-beat intervals — every rhythm, fast and slow, folded into one number.": {
+    "ru": "Общая вариабельность (SDNN) — полный разброс интервалов между ударами: все ритмы, быстрые и медленные, в одном числе.",
+    "it": "La variabilità complessiva (SDNN) è la dispersione totale degli intervalli tra battiti: tutti i ritmi, veloci e lenti, riuniti in un numero."
+  },
+  "Overloaded & Exhausted": {
+    "ru": "Перегрузка и истощение",
+    "it": "Sovraccarico ed esausto"
+  },
+  "PHYSICAL MEANING": {
+    "ru": "ФИЗИЧЕСКИЙ СМЫСЛ",
+    "it": "SIGNIFICATO FISICO"
+  },
+  "PHYSIOLOGICAL MEANING": {
+    "ru": "ФИЗИОЛОГИЧЕСКИЙ СМЫСЛ",
+    "it": "SIGNIFICATO FISIOLOGICO"
+  },
+  "POOR": {
+    "ru": "ПЛОХО",
+    "it": "SCARSO"
+  },
+  "PRACTICE": {
+    "ru": "ПРАКТИКА",
+    "it": "PRATICA"
+  },
+  "PRACTICE SCORE": {
+    "ru": "ОЦЕНКА ПРАКТИКИ",
+    "it": "PUNTEGGIO DELLA PRATICA"
+  },
+  "PULSE NOW": {
+    "ru": "ПУЛЬС СЕЙЧАС",
+    "it": "POLSO ATTUALE"
+  },
+  "PULSE ROSE %lld BPM": {
+    "ru": "ПУЛЬС ВЫРОС НА %lld УД/МИН",
+    "it": "IL POLSO È SALITO DI %lld BPM"
+  },
+  "Past Full": {
+    "ru": "Сверх нормы",
+    "it": "Oltre il pieno"
+  },
+  "Peak": {
+    "ru": "Пик",
+    "it": "Picco"
+  },
+  "Percentage of Inflection Points (PIP)": {
+    "ru": "Доля точек перегиба (PIP)",
+    "it": "Percentuale dei punti d’inflessione (PIP)"
+  },
+  "Percentage of Short Segments (PSS), inverted": {
+    "ru": "Доля коротких сегментов (PSS), инвертированная",
+    "it": "Percentuale dei segmenti brevi (PSS), invertita"
+  },
+  "Perhaps the most important thing we bring to another person is the silence in us. Not the sort of silence that is empty, but the kind that is a willingness to witness.": {
+    "ru": "Возможно, самое важное, что мы приносим другому человеку, — это тишина внутри нас. Не пустая тишина, а готовность быть свидетелем.",
+    "it": "Forse la cosa più importante che portiamo a un’altra persona è il silenzio dentro di noi. Non un silenzio vuoto, ma quello della disponibilità a essere testimoni."
+  },
+  "Phase": {
+    "ru": "Фаза",
+    "it": "Fase"
+  },
+  "Phase-Rectified Signal Averaging (Bauer et al., 2006): every beat where the heart slowed becomes an anchor, the beats around all anchors are averaged into one curve, and a Haar wavelet reads the characteristic deceleration from it, in ms.": {
+    "ru": "Фазово-выпрямленное усреднение сигнала (Bauer et al., 2006): каждый удар, на котором сердце замедлилось, становится опорной точкой; удары вокруг всех опор усредняются в одну кривую, а вейвлет Хаара определяет характерное замедление в мс.",
+    "it": "Media del segnale rettificata in fase (Bauer et al., 2006): ogni battito in cui il cuore rallenta diventa un riferimento; i battiti intorno a tutti i riferimenti vengono mediati in una curva e una wavelet di Haar ne legge la decelerazione caratteristica, in ms."
+  },
+  "Polar H10": {
+    "ru": "Polar H10",
+    "it": "Polar H10"
+  },
+  "Position": {
+    "ru": "Положение",
+    "it": "Posizione"
+  },
+  "Prana flows through the median channel when the breath is refined and the mind made quiet.": {
+    "ru": "Прана течёт по срединному каналу, когда дыхание утончено, а ум спокоен.",
+    "it": "Il prana scorre nel canale mediano quando il respiro si affina e la mente si quieta."
+  },
+  "Prone": {
+    "ru": "На животе",
+    "it": "Prono"
+  },
+  "Pulse": {
+    "ru": "Пульс",
+    "it": "Polso"
+  },
+  "Pulse (Heart Rate) reflects the overall load on your heart. A lower rate during practice means you’re offloading stress and settling; expect it to fall as you relax.": {
+    "ru": "Пульс (частота сердечных сокращений) отражает общую нагрузку на сердце. Снижение во время практики означает уменьшение стресса и успокоение; при расслаблении ожидается падение.",
+    "it": "Il polso (frequenza cardiaca) riflette il carico complessivo sul cuore. Un valore più basso durante la pratica indica che stai scaricando stress e ti stai calmando; dovrebbe scendere mentre ti rilassi."
+  },
+  "Pulse rise": {
+    "ru": "Рост пульса",
+    "it": "Aumento del polso"
+  },
+  "QT Variability Index (QTVI), inverted": {
+    "ru": "Индекс вариабельности QT (QTVI), инвертированный",
+    "it": "Indice di variabilità QT (QTVI), invertito"
+  },
+  "Quiet Tank": {
+    "ru": "Спокойный запас",
+    "it": "Riserva calma"
+  },
+  "Quiet sleep": {
+    "ru": "Спокойный сон",
+    "it": "Sonno tranquillo"
+  },
+  "Quietly Sharp": {
+    "ru": "Спокойная ясность",
+    "it": "Lucidità tranquilla"
+  },
+  "RAW METRICS (9)": {
+    "ru": "ИСХОДНЫЕ ПОКАЗАТЕЛИ (9)",
+    "it": "METRICHE GREZZE (9)"
+  },
+  "READY": {
+    "ru": "ГОТОВО",
+    "it": "PRONTO"
+  },
+  "RECORDING": {
+    "ru": "ИДЁТ ЗАПИСЬ",
+    "it": "REGISTRAZIONE"
+  },
+  "RECOVERED": {
+    "ru": "ВОССТАНОВЛЕНО",
+    "it": "RECUPERATO"
+  },
+  "REFERENCE LEVELS": {
+    "ru": "ОРИЕНТИРОВОЧНЫЕ УРОВНИ",
+    "it": "LIVELLI DI RIFERIMENTO"
+  },
+  "RIGHT NOW": {
+    "ru": "ПРЯМО СЕЙЧАС",
+    "it": "IN QUESTO MOMENTO"
+  },
+  "RR Corrected": {
+    "ru": "Исправленные RR",
+    "it": "RR corretti"
+  },
+  "RR Interval": {
+    "ru": "RR-интервал",
+    "it": "Intervallo RR"
+  },
+  "RR TACHOGRAM": {
+    "ru": "ТАХОГРАММА RR",
+    "it": "TACOGRAMMA RR"
+  },
+  "RR artifacts": {
+    "ru": "Артефакты RR",
+    "it": "Artefatti RR"
+  },
+  "RR–BREATHING COHERENCE": {
+    "ru": "СОГЛАСОВАННОСТЬ RR И ДЫХАНИЯ",
+    "it": "COERENZA RR–RESPIRO"
+  },
+  "RR–breathing coherence (0–1)": {
+    "ru": "Согласованность RR и дыхания (0–1)",
+    "it": "Coerenza RR–respiro (0–1)"
+  },
+  "RR–breathing coupling": {
+    "ru": "Связь RR и дыхания",
+    "it": "Accoppiamento RR–respiro"
+  },
+  "Reacts fast to contact and movement. Nothing to do with your stress or fitness — purely signal quality.": {
+    "ru": "Быстро реагирует на контакт и движение. Не связан со стрессом или формой — только с качеством сигнала.",
+    "it": "Reagisce rapidamente al contatto e al movimento. Non riguarda stress o forma fisica: solo la qualità del segnale."
+  },
+  "Reacts instantly to movement or a loose strap — so keep an eye on it live while you're getting set up.": {
+    "ru": "Мгновенно реагирует на движение или слабое крепление ремня: следите за ним в реальном времени при настройке.",
+    "it": "Reagisce subito al movimento o a una fascia allentata: osservalo in tempo reale mentre sistemi il dispositivo."
+  },
+  "Read it as range rather than recovery. Calm Power answers “am I recovered right now”; this answers “how much range does my system have”. It is most meaningful over a long window, so prefer 24h — and Track’s daily version, averaged across a whole day of wear, is the one that lines up with the published research.": {
+    "ru": "Воспринимайте как диапазон возможностей, а не восстановление. Сила спокойствия отвечает «восстановился ли я сейчас», а этот показатель — «какой диапазон есть у моей системы». Он наиболее значим в длинном окне, лучше 24 часа. Суточная версия во вкладке отслеживания, усреднённая за целый день ношения, соответствует опубликованным исследованиям.",
+    "it": "Leggilo come margine di risposta, non come recupero. La potenza della calma risponde a “sono recuperato ora?”, questo a “quanto margine ha il mio sistema?”. È più significativo su finestre lunghe, meglio 24 ore. La versione giornaliera nella scheda di monitoraggio, mediata su un intero giorno d’uso, è quella coerente con la ricerca pubblicata."
+  },
+  "Readiness": {
+    "ru": "Готовность",
+    "it": "Prontezza"
+  },
+  "Reading the night…": {
+    "ru": "Анализ ночи…",
+    "it": "Analisi della notte…"
+  },
+  "Reading your first window…": {
+    "ru": "Анализ первого периода…",
+    "it": "Analisi della prima finestra…"
+  },
+  "Recharging": {
+    "ru": "Подзарядка",
+    "it": "In ricarica"
+  },
+  "Recommended Action": {
+    "ru": "Рекомендуемое действие",
+    "it": "Azione consigliata"
+  },
+  "Record a morning to start your first crown.": {
+    "ru": "Запишите утро, чтобы начать путь к первой короне.",
+    "it": "Registra una mattina per iniziare la tua prima corona."
+  },
+  "Recorded through the night and not scored. They are here to be read, not to move the number.": {
+    "ru": "Записаны за ночь и не оцениваются. Они нужны для наблюдения, а не для изменения итогового балла.",
+    "it": "Registrati durante la notte e non valutati. Sono qui per essere letti, non per cambiare il punteggio."
+  },
+  "Recovering & Resetting": {
+    "ru": "Восстановление и перезагрузка",
+    "it": "Recupero e ripartenza"
+  },
+  "Recovery": {
+    "ru": "Восстановление",
+    "it": "Recupero"
+  },
+  "Recovery is read from several checkpoints arriving over the hour after you stop. One on its own is a reading, not a score — so the measurements are below and the number waits.": {
+    "ru": "Восстановление определяется по нескольким контрольным точкам в течение часа после остановки. Одна точка — измерение, но не оценка. Поэтому показатели приведены ниже, а балл пока ожидает данных.",
+    "it": "Il recupero si legge da più controlli nell’ora dopo la fine. Uno solo è una lettura, non un punteggio: perciò le misure sono qui sotto e il numero aspetta."
+  },
+  "Reduced": {
+    "ru": "Сниженный",
+    "it": "Ridotto"
+  },
+  "Reference time · %@": {
+    "ru": "Время отсчёта · %@",
+    "it": "Ora di riferimento · %@"
+  },
+  "Refilling": {
+    "ru": "Пополнение сил",
+    "it": "In ripresa di energie"
+  },
+  "Refined Composite Multiscale Sample Entropy (Wu et al., 2014): the beat series is averaged into coarser and coarser timescales and the pattern-richness of each is combined. Needs at least 100 clean beats — hence the gaps.": {
+    "ru": "Уточнённая составная многомасштабная выборочная энтропия (Wu et al., 2014): ряд ударов усредняется на всё более крупных временных масштабах, и богатство рисунка каждого объединяется. Нужно не менее 100 чистых ударов — отсюда пропуски.",
+    "it": "Entropia campionaria multiscala composita raffinata (Wu et al., 2014): la serie dei battiti viene mediata su scale temporali sempre più ampie e la ricchezza degli schemi viene combinata. Servono almeno 100 battiti puliti, da cui le lacune."
+  },
+  "Regulation": {
+    "ru": "Регуляция",
+    "it": "Regolazione"
+  },
+  "Renewed & Thriving": {
+    "ru": "Обновление и расцвет",
+    "it": "Rinnovato e in piena forma"
+  },
+  "Repeat this at the same length and time of day. You are looking for whether it holds, not for something new.": {
+    "ru": "Повторите с той же длительностью и в то же время суток. Цель — проверить устойчивость результата, а не искать что-то новое.",
+    "it": "Ripeti con la stessa durata e alla stessa ora. Cerchi di capire se il risultato tiene, non qualcosa di nuovo."
+  },
+  "Repeat this in about 48 hours. Before then, keep it aerobic — the adaptation happens while you stay out of the severe domain.": {
+    "ru": "Повторите примерно через 48 часов. До этого оставайтесь в аэробной зоне: адаптация происходит, пока вы избегаете предельной нагрузки.",
+    "it": "Ripeti tra circa 48 ore. Prima, resta sul lavoro aerobico: l’adattamento avviene mentre rimani fuori dalla zona estrema."
+  },
+  "Repeat this session as it was.": {
+    "ru": "Повторите занятие без изменений.",
+    "it": "Ripeti la sessione così com’era."
+  },
+  "Repeat this session in 2–3 days at the same intensity. The comparison is what makes the number mean something.": {
+    "ru": "Повторите через 2–3 дня с той же интенсивностью. Именно сравнение придаёт числу смысл.",
+    "it": "Ripeti tra 2–3 giorni alla stessa intensità. È il confronto a dare significato al numero."
+  },
+  "Replace the CR2025 coin cell soon — the strap can die mid-session.": {
+    "ru": "Скоро замените батарейку CR2025: датчик может выключиться посреди занятия.",
+    "it": "Sostituisci presto la batteria CR2025: la fascia potrebbe spegnersi durante la sessione."
+  },
+  "Repolarisation Stability": {
+    "ru": "Стабильность реполяризации",
+    "it": "Stabilità della ripolarizzazione"
+  },
+  "Resonance: around 6 br/min\nRestful:   6–12 br/min\nTypical:   12–16 br/min\nFast:      20+ br/min": {
+    "ru": "Резонанс: около 6 вдохов/мин\nСпокойно: 6–12 вдохов/мин\nОбычно: 12–16 вдохов/мин\nБыстро: 20+ вдохов/мин",
+    "it": "Risonanza: circa 6 respiri/min\nRiposante: 6–12 respiri/min\nTipico: 12–16 respiri/min\nVeloce: 20+ respiri/min"
+  },
+  "Respiratory Sinus Arrhythmia (RSA)": {
+    "ru": "Дыхательная синусовая аритмия (RSA)",
+    "it": "Aritmia sinusale respiratoria (RSA)"
+  },
+  "Responsive — moves quickly with your breathing and with sudden stress.": {
+    "ru": "Отзывчивый: быстро меняется с дыханием и при внезапном стрессе.",
+    "it": "Reattivo: cambia rapidamente con il respiro e con lo stress improvviso."
+  },
+  "Resting": {
+    "ru": "Покой",
+    "it": "A riposo"
+  },
+  "Revved Up": {
+    "ru": "Повышенное возбуждение",
+    "it": "Molto attivato"
+  },
+  "Rhythm Stability": {
+    "ru": "Устойчивость ритма",
+    "it": "Stabilità del ritmo"
+  },
+  "Right side": {
+    "ru": "Правый бок",
+    "it": "Fianco destro"
+  },
+  "Root Mean Square of Successive Differences (RMSSD)": {
+    "ru": "Среднеквадратичная разность последовательных интервалов (RMSSD)",
+    "it": "Radice quadratica media delle differenze successive (RMSSD)"
+  },
+  "Root Mean Square of Successive Differences (RMSSD): each beat-to-beat change is squared, the squares averaged over the window, and the root taken. Only vagal activity produces large beat-to-beat differences.": {
+    "ru": "Среднеквадратичная разность последовательных интервалов (RMSSD): изменение от удара к удару возводится в квадрат, квадраты усредняются по окну, затем извлекается корень. Только вагусная активность создаёт большие различия между соседними ударами.",
+    "it": "Radice quadratica media delle differenze successive (RMSSD): ogni variazione tra battiti viene elevata al quadrato, i quadrati vengono mediati nella finestra e se ne estrae la radice. Solo l’attività vagale produce grandi differenze tra battiti consecutivi."
+  },
+  "Routine: under 2%\nWatch: 2–5%\nShaky: over 5% (fix the strap)": {
+    "ru": "Обычно: ниже 2%\nНаблюдайте: 2–5%\nНестабильно: выше 5% (поправьте датчик)",
+    "it": "Normale: sotto il 2%\nDa osservare: 2–5%\nInstabile: oltre il 5% (sistema la fascia)"
+  },
+  "Running Hot": {
+    "ru": "На повышенных оборотах",
+    "it": "Ad alti giri"
+  },
+  "Running Light": {
+    "ru": "Лёгкий ход",
+    "it": "Con leggerezza"
+  },
+  "Running On Empty": {
+    "ru": "На последнем запасе",
+    "it": "A riserva"
+  },
+  "SAVE": {
+    "ru": "СОХРАНИТЬ",
+    "it": "SALVA"
+  },
+  "SAVE CHANGES": {
+    "ru": "СОХРАНИТЬ ИЗМЕНЕНИЯ",
+    "it": "SALVA MODIFICHE"
+  },
+  "SAVING…": {
+    "ru": "СОХРАНЕНИЕ…",
+    "it": "SALVATAGGIO…"
+  },
+  "SCAN FOR DEVICES": {
+    "ru": "НАЙТИ УСТРОЙСТВА",
+    "it": "CERCA DISPOSITIVI"
+  },
+  "SCANNING…  TAP TO STOP": {
+    "ru": "ПОИСК… НАЖМИТЕ ДЛЯ ОСТАНОВКИ",
+    "it": "RICERCA… TOCCA PER INTERROMPERE"
+  },
+  "SCORE / 100": {
+    "ru": "ОЦЕНКА / 100",
+    "it": "PUNTEGGIO / 100"
+  },
+  "SECTIONS": {
+    "ru": "РАЗДЕЛЫ",
+    "it": "SEZIONI"
+  },
+  "SELECT ACTIVITY": {
+    "ru": "ВЫБЕРИТЕ ЗАНЯТИЕ",
+    "it": "SELEZIONA ATTIVITÀ"
+  },
+  "SENSITIVITY": {
+    "ru": "ЧУВСТВИТЕЛЬНОСТЬ",
+    "it": "SENSIBILITÀ"
+  },
+  "SESSION": {
+    "ru": "ЗАНЯТИЕ",
+    "it": "SESSIONE"
+  },
+  "SESSION SCORE": {
+    "ru": "ОЦЕНКА ЗАНЯТИЯ",
+    "it": "PUNTEGGIO DELLA SESSIONE"
+  },
+  "SETTLING": {
+    "ru": "УСПОКОЕНИЕ",
+    "it": "STABILIZZAZIONE"
+  },
+  "SIGNAL QUALITY": {
+    "ru": "КАЧЕСТВО СИГНАЛА",
+    "it": "QUALITÀ DEL SEGNALE"
+  },
+  "SLEEP": {
+    "ru": "СОН",
+    "it": "SONNO"
+  },
+  "START": {
+    "ru": "НАЧАЛО",
+    "it": "INIZIO"
+  },
+  "START ACTIVITY": {
+    "ru": "НАЧАТЬ ЗАНЯТИЕ",
+    "it": "INIZIA ATTIVITÀ"
+  },
+  "START NOW": {
+    "ru": "НАЧАТЬ СЕЙЧАС",
+    "it": "INIZIA ORA"
+  },
+  "START TIME": {
+    "ru": "ВРЕМЯ НАЧАЛА",
+    "it": "ORA DI INIZIO"
+  },
+  "STILL RECORDING": {
+    "ru": "ЗАПИСЬ ПРОДОЛЖАЕТСЯ",
+    "it": "REGISTRAZIONE ANCORA IN CORSO"
+  },
+  "STOP": {
+    "ru": "СТОП",
+    "it": "STOP"
+  },
+  "SUBTYPE": {
+    "ru": "ПОДТИП",
+    "it": "SOTTOTIPO"
+  },
+  "SUMMARY": {
+    "ru": "ИТОГ",
+    "it": "RIEPILOGO"
+  },
+  "SUMMARY & REFLECTION": {
+    "ru": "ИТОГ И РАЗБОР",
+    "it": "RIEPILOGO E RIFLESSIONE"
+  },
+  "SUSTAINED": {
+    "ru": "УСТОЙЧИВО",
+    "it": "SOSTENUTO"
+  },
+  "Sa": {
+    "ru": "Сб",
+    "it": "Sab"
+  },
+  "Scanning…": {
+    "ru": "Поиск…",
+    "it": "Ricerca…"
+  },
+  "Scored on how far you rose to meet the load: a 15 bpm rise — the floor for counting as exercise — is 0, a full 60 bpm mobilization is 100. Upgrades to true onset SPEED once the beat-by-beat series is stored.\n": {
+    "ru": "Оценка того, насколько вы мобилизовались под нагрузку: рост пульса на 15 уд/мин — минимум для признания упражнением — даёт 0, полная мобилизация на 60 уд/мин — 100. После сохранения ряда отдельных ударов будет оцениваться истинная СКОРОСТЬ включения.\n",
+    "it": "Valuta quanto ti sei attivato per affrontare il carico: un aumento di 15 bpm, minimo per considerarlo esercizio, vale 0; una piena mobilitazione di 60 bpm vale 100. Passerà alla vera VELOCITÀ di attivazione quando sarà memorizzata la serie battito per battito.\n"
+  },
+  "Searching for Polar H10…": {
+    "ru": "Поиск Polar H10…",
+    "it": "Ricerca di Polar H10…"
+  },
+  "Series": {
+    "ru": "Серия",
+    "it": "Serie"
+  },
+  "Session score %lld out of 100. %@.": {
+    "ru": "Оценка занятия %lld из 100. %@.",
+    "it": "Punteggio della sessione %lld su 100. %@."
+  },
+  "Session score %lld out of 100. %@. Crowned.": {
+    "ru": "Оценка занятия %lld из 100. %@. Получена корона.",
+    "it": "Punteggio della sessione %lld su 100. %@. Corona ottenuta."
+  },
+  "Settled": {
+    "ru": "Спокойное состояние",
+    "it": "Stabilizzato"
+  },
+  "Shares are of the time a position was readable; the gaps between turns are the rolls themselves. Left and right depend on which way round the strap was fastened; on your back, front and upright do not.": {
+    "ru": "Доли рассчитаны по времени, когда положение удавалось определить; промежутки между сменами позы — сами повороты. Левый и правый бок зависят от ориентации ремня; спина, живот и вертикальное положение — нет.",
+    "it": "Le quote si riferiscono al tempo in cui la posizione era leggibile; le lacune tra i cambi sono i movimenti stessi. Destra e sinistra dipendono dall’orientamento della fascia; supino, prono e verticale no."
+  },
+  "Shows '—' until about 2 minutes of data have been collected. That's just how long the math needs — not a sensor problem.": {
+    "ru": "Показывает «—», пока не накопится около 2 минут данных. Столько нужно расчёту — это не проблема датчика.",
+    "it": "Mostra “—” finché non si raccolgono circa 2 minuti di dati. È il tempo richiesto dal calcolo, non un problema del sensore."
+  },
+  "Shutdown & Burnout": {
+    "ru": "Отключение и выгорание",
+    "it": "Chiusura ed esaurimento"
+  },
+  "Sighing breaths": {
+    "ru": "Дыхание со вздохом",
+    "it": "Respiri con sospiro"
+  },
+  "Signal Artifacts": {
+    "ru": "Артефакты сигнала",
+    "it": "Artefatti del segnale"
+  },
+  "Sit for 10 minutes": {
+    "ru": "Посидите 10 минут",
+    "it": "Siediti per 10 minuti"
+  },
+  "Skin contact": {
+    "ru": "Контакт с кожей",
+    "it": "Contatto con la pelle"
+  },
+  "Sleep": {
+    "ru": "Сон",
+    "it": "Sonno"
+  },
+  "Sleep need varies by about ±0.7 h between people and is a fixed figure here rather than yours. Sleeping longer than your need is not scored as a fault.": {
+    "ru": "Потребность во сне различается между людьми примерно на ±0,7 ч; здесь используется фиксированное значение, а не ваше личное. Сон дольше потребности не снижает оценку.",
+    "it": "Il fabbisogno di sonno varia tra persone di circa ±0,7 h e qui è fisso, non personale. Dormire più del necessario non viene penalizzato."
+  },
+  "Slow and steady — it needs about 2 minutes of wear to appear and settles over 3–5 minutes.": {
+    "ru": "Медленно и устойчиво: появляется примерно через 2 минуты ношения и стабилизируется за 3–5 минут.",
+    "it": "Lento e stabile: compare dopo circa 2 minuti d’uso e si assesta in 3–5 minuti."
+  },
+  "Slow breathing": {
+    "ru": "Медленное дыхание",
+    "it": "Respirazione lenta"
+  },
+  "Slow breathing, good sleep, and regular cardio build it over weeks. Try a few minutes of paced breathing daily and watch it climb.": {
+    "ru": "Медленное дыхание, хороший сон и регулярное кардио развивают его за недели. Попробуйте несколько минут ритмичного дыхания ежедневно и следите за ростом.",
+    "it": "Respiro lento, buon sonno e cardio regolare lo sviluppano nelle settimane. Prova qualche minuto di respirazione ritmata ogni giorno e osservane la crescita."
+  },
+  "Slow-moving — needs steady, clean recordings of at least 5 minutes.": {
+    "ru": "Меняется медленно: нужны стабильные чистые записи не короче 5 минут.",
+    "it": "Cambia lentamente: richiede registrazioni stabili e pulite di almeno 5 minuti."
+  },
+  "Slower breathing gives your body's brake more time to act on each out-breath. Fast, shallow breathing does the opposite — it keeps you revved up, and it's often the first thing to change when you're stressed.": {
+    "ru": "Медленное дыхание даёт тормозу организма больше времени на каждом выдохе. Быстрое поверхностное дыхание действует наоборот: поддерживает возбуждение и часто первым меняется при стрессе.",
+    "it": "Respirare lentamente dà al freno del corpo più tempo a ogni espirazione. Un respiro rapido e superficiale fa l’opposto: mantiene l’attivazione ed è spesso la prima cosa a cambiare sotto stress."
+  },
+  "Smile, breathe, and go slowly.": {
+    "ru": "Улыбайтесь, дышите и не спешите.",
+    "it": "Sorridi, respira e procedi lentamente."
+  },
+  "Something easy next: 30–40 minutes fully in the moderate domain, nothing above threshold, and see whether recovery comes back faster.": {
+    "ru": "Далее — что-то лёгкое: 30–40 минут полностью в умеренной зоне, без превышения порога. Посмотрите, станет ли восстановление быстрее.",
+    "it": "Poi qualcosa di facile: 30–40 minuti interamente nella zona moderata, senza superare la soglia, e verifica se il recupero diventa più rapido."
+  },
+  "Something just landed": {
+    "ru": "Что-то сработало",
+    "it": "Qualcosa ha fatto effetto"
+  },
+  "Source: %@": {
+    "ru": "Источник: %@",
+    "it": "Fonte: %@"
+  },
+  "Spectral coherence between the RR series and the accelerometer's breathing trace at the breathing frequency: 1.0 means heart rhythm and breath rise and fall in perfect lockstep.": {
+    "ru": "Спектральная согласованность ряда RR и дыхательной кривой акселерометра на частоте дыхания: 1,0 означает, что сердечный ритм и дыхание растут и снижаются полностью синхронно.",
+    "it": "Coerenza spettrale tra la serie RR e la traccia respiratoria dell’accelerometro alla frequenza del respiro: 1,0 indica che ritmo cardiaco e respiro salgono e scendono in perfetta sincronia."
+  },
+  "Stable & Neutral": {
+    "ru": "Стабильное нейтральное состояние",
+    "it": "Stabile e neutro"
+  },
+  "Standard Deviation of NN intervals (SDNN)": {
+    "ru": "Стандартное отклонение NN-интервалов (SDNN)",
+    "it": "Deviazione standard degli intervalli NN (SDNN)"
+  },
+  "Standard deviation of the NN (artifact-free RR) intervals across the current window. Because it is a standard deviation, it grows with the length of the window: slow rhythms only show up once the window is long enough to contain them.": {
+    "ru": "Стандартное отклонение NN-интервалов — RR без артефактов — в текущем окне. Оно растёт с длиной окна: медленные ритмы появляются лишь тогда, когда окно достаточно длинное, чтобы их вместить.",
+    "it": "Deviazione standard degli intervalli NN, cioè RR senza artefatti, nella finestra attuale. Cresce con la durata della finestra: i ritmi lenti emergono solo quando questa è abbastanza lunga da contenerli."
+  },
+  "Start 5-minute reset": {
+    "ru": "Начать 5-минутную перезагрузку",
+    "it": "Inizia un reset di 5 minuti"
+  },
+  "Start a walk": {
+    "ru": "Начать прогулку",
+    "it": "Inizia una camminata"
+  },
+  "Start box breathing": {
+    "ru": "Начать квадратное дыхание",
+    "it": "Inizia la respirazione quadrata"
+  },
+  "Started %@": {
+    "ru": "Начало %@",
+    "it": "Iniziato %@"
+  },
+  "Steadiness": {
+    "ru": "Ровность",
+    "it": "Regolarità"
+  },
+  "Steady": {
+    "ru": "Ровно",
+    "it": "Costante"
+  },
+  "Strained": {
+    "ru": "Напряжение",
+    "it": "Sotto tensione"
+  },
+  "Strap off — pausing recording": {
+    "ru": "Датчик снят — запись приостановлена",
+    "it": "Fascia rimossa — registrazione in pausa"
+  },
+  "Strap off — recording resumes when worn": {
+    "ru": "Датчик снят — запись продолжится, когда вы его наденете",
+    "it": "Fascia rimossa — la registrazione riprende quando la indossi"
+  },
+  "Stress Balance": {
+    "ru": "Баланс стресса",
+    "it": "Equilibrio dello stress"
+  },
+  "Stress Balance is a breathing-robust 0–100 dial of how revved-up vs calm you are — the same one the Live view shows, unfazed by the slow breathing that fools a raw LF/HF ratio. A lower trend across days means more of your life is happening in rest-and-digest; a rising one is worth easing off for a few days.": {
+    "ru": "Баланс стресса — устойчивая к дыханию шкала возбуждения и спокойствия от 0 до 100, та же, что на экране «Сейчас». Медленное дыхание, искажающее обычное LF/HF, ей не мешает. Снижение за дни означает, что больше времени проходит в режиме отдыха и пищеварения; рост — повод на несколько дней снизить темп.",
+    "it": "L’equilibrio dello stress è una scala da 0 a 100 di attivazione e calma, robusta rispetto al respiro: la stessa della schermata In tempo reale. Non viene ingannata dal respiro lento come il rapporto LF/HF grezzo. Un calo nei giorni indica più tempo in riposo e digestione; una crescita suggerisce di rallentare per qualche giorno."
+  },
+  "Stress Balance is a breathing-robust 0–100 dial of how revved-up vs calm you are — the same one the Live view shows. It is built from RMSSD against your baseline, so paced breaths correctly read as calmer. Lower means you’re shifting into rest-and-digest; expect it to drop through the session.": {
+    "ru": "Баланс стресса — устойчивая к дыханию шкала возбуждения и спокойствия от 0 до 100, та же, что на экране «Сейчас». Она основана на RMSSD относительно базового уровня, поэтому ритмичное дыхание правильно отражается как спокойствие. Ниже — ближе к режиму отдыха и пищеварения; во время занятия ожидается снижение.",
+    "it": "L’equilibrio dello stress è una scala da 0 a 100 di attivazione e calma, robusta rispetto al respiro: la stessa della schermata In tempo reale. Usa l’RMSSD rispetto al tuo riferimento, perciò il respiro ritmato risulta correttamente più calmo. Più basso indica uno spostamento verso riposo e digestione; dovrebbe scendere durante la sessione."
+  },
+  "Stressed & Activated": {
+    "ru": "Стресс и активация",
+    "it": "Stressato e attivato"
+  },
+  "Load is how big the session was; brake release is what it cost your calming system to do it. They are shown together and never combined — a large session bought cheaply and a small one bought dearly are different results, and one blended number would call them the same.": {
+    "ru": "Нагрузка показывает объём занятия; ослабление тормоза — сколько оно стоило успокаивающей системе. Они показываются рядом и не объединяются: большое занятие с низкой ценой и маленькое с высокой — разные результаты, которые одна общая оценка сделала бы одинаковыми.",
+    "it": "Il carico indica quanto è stata grande la sessione; il rilascio del freno indica quanto è costata al sistema calmante. Sono mostrati insieme ma mai combinati: una grande sessione a basso costo e una piccola a caro prezzo sono risultati diversi, che un unico numero renderebbe uguali."
+  },
+  "Scored on how far you rose to meet the load: a 15 bpm rise — the floor for counting as exercise — is 0, a full 60 bpm mobilization is 100. Upgrades to true onset SPEED once the beat-by-beat series is stored.": {
+    "ru": "Оценка того, насколько вы мобилизовались под нагрузку: рост пульса на 15 уд/мин — минимум для признания упражнением — даёт 0, полная мобилизация на 60 уд/мин — 100. После сохранения ряда отдельных ударов будет оцениваться истинная СКОРОСТЬ включения.",
+    "it": "Valuta quanto ti sei attivato per affrontare il carico: un aumento di 15 bpm, minimo per considerarlo esercizio, vale 0; una piena mobilitazione di 60 bpm vale 100. Passerà alla vera VELOCITÀ di attivazione quando sarà memorizzata la serie battito per battito."
+  }
+}

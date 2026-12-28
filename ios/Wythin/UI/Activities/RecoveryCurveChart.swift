@@ -9,6 +9,7 @@ import SwiftUI
 /// there. Signed minutes counted back from the end made "−40m" mean a point
 /// before the session began, which read as an error even when it was not.
 struct RecoveryCurveChart: View {
+    @Environment(\.locale) private var appLocale
 
     /// What this curve is a curve OF.
     ///
@@ -71,12 +72,12 @@ struct RecoveryCurveChart: View {
         /// beats and a decimal on it is false precision.
         func format(_ v: Double) -> String {
             switch self {
-            case .vagalBrake: return String(format: "%.1f", v)
-            case .heartRate:  return String(format: "%.0f", v)
+            case .vagalBrake: return String(format: "%.1f", locale: L10n.locale, v)
+            case .heartRate:  return String(format: "%.0f", locale: L10n.locale, v)
             }
         }
 
-        func formatted(_ v: Double) -> String { "\(format(v)) \(unit)" }
+        func formatted(_ v: Double) -> String { "\(format(v)) \(L10n.text(unit))" }
     }
 
     let plot: Plot
@@ -177,6 +178,7 @@ struct RecoveryCurveChart: View {
     }
 
     var body: some View {
+        let _ = appLocale
         let pre = plot.pre
         let bar = plot.halfway
         let sessionMinutes = plot.sessionMinutes
@@ -188,7 +190,7 @@ struct RecoveryCurveChart: View {
         }()
 
         VStack(alignment: .leading, spacing: 7) {
-            Text(channel.axisTitle)
+            Text(L10n.text(channel.axisTitle))
                 .font(.system(size: 8.5, design: .monospaced))
                 .foregroundStyle(Theme.dim)
 
@@ -214,7 +216,7 @@ struct RecoveryCurveChart: View {
                     .foregroundStyle(Theme.dim)
                     .lineStyle(StrokeStyle(lineWidth: 1.5, dash: [4, 3]))
                     .annotation(position: .top, alignment: .leading) {
-                        Text("\(channel.restingLabel) \u{00B7} \(channel.formatted(pre))")
+                        Text("\(L10n.text(channel.restingLabel)) \u{00B7} \(channel.formatted(pre))")
                             .font(.system(size: 8, design: .monospaced))
                             .foregroundStyle(Theme.dim)
                     }
@@ -338,10 +340,10 @@ struct RecoveryCurveChart: View {
     }
 
     private func xLabel(_ m: Double, sessionMinutes: Double) -> String {
-        if abs(m) < 0.5 { return "start" }
-        if abs(m - sessionMinutes) < 0.5 { return "end" }
-        if m < 0 { return "\u{2212}\(Int(-m.rounded()))m" }
-        return "+\(Int((m - sessionMinutes).rounded()))m"
+        if abs(m) < 0.5 { return L10n.text("start") }
+        if abs(m - sessionMinutes) < 0.5 { return L10n.text("end") }
+        if m < 0 { return L10n.format("−%@m", String(describing: Int(-m.rounded()))) }
+        return L10n.format("+%@m", String(describing: Int((m - sessionMinutes).rounded())))
     }
 
     private func color(_ p: Phase) -> Color {
@@ -355,7 +357,7 @@ struct RecoveryCurveChart: View {
     private func legend(_ c: Color, _ label: String) -> some View {
         HStack(spacing: 5) {
             RoundedRectangle(cornerRadius: 2).fill(c).frame(width: 9, height: 3)
-            Text(label)
+            Text(L10n.text(label))
                 .font(.system(size: 9, design: .monospaced))
                 .foregroundStyle(Theme.dim)
         }

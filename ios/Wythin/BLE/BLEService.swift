@@ -1492,8 +1492,8 @@ final class BLEService: NSObject {
         print("🪫 BLE: battery \(level)% — posting low-battery notification")
 
         let content = UNMutableNotificationContent()
-        content.title = "Strap battery below 5%"
-        content.body = "Your Polar H10 is at \(level)% — replace the CR2025 coin cell soon so sessions don't cut out."
+        content.title = L10n.text("Strap battery below 5%")
+        content.body = L10n.format("Your Polar H10 is at %lld%% — replace the CR2025 coin cell soon so sessions don't cut out.", level)
         content.sound = .default
         content.interruptionLevel = .active
         let request = UNNotificationRequest(identifier: "wythin.battery.low",

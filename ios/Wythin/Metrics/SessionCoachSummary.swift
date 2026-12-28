@@ -49,11 +49,11 @@ extension SessionCoachSummary {
             strengths.append("Good mechanical economy — more work done per unit of autonomic cost than usual.")
         }
         if hard >= 600 {
-            strengths.append("\(mins(hard)) minutes at or above your aerobic threshold. That is real training, not just time on your feet.")
+            strengths.append(L10n.format("%@ minutes at or above your aerobic threshold. That is real training, not just time on your feet.", String(describing: mins(hard))))
         }
         if strengths.isEmpty {
             strengths.append(mins(moderateSec) > 0
-                ? "You completed \(mins(moderateSec)) minutes of steady aerobic work."
+                ? L10n.format("You completed %@ minutes of steady aerobic work.", String(describing: mins(moderateSec)))
                 : "You showed up and logged it, which is the habit that makes the rest possible.")
         }
 
@@ -66,7 +66,7 @@ extension SessionCoachSummary {
             improvements.append("This heart rate cost more vagal tone than usual, which usually means you arrived under-recovered rather than that the session was wrong.")
         }
         if severeSec >= 300 {
-            improvements.append("\(mins(severeSec)) minutes in the severe domain. That is a large withdrawal to repay; keep it deliberate rather than accidental.")
+            improvements.append(L10n.format("%@ minutes in the severe domain. That is a large withdrawal to repay; keep it deliberate rather than accidental.", String(describing: mins(severeSec))))
         }
         if hard < 120 && (loadPercentile ?? 0) < 0.4 {
             improvements.append("Almost all of this sat below threshold. If it was meant to be easy, that is exactly right — if not, there is room to push.")

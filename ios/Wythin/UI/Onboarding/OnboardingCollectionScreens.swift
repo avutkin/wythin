@@ -9,6 +9,7 @@ import SwiftUI
 // first objective readings are compared against.
 
 struct OnboardingStateSlider: View {
+    @Environment(\.locale) private var appLocale
     let title:    String
     let lowLabel: String
     let highLabel: String
@@ -26,8 +27,9 @@ struct OnboardingStateSlider: View {
     @State private var position: Double = 5
 
     var body: some View {
+        let _ = appLocale
         VStack(alignment: .leading, spacing: 9) {
-            Text(title)
+            Text(L10n.text(title))
                 .font(.system(size: 15, weight: .medium))
                 .foregroundStyle(Theme.text)
 
@@ -51,16 +53,16 @@ struct OnboardingStateSlider: View {
                 }
 
             HStack {
-                Text(lowLabel)
+                Text(L10n.text(lowLabel))
                 Spacer()
-                Text(highLabel)
+                Text(L10n.text(highLabel))
             }
             .font(Theme.monoLabel)
             .foregroundStyle(Theme.dim)
         }
         .accessibilityElement(children: .combine)
-        .accessibilityLabel(title)
-        .accessibilityValue(value.map { "\($0) out of 10" } ?? "not set")
+        .accessibilityLabel(L10n.text(title))
+        .accessibilityValue(value.map { L10n.format("%lld out of 10", $0) } ?? L10n.text("not set"))
     }
 }
 
@@ -113,6 +115,7 @@ struct OnboardingCurrentStateScreen: View {
 // to normalise metrics, and the step is still skippable.
 
 struct OnboardingBodyMetrics: View {
+    @Environment(\.locale) private var appLocale
     let gender: String?
     @Binding var heightCm: Int?
     @Binding var weightKg: Int?
@@ -128,6 +131,7 @@ struct OnboardingBodyMetrics: View {
     @State private var seeded = false
 
     var body: some View {
+        let _ = appLocale
         VStack(alignment: .leading, spacing: 12) {
             HStack {
                 Text("HEIGHT & WEIGHT")
@@ -171,7 +175,7 @@ struct OnboardingBodyMetrics: View {
                 .font(.system(size: 17, weight: .medium))
                 .foregroundStyle(Theme.text)
                 .keyboardType(.numberPad)
-            Text(suffix)
+            Text(L10n.text(suffix))
                 .font(Theme.monoLabel)
                 .foregroundStyle(Theme.dim)
         }
@@ -236,6 +240,7 @@ struct OnboardingBodyMetrics: View {
 // spend taps — so they share a screen and Continue gates on all four.
 
 struct OnboardingContactScreen: View {
+    @Environment(\.locale) private var appLocale
     let progress: Double
     @Binding var firstName: String
     @Binding var lastName:  String
@@ -269,6 +274,7 @@ struct OnboardingContactScreen: View {
     }
 
     var body: some View {
+        let _ = appLocale
         OnboardingScaffold(
             progress: progress,
             question: "Tell us a bit more about you",
@@ -294,7 +300,7 @@ struct OnboardingContactScreen: View {
                 OnboardingTextField(placeholder: "you@example.com", keyboard: .emailAddress,
                                     contentType: .emailAddress, capitalization: .never, text: $email,
                                     isWrong: wrong(email, OnboardingValidation.isValidEmail))
-                Text(hint)
+                Text(L10n.text(hint))
                     .font(Theme.monoLabel)
                     .foregroundStyle(canContinue ? Theme.dim : Theme.warn.opacity(0.9))
                     .frame(maxWidth: .infinity, alignment: .leading)
@@ -309,6 +315,7 @@ struct OnboardingContactScreen: View {
 /// The text field used by every collection screen, extracted so the four on the
 /// contact screen can't drift from each other.
 struct OnboardingTextField: View {
+    @Environment(\.locale) private var appLocale
     let placeholder:    String
     let keyboard:       UIKeyboardType
     let contentType:    UITextContentType?
@@ -318,7 +325,8 @@ struct OnboardingTextField: View {
     var isWrong: Bool = false
 
     var body: some View {
-        TextField("", text: $text, prompt: Text(placeholder).foregroundColor(Theme.dim))
+        let _ = appLocale
+        TextField("", text: $text, prompt: Text(L10n.text(placeholder)).foregroundColor(Theme.dim))
             .font(.system(size: 17, weight: .medium))
             .foregroundStyle(Theme.text)
             .keyboardType(keyboard)
@@ -340,9 +348,11 @@ struct OnboardingTextField: View {
 // consent block, and deliberately specific about what is *not* sent.
 
 struct DataSharingDetailSheet: View {
+    @Environment(\.locale) private var appLocale
     let onDone: () -> Void
 
     var body: some View {
+        let _ = appLocale
         VStack(alignment: .leading, spacing: 0) {
             Text("What's shared")
                 .font(.system(size: 24, weight: .bold))
@@ -356,11 +366,11 @@ struct DataSharingDetailSheet: View {
                         body: "Your sessions and the metrics computed from them, so a coach can review your progress and adjust your guidance. They see your name and email because they may contact you.")
 
                     section(
-                        title: "With \(AIProvider.name)",
-                        body: "\(AIProvider.name) runs the AI model that writes your guidance. Your metrics — heart-rate variability, breathing rate, session times — are sent to it so the wording can be specific to you.")
+                        title: L10n.format("With %@", AIProvider.name),
+                        body: L10n.format("%@ runs the AI model that writes your guidance. Your metrics — heart-rate variability, breathing rate, session times — are sent to it so the wording can be specific to you.", AIProvider.name))
 
                     section(
-                        title: "What is never sent to \(AIProvider.name)",
+                        title: L10n.format("What is never sent to %@", AIProvider.name),
                         body: "Your name, phone number and email address. Your raw ECG. Anything from a session you deleted.")
 
                     section(
@@ -393,10 +403,10 @@ struct DataSharingDetailSheet: View {
 
     private func section(title: String, body: String) -> some View {
         VStack(alignment: .leading, spacing: 7) {
-            Text(title)
+            Text(L10n.text(title))
                 .font(.system(size: 15, weight: .semibold))
                 .foregroundStyle(Theme.text)
-            Text(body)
+            Text(L10n.text(body))
                 .font(Theme.monoBody)
                 .foregroundStyle(Theme.dim)
                 .fixedSize(horizontal: false, vertical: true)

@@ -46,6 +46,17 @@ enum ActivityType: String, CaseIterable, Codable {
         }
     }
 
+    /// Presentation only; rawValue and subtypes remain canonical storage keys.
+    var displayName: String { L10n.text(rawValue) }
+
+    func displaySubtype(_ subtype: String) -> String {
+        // A remembered custom subtype can coincide with unrelated app copy.
+        // Only catalog values are localization keys.
+        let isBuiltIn = subtypes.contains(subtype)
+            || (self == .meditation && subtype == "Breath Awareness")
+        return isBuiltIn ? L10n.text(subtype) : subtype
+    }
+
     var icon: String {
         switch self {
         case .exercise:     return "figure.run"
@@ -144,7 +155,7 @@ struct ImpactCoverage: Equatable {
 
     /// "avg of 7/8 metrics" — printed under the headline so the denominator is
     /// never implicit.
-    var summary: String { "avg of \(counted)/\(total) metrics" }
+    var summary: String { L10n.format("avg of %lld/%lld metrics", counted, total) }
 }
 
 // MARK: - ActivityLog
@@ -477,18 +488,18 @@ final class ActivityLog {
 
     private static func gapReason(_ def: ActivityMetricDef,
                                   during: Double?, before: Double?) -> String {
-        let warmUp = def.warmUp.map { " It needs \($0) of steady signal before it can be computed at all." } ?? ""
+        let warmUp = def.warmUp.map { L10n.format(" It needs %@ of steady signal before it can be computed at all.", L10n.text($0)) } ?? ""
         switch (before, during) {
         case (nil, nil):
-            return "No reading either before or during the session.\(warmUp)"
+            return L10n.text("No reading either before or during the session.") + warmUp
         case (nil, _):
-            return "No baseline in the five minutes before you started, so there is nothing to compare against.\(warmUp)"
+            return L10n.text("No baseline in the five minutes before you started, so there is nothing to compare against.") + warmUp
         case (_, nil):
-            return "No reading during the session itself."
+            return L10n.text("No reading during the session itself.")
         default:
             // Both present, so benefitDelta bailed on a zero baseline: the
             // percentage would be a division by zero.
-            return "The baseline was zero, so a percentage change is undefined."
+            return L10n.text("The baseline was zero, so a percentage change is undefined.")
         }
     }
 
@@ -518,14 +529,25 @@ final class ActivityLog {
     var isActive: Bool { endedAt == nil && !isManual }
 
     var displayName: String {
-        if let sub = activitySubtype { return sub }
-        if activityType == ActivityType.custom.rawValue { return customName ?? "Custom" }
-        return activityType
+        if let customName { return customName }
+        if activityType == ActivityType.custom.rawValue { return activitySubtype ?? L10n.text("Custom") }
+        if let sub = activitySubtype {
+            // Health annotation titles are retained in customName by the projector.
+            if isHealthImported {
+                if sub.hasPrefix("Workout ("), sub.hasSuffix(")"),
+                   let code = UInt(sub.dropFirst("Workout (".count).dropLast()) {
+                    return HealthWorkoutMapping.displayName(for: code)
+                }
+                return L10n.text(sub)
+            }
+            return activityTypeEnum.displaySubtype(sub)
+        }
+        return L10n.text(activityType)
     }
 
     /// The parent type label (e.g. "Exercise" even when displayName is "Yoga")
     var typeLabel: String {
-        activityType == ActivityType.custom.rawValue ? (customName ?? "Custom") : activityType
+        activityType == ActivityType.custom.rawValue ? (customName ?? L10n.text("Custom")) : L10n.text(activityType)
     }
 
     var activityTypeEnum: ActivityType {
@@ -539,7 +561,7 @@ final class ActivityLog {
     var durationString: String {
         guard let d = duration else { return "—" }
         let mins = Int((d / 60).rounded())
-        return mins < 60 ? "\(mins) min" : String(format: "%d h %02d min", mins / 60, mins % 60)
+        return mins < 60 ? L10n.format("%lld min", mins) : L10n.format("%lld h %02lld min", mins / 60, mins % 60)
     }
 
     /// RSA delta during practice (during − before). Positive = nervous system activated/improved.
@@ -1275,7 +1297,8 @@ final class ActivityLog {
     /// otherwise its type. Sessions are usually logged without a subtype, so
     /// keying strictly on subtype leaves them with no peers at all.
     var scoreGroupKey: String {
-        activitySubtype ?? typeLabel
+        // Comparison keys are canonical even when their UI labels are translated.
+        activitySubtype ?? (activityType == ActivityType.custom.rawValue ? (customName ?? "Custom") : activityType)
     }
 
     /// Ranks this session's slopes against other completed sessions in the same

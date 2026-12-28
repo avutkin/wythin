@@ -166,6 +166,7 @@ struct LiveDayHistoryState {
 // MARK: - Live View
 
 struct LiveView: View {
+    @Environment(\.locale) private var appLocale
     @Environment(AppEnvironment.self) var env
     @Environment(\.modelContext) var ctx
     @State private var showBLESheet  = false
@@ -209,6 +210,7 @@ struct LiveView: View {
     }
 
     var body: some View {
+        let _ = appLocale
         NavigationStack {
             ZStack {
                 Theme.bg.ignoresSafeArea()
@@ -290,6 +292,7 @@ struct LiveView: View {
 /// One page in the TabView — a plain vertical ScrollView for a single day.
 /// Manages its own history fetch so the parent stays lightweight.
 private struct DayScrollView: View {
+    @Environment(\.locale) private var appLocale
     let day: LiveCivilDay
     let window: TimeWindow
     let fallbackTimeZone: TimeZone
@@ -321,6 +324,7 @@ private struct DayScrollView: View {
     private var reference: LiveDayReference? { historyState.loadID == loadID ? historyState.reference : nil }
 
     var body: some View {
+        let _ = appLocale
         LogoRefreshableScrollView(enabled: isToday, onRefresh: {
             // The local half (name, feeling, WHY) reads only stored rollups
             // and tick history already in memory, so it recomputes
@@ -345,12 +349,12 @@ private struct DayScrollView: View {
                 // ── Metrics table ───────────────────────────────────
                 VStack(alignment: .leading, spacing: 6) {
                     HStack {
-                        Text(isToday ? "LIVE" : "DAY AVERAGE")
+                        Text(L10n.text(isToday ? "LIVE" : "DAY AVERAGE"))
                             .font(Theme.monoLabel)
                             .foregroundStyle(Theme.dim)
                         Spacer()
                         if reference != nil {
-                            Text(isToday ? "today vs 7-day" : "vs 7-day")
+                            Text(L10n.text(isToday ? "today vs 7-day" : "vs 7-day"))
                                 .font(Theme.monoLabel)
                                 .foregroundStyle(Theme.dim.opacity(0.6))
                         }
@@ -529,14 +533,18 @@ private struct DayScrollView: View {
 // the chart area — DayScrollView.body now only runs at the 2-s tick rate.
 
 private struct TodayLiveSection: View {
+    @Environment(\.locale) private var appLocale
     @Environment(AppEnvironment.self) var env
 
-    var body: some View { EmptyView() }
+    var body: some View {
+        let _ = appLocale
+        EmptyView() }
 }
 
 // MARK: - Date Navigator
 
 private struct DateNavigator: View {
+    @Environment(\.locale) private var appLocale
     let day: LiveCivilDay
     let isToday: Bool
     let isYesterday: Bool
@@ -545,6 +553,7 @@ private struct DateNavigator: View {
     let onForward: () -> Void
 
     var body: some View {
+        let _ = appLocale
         HStack(spacing: 10) {
             Button(action: onBack) {
                 Image(systemName: "chevron.left")
@@ -566,7 +575,7 @@ private struct DateNavigator: View {
             // Shared window selector — applies to every chart on the page.
             HStack(spacing: 3) {
                 ForEach(TimeWindow.allCases) { w in
-                    Button(w.rawValue) {
+                    Button(L10n.text(w.rawValue)) {
                         withAnimation(.easeInOut(duration: 0.15)) { window = w }
                     }
                     .font(.system(size: 11, weight: .bold, design: .monospaced))
@@ -583,9 +592,10 @@ private struct DateNavigator: View {
     }
 
     private var dateLabel: String {
-        if isToday { return "TODAY" }
-        if isYesterday { return "YESTERDAY" }
+        if isToday { return L10n.text("TODAY") }
+        if isYesterday { return L10n.text("YESTERDAY") }
         let fmt = DateFormatter()
+        fmt.locale = L10n.locale
         fmt.calendar = Calendar(identifier: .gregorian)
         fmt.timeZone = TimeZone(secondsFromGMT: 0)!
         fmt.dateFormat = "EEE  MMM d"
@@ -689,6 +699,7 @@ final class StreamScope {
 /// series. Shows a waiting state until the first samples land — which is
 /// itself diagnostic: a strip that never fills means that stream is dead.
 private struct ScopeStrip: View {
+    @Environment(\.locale) private var appLocale
     struct Series {
         let label:  String?
         let color:  Color
@@ -715,9 +726,10 @@ private struct ScopeStrip: View {
     private var isEmpty: Bool { series.allSatisfy { $0.points.isEmpty } }
 
     var body: some View {
+        let _ = appLocale
         VStack(alignment: .leading, spacing: 8) {
             HStack(spacing: 8) {
-                Text(title)
+                Text(L10n.text(title))
                     .font(Theme.monoLabel)
                     .foregroundStyle(Theme.dim)
                 Spacer()
@@ -726,21 +738,21 @@ private struct ScopeStrip: View {
                         if let label = series[i].label {
                             HStack(spacing: 4) {
                                 Circle().fill(series[i].color).frame(width: 6, height: 6)
-                                Text(label)
+                                Text(L10n.text(label))
                                     .font(Theme.monoLabel)
                                     .foregroundStyle(Theme.dim)
                             }
                         }
                     }
                 }
-                Text(detail)
+                Text(L10n.text(detail))
                     .font(.system(size: 9, design: .monospaced))
                     .foregroundStyle(Theme.dim.opacity(0.6))
             }
 
             ZStack {
                 if isEmpty {
-                    Text(emptyMessage)
+                    Text(L10n.text(emptyMessage))
                         .font(Theme.monoLabel)
                         .foregroundStyle(Theme.dim.opacity(0.7))
                 } else {
@@ -808,6 +820,7 @@ private struct ScopeStrip: View {
 // MARK: - BLE Connection Sheet
 
 struct BLEConnectionSheet: View {
+    @Environment(\.locale) private var appLocale
     let ble:     BLEService
     let quality: CombinedSignalQuality?
     let motion:  Float?
@@ -815,11 +828,12 @@ struct BLEConnectionSheet: View {
     @Environment(\.scenePhase) private var scenePhase
     @State private var scope: StreamScope? = nil
 
-    private static let eventTime: DateFormatter = {
+    private static var eventTime: DateFormatter {
         let f = DateFormatter()
+        f.locale = L10n.locale
         f.dateFormat = "HH:mm:ss"
         return f
-    }()
+    }
 
     init(ble: BLEService, quality: CombinedSignalQuality? = nil, motion: Float? = nil) {
         self.ble     = ble
@@ -828,6 +842,7 @@ struct BLEConnectionSheet: View {
     }
 
     var body: some View {
+        let _ = appLocale
         NavigationStack {
             ZStack {
                 Theme.bg.ignoresSafeArea()
@@ -883,12 +898,12 @@ struct BLEConnectionSheet: View {
                 Text(stateTitle)
                     .font(Theme.monoBody)
                     .foregroundStyle(Theme.text)
-                Text(stateSubtitle)
+                Text(L10n.sensorMessage(stateSubtitle))
                     .font(Theme.monoLabel)
                     .foregroundStyle(Theme.dim)
                 // Diagnostic: always show raw CB state so the user can tell us
                 // whether Bluetooth is actually on and available.
-                Text(ble.cbStateDescription)
+                Text(L10n.text(ble.cbStateDescription))
                     .font(.system(size: 10, design: .monospaced))
                     .foregroundStyle(Theme.dim.opacity(0.6))
             }
@@ -908,7 +923,7 @@ struct BLEConnectionSheet: View {
                 Spacer()
                 HStack(spacing: 5) {
                     Circle().fill(color).frame(width: 7, height: 7)
-                    Text(offBody ? "OFF-BODY" : q.tier.label)
+                    Text(L10n.text(offBody ? "OFF-BODY" : q.tier.label))
                         .font(Theme.monoBody)
                         .foregroundStyle(color)
                 }
@@ -929,7 +944,7 @@ struct BLEConnectionSheet: View {
                 Spacer()
                 // A verdict is only as fresh as the stream behind it — a dead
                 // stream says so instead of leaving the last "clean" up.
-                Text(offBody ? "no skin contact" : (ble.ecgStreamLive ? (q.ecgReason ?? "—") : "no stream"))
+                Text(L10n.text(offBody ? "no skin contact" : (ble.ecgStreamLive ? (q.ecgReason ?? "—") : "no stream")))
                     .font(Theme.monoBody)
                     .foregroundStyle(!offBody && ble.ecgStreamLive ? Theme.text : Theme.warn)
             }
@@ -938,8 +953,8 @@ struct BLEConnectionSheet: View {
                     .font(Theme.monoLabel)
                     .foregroundStyle(Theme.dim)
                 Spacer()
-                Text(SkinContactPolicy.label(contact: ble.sensorContact,
-                                             ecgLive: ble.ecgStreamLive))
+                Text(L10n.text(SkinContactPolicy.label(contact: ble.sensorContact,
+                                             ecgLive: ble.ecgStreamLive)))
                     .font(Theme.monoBody)
                     .foregroundStyle(ble.sensorContact == false ? Theme.warn : Theme.text)
             }
@@ -948,9 +963,9 @@ struct BLEConnectionSheet: View {
                     .font(Theme.monoLabel)
                     .foregroundStyle(Theme.dim)
                 Spacer()
-                Text(ble.accStreamLive
-                     ? (motion.map { String(format: "%.1f", $0) } ?? "—")
-                     : "no stream")
+                Text(L10n.text(ble.accStreamLive
+                     ? (motion.map { String(format: "%.1f", locale: L10n.locale, $0) } ?? "—")
+                     : "no stream"))
                     .font(Theme.monoBody)
                     .foregroundStyle(ble.accStreamLive ? Theme.text : Theme.warn)
             }
@@ -960,7 +975,7 @@ struct BLEConnectionSheet: View {
                     .font(Theme.monoLabel)
                     .foregroundStyle(Theme.dim)
                 ForEach(Self.improvementTips, id: \.self) { tip in
-                    Text("•  \(tip)")
+                    Text("•  \(L10n.text(tip))")
                         .font(Theme.monoLabel)
                         .foregroundStyle(Theme.text.opacity(0.85))
                 }
@@ -1116,7 +1131,7 @@ struct BLEConnectionSheet: View {
         case .subtle: ("SUBTLE MOTION", Theme.breathe)
         case .moving: ("MOVING",        Theme.rsa)
         }
-        return Text(label)
+        return Text(L10n.text(label))
             .font(Theme.monoLabel)
             .foregroundStyle(color)
             .padding(.horizontal, 11)
@@ -1209,7 +1224,7 @@ struct BLEConnectionSheet: View {
             Image(systemName: "exclamationmark.triangle.fill")
                 .foregroundStyle(Theme.warn)
                 .font(.caption)
-            Text(message)
+            Text(L10n.sensorMessage(message))
                 .font(Theme.monoLabel)
                 .foregroundStyle(Theme.warn)
                 .fixedSize(horizontal: false, vertical: true)
@@ -1245,14 +1260,14 @@ struct BLEConnectionSheet: View {
 
     private var stateTitle: String {
         switch ble.state {
-        case .idle:              return "Not Connected"
-        case .scanning:          return "Scanning…"
-        case .connecting(let n): return "Connecting to \(n)"
+        case .idle:              return L10n.text("Not Connected")
+        case .scanning:          return L10n.text("Scanning…")
+        case .connecting(let n): return L10n.format("Connecting to %@", String(describing: n))
         case .connected(let n):  return n
-        case .disconnected:      return "Disconnected"
+        case .disconnected:      return L10n.text("Disconnected")
         case .standby(let n):    return n
-        case .unauthorized:      return "No Bluetooth Permission"
-        case .unsupported:       return "Bluetooth Unavailable"
+        case .unauthorized:      return L10n.text("No Bluetooth Permission")
+        case .unsupported:       return L10n.text("Bluetooth Unavailable")
         }
     }
 
@@ -1282,12 +1297,14 @@ struct BLEConnectionSheet: View {
 // MARK: - Device Row
 
 private struct DeviceRow: View {
+    @Environment(\.locale) private var appLocale
     let device:       BLEDevice
     let isConnecting: Bool
     var isNearest:    Bool = false
     let onConnect:    () -> Void
 
     var body: some View {
+        let _ = appLocale
         HStack(spacing: 12) {
             VStack(alignment: .leading, spacing: 4) {
                 HStack(spacing: 6) {
@@ -1308,7 +1325,7 @@ private struct DeviceRow: View {
                     Text(device.rssiDots)
                         .font(.system(size: 10, design: .monospaced))
                         .foregroundStyle(rssiColor)
-                    Text("\(device.rssi) dBm  ·  \(device.rssiLabel)")
+                    Text("\(device.rssi) dBm  ·  \(L10n.text(device.rssiLabel))")
                         .font(Theme.monoLabel)
                         .foregroundStyle(Theme.dim)
                 }
@@ -1348,6 +1365,7 @@ private struct DeviceRow: View {
 // MARK: - Metrics Table
 
 private struct MetricsTableView: View {
+    @Environment(\.locale) private var appLocale
     let tick:      MetricsTick?       // live tick (today) or the day average (past days)
     let dayAvg:    MetricsTick?       // today's running average; nil on past days
     let reference: LiveDayReference?  // last 7 recorded days before the viewed day
@@ -1355,6 +1373,7 @@ private struct MetricsTableView: View {
     private let cols = Array(repeating: GridItem(.flexible(), spacing: 10), count: 3)
 
     var body: some View {
+        let _ = appLocale
         // `activityMetricDefs` — the app's one naming registry, in `LiveMetric`
         // declaration order. The tiles ARE the Activities grid's metrics: same
         // names, same units, same formatting, same benefit directions, because
@@ -1461,6 +1480,7 @@ private func generateMockECG() -> [Float] {
 /// the horizontal day-paging TabView, and it only reacts to downward overscroll
 /// so normal scrolling doesn't re-evaluate the (heavy) content.
 struct LogoRefreshableScrollView<Content: View>: View {
+    @Environment(\.locale) private var appLocale
     var enabled: Bool = true
     let onRefresh: () async -> Void
     let content: Content
@@ -1484,6 +1504,7 @@ struct LogoRefreshableScrollView<Content: View>: View {
     private var progress: Double { min(1, Double(pull) / threshold) }
 
     var body: some View {
+        let _ = appLocale
         ScrollView {
             VStack(spacing: 0) {
                 // Zero-height anchor at the very top: its minY in the scroll
@@ -1536,6 +1557,7 @@ struct LogoRefreshableScrollView<Content: View>: View {
 /// The Wythin logo used as the refresh indicator. Owns its own spin animation
 /// so keeping it turning doesn't re-evaluate the scroll view's content.
 private struct RefreshLogo: View {
+    @Environment(\.locale) private var appLocale
     let spinning:  Bool
     let pullAngle: Double
     let opacity:   Double
@@ -1544,6 +1566,7 @@ private struct RefreshLogo: View {
     @State private var spin = false
 
     var body: some View {
+        let _ = appLocale
         Image("WythinLogo")
             .resizable()
             .renderingMode(.template)

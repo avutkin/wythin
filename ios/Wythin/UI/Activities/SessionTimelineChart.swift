@@ -14,9 +14,11 @@ import SwiftUI
 /// slid past each other arbitrarily, which would make the gap — the whole
 /// point of the chart — meaningless.
 struct SessionTimelineChart: View {
+    @Environment(\.locale) private var appLocale
     let samples: [TimelinePoint]
 
     var body: some View {
+        let _ = appLocale
         let hasVagalTrace = samples.contains { $0.withdrawn != nil }
         VStack(alignment: .leading, spacing: 8) {
             Chart {
@@ -113,7 +115,7 @@ struct SessionTimelineChart: View {
             RoundedRectangle(cornerRadius: 2)
                 .fill(color)
                 .frame(width: 9, height: block ? 9 : 3)
-            Text(label)
+            Text(L10n.text(label))
                 .font(.system(size: 9, design: .monospaced))
                 .foregroundStyle(Theme.dim)
         }

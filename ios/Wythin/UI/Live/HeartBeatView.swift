@@ -2,6 +2,7 @@ import SwiftUI
 
 /// Pulsing heart icon that animates in sync with the current RR interval.
 struct HeartBeatView: View {
+    @Environment(\.locale) private var appLocale
     let bpm: Float?
 
     @State private var scale:     CGFloat = 1.0
@@ -13,6 +14,7 @@ struct HeartBeatView: View {
     }
 
     var body: some View {
+        let _ = appLocale
         HStack(spacing: 8) {
             Image(systemName: "heart.fill")
                 .font(.system(size: 20))

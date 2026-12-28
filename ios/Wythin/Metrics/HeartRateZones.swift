@@ -25,11 +25,11 @@ enum HeartRateZone: Int, CaseIterable, Comparable {
 
     var label: String {
         switch self {
-        case .z1: return "recovery"
-        case .z2: return "aerobic base"
-        case .z3: return "tempo"
-        case .z4: return "threshold"
-        case .z5: return "maximal"
+        case .z1: return L10n.text("recovery")
+        case .z2: return L10n.text("aerobic base")
+        case .z3: return L10n.text("tempo")
+        case .z4: return L10n.text("threshold")
+        case .z5: return L10n.text("maximal")
         }
     }
 

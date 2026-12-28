@@ -5,10 +5,12 @@ import Charts
 /// practice because it explains gaps in the charts above: without it a missing
 /// bar reads as a physiological event rather than a day the strap was off.
 struct ConsistencyCard: View {
+    @Environment(\.locale) private var appLocale
     let summary: ConsistencySummary
     let period:  TrackPeriod
 
     var body: some View {
+        let _ = appLocale
         VStack(alignment: .leading, spacing: 14) {
             Text("CONSISTENCY")
                 .font(Theme.monoLabel)
@@ -19,14 +21,14 @@ struct ConsistencyCard: View {
                 stats: practiceStats,
                 values: summary.buckets.map(\.practiceMinutes),
                 color: Theme.accent,
-                format: { $0 < 1 ? "" : String(format: "%.0f", $0) })
+                format: { $0 < 1 ? "" : String(format: "%.0f", locale: L10n.locale, $0) })
 
             row(title: "WEAR",
                 unit: unitCaption(perDay: "H"),
-                stats: String(format: "avg %.1f h/day", summary.avgWearHours),
+                stats: L10n.format("avg %.1f h/day", summary.avgWearHours),
                 values: summary.buckets.map { ConsistencyCard.wearDisplayValue($0, period: period) },
                 color: Theme.hrv,
-                format: { $0 < 0.5 ? "" : String(format: "%.0f", $0) })
+                format: { $0 < 0.5 ? "" : String(format: "%.0f", locale: L10n.locale, $0) })
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .cardStyle()
@@ -69,8 +71,8 @@ struct ConsistencyCard: View {
     /// it, so the caption has to follow the period rather than be a constant.
     private func unitCaption(perDay unit: String) -> String {
         switch period {
-        case .week, .month: return "\(unit)/DAY"
-        case .sixMonth:     return unit == "H" ? "H/DAY" : "\(unit)/MONTH"
+        case .week, .month: return L10n.format("%@/DAY", String(describing: L10n.text(unit)))
+        case .sixMonth:     return unit == "H" ? "H/DAY" : L10n.format("%@/MONTH", String(describing: L10n.text(unit)))
         }
     }
 
@@ -78,9 +80,9 @@ struct ConsistencyCard: View {
     /// per-bucket, and without it the two numbers read as alternative
     /// measures of the same thing rather than a count and its sum.
     private var practiceStats: String {
-        let sessions = "\(summary.sessionCount) session\(summary.sessionCount == 1 ? "" : "s")"
-        let minutes  = String(format: "%.0f min total", summary.totalPracticeMinutes)
-        let streak   = summary.streak.current > 0 ? "  🔥 \(summary.streak.current)d" : ""
+        let sessions = L10n.format("Sessions: %lld", summary.sessionCount)
+        let minutes  = L10n.format("%.0f min total", summary.totalPracticeMinutes)
+        let streak   = summary.streak.current > 0 ? L10n.format("  🔥 %@d", String(describing: summary.streak.current)) : ""
         return "\(sessions) · \(minutes)\(streak)"
     }
 
@@ -107,10 +109,10 @@ struct ConsistencyCard: View {
 
         return VStack(alignment: .leading, spacing: 6) {
             HStack(spacing: 5) {
-                Text(title)
+                Text(L10n.text(title))
                     .font(Theme.monoLabel)
                     .foregroundStyle(Theme.text)
-                Text(unit)
+                Text(L10n.text(unit))
                     .font(.system(size: 8, design: .monospaced))
                     .foregroundStyle(Theme.dim.opacity(0.8))
                 Spacer()

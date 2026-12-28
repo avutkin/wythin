@@ -9,12 +9,14 @@ import SwiftUI
 /// same way. There is no overall percentage, because averaging the axes is
 /// exactly what made a hard session read as a bad one.
 struct ExerciseLogRow: View {
+    @Environment(\.locale) private var appLocale
     let entry: ActivityLog
     var onEdit: (() -> Void)? = nil
     var onDelete: (() -> Void)? = nil
 
     private var timeStr: String {
         let fmt = DateFormatter()
+        fmt.locale = L10n.locale
         fmt.timeZone = entry.recordedCalendar.timeZone
         fmt.dateFormat = "HH:mm"
         let start = fmt.string(from: entry.startedAt)
@@ -38,7 +40,7 @@ struct ExerciseLogRow: View {
 
     /// "2 of 3" — how close this subtype is to having a comparable baseline.
     private var historyProgress: String {
-        "\((entry.scoreHistoryCount ?? 0) + 1) of \(ExerciseResponse.minimumHistory)"
+        L10n.format("%@ of %@", String(describing: (entry.scoreHistoryCount ?? 0) + 1), String(describing: ExerciseResponse.minimumHistory))
     }
 
     /// The headline score: the four performance sections, Ready excluded,
@@ -74,6 +76,7 @@ struct ExerciseLogRow: View {
     private var duringHR: Double? { entry.duringHRPeak.map(Double.init) ?? entry.duringHR.map(Double.init) }
 
     var body: some View {
+        let _ = appLocale
         VStack(alignment: .leading, spacing: 11) {
             header
             hero
@@ -177,7 +180,7 @@ struct ExerciseLogRow: View {
                     }
                     if crowned { laurel("laurel.trailing") }
                 }
-                Text(word)
+                Text(L10n.text(word))
                     .font(.system(size: 11, design: .monospaced))
                     .tracking(0.8)
                     .foregroundStyle(crowned ? Theme.accent : Theme.dim)
@@ -218,12 +221,14 @@ struct ExerciseLogRow: View {
 /// could contradict the score printed beside it. This cannot: it is a pure
 /// function of the numbers above it.
 struct RecommendationCard: View {
+    @Environment(\.locale) private var appLocale
 
     let advice: SessionRecommendation.Advice
 
     var body: some View {
+        let _ = appLocale
         VStack(alignment: .leading, spacing: 4) {
-            Text(advice.action)
+            Text(L10n.text(advice.action))
                 .font(.system(size: 10, weight: .semibold, design: .monospaced))
                 .foregroundStyle(Theme.accent)
             Text(advice.because)

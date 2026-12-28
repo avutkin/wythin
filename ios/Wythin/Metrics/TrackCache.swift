@@ -442,6 +442,12 @@ final class TrackCache {
     /// that finds nothing is simply a miss for the caller to fill via
     /// `setMacroRead`, which is the only thing that moves an entry's
     /// position in the prune order.
+    /// Existing unsuffixed entries contain English prose. Preserve them while
+    /// keeping each new language's derived narrative independently cached.
+    static func localizedMacroKey(_ key: String, language: String) -> String {
+        language == "en" ? key : key + "|language=" + language
+    }
+
     func macroRead(key: String) -> String? {
         macroReads[key]?.text
     }

@@ -171,17 +171,20 @@ func macroRead(for period: TrackPeriod,
                cache: TrackCache,
                client: APIClient) async -> String? {
     let referenceKind = series.map { $0.series.referenceIsPersonal ? "1" : "0" }.joined()
-    let key = "v\(TrackCache.macroReadRevision)"
+    let language = L10n.languageCode
+    let baseKey = "v\(TrackCache.macroReadRevision)"
             + "|\(period.apiValue)"
             + "|\(range.start.timeIntervalSince1970)"
             + "|\(referenceKind)"
             + "|\(cache.fingerprint(for: range.days))"
+    let key = TrackCache.localizedMacroKey(baseKey, language: language)
     if let cached = cache.macroRead(key: key) { return cached }
 
     let payload = MacroTrendPayload(period: period, rangeLabel: range.label, series: series)
     guard !payload.trends.isEmpty,
-          let response = try? await client.generateMacroTrendInsight(payload) else { return nil }
+          let response = try? await client.generateMacroTrendInsight(payload, language: language) else { return nil }
 
     cache.setMacroRead(response.text, key: key)
+    guard !Task.isCancelled, language == L10n.languageCode else { return nil }
     return response.text
 }

@@ -16,9 +16,9 @@ extension SignalQualityTier {
 
     var label: String {
         switch self {
-        case .good: return "GOOD"
-        case .okay: return "OKAY"
-        case .poor: return "POOR"
+        case .good: return L10n.text("GOOD")
+        case .okay: return L10n.text("OKAY")
+        case .poor: return L10n.text("POOR")
         }
     }
 }

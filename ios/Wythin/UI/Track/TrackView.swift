@@ -7,6 +7,7 @@ import SwiftData
 /// ~43,200 rows a day, so the screen goes through `TrackCache`'s daily rollups
 /// and only ever fetches raw samples one uncached day at a time.
 struct TrackView: View {
+    @Environment(\.locale) private var appLocale
     @Environment(AppEnvironment.self) private var env
     @Environment(\.modelContext)      private var ctx
 
@@ -18,6 +19,7 @@ struct TrackView: View {
     @State private var isLoading = false
     @State private var rollups:  [DailyRollup] = []
     @State private var macroText: String?
+    @State private var macroLanguage = L10n.languageCode
     @State private var macroLoading = false
     @State private var cache = TrackCache()
 
@@ -25,7 +27,7 @@ struct TrackView: View {
     /// Identity of the page currently on screen — the same string `.task(id:)`
     /// keys on. Used to guard against a superseded request's response landing
     /// after a newer page has already been requested.
-    private var currentPageKey: String { "\(period.rawValue)-\(offset)" }
+    private var currentPageKey: String { "\(period.rawValue)-\(offset)-\(L10n.languageCode)" }
     private var range: TrackRange { TrackRangeBuilder.range(period: period, offset: offset, today: today) }
     private var priorRange: TrackRange {
         TrackRangeBuilder.range(period: period, offset: offset + 1, today: today)
@@ -48,6 +50,7 @@ struct TrackView: View {
     }
 
     var body: some View {
+        let _ = appLocale
         NavigationStack {
             ZStack {
                 Theme.bg.ignoresSafeArea()
@@ -78,7 +81,8 @@ struct TrackView: View {
                                     .tint(Theme.accent)
                                     .padding(.vertical, 60)
                             } else {
-                                MacroReadCard(text: macroText, isLoading: macroLoading)
+                                MacroReadCard(text: macroLanguage == L10n.languageCode ? macroText : nil,
+                                              isLoading: macroLoading)
 
                                 ForEach(seriesList, id: \.spec.id) { pair in
                                     TrackMetricChartCard(spec: pair.spec, series: pair.series,
@@ -186,8 +190,9 @@ struct TrackView: View {
     /// finishes *after* cancellation was observed still reaches this point —
     /// so the write is gated on page identity instead.
     private func loadMacroRead(pageKey: String) async {
-        guard pageKey == currentPageKey else { return }
+        guard !Task.isCancelled, pageKey == currentPageKey else { return }
         macroText = nil
+        macroLoading = false
         // Same consent gate the uploaders read (AppEnvironment.swift:291);
         // defaults to on when the key was never written.
         guard UserDefaults.standard.object(forKey: "cloudSyncEnabled") as? Bool ?? true else { return }
@@ -195,8 +200,9 @@ struct TrackView: View {
         let text = await macroRead(for: period, range: range, series: seriesList,
                                    cache: cache,
                                    client: APIClient(baseURL: env.serverURL))
-        guard pageKey == currentPageKey else { return }
+        guard !Task.isCancelled, pageKey == currentPageKey else { return }
         macroText = text
+        macroLanguage = L10n.languageCode
         macroLoading = false
     }
 }
