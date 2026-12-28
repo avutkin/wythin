@@ -1,226 +1,338 @@
 {
   "Recording segment": {
     "ru": "Фрагмент записи",
-    "it": "Segmento di registrazione"
+    "it": "Segmento di registrazione",
+    "es": "Segmento de grabación",
+    "zh-Hans": "记录片段"
   },
   "Loading activity readings": {
     "ru": "Загрузка показателей активности",
-    "it": "Caricamento delle misurazioni"
+    "it": "Caricamento delle misurazioni",
+    "es": "Cargando lecturas de actividad",
+    "zh-Hans": "正在加载活动读数"
   },
   "Activity readings could not be loaded.": {
     "ru": "Не удалось загрузить показатели активности.",
-    "it": "Impossibile caricare le misurazioni dell’attività."
+    "it": "Impossibile caricare le misurazioni dell’attività.",
+    "es": "No se pudieron cargar las lecturas de actividad.",
+    "zh-Hans": "无法加载活动读数。"
   },
   "APPLE HEALTH SOURCE": {
     "ru": "ИСТОЧНИК APPLE HEALTH",
-    "it": "FONTE APPLE HEALTH"
+    "it": "FONTE APPLE HEALTH",
+    "es": "FUENTE DE APPLE HEALTH",
+    "zh-Hans": "APPLE HEALTH 来源"
   },
   "Apple Health source & notes": {
     "ru": "Источник Apple Health и заметки",
-    "it": "Fonte Apple Health e note"
+    "it": "Fonte Apple Health e note",
+    "es": "Fuente y notas de Apple Health",
+    "zh-Hans": "Apple Health 来源与备注"
   },
   "Apple Health · Polar H10": {
     "ru": "Apple Health · Polar H10",
-    "it": "Apple Health · Polar H10"
+    "it": "Apple Health · Polar H10",
+    "es": "Apple Health · Polar H10",
+    "zh-Hans": "Apple Health · Polar H10"
   },
   "Polar H10 · Before / During / After": {
     "ru": "Polar H10 · До / Во время / После",
-    "it": "Polar H10 · Prima / Durante / Dopo"
+    "it": "Polar H10 · Prima / Durante / Dopo",
+    "es": "Polar H10 · Antes / Durante / Después",
+    "zh-Hans": "Polar H10 · 之前 / 期间 / 之后"
   },
   "Only recorded measurements are shown. Missing windows stay empty.": {
     "ru": "Показаны только записанные измерения. Периоды без данных остаются пустыми.",
-    "it": "Sono mostrate solo le misurazioni registrate. Gli intervalli senza dati restano vuoti."
+    "it": "Sono mostrate solo le misurazioni registrate. Gli intervalli senza dati restano vuoti.",
+    "es": "Solo se muestran las mediciones registradas. Los intervalos sin datos quedan vacíos.",
+    "zh-Hans": "仅显示已记录的测量结果。缺失时段保持为空。"
   },
   "Add Health workouts to Activities only when Wythin recorded Polar H10 heart rate during them. Compare Wythin measurements before, during and after. Health source details remain available separately.": {
     "ru": "Добавлять тренировки из Health в «Активности», только если Wythin записывал пульс с Polar H10 во время тренировки. Сравнивайте показатели до, во время и после. Данные источника Health доступны отдельно.",
-    "it": "Aggiungi gli allenamenti di Health alle Attività solo quando Wythin ha registrato la frequenza cardiaca del Polar H10 durante l’allenamento. Confronta le misurazioni prima, durante e dopo. I dettagli della fonte Health restano disponibili separatamente."
+    "it": "Aggiungi gli allenamenti di Health alle Attività solo quando Wythin ha registrato la frequenza cardiaca del Polar H10 durante l’allenamento. Confronta le misurazioni prima, durante e dopo. I dettagli della fonte Health restano disponibili separatamente.",
+    "es": "Añade los entrenamientos de Health a Actividades solo cuando Wythin haya registrado la frecuencia cardíaca con Polar H10 durante ellos. Compara las mediciones de Wythin antes, durante y después. Los detalles de la fuente de Health siguen disponibles por separado.",
+    "zh-Hans": "仅当 Wythin 在训练期间记录了 Polar H10 心率时，才将“健康”中的训练加入“活动”。可比较 Wythin 在之前、期间和之后的测量结果。“健康”来源详情仍可单独查看。"
   },
   "Shows activity details": {
     "ru": "Открывает сведения об активности",
-    "it": "Mostra i dettagli dell’attività"
+    "it": "Mostra i dettagli dell’attività",
+    "es": "Muestra los detalles de la actividad",
+    "zh-Hans": "显示活动详情"
   },
   "SUBTLE MOTION": {
     "ru": "НЕБОЛЬШИЕ ДВИЖЕНИЯ",
-    "it": "MOVIMENTO LIEVE"
+    "it": "MOVIMENTO LIEVE",
+    "es": "MOVIMIENTO SUTIL",
+    "zh-Hans": "细微运动"
   },
   "full day": {
     "ru": "весь день",
-    "it": "giornata intera"
+    "it": "giornata intera",
+    "es": "día completo",
+    "zh-Hans": "全天"
   },
   "Median of the recent sensor pulse readings, with recent RR intervals as a fallback.": {
     "ru": "Медиана последних измерений пульса датчиком. Если они недоступны, используются последние интервалы RR.",
-    "it": "Mediana delle recenti misurazioni del sensore; in alternativa vengono usati gli intervalli RR recenti."
+    "it": "Mediana delle recenti misurazioni del sensore; in alternativa vengono usati gli intervalli RR recenti.",
+    "es": "Mediana de las lecturas recientes de pulso del sensor, usando los intervalos RR recientes como alternativa.",
+    "zh-Hans": "近期传感器脉搏读数的中位数，必要时使用近期 RR 间期作为备用。"
   },
   "38  typical": {
     "ru": "38  обычно",
-    "it": "38  tipico"
+    "it": "38  tipico",
+    "es": "38  habitual",
+    "zh-Hans": "38  典型"
   },
   "1.5  typical": {
     "ru": "1,5  обычно",
-    "it": "1,5  tipico"
+    "it": "1,5  tipico",
+    "es": "1,5  habitual",
+    "zh-Hans": "1.5  典型"
   },
   "cost — economy of effort": {
     "ru": "затраты — экономичность усилий",
-    "it": "costo — economia dello sforzo"
+    "it": "costo — economia dello sforzo",
+    "es": "coste: economía del esfuerzo",
+    "zh-Hans": "代价 — 运动经济性"
   },
   "Saved updates · history will finish when opened": {
     "ru": "Обновления сохранены · история загрузится при открытии",
-    "it": "Aggiornamenti salvati · la cronologia si completerà all’apertura"
+    "it": "Aggiornamenti salvati · la cronologia si completerà all’apertura",
+    "es": "Actualizaciones guardadas · el historial se completará al abrirlo",
+    "zh-Hans": "更新已保存 · 打开后完成历史记录"
   },
   "Saved updates · history pending": {
     "ru": "Обновления сохранены · история ожидает загрузки",
-    "it": "Aggiornamenti salvati · cronologia in attesa"
+    "it": "Aggiornamenti salvati · cronologia in attesa",
+    "es": "Actualizaciones guardadas · historial pendiente",
+    "zh-Hans": "更新已保存 · 历史记录待处理"
   },
   "vagal tone rose — nothing suppressed": {
     "ru": "Вагусный тонус вырос — снижения не было",
-    "it": "Il tono vagale è aumentato — nessuna soppressione"
+    "it": "Il tono vagale è aumentato — nessuna soppressione",
+    "es": "el tono vagal subió: no hubo supresión",
+    "zh-Hans": "迷走神经张力上升 — 未受抑制"
   },
   "vagal tone held — nothing released": {
     "ru": "Вагусный тонус сохранился — ослабления не было",
-    "it": "Il tono vagale è rimasto stabile — nessun rilascio"
+    "it": "Il tono vagale è rimasto stabile — nessun rilascio",
+    "es": "el tono vagal se mantuvo: no hubo liberación",
+    "zh-Hans": "迷走神经张力保持 — 未释放制动"
   },
   "not enough heart-rate rise to measure": {
     "ru": "Недостаточный рост пульса для оценки",
-    "it": "Aumento della frequenza cardiaca insufficiente per la misura"
+    "it": "Aumento della frequenza cardiaca insufficiente per la misura",
+    "es": "el aumento de frecuencia cardíaca no basta para medirlo",
+    "zh-Hans": "心率升高不足，无法测量"
   },
   "ended too easy to measure a fall": {
     "ru": "В конце нагрузка была слишком лёгкой для оценки снижения пульса",
-    "it": "Intensità finale troppo bassa per misurare un calo"
+    "it": "Intensità finale troppo bassa per misurare un calo",
+    "es": "terminó con muy poco esfuerzo para medir una bajada",
+    "zh-Hans": "结束时太轻松，无法测量下降"
   },
   "not enough recording after": {
     "ru": "Недостаточно данных после активности",
-    "it": "Registrazione successiva insufficiente"
+    "it": "Registrazione successiva insufficiente",
+    "es": "no hay suficiente grabación posterior",
+    "zh-Hans": "结束后记录不足"
   },
   "the brake barely dipped": {
     "ru": "Вагусное торможение почти не ослабло",
-    "it": "Il freno vagale è diminuito appena"
+    "it": "Il freno vagale è diminuito appena",
+    "es": "el freno apenas disminuyó",
+    "zh-Hans": "制动仅略有下降"
   },
   "Strap battery below 5%": {
     "ru": "Заряд датчика ниже 5%",
-    "it": "Batteria del sensore sotto il 5%"
+    "it": "Batteria del sensore sotto il 5%",
+    "es": "Batería de la banda por debajo del 5%",
+    "zh-Hans": "胸带电量低于 5%"
   },
   "Your Polar H10 is at %lld%% — replace the CR2025 coin cell soon so sessions don't cut out.": {
     "ru": "Заряд Polar H10: %lld%%. Замените батарейку CR2025, чтобы запись не прервалась.",
-    "it": "Il Polar H10 è al %lld%%: sostituisci presto la batteria CR2025 per evitare interruzioni."
+    "it": "Il Polar H10 è al %lld%%: sostituisci presto la batteria CR2025 per evitare interruzioni.",
+    "es": "Tu Polar H10 está al %lld%%: cambia pronto la pila de botón CR2025 para evitar cortes en las sesiones.",
+    "zh-Hans": "Polar H10 电量为 %lld%%，请尽快更换 CR2025 纽扣电池，避免训练中断。"
   },
   "No Polar H10 found (30 s). Wear the strap, moisten its electrodes and keep it nearby.": {
     "ru": "Polar H10 не найден за 30 с. Наденьте ремень, смочите электроды и держите датчик рядом.",
-    "it": "Polar H10 non trovato (30 s). Indossa la fascia, inumidisci gli elettrodi e tienila vicina."
+    "it": "Polar H10 non trovato (30 s). Indossa la fascia, inumidisci gli elettrodi e tienila vicina.",
+    "es": "No se encontró ningún Polar H10 (30 s). Ponte la banda, humedece los electrodos y mantenla cerca.",
+    "zh-Hans": "未找到 Polar H10（30 秒）。请戴好胸带，湿润电极，并将其保持在附近。"
   },
   "Only Polar H10 is supported.": {
     "ru": "Поддерживается только Polar H10.",
-    "it": "È supportato solo Polar H10."
+    "it": "È supportato solo Polar H10.",
+    "es": "Solo se admite Polar H10.",
+    "zh-Hans": "仅支持 Polar H10。"
   },
   "Sensor stream stalled — still retrying in the background": {
     "ru": "Поток данных датчика остановился — повторяем подключение в фоне",
-    "it": "Il flusso del sensore si è bloccato — nuovi tentativi in background"
+    "it": "Il flusso del sensore si è bloccato — nuovi tentativi in background",
+    "es": "El flujo del sensor se detuvo: seguimos reintentando en segundo plano",
+    "zh-Hans": "传感器数据流停滞，仍在后台重试"
   },
   "Bluetooth is off": {
     "ru": "Bluetooth выключен",
-    "it": "Bluetooth è disattivato"
+    "it": "Bluetooth è disattivato",
+    "es": "Bluetooth está desactivado",
+    "zh-Hans": "蓝牙已关闭"
   },
   "unknown error": {
     "ru": "неизвестная ошибка",
-    "it": "errore sconosciuto"
+    "it": "errore sconosciuto",
+    "es": "error desconocido",
+    "zh-Hans": "未知错误"
   },
   "Could not connect: %@": {
     "ru": "Не удалось подключиться: %@",
-    "it": "Connessione non riuscita: %@"
+    "it": "Connessione non riuscita: %@",
+    "es": "No se pudo conectar: %@",
+    "zh-Hans": "无法连接：%@"
   },
   " — if another app is using this sensor, stop its recording and try again.": {
     "ru": " — если другое приложение использует датчик, остановите в нём запись и повторите попытку.",
-    "it": " — se un’altra app usa questo sensore, interrompi la registrazione e riprova."
+    "it": " — se un’altra app usa questo sensore, interrompi la registrazione e riprova.",
+    "es": " — si otra app está usando este sensor, detén su grabación e inténtalo de nuevo.",
+    "zh-Hans": " — 若其他应用正在使用此传感器，请停止该应用的记录后重试。"
   },
   "How readily your heart speeds up — the accelerating half of the same machinery Vagal Tone measures. Vagal Tone is the brake; this is the throttle.": {
     "ru": "Насколько легко сердце ускоряется: это ускоряющая часть механизма, который оценивает «Вагусный тонус». Вагусный тонус — тормоз, а этот показатель — ускорение.",
-    "it": "Quanto facilmente il cuore accelera: è la componente di accelerazione dello stesso meccanismo misurato dal Tono vagale. Il tono vagale è il freno; questo è l’acceleratore."
+    "it": "Quanto facilmente il cuore accelera: è la componente di accelerazione dello stesso meccanismo misurato dal Tono vagale. Il tono vagale è il freno; questo è l’acceleratore.",
+    "es": "La facilidad con que tu corazón acelera: la parte aceleradora del mismo mecanismo que mide el Tono vagal. El Tono vagal es el freno; esto es el acelerador.",
+    "zh-Hans": "心脏加速的容易程度，是“迷走神经张力”所测同一机制的加速侧。迷走神经张力是制动，此项是加速。"
   },
   "Phase-Rectified Signal Averaging (Bauer et al., 2006) — the same pass that produces Vagal Tone, anchored on the opposite beats: every beat where the heart sped up becomes an anchor, the beats around all anchors are averaged into one curve, and a Haar wavelet reads the characteristic acceleration from it. The published value is negative (about −6 ms); this chart plots its size, so a bigger number means a stronger acceleration.": {
     "ru": "Фазово-выпрямленное усреднение сигнала (Bauer и соавт., 2006): тот же расчёт, что для вагусного тонуса, но с противоположными опорными ударами. Каждый удар, при котором сердце ускорилось, становится опорным; соседние удары усредняются в одну кривую, и вейвлет Хаара определяет характерное ускорение. В публикациях значение отрицательное (около −6 мс); здесь показан модуль, поэтому большее число означает более сильное ускорение.",
-    "it": "La media del segnale rettificato in fase (Bauer et al., 2006) usa lo stesso procedimento del Tono vagale, ma con battiti di riferimento opposti: ogni accelerazione diventa un riferimento, i battiti circostanti vengono mediati in una curva e una wavelet di Haar ne misura l’accelerazione caratteristica. Il valore pubblicato è negativo (circa −6 ms); il grafico ne mostra il modulo, quindi un numero maggiore indica un’accelerazione più forte."
+    "it": "La media del segnale rettificato in fase (Bauer et al., 2006) usa lo stesso procedimento del Tono vagale, ma con battiti di riferimento opposti: ogni accelerazione diventa un riferimento, i battiti circostanti vengono mediati in una curva e una wavelet di Haar ne misura l’accelerazione caratteristica. Il valore pubblicato è negativo (circa −6 ms); il grafico ne mostra il modulo, quindi un numero maggiore indica un’accelerazione più forte.",
+    "es": "Promediado de señales rectificadas en fase (Bauer et al., 2006): el mismo proceso que produce el Tono vagal, anclado en los latidos opuestos. Cada latido en el que el corazón aceleró se convierte en un punto de referencia; los latidos que rodean todos esos puntos se promedian en una curva, y una ondícula de Haar extrae su aceleración característica. El valor publicado es negativo (unos −6 ms); este gráfico muestra su magnitud, de modo que un número mayor significa una aceleración más fuerte.",
+    "zh-Hans": "相位整流信号平均（Bauer 等，2006），与迷走神经张力的计算相同，但以相反心搏为锚点：每个心率加快的心搏作为锚点，将所有锚点周围的心搏平均成曲线，再用 Haar 小波提取特征加速值。文献值为负（约 −6 毫秒），此图绘制绝对大小，因此越大表示加速越强。"
   },
   "Every time your heart nudges itself faster between beats — reacting to a breath in, a movement, a thought — that is the throttle. This tracks how big and how consistent those pushes are.": {
     "ru": "Каждое ускорение сердца в ответ на вдох, движение или мысль — работа этого механизма. Показатель отражает силу и постоянство таких импульсов.",
-    "it": "Ogni volta che il cuore accelera in risposta a un’inspirazione, un movimento o un pensiero, agisce l’acceleratore. Questo indice misura l’ampiezza e la costanza di questi impulsi."
+    "it": "Ogni volta che il cuore accelera in risposta a un’inspirazione, un movimento o un pensiero, agisce l’acceleratore. Questo indice misura l’ampiezza e la costanza di questi impulsi.",
+    "es": "Cada vez que tu corazón se impulsa a ir más rápido entre latidos —al reaccionar a una inhalación, un movimiento o un pensamiento— actúa el acelerador. Esto registra la magnitud y la constancia de esos impulsos.",
+    "zh-Hans": "每当心脏在心搏间稍微加速，以回应吸气、动作或念头，就是加速在起作用。此项追踪这些推动的幅度与一致性。"
   },
   "Read it beside Vagal Tone rather than on its own — the pair is the point. Both climbing over weeks means widening range; the two drifting apart says more than either number does alone.": {
     "ru": "Смотрите вместе с вагусным тонусом: смысл именно в паре. Если оба показателя растут в течение недель, диапазон расширяется; их расхождение говорит больше, чем каждое число по отдельности.",
-    "it": "Leggilo insieme al Tono vagale: conta la coppia. Se entrambi crescono per settimane, il range si amplia; se divergono, la differenza dice più dei singoli valori."
+    "it": "Leggilo insieme al Tono vagale: conta la coppia. Se entrambi crescono per settimane, il range si amplia; se divergono, la differenza dice più dei singoli valori.",
+    "es": "Interprétalo junto al Tono vagal, no por separado: lo importante es la pareja. Que ambos suban a lo largo de semanas significa un rango más amplio; que se distancien dice más que cualquiera de los dos números por sí solo.",
+    "zh-Hans": "请与迷走神经张力并看，而非单独解读，重点在于两者。两者数周内都上升表示调节范围扩大；两者渐行渐远，比任何单项数值更有信息。"
   },
   "Moves slowly, like Vagal Tone — read it as a trend over days and weeks. It needs a couple of minutes of clean signal, and at least 20 accelerating beats inside the window, before it reports anything at all.": {
     "ru": "Меняется медленно, как вагусный тонус: оценивайте тенденцию за дни и недели. Для расчёта нужны несколько минут чистого сигнала и не менее 20 ускоряющихся ударов в окне.",
-    "it": "Cambia lentamente, come il Tono vagale: osserva la tendenza su giorni e settimane. Servono un paio di minuti di segnale pulito e almeno 20 battiti in accelerazione nella finestra prima che appaia un valore."
+    "it": "Cambia lentamente, come il Tono vagale: osserva la tendenza su giorni e settimane. Servono un paio di minuti di segnale pulito e almeno 20 battiti in accelerazione nella finestra prima che appaia un valore.",
+    "es": "Cambia despacio, como el Tono vagal: interprétalo como una tendencia a lo largo de días y semanas. Necesita un par de minutos de señal limpia y al menos 20 latidos aceleradores dentro del intervalo para mostrar algún resultado.",
+    "zh-Hans": "与迷走神经张力一样变化缓慢，宜观察数日、数周趋势。需几分钟干净信号，且时段内至少 20 个加速心搏，才会显示读数。"
   },
   "Building: under 4.5\nTypical:  around 6\nStrong:   10+\nShown as size, so higher = a stronger throttle.\n(Short readings aren’t directly comparable to overnight ones.)": {
     "ru": "Развивается: ниже 4,5\nОбычно: около 6\nВыражено: 10+\nПоказан модуль: выше — сильнее ускорение.\nКороткие измерения нельзя напрямую сравнивать с ночными.",
-    "it": "In sviluppo: sotto 4,5\nTipico: circa 6\nForte: 10+\nÈ mostrato il modulo: più alto = acceleratore più forte.\nLe misurazioni brevi non sono direttamente confrontabili con quelle notturne."
+    "it": "In sviluppo: sotto 4,5\nTipico: circa 6\nForte: 10+\nÈ mostrato il modulo: più alto = acceleratore più forte.\nLe misurazioni brevi non sono direttamente confrontabili con quelle notturne.",
+    "es": "En desarrollo: menos de 4,5\nHabitual: alrededor de 6\nFuerte:   10+\nSe muestra la magnitud: más alto = un acelerador más fuerte.\n(Las lecturas breves no son directamente comparables con las nocturnas.)",
+    "zh-Hans": "建立中：低于 4.5\n典型：约 6\n强：10+\n显示绝对大小，越高 = 加速越强。\n（短时读数与整夜读数不能直接比较。）"
   },
   "Blank before 2026-08-31: AC was computed and discarded until then, so no earlier history holds a value. It shares Vagal Tone’s gate of ~192 clean intervals, so the two appear and disappear together.": {
     "ru": "До 31.08.2026 данных нет: раньше AC рассчитывался, но не сохранялся. Как и вагусный тонус, показатель требует около 192 чистых интервалов; поэтому они появляются и исчезают вместе.",
-    "it": "Nessun dato prima del 31/08/2026: AC veniva calcolato ma non salvato. Richiede circa 192 intervalli puliti, come il Tono vagale: i due valori appaiono e scompaiono insieme."
+    "it": "Nessun dato prima del 31/08/2026: AC veniva calcolato ma non salvato. Richiede circa 192 intervalli puliti, come il Tono vagale: i due valori appaiono e scompaiono insieme.",
+    "es": "Vacío antes del 2026-08-31: hasta entonces, la CA se calculaba y se descartaba, por lo que el historial anterior no contiene ningún valor. Comparte el umbral del Tono vagal de unos 192 intervalos limpios, así que ambos aparecen y desaparecen a la vez.",
+    "zh-Hans": "2026-08-31 之前为空：此前 AC 虽已计算但随即丢弃，因此早期历史记录没有数值。它与迷走神经张力共用约 192 个干净间期的门槛，两者会同时出现或消失。"
   },
   "Your heart does not slow and speed up in equal steps. This is the share of your beat-to-beat variation that comes from slowing down rather than speeding up — the balance between the brake and the throttle, rather than the strength of either.": {
     "ru": "Сердце замедляется и ускоряется неодинаковыми шагами. Показатель отражает долю межударной изменчивости, связанную с замедлением: баланс торможения и ускорения, а не силу каждого механизма.",
-    "it": "Il cuore non rallenta e accelera con passi uguali. È la quota di variabilità tra battiti dovuta al rallentamento: l’equilibrio tra freno e acceleratore, non la forza di ciascuno."
+    "it": "Il cuore non rallenta e accelera con passi uguali. È la quota di variabilità tra battiti dovuta al rallentamento: l’equilibrio tra freno e acceleratore, non la forza di ciascuno.",
+    "es": "Tu corazón no desacelera y acelera en pasos iguales. Esta es la proporción de la variación entre latidos que procede de desacelerar en lugar de acelerar: el equilibrio entre freno y acelerador, más que la fuerza de cada uno.",
+    "zh-Hans": "心脏减速与加速的步幅并不相等。此值是逐搏变异中来自减速而非加速的比例，反映制动与加速之间的平衡，而非任一方的强度。"
   },
   "Guzik’s Index: each beat-to-beat change is squared, and the ones where the heart slowed are taken as a percentage of all of them. Squaring is what makes it a share of variance rather than a count — one large deceleration counts for more than several small ones.": {
     "ru": "Индекс Гузика: каждое изменение между ударами возводится в квадрат, а изменения с замедлением выражаются в процентах от общей суммы. Возведение в квадрат даёт долю дисперсии, а не число событий: одно большое замедление весит больше нескольких малых.",
-    "it": "Indice di Guzik: ogni variazione tra battiti viene elevata al quadrato e quelle di rallentamento sono espresse come percentuale del totale. Il quadrato misura una quota di varianza, non un conteggio: un forte rallentamento pesa più di diversi piccoli."
+    "it": "Indice di Guzik: ogni variazione tra battiti viene elevata al quadrato e quelle di rallentamento sono espresse come percentuale del totale. Il quadrato misura una quota di varianza, non un conteggio: un forte rallentamento pesa più di diversi piccoli.",
+    "es": "Índice de Guzik: se eleva al cuadrado cada cambio entre latidos, y los cambios en los que el corazón desaceleró se expresan como porcentaje del total. Elevar al cuadrado lo convierte en una proporción de la varianza en lugar de un recuento: una desaceleración grande cuenta más que varias pequeñas.",
+    "zh-Hans": "Guzik 指数：将每次逐搏变化平方，取其中心率减慢部分占全部的百分比。平方使其表示方差占比而非次数，一次大幅减速的贡献高于数次小幅减速。"
   },
   "A healthy heart is lopsided on purpose — decelerations tend to carry slightly more than half the variance. The asymmetry appears to come from the vagus acting faster than sympathetic drive can. Losing it, and drifting toward a flat 50, is the pattern seen with age and with illness.": {
     "ru": "Ритм здорового сердца обычно асимметричен: замедления дают чуть больше половины дисперсии. Вероятно, это связано с более быстрым действием вагуса по сравнению с симпатической системой. Снижение асимметрии и приближение к 50 наблюдаются с возрастом и при заболеваниях.",
-    "it": "Il ritmo di un cuore sano è normalmente asimmetrico: i rallentamenti contribuiscono a poco più della metà della varianza. L’asimmetria sembra derivare dall’azione più rapida del vago rispetto all’attivazione simpatica. La sua perdita e l’avvicinamento a 50 si osservano con l’età e nelle malattie."
+    "it": "Il ritmo di un cuore sano è normalmente asimmetrico: i rallentamenti contribuiscono a poco più della metà della varianza. L’asimmetria sembra derivare dall’azione più rapida del vago rispetto all’attivazione simpatica. La sua perdita e l’avvicinamento a 50 si osservano con l’età e nelle malattie.",
+    "es": "Un corazón sano es asimétrico por naturaleza: las desaceleraciones suelen aportar algo más de la mitad de la varianza. La asimetría parece deberse a que el vago actúa más rápido que el impulso simpático. Perderla y acercarse a un 50 exacto es el patrón observado con la edad y la enfermedad.",
+    "zh-Hans": "健康心脏本就略有偏向，减速通常贡献略多于一半的方差。这种不对称似乎来自迷走神经作用快于交感神经驱动。失去不对称、趋向恰好 50，是随年龄和疾病可见的模式。"
   },
   "Read it beside Vagal Tone and Throttle rather than alone. Those two say how much brake and throttle you have; this says which one is shaping your rhythm. It is a slow measure — weeks, not sessions.": {
     "ru": "Смотрите вместе с вагусным тонусом и ускорением. Они показывают силу тормоза и ускорителя, а этот показатель — какой из них сильнее формирует ритм. Изменения оценивают за недели, а не отдельные занятия.",
-    "it": "Leggilo con Tono vagale e Acceleratore. I primi due misurano la forza dei meccanismi; questo indica quale modella maggiormente il ritmo. È una misura lenta: settimane, non singole sessioni."
+    "it": "Leggilo con Tono vagale e Acceleratore. I primi due misurano la forza dei meccanismi; questo indica quale modella maggiormente il ritmo. È una misura lenta: settimane, non singole sessioni.",
+    "es": "Interprétalo junto al Tono vagal y al Acelerador, no por separado. Esos dos indican cuánto freno y acelerador tienes; este indica cuál da forma a tu ritmo. Es una medida lenta: semanas, no sesiones.",
+    "zh-Hans": "请与迷走神经张力、加速并看，而非单独解读。前两者反映制动和加速有多强，此项反映哪一方塑造节律。它是以周而非单次训练观察的慢指标。"
   },
   "Low — throttle-led:  under 46\nMiddle — even:        46–54  (50 is dead even)\nHigh — brake-led:    54+\n\nUnlike most charts here, high is not simply better. Resting adults usually sit a little above 50, so brake-led is the familiar resting pattern and a drift toward a flat 50 is the one worth noticing. Read the distance from 50, in either direction, rather than chasing a number.": {
     "ru": "Низко — преобладает ускорение: ниже 46\nСредне — равновесие: 46–54 (50 — точное равновесие)\nВысоко — преобладает торможение: 54+\n\nБольше не всегда лучше. У взрослых в покое значение обычно немного выше 50: это привычное преобладание торможения. Стоит замечать сдвиг к 50. Оценивайте отклонение от 50 в обе стороны, а не стремитесь к конкретному числу.",
-    "it": "Basso — prevale l’acceleratore: sotto 46\nMedio — equilibrio: 46–54 (50 è parità esatta)\nAlto — prevale il freno: 54+\n\nPiù alto non significa sempre migliore. Gli adulti a riposo si collocano di solito poco sopra 50: la prevalenza del freno è abituale, mentre l’avvicinamento a 50 merita attenzione. Osserva la distanza da 50 in entrambe le direzioni, senza inseguire un numero."
+    "it": "Basso — prevale l’acceleratore: sotto 46\nMedio — equilibrio: 46–54 (50 è parità esatta)\nAlto — prevale il freno: 54+\n\nPiù alto non significa sempre migliore. Gli adulti a riposo si collocano di solito poco sopra 50: la prevalenza del freno è abituale, mentre l’avvicinamento a 50 merita attenzione. Osserva la distanza da 50 in entrambe le direzioni, senza inseguire un numero.",
+    "es": "Bajo — predomina el acelerador: menos de 46\nMedio — equilibrado:             46–54 (50 es equilibrio exacto)\nAlto — predomina el freno:      54+\n\nA diferencia de la mayoría de los gráficos, más alto no es simplemente mejor. Los adultos en reposo suelen estar un poco por encima de 50, por lo que el predominio del freno es el patrón de reposo habitual, y conviene prestar atención a una tendencia hacia un 50 exacto. Observa la distancia respecto a 50, en cualquier dirección, en vez de perseguir una cifra.",
+    "zh-Hans": "低 — 加速主导：低于 46\n中 — 均衡：46–54（50 为完全均衡）\n高 — 制动主导：54+\n\n与此处多数图表不同，并非越高越好。静息成人通常略高于 50，因此制动主导是常见静息模式，趋向恰好 50 才值得留意。观察向任一方向偏离 50 的距离，而非追求某个数值。"
   },
   "The percentage of beats sitting in runs of two or fewer before the rhythm changes direction — then flipped, so the number rises as the rhythm steadies. The published measure (PSS) counts the fragmentation itself and runs the other way.": {
     "ru": "Доля ударов в последовательностях длиной не более двух до смены направления ритма. Значение инвертировано: оно растёт с устойчивостью ритма. Публикуемый показатель PSS измеряет саму фрагментацию и изменяется в противоположную сторону.",
-    "it": "Percentuale di battiti in sequenze di due o meno prima di un cambio di direzione del ritmo, poi invertita: il valore sale quando il ritmo diventa più stabile. Il PSS pubblicato misura invece la frammentazione e va nella direzione opposta."
+    "it": "Percentuale di battiti in sequenze di due o meno prima di un cambio di direzione del ritmo, poi invertita: il valore sale quando il ritmo diventa più stabile. Il PSS pubblicato misura invece la frammentazione e va nella direzione opposta.",
+    "es": "El porcentaje de latidos que forman secuencias de dos o menos antes de que el ritmo cambie de dirección, invertido para que el número suba cuando el ritmo se vuelve más estable. La medida publicada (PSS) cuenta la fragmentación en sí y funciona al revés.",
+    "zh-Hans": "在节律改变方向前，仅持续两个或更少心搏的连续段中所含心搏的百分比，再取反，使节律越稳定数值越高。文献指标（PSS）直接统计碎片化，方向相反。"
   },
   "Fragmentation is not the same thing as low variability, which is why it earns its own chart — a rhythm can be wide and still be chopped up. It rises with age and with disease of the sinus node, and it is thought to reflect the pacemaker itself misbehaving rather than the nerves that steer it.": {
     "ru": "Фрагментация отличается от низкой вариабельности: ритм может широко меняться и при этом быть раздробленным. Она увеличивается с возрастом и при заболеваниях синусового узла. Предполагается, что она отражает нарушения самого водителя ритма, а не управляющих им нервов.",
-    "it": "La frammentazione non equivale a bassa variabilità: un ritmo può avere ampie oscillazioni ed essere frammentato. Aumenta con l’età e con le malattie del nodo sinusale; si ritiene che rifletta alterazioni del pacemaker stesso, più che dei nervi che lo regolano."
+    "it": "La frammentazione non equivale a bassa variabilità: un ritmo può avere ampie oscillazioni ed essere frammentato. Aumenta con l’età e con le malattie del nodo sinusale; si ritiene che rifletta alterazioni del pacemaker stesso, più che dei nervi che lo regolano.",
+    "es": "La fragmentación no es lo mismo que una variabilidad baja; por eso tiene su propio gráfico: un ritmo puede ser amplio y aun así estar entrecortado. Aumenta con la edad y con las enfermedades del nódulo sinusal, y se cree que refleja un funcionamiento irregular del propio marcapasos, más que de los nervios que lo dirigen.",
+    "zh-Hans": "碎片化不同于低变异性，因此单列图表：节律可范围很宽却仍支离破碎。它随年龄和窦房结疾病增加，被认为反映起搏器本身失常，而非调控它的神经。"
   },
   "Not something to chase in a session. Watch it across weeks, and read it beside Inner Noise — the two describe the same dimension from different angles, and they should broadly agree.": {
     "ru": "Не стоит пытаться изменить его за одно занятие. Наблюдайте несколько недель вместе с «Внутренним шумом»: показатели описывают одну характеристику с разных сторон и в целом должны согласовываться.",
-    "it": "Non è un obiettivo da inseguire in una sessione. Osservalo per settimane insieme al Rumore interno: descrivono la stessa dimensione da prospettive diverse e dovrebbero concordare in generale."
+    "it": "Non è un obiettivo da inseguire in una sessione. Osservalo per settimane insieme al Rumore interno: descrivono la stessa dimensione da prospettive diverse e dovrebbero concordare in generale.",
+    "es": "No es algo que debas perseguir en una sesión. Obsérvalo a lo largo de semanas e interprétalo junto al Ruido interno: ambos describen la misma dimensión desde ángulos distintos y, en general, deberían coincidir.",
+    "zh-Hans": "无需在一次训练中追求改善。请跨周观察，并与内在噪声并看；两者从不同角度描述同一维度，整体应一致。"
   },
   "Low — choppy:    under 30 %\nMiddle — typical:  30–50 %\nHigh — steady:    50 %+\n\nHigher is better: more of your rhythm is running in sustained stretches rather than breaking up into very short runs.": {
     "ru": "Низко — прерывистый ритм: менее 30 %\nСредне — обычно: 30–50 %\nВысоко — устойчивый ритм: 50 % и выше\n\nЧем выше, тем большая часть ритма состоит из продолжительных последовательностей, а не очень коротких фрагментов.",
-    "it": "Basso — frammentato: sotto 30 %\nMedio — tipico: 30–50 %\nAlto — stabile: 50 % o più\n\nPiù alto significa che una quota maggiore del ritmo procede in sequenze prolungate anziché frammenti molto brevi."
+    "it": "Basso — frammentato: sotto 30 %\nMedio — tipico: 30–50 %\nAlto — stabile: 50 % o più\n\nPiù alto significa che una quota maggiore del ritmo procede in sequenze prolungate anziché frammenti molto brevi.",
+    "es": "Bajo — entrecortado: menos del 30 %\nMedio — habitual:     30–50 %\nAlto — estable:      50 %+\n\nMás alto es mejor: una mayor parte de tu ritmo se mantiene en tramos sostenidos en vez de dividirse en secuencias muy cortas.",
+    "zh-Hans": "低 — 不连贯：低于 30 %\n中 — 典型：30–50 %\n高 — 稳定：50 %+\n\n越高越好，表示更多节律持续成段，而非碎裂为极短片段。"
   },
   "Treat these bands as orientation, not diagnosis. They are anchored on the fragmentation literature’s healthy midpoint, but those figures come from 24-hour recordings and this is a short window — so the shape of your own trend is the trustworthy part, and the band you land in is the rough part. Blank before this shipped: the value was computed and discarded until now.": {
     "ru": "Эти диапазоны — ориентир, а не диагноз. Они опираются на средние показатели здоровых людей в исследованиях фрагментации, но там использовались суточные записи, а здесь короткое окно. Собственная тенденция надёжнее попадания в диапазон. До появления этой функции данных нет: значение рассчитывалось, но не сохранялось.",
-    "it": "Queste fasce sono orientative, non diagnostiche. Si basano sul valore centrale dei soggetti sani nella letteratura sulla frammentazione, ricavato però da registrazioni di 24 ore, mentre qui la finestra è breve. La tua tendenza è più affidabile della fascia assegnata. Nessun dato precedente alla funzione: il valore veniva calcolato ma non salvato."
+    "it": "Queste fasce sono orientative, non diagnostiche. Si basano sul valore centrale dei soggetti sani nella letteratura sulla frammentazione, ricavato però da registrazioni di 24 ore, mentre qui la finestra è breve. La tua tendenza è più affidabile della fascia assegnata. Nessun dato precedente alla funzione: il valore veniva calcolato ma non salvato.",
+    "es": "Toma estas franjas como orientación, no como diagnóstico. Se basan en el punto medio saludable de la bibliografía sobre fragmentación, pero esas cifras proceden de grabaciones de 24 horas y esta es una ventana breve; por eso lo fiable es la forma de tu propia tendencia, mientras que la franja en la que caes es aproximada. Vacío antes de la incorporación de esta función: hasta ahora el valor se calculaba y se descartaba.",
+    "zh-Hans": "这些区间仅供定位，不用于诊断。依据碎片化文献中的健康中点，但文献来自 24 小时记录，此处是短时段。因此个人趋势的形态更可信，所在区间只是粗略参考。功能发布前为空，此前数值虽计算但未保存。"
   },
   "Berger’s QT Variability Index: the QT interval is measured on each beat from the raw ECG, and its variability is compared against heart-rate variability, each divided by the square of its own average. Because both sides are scaled that way, what is left is the wobble in the reset that changes in heart rate do not account for. Shown inverted, so higher is steadier.": {
     "ru": "Индекс вариабельности QT Бергера: интервал QT измеряется для каждого удара по исходной ЭКГ. Его вариабельность сравнивается с вариабельностью пульса после деления каждой на квадрат соответствующего среднего. Такая нормировка выделяет колебания восстановления, не объясняемые изменениями пульса. Значение инвертировано: выше — устойчивее.",
-    "it": "Indice di variabilità QT di Berger: il QT viene misurato su ogni battito dall’ECG grezzo e la sua variabilità confrontata con quella della frequenza cardiaca, dividendo ciascuna per il quadrato della propria media. Questa normalizzazione isola le oscillazioni del recupero non spiegate dalla frequenza cardiaca. È mostrato invertito: più alto significa più stabile."
+    "it": "Indice di variabilità QT di Berger: il QT viene misurato su ogni battito dall’ECG grezzo e la sua variabilità confrontata con quella della frequenza cardiaca, dividendo ciascuna per il quadrato della propria media. Questa normalizzazione isola le oscillazioni del recupero non spiegate dalla frequenza cardiaca. È mostrato invertito: più alto significa più stabile.",
+    "es": "Índice de variabilidad del QT de Berger: se mide el intervalo QT en cada latido a partir del ECG sin procesar y se compara su variabilidad con la de la frecuencia cardíaca, dividiendo cada una entre el cuadrado de su propia media. Al escalar ambas partes de esa manera, lo que queda es la oscilación de la recuperación que los cambios de frecuencia cardíaca no explican. Se muestra invertido: más alto significa más estable.",
+    "zh-Hans": "Berger QT 变异指数：从原始心电测量每个心搏的 QT 间期，将其变异性与心率变异性比较，双方各除以自身均值的平方。如此缩放后，剩下的是心率变化无法解释的复位波动。此处取反显示，越高越稳定。"
   },
   "This is the one measure here that is not about your nerves steering the pacemaker — it is about the ventricular muscle itself. An unsteady reset is the pattern linked with arrhythmic risk, and it also rises with sustained sympathetic load, depression and anxiety, which is why it earns a place next to the autonomic charts rather than inside them.": {
     "ru": "Этот показатель относится к мышце желудочков, а не к нервному управлению водителем ритма. Нестабильное электрическое восстановление связывают с риском аритмий; оно также усиливается при длительной симпатической нагрузке, депрессии и тревоге. Поэтому показатель расположен рядом с автономными метриками, но не входит в них.",
-    "it": "Questa misura riguarda il muscolo ventricolare, non i nervi che regolano il pacemaker. Un recupero elettrico instabile è associato al rischio aritmico e aumenta anche con carico simpatico prolungato, depressione e ansia. Perciò affianca le metriche autonomiche senza farne parte."
+    "it": "Questa misura riguarda il muscolo ventricolare, non i nervi che regolano il pacemaker. Un recupero elettrico instabile è associato al rischio aritmico e aumenta anche con carico simpatico prolungato, depressione e ansia. Perciò affianca le metriche autonomiche senza farne parte.",
+    "es": "Esta es la única medida de aquí que no trata de cómo tus nervios dirigen el marcapasos, sino del propio músculo ventricular. Una recuperación inestable es el patrón relacionado con el riesgo de arritmia, y también aumenta con la carga simpática sostenida, la depresión y la ansiedad; por eso tiene un lugar junto a los gráficos autonómicos y no dentro de ellos.",
+    "zh-Hans": "这是此处唯一不关注神经如何调控起搏器、而关注心室肌本身的指标。不稳定复位与心律失常风险相关，也随持续交感负荷、抑郁和焦虑而升高，因此与自主神经图表并列，而非包含其中。"
   },
   "Needs a clean ECG and at least 32 delineated beats before it reports anything, and it rebuilds from scratch after the strap comes off. Movement is its enemy — the T wave is small and easily buried.": {
     "ru": "Нужны чистая ЭКГ и не менее 32 ударов с определёнными границами волн. После снятия ремня расчёт начинается заново. Движение мешает: зубец T мал и легко теряется в шуме.",
-    "it": "Servono un ECG pulito e almeno 32 battiti delineati. Il calcolo riparte da zero dopo la rimozione della fascia. Il movimento disturba: l’onda T è piccola e facilmente nascosta dal rumore."
+    "it": "Servono un ECG pulito e almeno 32 battiti delineati. Il calcolo riparte da zero dopo la rimozione della fascia. Il movimento disturba: l’onda T è piccola e facilmente nascosta dal rumore.",
+    "es": "Necesita un ECG limpio y al menos 32 latidos delimitados antes de mostrar algún resultado, y se reconstruye desde cero al quitarse la banda. El movimiento es su enemigo: la onda T es pequeña y queda oculta con facilidad.",
+    "zh-Hans": "需要干净心电和至少 32 个已识别边界的心搏才会报告，胸带取下后从头重建。运动是主要干扰，因为 T 波很小，容易被淹没。"
   },
   "Low — unsteady:  under 1.0\nMiddle — typical:  1.0–1.9\nHigh — steady:    1.9+\n\nHigher is steadier. These come from the published QTVI range, which is negative — about −1.9 (steady) to −1.0 (unsteady), with anything above −1.0 treated as abnormal. This chart plots the sign-flipped value, so the numbers read the right way up.": {
     "ru": "Низко — неустойчиво: ниже 1,0\nСредне — обычно: 1,0–1,9\nВысоко — устойчиво: 1,9+\n\nВыше — устойчивее. Диапазоны основаны на опубликованных отрицательных значениях QTVI: примерно от −1,9 (устойчиво) до −1,0 (неустойчиво); значения выше −1,0 считались отклонением. На графике знак изменён, чтобы рост означал большую устойчивость.",
-    "it": "Basso — instabile: sotto 1,0\nMedio — tipico: 1,0–1,9\nAlto — stabile: 1,9+\n\nPiù alto significa più stabile. Le fasce derivano dai valori negativi di QTVI pubblicati: circa da −1,9 (stabile) a −1,0 (instabile), con valori superiori a −1,0 considerati anomali. Il grafico inverte il segno per rendere intuitiva la direzione."
+    "it": "Basso — instabile: sotto 1,0\nMedio — tipico: 1,0–1,9\nAlto — stabile: 1,9+\n\nPiù alto significa più stabile. Le fasce derivano dai valori negativi di QTVI pubblicati: circa da −1,9 (stabile) a −1,0 (instabile), con valori superiori a −1,0 considerati anomali. Il grafico inverte il segno per rendere intuitiva la direzione.",
+    "es": "Bajo — inestable: menos de 1,0\nMedio — habitual:   1,0–1,9\nAlto — estable:    1,9+\n\nMás alto es más estable. Estas franjas proceden del rango publicado del QTVI, que es negativo: aproximadamente de −1,9 (estable) a −1,0 (inestable), y todo valor superior a −1,0 se considera anormal. Este gráfico invierte el signo para que las cifras se lean en el sentido esperado.",
+    "zh-Hans": "低 — 不稳定：低于 1.0\n中 — 典型：1.0–1.9\n高 — 稳定：1.9+\n\n越高越稳定。区间来自已发表的 QTVI 负值范围，约 −1.9（稳定）至 −1.0（不稳定），高于 −1.0 视为异常。此图将符号反转，使数值方向更直观。"
   },
   "Read the bands with real caution. The strap samples at 130 Hz where this literature uses 500–1000 Hz, and early readings here sit well below the published range — which says our scale is offset, not that your heart is unwell. Until it is calibrated against a clinical recording, the direction your own line moves is the only part worth trusting. Blank before this shipped, and blank on any window the ECG stream was not running.": {
     "ru": "Оценивайте диапазоны осторожно. Датчик записывает ЭКГ с частотой 130 Гц, а исследования используют 500–1000 Гц. Первые значения здесь заметно ниже опубликованных: это указывает на смещение шкалы, а не на болезнь сердца. До калибровки по клинической записи ориентируйтесь только на направление собственной тенденции. Данных нет до появления функции и в периоды без потока ЭКГ.",
-    "it": "Interpreta le fasce con cautela. La fascia campiona a 130 Hz, mentre gli studi usano 500–1000 Hz. I primi valori risultano molto inferiori a quelli pubblicati: indica uno scostamento della scala, non che il cuore sia malato. Finché manca la calibrazione con una registrazione clinica, considera solo la direzione della tua tendenza. Nessun dato prima della funzione o nelle finestre senza ECG."
+    "it": "Interpreta le fasce con cautela. La fascia campiona a 130 Hz, mentre gli studi usano 500–1000 Hz. I primi valori risultano molto inferiori a quelli pubblicati: indica uno scostamento della scala, non che il cuore sia malato. Finché manca la calibrazione con una registrazione clinica, considera solo la direzione della tua tendenza. Nessun dato prima della funzione o nelle finestre senza ECG.",
+    "es": "Interpreta las franjas con mucha cautela. La banda muestrea a 130 Hz, mientras que esta bibliografía usa 500–1000 Hz, y las primeras lecturas aquí quedan muy por debajo del rango publicado; eso indica un desplazamiento de nuestra escala, no que tu corazón esté enfermo. Hasta calibrarlo frente a una grabación clínica, solo merece confianza la dirección en que se mueve tu propia línea. Vacío antes de la incorporación de esta función y en cualquier intervalo en el que no estuviera activo el flujo de ECG.",
+    "zh-Hans": "请谨慎解读区间。胸带采样为 130 Hz，而相关文献使用 500–1000 Hz，此处早期读数远低于文献范围，说明量表存在偏移，并非心脏不健康。在与临床记录校准前，仅个人曲线的变化方向值得信赖。功能发布前为空，未运行心电数据流的时段也为空。"
   },
   "%.0f bpm": {
     "ru": "%.0f уд/мин",
-    "it": "%.0f bpm"
+    "it": "%.0f bpm",
+    "es": "%.0f lpm",
+    "zh-Hans": "%.0f 次/分"
   }
 }

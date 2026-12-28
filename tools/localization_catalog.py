@@ -13,6 +13,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 LOCALIZATION = ROOT / "ios/Wythin/Localization"
+TRANSLATION_LANGUAGES = ("ru", "it", "es", "zh-Hans")
 FORMAT = re.compile(r"%(?:(\d+)\$)?([-+#0]*\d*(?:\.\d+)?(?:hh|ll|[hlLzjt])?[@diuoxXfFeEgGaAcCsSp])")
 
 
@@ -46,7 +47,7 @@ def main():
             if key in translations and translations[key] != values:
                 errors.append(f"Conflicting translation: {key!r} ({path.name})")
                 continue
-            for language in ("ru", "it"):
+            for language in TRANSLATION_LANGUAGES:
                 value = values.get(language)
                 if not isinstance(value, str) or (key and not value):
                     errors.append(f"Missing {language}: {key!r}")
@@ -92,8 +93,8 @@ def main():
     if args.check:
         actual = json.loads(destination.read_text())["strings"]
         for key, entry in catalog["strings"].items():
-            for language in ("ru", "it"):
-                if actual.get(key, {}).get("localizations", {}).get(language) != entry["localizations"][language]:
+            for language in TRANSLATION_LANGUAGES:
+                if actual.get(key, {}).get("localizations", {}).get(language) != entry["localizations"].get(language):
                     errors.append(f"Catalog out of date: {language} {key!r}")
         for key in actual.keys() - translations.keys():
             errors.append(f"Catalog key has no reviewed translations: {key!r}")
@@ -102,7 +103,7 @@ def main():
     if errors:
         print("\n".join(errors), file=sys.stderr)
         return 1
-    print(f"Validated {len(translations)} keys in Russian and Italian; {len(required)} source keys checked.")
+    print(f"Validated {len(translations)} keys in Russian, Italian, Spanish and Simplified Chinese; {len(required)} source keys checked.")
     if missing:
         print(f"Bootstrap: {len(missing)} source keys still pending.")
     return 0

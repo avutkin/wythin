@@ -1,1522 +1,2282 @@
 {
   "Done": {
     "ru": "Готово",
-    "it": "Fine"
+    "it": "Fine",
+    "es": "Listo",
+    "zh-Hans": "完成"
   },
   "%lld out of 10": {
     "ru": "%lld из 10",
-    "it": "%lld su 10"
+    "it": "%lld su 10",
+    "es": "%lld de 10",
+    "zh-Hans": "%lld / 10"
   },
   "not set": {
     "ru": "не задано",
-    "it": "non impostato"
+    "it": "non impostato",
+    "es": "sin definir",
+    "zh-Hans": "未设置"
   },
   "HEIGHT & WEIGHT": {
     "ru": "РОСТ И ВЕС",
-    "it": "ALTEZZA E PESO"
+    "it": "ALTEZZA E PESO",
+    "es": "ALTURA Y PESO",
+    "zh-Hans": "身高与体重"
   },
   "What's shared": {
     "ru": "Какие данные передаются",
-    "it": "Quali dati vengono condivisi"
+    "it": "Quali dati vengono condivisi",
+    "es": "Qué se comparte",
+    "zh-Hans": "共享内容"
   },
   "SETTINGS": {
     "ru": "НАСТРОЙКИ",
-    "it": "IMPOSTAZIONI"
+    "it": "IMPOSTAZIONI",
+    "es": "CONFIGURACIÓN",
+    "zh-Hans": "设置"
   },
   "SERVER SYNC": {
     "ru": "СИНХРОНИЗАЦИЯ С СЕРВЕРОМ",
-    "it": "SINCRONIZZAZIONE SERVER"
+    "it": "SINCRONIZZAZIONE SERVER",
+    "es": "SINCRONIZACIÓN CON EL SERVIDOR",
+    "zh-Hans": "服务器同步"
   },
   "CLAUDE CODE ACCESS": {
     "ru": "ДОСТУП ЧЕРЕЗ CLAUDE CODE",
-    "it": "ACCESSO DA CLAUDE CODE"
+    "it": "ACCESSO DA CLAUDE CODE",
+    "es": "ACCESO DESDE CLAUDE CODE",
+    "zh-Hans": "CLAUDE CODE 访问"
   },
   "DATA SHARING": {
     "ru": "ПЕРЕДАЧА ДАННЫХ",
-    "it": "CONDIVISIONE DEI DATI"
+    "it": "CONDIVISIONE DEI DATI",
+    "es": "COMPARTIR DATOS",
+    "zh-Hans": "数据共享"
   },
   "NUDGES": {
     "ru": "НАПОМИНАНИЯ",
-    "it": "PROMEMORIA"
+    "it": "PROMEMORIA",
+    "es": "AVISOS",
+    "zh-Hans": "提醒"
   },
   "ABOUT": {
     "ru": "О ПРИЛОЖЕНИИ",
-    "it": "INFORMAZIONI"
+    "it": "INFORMAZIONI",
+    "es": "ACERCA DE",
+    "zh-Hans": "关于"
   },
   "Use the  ⌁  icon on the Live tab to connect or switch devices.": {
     "ru": "Используйте значок  ⌁  на вкладке «Сейчас», чтобы подключить или сменить устройство.",
-    "it": "Usa l’icona  ⌁  nella scheda In tempo reale per connettere o cambiare dispositivo."
+    "it": "Usa l’icona  ⌁  nella scheda In tempo reale per connettere o cambiare dispositivo.",
+    "es": "Usa el icono  ⌁  en la pestaña En vivo para conectar o cambiar de dispositivo.",
+    "zh-Hans": "使用“实时”标签页的 ⌁ 图标连接或切换设备。"
   },
   "Status": {
     "ru": "Статус",
-    "it": "Stato"
+    "it": "Stato",
+    "es": "Estado",
+    "zh-Hans": "状态"
   },
   "Battery": {
     "ru": "Заряд",
-    "it": "Batteria"
+    "it": "Batteria",
+    "es": "Batería",
+    "zh-Hans": "电量"
   },
   "Last ECG / motion / RR": {
     "ru": "Последние ЭКГ / движение / RR",
-    "it": "Ultimi ECG / movimento / RR"
+    "it": "Ultimi ECG / movimento / RR",
+    "es": "Últimos ECG / movimiento / RR",
+    "zh-Hans": "最近心电 / 运动 / RR"
   },
   "Share recording diagnostics": {
     "ru": "Поделиться диагностикой записи",
-    "it": "Condividi la diagnostica della registrazione"
+    "it": "Condividi la diagnostica della registrazione",
+    "es": "Compartir diagnósticos de grabación",
+    "zh-Hans": "共享记录诊断信息"
   },
   "Download your synced history from the cloud into this phone? Existing local data is kept; only missing samples and activities are added.": {
     "ru": "Загрузить синхронизированную историю из облака на этот телефон? Текущие данные на устройстве сохранятся; добавятся только отсутствующие измерения и занятия.",
-    "it": "Scaricare la cronologia sincronizzata dal cloud su questo telefono? I dati locali verranno conservati; saranno aggiunte solo le misurazioni e le attività mancanti."
+    "it": "Scaricare la cronologia sincronizzata dal cloud su questo telefono? I dati locali verranno conservati; saranno aggiunte solo le misurazioni e le attività mancanti.",
+    "es": "¿Descargar tu historial sincronizado de la nube a este teléfono? Se conservan los datos locales existentes; solo se añaden las muestras y actividades que faltan.",
+    "zh-Hans": "将云端同步的历史记录下载到此手机？现有本地数据会保留，仅添加缺失的样本和活动。"
   },
   "Server URL": {
     "ru": "Адрес сервера",
-    "it": "URL del server"
+    "it": "URL del server",
+    "es": "URL del servidor",
+    "zh-Hans": "服务器 URL"
   },
   "User ID": {
     "ru": "ID пользователя",
-    "it": "ID utente"
+    "it": "ID utente",
+    "es": "ID de usuario",
+    "zh-Hans": "用户 ID"
   },
   "Restore history": {
     "ru": "Восстановить историю",
-    "it": "Ripristina la cronologia"
+    "it": "Ripristina la cronologia",
+    "es": "Restaurar historial",
+    "zh-Hans": "恢复历史记录"
   },
   "Cancel": {
     "ru": "Отмена",
-    "it": "Annulla"
+    "it": "Annulla",
+    "es": "Cancelar",
+    "zh-Hans": "取消"
   },
   "Create a token to reach your own data from Claude Code. Your token is private — anyone who has it can read your data.": {
     "ru": "Создайте токен для доступа к своим данным из Claude Code. Храните токен в тайне: любой, у кого он есть, сможет читать ваши данные.",
-    "it": "Crea un token per accedere ai tuoi dati da Claude Code. Il token è privato: chiunque lo possieda può leggere i tuoi dati."
+    "it": "Crea un token per accedere ai tuoi dati da Claude Code. Il token è privato: chiunque lo possieda può leggere i tuoi dati.",
+    "es": "Crea un token para acceder a tus propios datos desde Claude Code. Tu token es privado: cualquiera que lo tenga puede leer tus datos.",
+    "zh-Hans": "创建令牌，以便通过 Claude Code 访问自己的数据。请妥善保管令牌，任何持有者都能读取你的数据。"
   },
   "Metrics last uploaded: %@": {
     "ru": "Последняя загрузка показателей: %@",
-    "it": "Ultimo caricamento delle metriche: %@"
+    "it": "Ultimo caricamento delle metriche: %@",
+    "es": "Última subida de métricas: %@",
+    "zh-Hans": "指标上次上传时间：%@"
   },
   "Raw packets waiting for upload: %lld chunks": {
     "ru": "Пакеты исходных данных ожидают загрузки; блоков: %lld",
-    "it": "Pacchetti grezzi in attesa di caricamento; blocchi: %lld"
+    "it": "Pacchetti grezzi in attesa di caricamento; blocchi: %lld",
+    "es": "Paquetes sin procesar pendientes de subir: %lld bloques",
+    "zh-Hans": "待上传的原始数据包：%lld 块"
   },
   "Raw upload: %@": {
     "ru": "Загрузка исходных данных: %@",
-    "it": "Caricamento dati grezzi: %@"
+    "it": "Caricamento dati grezzi: %@",
+    "es": "Subida de datos sin procesar: %@",
+    "zh-Hans": "原始数据上传：%@"
   },
   "Working…": {
     "ru": "Обработка…",
-    "it": "Operazione in corso…"
+    "it": "Operazione in corso…",
+    "es": "Procesando…",
+    "zh-Hans": "处理中…"
   },
   "Create Access Token": {
     "ru": "Создать токен доступа",
-    "it": "Crea un token di accesso"
+    "it": "Crea un token di accesso",
+    "es": "Crear token de acceso",
+    "zh-Hans": "创建访问令牌"
   },
   "created %@ · last used %@": {
     "ru": "создан %@ · последнее использование %@",
-    "it": "creato %@ · ultimo utilizzo %@"
+    "it": "creato %@ · ultimo utilizzo %@",
+    "es": "creado %@ · último uso %@",
+    "zh-Hans": "创建于 %@ · 上次使用 %@"
   },
   "Revoke": {
     "ru": "Отозвать",
-    "it": "Revoca"
+    "it": "Revoca",
+    "es": "Revocar",
+    "zh-Hans": "撤销"
   },
   "Sync my data to the cloud": {
     "ru": "Синхронизировать данные с облаком",
-    "it": "Sincronizza i miei dati con il cloud"
+    "it": "Sincronizza i miei dati con il cloud",
+    "es": "Sincronizar mis datos con la nube",
+    "zh-Hans": "将我的数据同步到云端"
   },
   "Syncs your metrics and technical recording diagnostics so Wythin support can investigate gaps. Diagnostics contain no signal recordings or metric values. Off stops new uploads.": {
     "ru": "Синхронизирует показатели и техническую диагностику записи, чтобы поддержка Wythin могла выяснить причины пропусков. Диагностика не содержит записей сигналов или значений показателей. Отключение прекращает новые загрузки.",
-    "it": "Sincronizza le metriche e la diagnostica tecnica delle registrazioni per consentire all’assistenza Wythin di indagare sulle interruzioni. La diagnostica non contiene registrazioni dei segnali né valori delle metriche. Disattivando l’opzione, i nuovi caricamenti si interrompono."
+    "it": "Sincronizza le metriche e la diagnostica tecnica delle registrazioni per consentire all’assistenza Wythin di indagare sulle interruzioni. La diagnostica non contiene registrazioni dei segnali né valori delle metriche. Disattivando l’opzione, i nuovi caricamenti si interrompono.",
+    "es": "Sincroniza tus métricas y diagnósticos técnicos de grabación para que el soporte de Wythin pueda investigar las interrupciones. Los diagnósticos no contienen grabaciones de señales ni valores de métricas. Desactivarlo detiene las nuevas subidas.",
+    "zh-Hans": "同步指标和技术记录诊断信息，帮助 Wythin 支持团队排查数据缺口。诊断信息不含信号记录或指标数值。关闭后停止新的上传。"
   },
   "Archive full Polar signal": {
     "ru": "Архивировать полный сигнал Polar",
-    "it": "Archivia il segnale Polar completo"
+    "it": "Archivia il segnale Polar completo",
+    "es": "Archivar la señal completa de Polar",
+    "zh-Hans": "归档完整 Polar 信号"
   },
   "Upload every ECG, motion and heart-rate packet to your private cloud archive. Requires cloud sync; recordings stay on this device until uploaded.": {
     "ru": "Загружает все пакеты ЭКГ, движения и пульса в ваш личный облачный архив. Требуется синхронизация с облаком; записи остаются на устройстве до загрузки.",
-    "it": "Carica ogni pacchetto ECG, di movimento e di frequenza cardiaca nel tuo archivio cloud privato. Richiede la sincronizzazione cloud; le registrazioni restano su questo dispositivo fino al caricamento."
+    "it": "Carica ogni pacchetto ECG, di movimento e di frequenza cardiaca nel tuo archivio cloud privato. Richiede la sincronizzazione cloud; le registrazioni restano su questo dispositivo fino al caricamento.",
+    "es": "Sube cada paquete de ECG, movimiento y frecuencia cardíaca a tu archivo privado en la nube. Requiere sincronización con la nube; las grabaciones permanecen en este dispositivo hasta que se suben.",
+    "zh-Hans": "将每个心电、运动和心率数据包上传至你的私人云端存档。需开启云端同步；上传前记录会保留在此设备上。"
   },
   "Deleting…": {
     "ru": "Удаление…",
-    "it": "Eliminazione…"
+    "it": "Eliminazione…",
+    "es": "Eliminando…",
+    "zh-Hans": "正在删除…"
   },
   "Delete my cloud data": {
     "ru": "Удалить мои данные из облака",
-    "it": "Elimina i miei dati dal cloud"
+    "it": "Elimina i miei dati dal cloud",
+    "es": "Eliminar mis datos de la nube",
+    "zh-Hans": "删除我的云端数据"
   },
   "Share with the Wythin team": {
     "ru": "Делиться с командой Wythin",
-    "it": "Condividi con il team Wythin"
+    "it": "Condividi con il team Wythin",
+    "es": "Compartir con el equipo de Wythin",
+    "zh-Hans": "与 Wythin 团队共享"
   },
   "Lets a coach review your sessions and adjust your guidance.": {
     "ru": "Позволяет тренеру просматривать ваши занятия и корректировать рекомендации.",
-    "it": "Consente a un coach di esaminare le tue sessioni e adattare le indicazioni."
+    "it": "Consente a un coach di esaminare le tue sessioni e adattare le indicazioni.",
+    "es": "Permite que un guía revise tus sesiones y ajuste tu orientación.",
+    "zh-Hans": "让教练查看你的训练并调整指导。"
   },
   "Personalised guidance": {
     "ru": "Персональные рекомендации",
-    "it": "Indicazioni personalizzate"
+    "it": "Indicazioni personalizzate",
+    "es": "Orientación personalizada",
+    "zh-Hans": "个性化指导"
   },
   "Sends your metrics to %@ to write your insights. Off = no AI guidance.": {
     "ru": "Отправляет ваши показатели в %@ для подготовки персональных выводов. При отключении рекомендации ИИ недоступны.",
-    "it": "Invia le tue metriche a %@ per elaborare le analisi. Se disattivato, non riceverai indicazioni dall’IA."
+    "it": "Invia le tue metriche a %@ per elaborare le analisi. Se disattivato, non riceverai indicazioni dall’IA.",
+    "es": "Envía tus métricas a %@ para redactar tus análisis. Desactivado = sin orientación con IA.",
+    "zh-Hans": "将指标发送至 %@ 以生成见解。关闭后不提供 AI 指导。"
   },
   "What's shared?": {
     "ru": "Какие данные передаются?",
-    "it": "Quali dati vengono condivisi?"
+    "it": "Quali dati vengono condivisi?",
+    "es": "¿Qué se comparte?",
+    "zh-Hans": "会共享哪些内容？"
   },
   "WHAT I CAN SUGGEST": {
     "ru": "ЧТО Я МОГУ ПРЕДЛОЖИТЬ",
-    "it": "COSA POSSO SUGGERIRE"
+    "it": "COSA POSSO SUGGERIRE",
+    "es": "QUÉ PUEDO SUGERIR",
+    "zh-Hans": "可提供的建议"
   },
   "Nudge me when my state shifts": {
     "ru": "Напоминать при изменении состояния",
-    "it": "Avvisami quando cambia il mio stato"
+    "it": "Avvisami quando cambia il mio stato",
+    "es": "Avísame cuando cambie mi estado",
+    "zh-Hans": "状态变化时提醒我"
   },
   "At most three a day, never between 10pm and 7am, and never while you're moving.": {
     "ru": "Не больше трёх раз в день, только с 7:00 до 22:00 и только когда вы не двигаетесь.",
-    "it": "Al massimo tre volte al giorno, mai tra le 22:00 e le 7:00 e mai mentre sei in movimento."
+    "it": "Al massimo tre volte al giorno, mai tra le 22:00 e le 7:00 e mai mentre sei in movimento.",
+    "es": "Como máximo tres veces al día, nunca entre las 22:00 y las 7:00 ni mientras te mueves.",
+    "zh-Hans": "每天最多三次，晚上 10 点至早上 7 点以及运动时不会提醒。"
   },
   "Right now": {
     "ru": "Сейчас",
-    "it": "In questo momento"
+    "it": "In questo momento",
+    "es": "Ahora mismo",
+    "zh-Hans": "现在"
   },
   "Arrives in 5 seconds — background the app to see the real banner and its buttons.": {
     "ru": "Придёт через 5 секунд. Сверните приложение, чтобы увидеть уведомление и его кнопки.",
-    "it": "Arriva tra 5 secondi: metti l’app in secondo piano per vedere la notifica e i suoi pulsanti."
+    "it": "Arriva tra 5 secondi: metti l’app in secondo piano per vedere la notifica e i suoi pulsanti.",
+    "es": "Llega en 5 segundos: deja la app en segundo plano para ver el aviso real y sus botones.",
+    "zh-Hans": "5 秒后送达。将应用切到后台即可查看真实横幅及其按钮。"
   },
   "Send a test nudge": {
     "ru": "Отправить пробное напоминание",
-    "it": "Invia un promemoria di prova"
+    "it": "Invia un promemoria di prova",
+    "es": "Enviar un aviso de prueba",
+    "zh-Hans": "发送测试提醒"
   },
   "Allow notifications": {
     "ru": "Разрешить уведомления",
-    "it": "Consenti notifiche"
+    "it": "Consenti notifiche",
+    "es": "Permitir notificaciones",
+    "zh-Hans": "允许通知"
   },
   "%@ · %lld min": {
     "ru": "%@ · %lld мин",
-    "it": "%@ · %lld min"
+    "it": "%@ · %lld min",
+    "es": "%@ · %lld min",
+    "zh-Hans": "%@ · %lld 分钟"
   },
   "Version": {
     "ru": "Версия",
-    "it": "Versione"
+    "it": "Versione",
+    "es": "Versión",
+    "zh-Hans": "版本"
   },
   "Device": {
     "ru": "Устройство",
-    "it": "Dispositivo"
+    "it": "Dispositivo",
+    "es": "Dispositivo",
+    "zh-Hans": "设备"
   },
   "ACCESS TOKEN": {
     "ru": "ТОКЕН ДОСТУПА",
-    "it": "TOKEN DI ACCESSO"
+    "it": "TOKEN DI ACCESSO",
+    "es": "TOKEN DE ACCESO",
+    "zh-Hans": "访问令牌"
   },
   "Save this now — it won't be shown again.": {
     "ru": "Сохраните сейчас: больше он не будет показан.",
-    "it": "Salvalo ora: non verrà mostrato di nuovo."
+    "it": "Salvalo ora: non verrà mostrato di nuovo.",
+    "es": "Guárdalo ahora: no se volverá a mostrar.",
+    "zh-Hans": "请立即保存，之后不会再次显示。"
   },
   "TOKEN": {
     "ru": "ТОКЕН",
-    "it": "TOKEN"
+    "it": "TOKEN",
+    "es": "TOKEN",
+    "zh-Hans": "令牌"
   },
   "CLAUDE CODE SETUP": {
     "ru": "НАСТРОЙКА CLAUDE CODE",
-    "it": "CONFIGURAZIONE DI CLAUDE CODE"
+    "it": "CONFIGURAZIONE DI CLAUDE CODE",
+    "es": "CONFIGURACIÓN DE CLAUDE CODE",
+    "zh-Hans": "CLAUDE CODE 设置"
   },
   "Delete": {
     "ru": "Удалить",
-    "it": "Elimina"
+    "it": "Elimina",
+    "es": "Eliminar",
+    "zh-Hans": "删除"
   },
   "Time": {
     "ru": "Время",
-    "it": "Ora"
+    "it": "Ora",
+    "es": "Tiempo",
+    "zh-Hans": "时间"
   },
   "APPLE HEALTH": {
     "ru": "APPLE ЗДОРОВЬЕ",
-    "it": "APPLE SALUTE"
+    "it": "APPLE SALUTE",
+    "es": "APPLE HEALTH",
+    "zh-Hans": "APPLE HEALTH"
   },
   "Save Health data to Wythin cloud?": {
     "ru": "Сохранять данные «Здоровья» в облаке Wythin?",
-    "it": "Salvare i dati di Salute nel cloud Wythin?"
+    "it": "Salvare i dati di Salute nel cloud Wythin?",
+    "es": "¿Guardar los datos de Health en la nube de Wythin?",
+    "zh-Hans": "将健康数据保存至 Wythin 云端？"
   },
   "Delete imported Health data?": {
     "ru": "Удалить импортированные данные «Здоровья»?",
-    "it": "Eliminare i dati importati da Salute?"
+    "it": "Eliminare i dati importati da Salute?",
+    "es": "¿Eliminar los datos importados de Health?",
+    "zh-Hans": "删除已导入的健康数据？"
   },
   "Import saved workouts and available heart rate, HRV SDNN, energy, distance and steps. Compare measurements before, during and after each activity.": {
     "ru": "Импортируйте сохранённые тренировки и доступные данные пульса, ВСР SDNN, энергии, расстояния и шагов. Сравнивайте показатели до, во время и после каждого занятия.",
-    "it": "Importa gli allenamenti salvati e i dati disponibili su frequenza cardiaca, HRV SDNN, energia, distanza e passi. Confronta le misurazioni prima, durante e dopo ogni attività."
+    "it": "Importa gli allenamenti salvati e i dati disponibili su frequenza cardiaca, HRV SDNN, energia, distanza e passi. Confronta le misurazioni prima, durante e dopo ogni attività.",
+    "es": "Importa los entrenamientos guardados y los datos disponibles de frecuencia cardíaca, VFC SDNN, energía, distancia y pasos. Compara las mediciones antes, durante y después de cada actividad.",
+    "zh-Hans": "导入已保存的体能训练及可用的心率、HRV SDNN、能量、距离和步数数据。比较每次活动前、中、后的测量结果。"
   },
   "Last checked: %@": {
     "ru": "Последняя проверка: %@",
-    "it": "Ultima verifica: %@"
+    "it": "Ultima verifica: %@",
+    "es": "Última comprobación: %@",
+    "zh-Hans": "上次检查：%@"
   },
   "%lld changes waiting to upload": {
     "ru": "Изменений ожидает загрузки: %lld",
-    "it": "Modifiche in attesa di caricamento: %lld"
+    "it": "Modifiche in attesa di caricamento: %lld",
+    "es": "%lld cambios pendientes de subir",
+    "zh-Hans": "%lld 项更改待上传"
   },
   "Read access is managed in Health → your profile → Apps → Wythin. Disconnecting here keeps your saved history. Background updates depend on iOS and may arrive later.": {
     "ru": "Доступ на чтение настраивается в «Здоровье» → ваш профиль → «Приложения» → Wythin. Отключение здесь сохраняет историю. Фоновые обновления зависят от iOS и могут поступать с задержкой.",
-    "it": "L’accesso in lettura si gestisce in Salute → il tuo profilo → App → Wythin. La disconnessione da qui conserva la cronologia salvata. Gli aggiornamenti in background dipendono da iOS e possono arrivare in ritardo."
+    "it": "L’accesso in lettura si gestisce in Salute → il tuo profilo → App → Wythin. La disconnessione da qui conserva la cronologia salvata. Gli aggiornamenti in background dipendono da iOS e possono arrivare in ritardo.",
+    "es": "El acceso de lectura se gestiona en Health → tu perfil → Apps → Wythin. Desconectar aquí conserva el historial guardado. Las actualizaciones en segundo plano dependen de iOS y pueden llegar más tarde.",
+    "zh-Hans": "读取权限在“健康”→ 个人资料 → App → Wythin 中管理。在此断开连接会保留已保存的历史记录。后台更新由 iOS 决定，可能延迟到达。"
   },
   "HealthKit is unavailable on this device.": {
     "ru": "HealthKit недоступен на этом устройстве.",
-    "it": "HealthKit non è disponibile su questo dispositivo."
+    "it": "HealthKit non è disponibile su questo dispositivo.",
+    "es": "HealthKit no está disponible en este dispositivo.",
+    "zh-Hans": "此设备不支持 HealthKit。"
   },
   "Workouts from Apple Watch and Health": {
     "ru": "Тренировки из Apple Watch и «Здоровья»",
-    "it": "Allenamenti da Apple Watch e Salute"
+    "it": "Allenamenti da Apple Watch e Salute",
+    "es": "Entrenamientos de Apple Watch y Health",
+    "zh-Hans": "来自 Apple Watch 和“健康”的体能训练"
   },
   "Syncing…": {
     "ru": "Синхронизация…",
-    "it": "Sincronizzazione…"
+    "it": "Sincronizzazione…",
+    "es": "Sincronizando…",
+    "zh-Hans": "正在同步…"
   },
   "Sync now": {
     "ru": "Синхронизировать",
-    "it": "Sincronizza ora"
+    "it": "Sincronizza ora",
+    "es": "Sincronizar ahora",
+    "zh-Hans": "立即同步"
   },
   "Disconnect Apple Health": {
     "ru": "Отключить Apple Здоровье",
-    "it": "Disconnetti Apple Salute"
+    "it": "Disconnetti Apple Salute",
+    "es": "Desconectar Apple Health",
+    "zh-Hans": "断开 Apple Health"
   },
   "Retry cloud deletion": {
     "ru": "Повторить удаление из облака",
-    "it": "Riprova l’eliminazione dal cloud"
+    "it": "Riprova l’eliminazione dal cloud",
+    "es": "Reintentar eliminación en la nube",
+    "zh-Hans": "重试云端删除"
   },
   "Connect Apple Health": {
     "ru": "Подключить Apple Здоровье",
-    "it": "Connetti Apple Salute"
+    "it": "Connetti Apple Salute",
+    "es": "Conectar Apple Health",
+    "zh-Hans": "连接 Apple Health"
   },
   "Save Health data to Wythin cloud": {
     "ru": "Сохранять данные «Здоровья» в облаке Wythin",
-    "it": "Salva i dati di Salute nel cloud Wythin"
+    "it": "Salva i dati di Salute nel cloud Wythin",
+    "es": "Guardar los datos de Health en la nube de Wythin",
+    "zh-Hans": "将健康数据保存至 Wythin 云端"
   },
   "Delete imported Health data": {
     "ru": "Удалить импортированные данные «Здоровья»",
-    "it": "Elimina i dati importati da Salute"
+    "it": "Elimina i dati importati da Salute",
+    "es": "Eliminar datos importados de Health",
+    "zh-Hans": "删除已导入的健康数据"
   },
   "Keep on this iPhone": {
     "ru": "Оставить на этом iPhone",
-    "it": "Conserva su questo iPhone"
+    "it": "Conserva su questo iPhone",
+    "es": "Guardar en este iPhone",
+    "zh-Hans": "保留在此 iPhone"
   },
   "Allow cloud sync": {
     "ru": "Разрешить синхронизацию с облаком",
-    "it": "Consenti la sincronizzazione cloud"
+    "it": "Consenti la sincronizzazione cloud",
+    "es": "Permitir sincronización con la nube",
+    "zh-Hans": "允许云端同步"
   },
   "Wythin will send imported workouts, measurements, source information and their analysis to %@ for storage. Your Apple Health permission alone does not enable this. This archive belongs to this iPhone installation. You can disable syncing or delete it here.": {
     "ru": "Wythin будет отправлять импортированные тренировки, измерения, сведения об источниках и результаты анализа на %@ для хранения. Одного разрешения Apple Здоровье для этого недостаточно. Этот архив относится к текущей установке приложения на iPhone. Здесь можно отключить синхронизацию или удалить архив.",
-    "it": "Wythin invierà gli allenamenti importati, le misurazioni, le informazioni sulle fonti e le relative analisi a %@ per l’archiviazione. Il solo permesso di Apple Salute non abilita questa funzione. L’archivio appartiene a questa installazione su iPhone. Puoi disattivare la sincronizzazione o eliminarlo qui."
+    "it": "Wythin invierà gli allenamenti importati, le misurazioni, le informazioni sulle fonti e le relative analisi a %@ per l’archiviazione. Il solo permesso di Apple Salute non abilita questa funzione. L’archivio appartiene a questa installazione su iPhone. Puoi disattivare la sincronizzazione o eliminarlo qui.",
+    "es": "Wythin enviará los entrenamientos importados, las mediciones, la información de origen y sus análisis a %@ para almacenarlos. El permiso de Apple Health por sí solo no activa esta función. Este archivo pertenece a esta instalación del iPhone. Puedes desactivar la sincronización o eliminarlo aquí.",
+    "zh-Hans": "Wythin 会将导入的体能训练、测量结果、来源信息及其分析发送至 %@ 存储。仅授予 Apple Health 权限不会启用此功能。此存档归属于此 iPhone 上的应用安装。你可在此停用同步或删除存档。"
   },
   "Remove imported workouts and measurements from Wythin on this iPhone and its Health cloud archive, and stop syncing. Your records in Apple Health and manually logged Wythin activities remain. If offline, cloud deletion finishes when the connection returns.": {
     "ru": "Удалить импортированные тренировки и измерения из Wythin на этом iPhone и из облачного архива «Здоровья», а также остановить синхронизацию. Записи в Apple Здоровье и занятия, добавленные в Wythin вручную, сохранятся. Без интернета удаление из облака завершится после восстановления связи.",
-    "it": "Rimuove da Wythin su questo iPhone e dal suo archivio cloud Salute gli allenamenti e le misurazioni importati, e interrompe la sincronizzazione. I dati in Apple Salute e le attività registrate manualmente in Wythin restano. Se sei offline, l’eliminazione dal cloud si completa al ripristino della connessione."
+    "it": "Rimuove da Wythin su questo iPhone e dal suo archivio cloud Salute gli allenamenti e le misurazioni importati, e interrompe la sincronizzazione. I dati in Apple Salute e le attività registrate manualmente in Wythin restano. Se sei offline, l’eliminazione dal cloud si completa al ripristino della connessione.",
+    "es": "Elimina de Wythin en este iPhone y de su archivo de Health en la nube los entrenamientos y mediciones importados, y detiene la sincronización. Se conservan los registros de Apple Health y las actividades de Wythin registradas manualmente. Si no hay conexión, la eliminación en la nube se completa cuando vuelve.",
+    "zh-Hans": "从此 iPhone 上的 Wythin 及其健康数据云端存档中移除已导入的体能训练和测量结果，并停止同步。Apple Health 中的记录及手动记录的 Wythin 活动会保留。如处于离线状态，云端删除将在恢复连接后完成。"
   },
   "Apple Health": {
     "ru": "Apple Здоровье",
-    "it": "Apple Salute"
+    "it": "Apple Salute",
+    "es": "Apple Health",
+    "zh-Hans": "Apple Health"
   },
   "ACTIVITY": {
     "ru": "ЗАНЯТИЕ",
-    "it": "ATTIVITÀ"
+    "it": "ATTIVITÀ",
+    "es": "ACTIVIDAD",
+    "zh-Hans": "活动"
   },
   "This imported workout is no longer available.": {
     "ru": "Эта импортированная тренировка больше недоступна.",
-    "it": "Questo allenamento importato non è più disponibile."
+    "it": "Questo allenamento importato non è più disponibile.",
+    "es": "Este entrenamiento importado ya no está disponible.",
+    "zh-Hans": "此导入的体能训练已不可用。"
   },
   "Observed values · %@. Gaps are not filled.%@": {
     "ru": "Измеренные значения · %@. Пропуски не заполняются.%@",
-    "it": "Valori osservati · %@. Le lacune non vengono colmate.%@"
+    "it": "Valori osservati · %@. Le lacune non vengono colmate.%@",
+    "es": "Valores observados · %@. No se rellenan los huecos.%@",
+    "zh-Hans": "实测值 · %@。不填补数据缺口。%@"
   },
   "Observed values · %@. Gaps are not filled.": {
     "ru": "Измеренные значения · %@. Пропуски не заполняются.",
-    "it": "Valori osservati · %@. Le lacune non vengono colmate."
+    "it": "Valori osservati · %@. Le lacune non vengono colmate.",
+    "es": "Valores observados · %@. No se rellenan los huecos.",
+    "zh-Hans": "实测值 · %@。不填补数据缺口。"
   },
   "Observed values · %@. Gaps are not filled. Chart shows a sample of observations; statistics use all data.": {
     "ru": "Измеренные значения · %@. Пропуски не заполняются. На графике показана часть измерений; статистика учитывает все данные.",
-    "it": "Valori osservati · %@. Le lacune non vengono colmate. Il grafico mostra una selezione delle osservazioni; le statistiche usano tutti i dati."
+    "it": "Valori osservati · %@. Le lacune non vengono colmate. Il grafico mostra una selezione delle osservazioni; le statistiche usano tutti i dati.",
+    "es": "Valores observados · %@. No se rellenan los huecos. El gráfico muestra una muestra de las observaciones; las estadísticas usan todos los datos.",
+    "zh-Hans": "实测值 · %@。不填补数据缺口。图表显示部分观测值，统计使用全部数据。"
   },
   "The after-window is still being collected.": {
     "ru": "Данные за период после занятия ещё собираются.",
-    "it": "La raccolta dei dati successivi all’attività è ancora in corso."
+    "it": "La raccolta dei dati successivi all’attività è ancora in corso.",
+    "es": "La ventana posterior sigue recopilándose.",
+    "zh-Hans": "仍在收集活动后的时段数据。"
   },
   "These saved statistics are waiting for updated measurements.": {
     "ru": "Эти сохранённые статистические данные ожидают обновлённых измерений.",
-    "it": "Queste statistiche salvate sono in attesa di misurazioni aggiornate."
+    "it": "Queste statistiche salvate sono in attesa di misurazioni aggiornate.",
+    "es": "Estas estadísticas guardadas están pendientes de mediciones actualizadas.",
+    "zh-Hans": "已保存的统计信息正在等待测量数据更新。"
   },
   "Historical measurements are still importing.": {
     "ru": "Импорт прошлых измерений ещё идёт.",
-    "it": "L’importazione delle misurazioni precedenti è ancora in corso."
+    "it": "L’importazione delle misurazioni precedenti è ancora in corso.",
+    "es": "Las mediciones históricas siguen importándose.",
+    "zh-Hans": "仍在导入历史测量数据。"
   },
   "SDNN is shown as recorded by Health. Other HRV metrics require their own measurements.": {
     "ru": "SDNN отображается так, как записано в «Здоровье». Для других показателей ВСР нужны отдельные измерения.",
-    "it": "SDNN viene mostrato come registrato da Salute. Le altre metriche HRV richiedono misurazioni proprie."
+    "it": "SDNN viene mostrato come registrato da Salute. Le altre metriche HRV richiedono misurazioni proprie.",
+    "es": "SDNN se muestra tal como la registró Health. Otras métricas de VFC requieren sus propias mediciones.",
+    "zh-Hans": "SDNN 按“健康”记录的数值显示。其他 HRV 指标需单独测量。"
   },
   "Measurement": {
     "ru": "Показатель",
-    "it": "Misurazione"
+    "it": "Misurazione",
+    "es": "Medición",
+    "zh-Hans": "测量"
   },
   "Source": {
     "ru": "Источник",
-    "it": "Fonte"
+    "it": "Fonte",
+    "es": "Fuente",
+    "zh-Hans": "来源"
   },
   "View separately recorded Polar measurements": {
     "ru": "Посмотреть отдельно записанные измерения Polar",
-    "it": "Visualizza le misurazioni Polar registrate separatamente"
+    "it": "Visualizza le misurazioni Polar registrate separatamente",
+    "es": "Ver las mediciones de Polar registradas por separado",
+    "zh-Hans": "查看单独记录的 Polar 测量结果"
   },
   "Apple Health · %@": {
     "ru": "Apple Здоровье · %@",
-    "it": "Apple Salute · %@"
+    "it": "Apple Salute · %@",
+    "es": "Apple Health · %@",
+    "zh-Hans": "Apple Health · %@"
   },
   "%lld min active · %lld min elapsed": {
     "ru": "%lld мин активности · %lld мин всего",
-    "it": "%lld min attivi · %lld min trascorsi"
+    "it": "%lld min attivi · %lld min trascorsi",
+    "es": "%lld min activos · %lld min transcurridos",
+    "zh-Hans": "活动 %lld 分钟 · 总计 %lld 分钟"
   },
   "Start": {
     "ru": "Начать",
-    "it": "Inizia"
+    "it": "Inizia",
+    "es": "Iniciar",
+    "zh-Hans": "开始"
   },
   "End": {
     "ru": "Конец",
-    "it": "Fine"
+    "it": "Fine",
+    "es": "Fin",
+    "zh-Hans": "结束"
   },
   "Your annotation": {
     "ru": "Ваша заметка",
-    "it": "La tua annotazione"
+    "it": "La tua annotazione",
+    "es": "Tu anotación",
+    "zh-Hans": "你的批注"
   },
   "Workout name": {
     "ru": "Название тренировки",
-    "it": "Nome dell’allenamento"
+    "it": "Nome dell’allenamento",
+    "es": "Nombre del entrenamiento",
+    "zh-Hans": "体能训练名称"
   },
   "Notes": {
     "ru": "Заметки",
-    "it": "Note"
+    "it": "Note",
+    "es": "Notas",
+    "zh-Hans": "备注"
   },
   "Save annotation": {
     "ru": "Сохранить заметку",
-    "it": "Salva annotazione"
+    "it": "Salva annotazione",
+    "es": "Guardar anotación",
+    "zh-Hans": "保存批注"
   },
   "Existing Wythin activity": {
     "ru": "Занятие, уже записанное в Wythin",
-    "it": "Attività Wythin esistente"
+    "it": "Attività Wythin esistente",
+    "es": "Actividad existente de Wythin",
+    "zh-Hans": "已有 Wythin 活动"
   },
   "Linked on this device": {
     "ru": "Связано на этом устройстве",
-    "it": "Collegato su questo dispositivo"
+    "it": "Collegato su questo dispositivo",
+    "es": "Vinculada en este dispositivo",
+    "zh-Hans": "已在此设备关联"
   },
   "The linked activity is no longer available.": {
     "ru": "Связанное занятие больше недоступно.",
-    "it": "L’attività collegata non è più disponibile."
+    "it": "L’attività collegata non è più disponibile.",
+    "es": "La actividad vinculada ya no está disponible.",
+    "zh-Hans": "关联的活动已不可用。"
   },
   "No matching finished exercise found.": {
     "ru": "Подходящих завершённых тренировок не найдено.",
-    "it": "Nessun allenamento concluso corrispondente trovato."
+    "it": "Nessun allenamento concluso corrispondente trovato.",
+    "es": "No se encontró ningún ejercicio terminado que coincida.",
+    "zh-Hans": "未找到匹配的已完成运动。"
   },
   "Same workout? Link a matching entry to open its measurements and notes.": {
     "ru": "Та же тренировка? Свяжите подходящую запись, чтобы открывать её измерения и заметки.",
-    "it": "È lo stesso allenamento? Collega una voce corrispondente per aprire le sue misurazioni e note."
+    "it": "È lo stesso allenamento? Collega una voce corrispondente per aprire le sue misurazioni e note.",
+    "es": "¿Es el mismo entrenamiento? Vincula una entrada coincidente para abrir sus mediciones y notas.",
+    "zh-Hans": "是同一次训练？关联匹配记录以查看测量结果和备注。"
   },
   "Links stay on this device. Both entries and their notes remain in your journal.": {
     "ru": "Связи сохраняются только на этом устройстве. Обе записи и заметки к ним остаются в дневнике.",
-    "it": "I collegamenti restano su questo dispositivo. Entrambe le voci e le relative note rimangono nel diario."
+    "it": "I collegamenti restano su questo dispositivo. Entrambe le voci e le relative note rimangono nel diario.",
+    "es": "Los vínculos permanecen en este dispositivo. Ambas entradas y sus notas se conservan en tu diario.",
+    "zh-Hans": "关联仅保留在此设备上。两条记录及各自备注都会保留在日志中。"
   },
   "Unlink records": {
     "ru": "Разъединить записи",
-    "it": "Scollega le voci"
+    "it": "Scollega le voci",
+    "es": "Desvincular registros",
+    "zh-Hans": "取消记录关联"
   },
   "Remove link": {
     "ru": "Удалить связь",
-    "it": "Rimuovi collegamento"
+    "it": "Rimuovi collegamento",
+    "es": "Eliminar vínculo",
+    "zh-Hans": "移除关联"
   },
   "Link this workout": {
     "ru": "Связать эту тренировку",
-    "it": "Collega questo allenamento"
+    "it": "Collega questo allenamento",
+    "es": "Vincular este entrenamiento",
+    "zh-Hans": "关联此训练"
   },
   "No measurements available": {
     "ru": "Нет доступных измерений",
-    "it": "Nessuna misurazione disponibile"
+    "it": "Nessuna misurazione disponibile",
+    "es": "No hay mediciones disponibles",
+    "zh-Hans": "暂无测量数据"
   },
   "%lld observations · %@": {
     "ru": "Измерений: %lld · %@",
-    "it": "Osservazioni: %lld · %@"
+    "it": "Osservazioni: %lld · %@",
+    "es": "%lld observaciones · %@",
+    "zh-Hans": "%lld 个观测值 · %@"
   },
   "%lld measurements cross this window and cannot be split reliably.": {
     "ru": "Измерений, выходящих за границы периода и не поддающихся надёжному разделению: %lld.",
-    "it": "Misurazioni che attraversano questo intervallo e non possono essere suddivise in modo affidabile: %lld."
+    "it": "Misurazioni che attraversano questo intervallo e non possono essere suddivise in modo affidabile: %lld.",
+    "es": "%lld mediciones atraviesan esta ventana y no se pueden dividir de forma fiable.",
+    "zh-Hans": "%lld 项测量跨越此时段，无法可靠拆分。"
   },
   "Get Started": {
     "ru": "Начать",
-    "it": "Inizia"
+    "it": "Inizia",
+    "es": "Empezar",
+    "zh-Hans": "开始使用"
   },
   "Type your own…": {
     "ru": "Введите свой вариант…",
-    "it": "Scrivi la tua risposta…"
+    "it": "Scrivi la tua risposta…",
+    "es": "Escribe el tuyo…",
+    "zh-Hans": "自行输入…"
   },
   "Wear the strap around your chest, just below the chest muscles, snug against the skin.": {
     "ru": "Наденьте ремень вокруг груди, чуть ниже грудных мышц, плотно прижав к коже.",
-    "it": "Indossa la fascia intorno al torace, appena sotto i pettorali, ben aderente alla pelle."
+    "it": "Indossa la fascia intorno al torace, appena sotto i pettorali, ben aderente alla pelle.",
+    "es": "Ponte la banda alrededor del pecho, justo debajo de los músculos pectorales, bien ajustada contra la piel.",
+    "zh-Hans": "将胸带戴在胸肌下方，贴合皮肤并适度收紧。"
   },
   "You can also do this later from the Live tab.": {
     "ru": "Это можно сделать позже на вкладке «Сейчас».",
-    "it": "Puoi farlo anche più tardi dalla scheda In tempo reale."
+    "it": "Puoi farlo anche più tardi dalla scheda In tempo reale.",
+    "es": "También puedes hacerlo después desde la pestaña En vivo.",
+    "zh-Hans": "也可稍后在“实时”标签页操作。"
   },
   "Searching…": {
     "ru": "Поиск…",
-    "it": "Ricerca…"
+    "it": "Ricerca…",
+    "es": "Buscando…",
+    "zh-Hans": "正在搜索…"
   },
   "Connect device": {
     "ru": "Подключить устройство",
-    "it": "Connetti dispositivo"
+    "it": "Connetti dispositivo",
+    "es": "Conectar dispositivo",
+    "zh-Hans": "连接设备"
   },
   "That's your own heartbeat, live.": {
     "ru": "Это ваше сердцебиение в реальном времени.",
-    "it": "È il battito del tuo cuore, in tempo reale."
+    "it": "È il battito del tuo cuore, in tempo reale.",
+    "es": "Ese es tu propio latido, en vivo.",
+    "zh-Hans": "这就是你此刻的心跳。"
   },
   "CONNECTED": {
     "ru": "ПОДКЛЮЧЕНО",
-    "it": "CONNESSO"
+    "it": "CONNESSO",
+    "es": "CONECTADO",
+    "zh-Hans": "已连接"
   },
   "CONNECTED · %lld%% BATTERY": {
     "ru": "ПОДКЛЮЧЕНО · ЗАРЯД %lld%%",
-    "it": "CONNESSO · BATTERIA %lld%%"
+    "it": "CONNESSO · BATTERIA %lld%%",
+    "es": "CONECTADO · %lld%% DE BATERÍA",
+    "zh-Hans": "已连接 · 电量 %lld%%"
   },
   "Restore history from cloud": {
     "ru": "Восстановить историю из облака",
-    "it": "Ripristina la cronologia dal cloud"
+    "it": "Ripristina la cronologia dal cloud",
+    "es": "Restaurar historial desde la nube",
+    "zh-Hans": "从云端恢复历史记录"
   },
   "Resume restore from cloud": {
     "ru": "Продолжить восстановление из облака",
-    "it": "Riprendi il ripristino dal cloud"
+    "it": "Riprendi il ripristino dal cloud",
+    "es": "Reanudar restauración desde la nube",
+    "zh-Hans": "继续从云端恢复"
   },
   "Restoring… %lld samples — keep the app open": {
     "ru": "Восстановление… измерений: %lld — не закрывайте приложение",
-    "it": "Ripristino… misurazioni: %lld — tieni aperta l’app"
+    "it": "Ripristino… misurazioni: %lld — tieni aperta l’app",
+    "es": "Restaurando… %lld muestras: mantén la app abierta",
+    "zh-Hans": "正在恢复… %lld 个样本，请保持应用打开"
   },
   "Restored %lld samples, %lld activities": {
     "ru": "Восстановлено измерений: %lld, занятий: %lld",
-    "it": "Ripristinati: %lld misurazioni, %lld attività"
+    "it": "Ripristinati: %lld misurazioni, %lld attività",
+    "es": "Se restauraron %lld muestras y %lld actividades",
+    "zh-Hans": "已恢复 %lld 个样本、%lld 项活动"
   },
   "waiting for the strap": {
     "ru": "ожидание датчика",
-    "it": "in attesa della fascia"
+    "it": "in attesa della fascia",
+    "es": "esperando la banda",
+    "zh-Hans": "等待胸带"
   },
   "you're mid-activity": {
     "ru": "идёт занятие",
-    "it": "attività in corso"
+    "it": "attività in corso",
+    "es": "estás en plena actividad",
+    "zh-Hans": "正在活动中"
   },
   "still learning your range": {
     "ru": "изучаем ваш диапазон",
-    "it": "sto ancora imparando il tuo intervallo"
+    "it": "sto ancora imparando il tuo intervallo",
+    "es": "aún aprendiendo tu rango",
+    "zh-Hans": "仍在了解你的范围"
   },
   "warming up": {
     "ru": "подготовка",
-    "it": "preparazione"
+    "it": "preparazione",
+    "es": "calentando",
+    "zh-Hans": "预热中"
   },
   "quiet hours": {
     "ru": "тихие часы",
-    "it": "ore di silenzio"
+    "it": "ore di silenzio",
+    "es": "horario de silencio",
+    "zh-Hans": "免打扰时段"
   },
   "done for today": {
     "ru": "на сегодня всё",
-    "it": "per oggi è tutto"
+    "it": "per oggi è tutto",
+    "es": "terminado por hoy",
+    "zh-Hans": "今日已结束"
   },
   "watching": {
     "ru": "наблюдение",
-    "it": "in osservazione"
+    "it": "in osservazione",
+    "es": "observando",
+    "zh-Hans": "观察中"
   },
   "Could not prepare diagnostics: %@": {
     "ru": "Не удалось подготовить диагностику: %@",
-    "it": "Impossibile preparare la diagnostica: %@"
+    "it": "Impossibile preparare la diagnostica: %@",
+    "es": "No se pudieron preparar los diagnósticos: %@",
+    "zh-Hans": "无法准备诊断信息：%@"
   },
   "Access token": {
     "ru": "Токен доступа",
-    "it": "Token di accesso"
+    "it": "Token di accesso",
+    "es": "Token de acceso",
+    "zh-Hans": "访问令牌"
   },
   "never": {
     "ru": "никогда",
-    "it": "mai"
+    "it": "mai",
+    "es": "nunca",
+    "zh-Hans": "从未"
   },
   "IDLE": {
     "ru": "ОЖИДАНИЕ",
-    "it": "INATTIVO"
+    "it": "INATTIVO",
+    "es": "INACTIVO",
+    "zh-Hans": "空闲"
   },
   "SCANNING…": {
     "ru": "ПОИСК…",
-    "it": "RICERCA…"
+    "it": "RICERCA…",
+    "es": "BUSCANDO…",
+    "zh-Hans": "正在扫描…"
   },
   "CONNECTING %@": {
     "ru": "ПОДКЛЮЧЕНИЕ %@",
-    "it": "CONNESSIONE A %@"
+    "it": "CONNESSIONE A %@",
+    "es": "CONECTANDO %@",
+    "zh-Hans": "正在连接 %@"
   },
   "OFF — %@": {
     "ru": "ОТКЛЮЧЕНО — %@",
-    "it": "DISCONNESSO — %@"
+    "it": "DISCONNESSO — %@",
+    "es": "DESACTIVADO — %@",
+    "zh-Hans": "已关闭 — %@"
   },
   "IDLE — STRAP OFF": {
     "ru": "ОЖИДАНИЕ — ДАТЧИК СНЯТ",
-    "it": "INATTIVO — FASCIA RIMOSSA"
+    "it": "INATTIVO — FASCIA RIMOSSA",
+    "es": "INACTIVO: BANDA RETIRADA",
+    "zh-Hans": "空闲 — 胸带未佩戴"
   },
   "NO PERMISSION": {
     "ru": "НЕТ РАЗРЕШЕНИЯ",
-    "it": "PERMESSO MANCANTE"
+    "it": "PERMESSO MANCANTE",
+    "es": "SIN PERMISO",
+    "zh-Hans": "无权限"
   },
   "UNSUPPORTED": {
     "ru": "НЕ ПОДДЕРЖИВАЕТСЯ",
-    "it": "NON SUPPORTATO"
+    "it": "NON SUPPORTATO",
+    "es": "NO COMPATIBLE",
+    "zh-Hans": "不支持"
   },
   "Couldn't create token. Check the server URL and try again.": {
     "ru": "Не удалось создать токен. Проверьте адрес сервера и повторите попытку.",
-    "it": "Impossibile creare il token. Controlla l’URL del server e riprova."
+    "it": "Impossibile creare il token. Controlla l’URL del server e riprova.",
+    "es": "No se pudo crear el token. Comprueba la URL del servidor e inténtalo de nuevo.",
+    "zh-Hans": "无法创建令牌。请检查服务器 URL 后重试。"
   },
   "Couldn't revoke token.": {
     "ru": "Не удалось отозвать токен.",
-    "it": "Impossibile revocare il token."
+    "it": "Impossibile revocare il token.",
+    "es": "No se pudo revocar el token.",
+    "zh-Hans": "无法撤销令牌。"
   },
   "Couldn't delete cloud data. Check the server URL and try again.": {
     "ru": "Не удалось удалить данные из облака. Проверьте адрес сервера и повторите попытку.",
-    "it": "Impossibile eliminare i dati dal cloud. Controlla l’URL del server e riprova."
+    "it": "Impossibile eliminare i dati dal cloud. Controlla l’URL del server e riprova.",
+    "es": "No se pudieron eliminar los datos de la nube. Comprueba la URL del servidor e inténtalo de nuevo.",
+    "zh-Hans": "无法删除云端数据。请检查服务器 URL 后重试。"
   },
   "Copy token": {
     "ru": "Копировать токен",
-    "it": "Copia token"
+    "it": "Copia token",
+    "es": "Copiar token",
+    "zh-Hans": "复制令牌"
   },
   "Copy command": {
     "ru": "Копировать команду",
-    "it": "Copia comando"
+    "it": "Copia comando",
+    "es": "Copiar comando",
+    "zh-Hans": "复制命令"
   },
   "Improve sleep": {
     "ru": "Улучшить сон",
-    "it": "Migliorare il sonno"
+    "it": "Migliorare il sonno",
+    "es": "Mejorar el sueño",
+    "zh-Hans": "改善睡眠"
   },
   "Be more present": {
     "ru": "Быть здесь и сейчас",
-    "it": "Essere più presente"
+    "it": "Essere più presente",
+    "es": "Estar más presente",
+    "zh-Hans": "更专注当下"
   },
   "More resilient to stress": {
     "ru": "Лучше справляться со стрессом",
-    "it": "Resistere meglio allo stress"
+    "it": "Resistere meglio allo stress",
+    "es": "Mayor resiliencia al estrés",
+    "zh-Hans": "提升抗压能力"
   },
   "Reduce anxiety": {
     "ru": "Снизить тревожность",
-    "it": "Ridurre l’ansia"
+    "it": "Ridurre l’ansia",
+    "es": "Reducir la ansiedad",
+    "zh-Hans": "减轻焦虑"
   },
   "Sharpen focus": {
     "ru": "Улучшить концентрацию",
-    "it": "Migliorare la concentrazione"
+    "it": "Migliorare la concentrazione",
+    "es": "Afinar la concentración",
+    "zh-Hans": "提升专注力"
   },
   "Boost energy": {
     "ru": "Повысить энергию",
-    "it": "Aumentare l’energia"
+    "it": "Aumentare l’energia",
+    "es": "Aumentar la energía",
+    "zh-Hans": "提升精力"
   },
   "Meditation": {
     "ru": "Медитация",
-    "it": "Meditazione"
+    "it": "Meditazione",
+    "es": "Meditación",
+    "zh-Hans": "冥想"
   },
   "Breathwork": {
     "ru": "Дыхательные практики",
-    "it": "Pratiche respiratorie"
+    "it": "Pratiche respiratorie",
+    "es": "Práctica respiratoria",
+    "zh-Hans": "呼吸练习"
   },
   "Yoga": {
     "ru": "Йога",
-    "it": "Yoga"
+    "it": "Yoga",
+    "es": "Yoga",
+    "zh-Hans": "瑜伽"
   },
   "Gym": {
     "ru": "Тренажёрный зал",
-    "it": "Palestra"
+    "it": "Palestra",
+    "es": "Gimnasio",
+    "zh-Hans": "健身"
   },
   "Running": {
     "ru": "Бег",
-    "it": "Corsa"
+    "it": "Corsa",
+    "es": "Correr",
+    "zh-Hans": "跑步"
   },
   "Cold exposure": {
     "ru": "Холодовые практики",
-    "it": "Esposizione al freddo"
+    "it": "Esposizione al freddo",
+    "es": "Exposición al frío",
+    "zh-Hans": "冷暴露"
   },
   "Walking": {
     "ru": "Ходьба",
-    "it": "Camminata"
+    "it": "Camminata",
+    "es": "Caminar",
+    "zh-Hans": "步行"
   },
   "What matters to you most right now?": {
     "ru": "Что для вас сейчас важнее всего?",
-    "it": "Cosa conta di più per te in questo momento?"
+    "it": "Cosa conta di più per te in questo momento?",
+    "es": "¿Qué es lo más importante para ti ahora?",
+    "zh-Hans": "此刻你最在意什么？"
   },
   "Your top three.": {
     "ru": "Выберите три главных пункта.",
-    "it": "Le tue tre priorità."
+    "it": "Le tue tre priorità.",
+    "es": "Tus tres prioridades.",
+    "zh-Hans": "选出最重要的三项。"
   },
   "What practices do you do regularly?": {
     "ru": "Чем вы занимаетесь регулярно?",
-    "it": "Quali pratiche svolgi regolarmente?"
+    "it": "Quali pratiche svolgi regolarmente?",
+    "es": "¿Qué prácticas haces con regularidad?",
+    "zh-Hans": "你经常进行哪些练习？"
   },
   "Pick all that apply.": {
     "ru": "Выберите всё подходящее.",
-    "it": "Seleziona tutte le risposte pertinenti."
+    "it": "Seleziona tutte le risposte pertinenti.",
+    "es": "Elige todas las que correspondan.",
+    "zh-Hans": "选择所有适用项。"
   },
   "What do you measure yourself with?": {
     "ru": "Чем вы отслеживаете свои показатели?",
-    "it": "Con quali dispositivi monitori i tuoi parametri?"
+    "it": "Con quali dispositivi monitori i tuoi parametri?",
+    "es": "¿Qué usas para medirte?",
+    "zh-Hans": "你用什么了解自己的状态？"
   },
   "Anything you use to track performance or state.": {
     "ru": "Любые устройства для отслеживания результатов или состояния.",
-    "it": "Qualsiasi dispositivo usi per monitorare le prestazioni o il tuo stato."
+    "it": "Qualsiasi dispositivo usi per monitorare le prestazioni o il tuo stato.",
+    "es": "Cualquier cosa que uses para seguir tu rendimiento o estado.",
+    "zh-Hans": "任何用于追踪表现或状态的工具。"
   },
   "How are you feeling today?": {
     "ru": "Как вы себя чувствуете сегодня?",
-    "it": "Come ti senti oggi?"
+    "it": "Come ti senti oggi?",
+    "es": "¿Cómo te sientes hoy?",
+    "zh-Hans": "你今天感觉如何？"
   },
   "Drag each one. There are no wrong answers.": {
     "ru": "Передвиньте каждый ползунок. Неправильных ответов нет.",
-    "it": "Sposta ogni cursore. Non ci sono risposte sbagliate."
+    "it": "Sposta ogni cursore. Non ci sono risposte sbagliate.",
+    "es": "Arrastra cada control. No hay respuestas incorrectas.",
+    "zh-Hans": "逐项拖动。没有对错之分。"
   },
   "Continue": {
     "ru": "Продолжить",
-    "it": "Continua"
+    "it": "Continua",
+    "es": "Continuar",
+    "zh-Hans": "继续"
   },
   "Focus": {
     "ru": "Концентрация",
-    "it": "Concentrazione"
+    "it": "Concentrazione",
+    "es": "Concentración",
+    "zh-Hans": "专注力"
   },
   "SCATTERED": {
     "ru": "РАССЕЯННОСТЬ",
-    "it": "DISPERSIONE"
+    "it": "DISPERSIONE",
+    "es": "DISPERSIÓN",
+    "zh-Hans": "分散"
   },
   "SHARP": {
     "ru": "СОБРАННОСТЬ",
-    "it": "LUCIDITÀ"
+    "it": "LUCIDITÀ",
+    "es": "AGUDEZA",
+    "zh-Hans": "敏锐"
   },
   "Anxiety": {
     "ru": "Тревожность",
-    "it": "Ansia"
+    "it": "Ansia",
+    "es": "Ansiedad",
+    "zh-Hans": "焦虑"
   },
   "CALM": {
     "ru": "СПОКОЙСТВИЕ",
-    "it": "CALMA"
+    "it": "CALMA",
+    "es": "CALMA",
+    "zh-Hans": "平静"
   },
   "ON EDGE": {
     "ru": "НАПРЯЖЕНИЕ",
-    "it": "TENSIONE"
+    "it": "TENSIONE",
+    "es": "EN TENSIÓN",
+    "zh-Hans": "紧绷"
   },
   "Energy": {
     "ru": "Энергия",
-    "it": "Energia"
+    "it": "Energia",
+    "es": "Energía",
+    "zh-Hans": "精力"
   },
   "DEPLETED": {
     "ru": "ИСТОЩЕНИЕ",
-    "it": "ESAURIMENTO"
+    "it": "ESAURIMENTO",
+    "es": "SIN RESERVAS",
+    "zh-Hans": "耗竭"
   },
   "CHARGED": {
     "ru": "БОДРОСТЬ",
-    "it": "PIENA ENERGIA"
+    "it": "PIENA ENERGIA",
+    "es": "CON ENERGÍA",
+    "zh-Hans": "充沛"
   },
   "Sleep quality": {
     "ru": "Качество сна",
-    "it": "Qualità del sonno"
+    "it": "Qualità del sonno",
+    "es": "Calidad del sueño",
+    "zh-Hans": "睡眠质量"
   },
   "BROKEN": {
     "ru": "ПРЕРЫВИСТЫЙ",
-    "it": "FRAMMENTATO"
+    "it": "FRAMMENTATO",
+    "es": "INTERRUMPIDO",
+    "zh-Hans": "断续"
   },
   "DEEP": {
     "ru": "ГЛУБОКИЙ",
-    "it": "PROFONDO"
+    "it": "PROFONDO",
+    "es": "PROFUNDO",
+    "zh-Hans": "深沉"
   },
   "Stress": {
     "ru": "Стресс",
-    "it": "Stress"
+    "it": "Stress",
+    "es": "Estrés",
+    "zh-Hans": "压力"
   },
   "EASY": {
     "ru": "ЛЁГКОСТЬ",
-    "it": "TRANQUILLITÀ"
+    "it": "TRANQUILLITÀ",
+    "es": "SUAVE",
+    "zh-Hans": "轻松"
   },
   "UNDER LOAD": {
     "ru": "ПЕРЕГРУЗКА",
-    "it": "SOTTO PRESSIONE"
+    "it": "SOTTO PRESSIONE",
+    "es": "BAJO CARGA",
+    "zh-Hans": "承受压力"
   },
   "ft": {
     "ru": "фут",
-    "it": "ft"
+    "it": "ft",
+    "es": "ft",
+    "zh-Hans": "英尺"
   },
   "in": {
     "ru": "дюйм",
-    "it": "in"
+    "it": "in",
+    "es": "in",
+    "zh-Hans": "英寸"
   },
   "cm": {
     "ru": "см",
-    "it": "cm"
+    "it": "cm",
+    "es": "cm",
+    "zh-Hans": "厘米"
   },
   "lb": {
     "ru": "фунт",
-    "it": "lb"
+    "it": "lb",
+    "es": "lb",
+    "zh-Hans": "磅"
   },
   "kg": {
     "ru": "кг",
-    "it": "kg"
+    "it": "kg",
+    "es": "kg",
+    "zh-Hans": "千克"
   },
   "A name is letters only — at least two of them.": {
     "ru": "Имя должно содержать только буквы — не меньше двух.",
-    "it": "Il nome deve contenere solo lettere, almeno due."
+    "it": "Il nome deve contenere solo lettere, almeno due.",
+    "es": "Un nombre solo puede contener letras, al menos dos.",
+    "zh-Hans": "姓名仅可包含字母，且至少需要两个字母。"
   },
   "That doesn't look like an email address.": {
     "ru": "Это не похоже на адрес электронной почты.",
-    "it": "Non sembra un indirizzo email."
+    "it": "Non sembra un indirizzo email.",
+    "es": "Eso no parece una dirección de correo electrónico.",
+    "zh-Hans": "这似乎不是有效的电子邮箱地址。"
   },
   "A phone number needs at least seven digits.": {
     "ru": "Номер телефона должен содержать не меньше семи цифр.",
-    "it": "Il numero di telefono deve contenere almeno sette cifre."
+    "it": "Il numero di telefono deve contenere almeno sette cifre.",
+    "es": "Un número de teléfono necesita al menos siete dígitos.",
+    "zh-Hans": "电话号码至少需包含七位数字。"
   },
   "All four are required to finish.": {
     "ru": "Для завершения заполните все четыре поля.",
-    "it": "Per completare, compila tutti e quattro i campi."
+    "it": "Per completare, compila tutti e quattro i campi.",
+    "es": "Los cuatro campos son obligatorios para terminar.",
+    "zh-Hans": "完成前需填写全部四项。"
   },
   "Tell us a bit more about you": {
     "ru": "Расскажите немного о себе",
-    "it": "Raccontaci qualcosa in più su di te"
+    "it": "Raccontaci qualcosa in più su di te",
+    "es": "Cuéntanos un poco más de ti",
+    "zh-Hans": "再介绍一下你自己"
   },
   "So your coach knows who they're working with.": {
     "ru": "Чтобы тренер знал, с кем работает.",
-    "it": "Così il tuo coach sa con chi sta lavorando."
+    "it": "Così il tuo coach sa con chi sta lavorando.",
+    "es": "Para que tu guía sepa con quién trabaja.",
+    "zh-Hans": "让教练了解指导的对象。"
   },
   "Finish": {
     "ru": "Завершить",
-    "it": "Completa"
+    "it": "Completa",
+    "es": "Finalizar",
+    "zh-Hans": "完成"
   },
   "First name": {
     "ru": "Имя",
-    "it": "Nome"
+    "it": "Nome",
+    "es": "Nombre",
+    "zh-Hans": "名"
   },
   "Last name": {
     "ru": "Фамилия",
-    "it": "Cognome"
+    "it": "Cognome",
+    "es": "Apellidos",
+    "zh-Hans": "姓"
   },
   "With the Wythin team": {
     "ru": "С командой Wythin",
-    "it": "Con il team Wythin"
+    "it": "Con il team Wythin",
+    "es": "Con el equipo de Wythin",
+    "zh-Hans": "与 Wythin 团队"
   },
   "Your sessions and the metrics computed from them, so a coach can review your progress and adjust your guidance. They see your name and email because they may contact you.": {
     "ru": "Ваши занятия и рассчитанные по ним показатели — чтобы тренер мог оценивать прогресс и корректировать рекомендации. Тренер видит ваше имя и электронную почту, чтобы при необходимости связаться с вами.",
-    "it": "Le tue sessioni e le metriche calcolate da esse, affinché un coach possa valutare i tuoi progressi e adattare le indicazioni. Il coach vede il tuo nome e la tua email per poterti contattare."
+    "it": "Le tue sessioni e le metriche calcolate da esse, affinché un coach possa valutare i tuoi progressi e adattare le indicazioni. Il coach vede il tuo nome e la tua email per poterti contattare.",
+    "es": "Tus sesiones y las métricas calculadas a partir de ellas, para que un guía pueda revisar tu progreso y ajustar tu orientación. Ve tu nombre y correo electrónico porque puede ponerse en contacto contigo.",
+    "zh-Hans": "你的训练及据此计算的指标，供教练查看进展并调整指导。他们会看到你的姓名和邮箱，以便与你联系。"
   },
   "With %@": {
     "ru": "С %@",
-    "it": "Con %@"
+    "it": "Con %@",
+    "es": "Con %@",
+    "zh-Hans": "与 %@"
   },
   "%@ runs the AI model that writes your guidance. Your metrics — heart-rate variability, breathing rate, session times — are sent to it so the wording can be specific to you.": {
     "ru": "%@ предоставляет модель ИИ, которая составляет рекомендации. Ей отправляются ваши показатели — вариабельность сердечного ритма, частота дыхания и время занятий — чтобы текст учитывал ваши данные.",
-    "it": "%@ gestisce il modello di IA che scrive le tue indicazioni. Riceve le tue metriche — variabilità della frequenza cardiaca, frequenza respiratoria e orari delle sessioni — per personalizzare il testo."
+    "it": "%@ gestisce il modello di IA che scrive le tue indicazioni. Riceve le tue metriche — variabilità della frequenza cardiaca, frequenza respiratoria e orari delle sessioni — per personalizzare il testo.",
+    "es": "%@ ejecuta el modelo de IA que redacta tu orientación. Se le envían tus métricas —variabilidad de la frecuencia cardíaca, frecuencia respiratoria y horarios de sesión— para que el texto pueda adaptarse a ti.",
+    "zh-Hans": "%@ 运行撰写指导内容的 AI 模型。你的指标（心率变异性、呼吸频率、训练时间）会发送给它，以便提供适合你的内容。"
   },
   "What is never sent to %@": {
     "ru": "Что никогда не отправляется в %@",
-    "it": "Cosa non viene mai inviato a %@"
+    "it": "Cosa non viene mai inviato a %@",
+    "es": "Lo que nunca se envía a %@",
+    "zh-Hans": "绝不会发送给 %@ 的内容"
   },
   "Your name, phone number and email address. Your raw ECG. Anything from a session you deleted.": {
     "ru": "Ваше имя, номер телефона и адрес электронной почты. Исходная запись ЭКГ. Любые данные удалённого вами занятия.",
-    "it": "Il tuo nome, numero di telefono e indirizzo email. Il tuo ECG grezzo. Qualsiasi dato di una sessione che hai eliminato."
+    "it": "Il tuo nome, numero di telefono e indirizzo email. Il tuo ECG grezzo. Qualsiasi dato di una sessione che hai eliminato.",
+    "es": "Tu nombre, número de teléfono y dirección de correo electrónico. Tu ECG sin procesar. Nada de una sesión que hayas eliminado.",
+    "zh-Hans": "你的姓名、电话号码、电子邮箱地址、原始心电数据，以及已删除训练中的任何内容。"
   },
   "Why these aren't optional": {
     "ru": "Почему без этого нельзя",
-    "it": "Perché non sono facoltativi"
+    "it": "Perché non sono facoltativi",
+    "es": "Por qué no son opcionales",
+    "zh-Hans": "为何这些不是可选项"
   },
   "Wythin is a coached programme, not a solo tracker. Without your sessions reaching a coach, and without the guidance that's written from them, there is no programme to give you — so we ask you to agree rather than pretend it's a preference.": {
     "ru": "Wythin — программа с сопровождением тренера, а не просто трекер. Без доступа тренера к занятиям и рекомендаций на их основе программа не сможет работать. Поэтому мы просим ваше согласие, а не представляем это как обычную настройку.",
-    "it": "Wythin è un programma seguito da un coach, non un semplice tracker individuale. Se le sessioni non arrivano al coach e non vengono usate per scrivere le indicazioni, non possiamo offrirti il programma: per questo chiediamo il tuo consenso, senza presentarlo come una semplice preferenza."
+    "it": "Wythin è un programma seguito da un coach, non un semplice tracker individuale. Se le sessioni non arrivano al coach e non vengono usate per scrivere le indicazioni, non possiamo offrirti il programma: per questo chiediamo il tuo consenso, senza presentarlo come una semplice preferenza.",
+    "es": "Wythin es un programa con acompañamiento, no un registro individual. Si tus sesiones no llegan a un guía y no se redacta orientación a partir de ellas, no hay programa que ofrecerte; por eso te pedimos que aceptes, en lugar de presentarlo como una preferencia.",
+    "zh-Hans": "Wythin 是教练指导方案，而非独立的追踪工具。若教练无法收到训练记录，也无法据此提供指导，就无法为你提供这一方案。因此我们会征求你的同意，而非将其视为普通偏好设置。"
   },
   "Changing your mind": {
     "ru": "Если вы передумали",
-    "it": "Se cambi idea"
+    "it": "Se cambi idea",
+    "es": "Si cambias de opinión",
+    "zh-Hans": "改变主意"
   },
   "Both switches stay in Settings. Turning one off stops future sharing immediately, and ask us and we'll delete what was already sent — but it also turns off the coaching those switches pay for.": {
     "ru": "Оба переключателя доступны в настройках. Отключение любого из них сразу прекращает дальнейшую передачу, а по вашему запросу мы удалим уже отправленные данные. При этом соответствующее сопровождение тренера также отключается.",
-    "it": "Entrambi gli interruttori restano nelle Impostazioni. Disattivandone uno, la condivisione futura si interrompe subito; su richiesta elimineremo anche i dati già inviati. Questo disattiva però anche il supporto del coach che dipende da quella condivisione."
+    "it": "Entrambi gli interruttori restano nelle Impostazioni. Disattivandone uno, la condivisione futura si interrompe subito; su richiesta elimineremo anche i dati già inviati. Questo disattiva però anche il supporto del coach che dipende da quella condivisione.",
+    "es": "Ambos interruptores siguen en Configuración. Desactivar uno detiene de inmediato el envío futuro, y si nos lo pides eliminaremos lo que ya se envió; también se desactiva el acompañamiento que permiten esos interruptores.",
+    "zh-Hans": "两项开关始终保留在“设置”中。关闭任何一项都会立即停止后续共享；如有要求，我们也会删除已发送的数据。但这也会停用依赖这些共享的教练指导。"
   },
   "Other": {
     "ru": "Другое",
-    "it": "Altro"
+    "it": "Altro",
+    "es": "Otro",
+    "zh-Hans": "其他"
   },
   "Female": {
     "ru": "Женский",
-    "it": "Femminile"
+    "it": "Femminile",
+    "es": "Mujer",
+    "zh-Hans": "女性"
   },
   "Male": {
     "ru": "Мужской",
-    "it": "Maschile"
+    "it": "Maschile",
+    "es": "Hombre",
+    "zh-Hans": "男性"
   },
   "Non-binary": {
     "ru": "Небинарный",
-    "it": "Non binario"
+    "it": "Non binario",
+    "es": "No binario",
+    "zh-Hans": "非二元性别"
   },
   "Prefer not to say": {
     "ru": "Предпочитаю не указывать",
-    "it": "Preferisco non rispondere"
+    "it": "Preferisco non rispondere",
+    "es": "Prefiero no decirlo",
+    "zh-Hans": "不愿透露"
   },
   "A bit about you": {
     "ru": "Немного о вас",
-    "it": "Qualcosa su di te"
+    "it": "Qualcosa su di te",
+    "es": "Un poco sobre ti",
+    "zh-Hans": "关于你"
   },
   "This tailors your guidance.": {
     "ru": "Это поможет подобрать рекомендации.",
-    "it": "Serve a personalizzare le tue indicazioni."
+    "it": "Serve a personalizzare le tue indicazioni.",
+    "es": "Esto adapta tu orientación.",
+    "zh-Hans": "用于调整个性化指导。"
   },
   "AGE": {
     "ru": "ВОЗРАСТ",
-    "it": "ETÀ"
+    "it": "ETÀ",
+    "es": "EDAD",
+    "zh-Hans": "年龄"
   },
   "GENDER": {
     "ru": "ГЕНДЕР",
-    "it": "GENERE"
+    "it": "GENERE",
+    "es": "GÉNERO",
+    "zh-Hans": "性别"
   },
   "Connect your Polar H10": {
     "ru": "Подключите Polar H10",
-    "it": "Connetti il tuo Polar H10"
+    "it": "Connetti il tuo Polar H10",
+    "es": "Conecta tu Polar H10",
+    "zh-Hans": "连接你的 Polar H10"
   },
   "You're connected.": {
     "ru": "Подключение установлено.",
-    "it": "La connessione è attiva."
+    "it": "La connessione è attiva.",
+    "es": "Ya estás conectado.",
+    "zh-Hans": "已连接。"
   },
   "Your chest strap streams the heart data behind every reading.": {
     "ru": "Нагрудный датчик передаёт данные сердца, на которых основаны все показатели.",
-    "it": "La fascia toracica trasmette i dati cardiaci alla base di ogni misurazione."
+    "it": "La fascia toracica trasmette i dati cardiaci alla base di ogni misurazione.",
+    "es": "Tu banda de pecho transmite los datos cardíacos que sustentan cada lectura.",
+    "zh-Hans": "胸带持续传输心脏数据，为每项读数提供依据。"
   },
   "That's the hard part done.": {
     "ru": "Самое сложное позади.",
-    "it": "La parte più difficile è fatta."
+    "it": "La parte più difficile è fatta.",
+    "es": "Lo más difícil ya está hecho.",
+    "zh-Hans": "最难的一步已完成。"
   },
   "LIVE ECG": {
     "ru": "ЭКГ В РЕАЛЬНОМ ВРЕМЕНИ",
-    "it": "ECG IN TEMPO REALE"
+    "it": "ECG IN TEMPO REALE",
+    "es": "ECG EN VIVO",
+    "zh-Hans": "实时心电"
   },
   "BREATHING": {
     "ru": "ДЫХАНИЕ",
-    "it": "RESPIRAZIONE"
+    "it": "RESPIRAZIONE",
+    "es": "RESPIRACIÓN",
+    "zh-Hans": "呼吸"
   },
   "130 Hz": {
     "ru": "130 Гц",
-    "it": "130 Hz"
+    "it": "130 Hz",
+    "es": "130 Hz",
+    "zh-Hans": "130 Hz"
   },
   "200 Hz · ACC Z": {
     "ru": "200 Гц · ACC Z",
-    "it": "200 Hz · ACC Z"
+    "it": "200 Hz · ACC Z",
+    "es": "200 Hz · ACC Z",
+    "zh-Hans": "200 Hz · ACC Z"
   },
   "your Wythin server": {
     "ru": "ваш сервер Wythin",
-    "it": "il tuo server Wythin"
+    "it": "il tuo server Wythin",
+    "es": "tu servidor de Wythin",
+    "zh-Hans": "你的 Wythin 服务器"
   },
   "%.2f km": {
     "ru": "%.2f км",
-    "it": "%.2f km"
+    "it": "%.2f km",
+    "es": "%.2f km",
+    "zh-Hans": "%.2f 公里"
   },
   "%.0f kcal": {
     "ru": "%.0f ккал",
-    "it": "%.0f kcal"
+    "it": "%.0f kcal",
+    "es": "%.0f kcal",
+    "zh-Hans": "%.0f 千卡"
   },
   "Heart rate decrease at 60 seconds: %.0f bpm": {
     "ru": "Снижение пульса через 60 секунд: %.0f уд/мин",
-    "it": "Calo della frequenza cardiaca a 60 secondi: %.0f bpm"
+    "it": "Calo della frequenza cardiaca a 60 secondi: %.0f bpm",
+    "es": "Descenso de frecuencia cardíaca a los 60 segundos: %.0f lpm",
+    "zh-Hans": "60 秒时的心率下降：%.0f 次/分"
   },
   "Heart rate": {
     "ru": "Пульс",
-    "it": "Frequenza cardiaca"
+    "it": "Frequenza cardiaca",
+    "es": "Frecuencia cardíaca",
+    "zh-Hans": "心率"
   },
   "HRV · SDNN": {
     "ru": "ВСР · SDNN",
-    "it": "HRV · SDNN"
+    "it": "HRV · SDNN",
+    "es": "VFC · SDNN",
+    "zh-Hans": "HRV · SDNN"
   },
   "Active energy": {
     "ru": "Активная энергия",
-    "it": "Energia attiva"
+    "it": "Energia attiva",
+    "es": "Energía activa",
+    "zh-Hans": "活动能量"
   },
   "Steps": {
     "ru": "Шаги",
-    "it": "Passi"
+    "it": "Passi",
+    "es": "Pasos",
+    "zh-Hans": "步数"
   },
   "Distance": {
     "ru": "Расстояние",
-    "it": "Distanza"
+    "it": "Distanza",
+    "es": "Distancia",
+    "zh-Hans": "距离"
   },
   "Distance · walking and running": {
     "ru": "Расстояние · ходьба и бег",
-    "it": "Distanza · camminata e corsa"
+    "it": "Distanza · camminata e corsa",
+    "es": "Distancia · caminar y correr",
+    "zh-Hans": "距离 · 步行与跑步"
   },
   "Distance · cycling": {
     "ru": "Расстояние · велосипед",
-    "it": "Distanza · ciclismo"
+    "it": "Distanza · ciclismo",
+    "es": "Distancia · ciclismo",
+    "zh-Hans": "距离 · 骑行"
   },
   "Distance · swimming": {
     "ru": "Расстояние · плавание",
-    "it": "Distanza · nuoto"
+    "it": "Distanza · nuoto",
+    "es": "Distancia · natación",
+    "zh-Hans": "距离 · 游泳"
   },
   "count/min": {
     "ru": "уд/мин",
-    "it": "battiti/min"
+    "it": "battiti/min",
+    "es": "recuento/min",
+    "zh-Hans": "次/分"
   },
   "ms": {
     "ru": "мс",
-    "it": "ms"
+    "it": "ms",
+    "es": "ms",
+    "zh-Hans": "毫秒"
   },
   "kcal": {
     "ru": "ккал",
-    "it": "kcal"
+    "it": "kcal",
+    "es": "kcal",
+    "zh-Hans": "千卡"
   },
   "count": {
     "ru": "шт.",
-    "it": "conteggio"
+    "it": "conteggio",
+    "es": "recuento",
+    "zh-Hans": "次"
   },
   "m": {
     "ru": "м",
-    "it": "m"
+    "it": "m",
+    "es": "m",
+    "zh-Hans": "米"
   },
   "Workout (%lld)": {
     "ru": "Тренировка (%lld)",
-    "it": "Allenamento (%lld)"
+    "it": "Allenamento (%lld)",
+    "es": "Entrenamiento (%lld)",
+    "zh-Hans": "体能训练（%lld）"
   },
   "Before": {
     "ru": "До",
-    "it": "Prima"
+    "it": "Prima",
+    "es": "Antes",
+    "zh-Hans": "之前"
   },
   "During": {
     "ru": "Во время",
-    "it": "Durante"
+    "it": "Durante",
+    "es": "Durante",
+    "zh-Hans": "期间"
   },
   "After": {
     "ru": "После",
-    "it": "Dopo"
+    "it": "Dopo",
+    "es": "Después",
+    "zh-Hans": "之后"
   },
   "sum of contained samples": {
     "ru": "сумма измерений внутри периода",
-    "it": "somma dei campioni compresi"
+    "it": "somma dei campioni compresi",
+    "es": "suma de las muestras incluidas",
+    "zh-Hans": "所含样本之和"
   },
   "time weighted intervals": {
     "ru": "интервалы с взвешиванием по времени",
-    "it": "intervalli ponderati nel tempo"
+    "it": "intervalli ponderati nel tempo",
+    "es": "intervalos ponderados por tiempo",
+    "zh-Hans": "按时间加权的区间"
   },
   "mean of observations": {
     "ru": "среднее измерений",
-    "it": "media delle osservazioni"
+    "it": "media delle osservazioni",
+    "es": "media de las observaciones",
+    "zh-Hans": "观测值均值"
   },
   "Health cloud request failed (HTTP %lld).": {
     "ru": "Ошибка запроса к облаку «Здоровья» (HTTP %lld).",
-    "it": "Richiesta al cloud Salute non riuscita (HTTP %lld)."
+    "it": "Richiesta al cloud Salute non riuscita (HTTP %lld).",
+    "es": "Falló la solicitud a la nube de Health (HTTP %lld).",
+    "zh-Hans": "健康数据云端请求失败（HTTP %lld）。"
   },
   "Health cloud requires a valid secure server address.": {
     "ru": "Для облака «Здоровья» нужен корректный защищённый адрес сервера.",
-    "it": "Il cloud Salute richiede un indirizzo server sicuro e valido."
+    "it": "Il cloud Salute richiede un indirizzo server sicuro e valido.",
+    "es": "La nube de Health requiere una dirección de servidor segura y válida.",
+    "zh-Hans": "健康数据云端需要有效的安全服务器地址。"
   },
   "Health cloud credential is unavailable or invalid.": {
     "ru": "Данные доступа к облаку «Здоровья» недоступны или недействительны.",
-    "it": "Le credenziali del cloud Salute non sono disponibili o valide."
+    "it": "Le credenziali del cloud Salute non sono disponibili o valide.",
+    "es": "La credencial de la nube de Health no está disponible o no es válida.",
+    "zh-Hans": "健康数据云端凭据不可用或无效。"
   },
   "Health cloud returned an invalid response.": {
     "ru": "Облако «Здоровья» вернуло некорректный ответ.",
-    "it": "Il cloud Salute ha restituito una risposta non valida."
+    "it": "Il cloud Salute ha restituito una risposta non valida.",
+    "es": "La nube de Health devolvió una respuesta no válida.",
+    "zh-Hans": "健康数据云端返回了无效响应。"
   },
   "Health cloud response exceeded the size limit.": {
     "ru": "Ответ облака «Здоровья» превысил допустимый размер.",
-    "it": "La risposta del cloud Salute supera il limite di dimensione."
+    "it": "La risposta del cloud Salute supera il limite di dimensione.",
+    "es": "La respuesta de la nube de Health superó el límite de tamaño.",
+    "zh-Hans": "健康数据云端响应超出大小限制。"
   },
   "Health cloud batch exceeded the size limit.": {
     "ru": "Пакет данных облака «Здоровья» превысил допустимый размер.",
-    "it": "Il gruppo di dati del cloud Salute supera il limite di dimensione."
+    "it": "Il gruppo di dati del cloud Salute supera il limite di dimensione.",
+    "es": "El lote de la nube de Health superó el límite de tamaño.",
+    "zh-Hans": "健康数据云端批次超出大小限制。"
   },
   "Health cloud could not connect. Try again when online.": {
     "ru": "Не удалось подключиться к облаку «Здоровья». Повторите попытку при наличии интернета.",
-    "it": "Impossibile connettersi al cloud Salute. Riprova quando sei online."
+    "it": "Impossibile connettersi al cloud Salute. Riprova quando sei online.",
+    "es": "No se pudo conectar con la nube de Health. Inténtalo de nuevo cuando tengas conexión.",
+    "zh-Hans": "无法连接健康数据云端。请联网后重试。"
   },
   "Health cloud credential storage is unavailable (%lld).": {
     "ru": "Хранилище данных доступа к облаку «Здоровья» недоступно (%lld).",
-    "it": "L’archivio delle credenziali del cloud Salute non è disponibile (%lld)."
+    "it": "L’archivio delle credenziali del cloud Salute non è disponibile (%lld).",
+    "es": "El almacenamiento de credenciales de la nube de Health no está disponible (%lld).",
+    "zh-Hans": "健康数据云端凭据存储不可用（%lld）。"
   },
   "Not connected": {
     "ru": "Не подключено",
-    "it": "Non connesso"
+    "it": "Non connesso",
+    "es": "Sin conectar",
+    "zh-Hans": "未连接"
   },
   "Apple Health storage could not be opened. Your existing history is unchanged.": {
     "ru": "Не удалось открыть хранилище Apple Здоровье. Существующая история не изменена.",
-    "it": "Impossibile aprire l’archivio Apple Salute. La cronologia esistente non è stata modificata."
+    "it": "Impossibile aprire l’archivio Apple Salute. La cronologia esistente non è stata modificata.",
+    "es": "No se pudo abrir el almacenamiento de Apple Health. Tu historial existente no ha cambiado.",
+    "zh-Hans": "无法打开 Apple Health 存储。现有历史记录未更改。"
   },
   "Apple Health is unavailable on this device.": {
     "ru": "Apple Здоровье недоступно на этом устройстве.",
-    "it": "Apple Salute non è disponibile su questo dispositivo."
+    "it": "Apple Salute non è disponibile su questo dispositivo.",
+    "es": "Apple Health no está disponible en este dispositivo.",
+    "zh-Hans": "此设备不支持 Apple Health。"
   },
   "Finish the pending cloud deletion before reconnecting.": {
     "ru": "Завершите удаление из облака перед повторным подключением.",
-    "it": "Completa l’eliminazione dal cloud in sospeso prima di riconnetterti."
+    "it": "Completa l’eliminazione dal cloud in sospeso prima di riconnetterti.",
+    "es": "Completa la eliminación pendiente en la nube antes de volver a conectar.",
+    "zh-Hans": "重新连接前请先完成待处理的云端删除。"
   },
   "The Apple Health connection could not be completed. Try again from this screen.": {
     "ru": "Не удалось завершить подключение к Apple Здоровье. Повторите попытку на этом экране.",
-    "it": "Impossibile completare la connessione ad Apple Salute. Riprova da questa schermata."
+    "it": "Impossibile completare la connessione ad Apple Salute. Riprova da questa schermata.",
+    "es": "No se pudo completar la conexión con Apple Health. Inténtalo de nuevo desde esta pantalla.",
+    "zh-Hans": "无法完成 Apple Health 连接。请在此页面重试。"
   },
   "Disconnected · saved history remains": {
     "ru": "Отключено · сохранённая история осталась",
-    "it": "Disconnesso · cronologia salvata conservata"
+    "it": "Disconnesso · cronologia salvata conservata",
+    "es": "Desconectado · se conserva el historial guardado",
+    "zh-Hans": "已断开 · 已保存历史记录仍保留"
   },
   "Could not save the connection setting.": {
     "ru": "Не удалось сохранить настройку подключения.",
-    "it": "Impossibile salvare l’impostazione di connessione."
+    "it": "Impossibile salvare l’impostazione di connessione.",
+    "es": "No se pudo guardar la configuración de conexión.",
+    "zh-Hans": "无法保存连接设置。"
   },
   "Delete or finish syncing the existing Health archive before changing its server.": {
     "ru": "Перед сменой сервера удалите существующий архив «Здоровья» или завершите его синхронизацию.",
-    "it": "Elimina o completa la sincronizzazione dell’archivio Salute esistente prima di cambiarne il server."
+    "it": "Elimina o completa la sincronizzazione dell’archivio Salute esistente prima di cambiarne il server.",
+    "es": "Elimina o termina de sincronizar el archivo existente de Health antes de cambiar su servidor.",
+    "zh-Hans": "更换服务器前，请删除现有健康数据存档或完成其同步。"
   },
   "The cloud setting is saved locally. The server update will be retried when available.": {
     "ru": "Настройка облака сохранена на устройстве. Обновление сервера будет повторено, когда он станет доступен.",
-    "it": "L’impostazione cloud è salvata localmente. L’aggiornamento del server verrà ritentato quando sarà disponibile."
+    "it": "L’impostazione cloud è salvata localmente. L’aggiornamento del server verrà ritentato quando sarà disponibile.",
+    "es": "La configuración de la nube está guardada localmente. Se reintentará actualizar el servidor cuando esté disponible.",
+    "zh-Hans": "云端设置已保存在本地。服务器可用时会重试更新。"
   },
   "Checking for updates…": {
     "ru": "Проверка обновлений…",
-    "it": "Verifica aggiornamenti…"
+    "it": "Verifica aggiornamenti…",
+    "es": "Buscando actualizaciones…",
+    "zh-Hans": "正在检查更新…"
   },
   "Importing available history…": {
     "ru": "Импорт доступной истории…",
-    "it": "Importazione della cronologia disponibile…"
+    "it": "Importazione della cronologia disponibile…",
+    "es": "Importando el historial disponible…",
+    "zh-Hans": "正在导入可用的历史记录…"
   },
   "No accessible workouts yet. Check the data selected in Health.": {
     "ru": "Пока нет доступных тренировок. Проверьте выбранные данные в «Здоровье».",
-    "it": "Ancora nessun allenamento accessibile. Controlla i dati selezionati in Salute."
+    "it": "Ancora nessun allenamento accessibile. Controlla i dati selezionati in Salute.",
+    "es": "Aún no hay entrenamientos accesibles. Revisa los datos seleccionados en Health.",
+    "zh-Hans": "暂无可访问的体能训练。请检查“健康”中选择的数据。"
   },
   "Up to date": {
     "ru": "Всё обновлено",
-    "it": "Aggiornato"
+    "it": "Aggiornato",
+    "es": "Al día",
+    "zh-Hans": "已是最新"
   },
   "Apple Health could not be read right now. Unlock your iPhone and try again. Saved data will be retried.": {
     "ru": "Сейчас не удалось прочитать Apple Здоровье. Разблокируйте iPhone и повторите попытку. Обработка сохранённых данных будет повторена.",
-    "it": "Impossibile leggere Apple Salute in questo momento. Sblocca l’iPhone e riprova. I dati salvati verranno elaborati di nuovo."
+    "it": "Impossibile leggere Apple Salute in questo momento. Sblocca l’iPhone e riprova. I dati salvati verranno elaborati di nuovo.",
+    "es": "No se pudo leer Apple Health ahora. Desbloquea el iPhone e inténtalo de nuevo. Se reintentará con los datos guardados.",
+    "zh-Hans": "暂时无法读取 Apple Health。请解锁 iPhone 后重试。已保存数据会重试处理。"
   },
   "Waiting to retry": {
     "ru": "Ожидание повторной попытки",
-    "it": "In attesa di riprovare"
+    "it": "In attesa di riprovare",
+    "es": "Pendiente de reintento",
+    "zh-Hans": "等待重试"
   },
   "Deletion is not complete. Reopen this screen to retry.": {
     "ru": "Удаление не завершено. Откройте этот экран снова, чтобы повторить попытку.",
-    "it": "L’eliminazione non è completa. Riapri questa schermata per riprovare."
+    "it": "L’eliminazione non è completa. Riapri questa schermata per riprovare.",
+    "es": "La eliminación no está completa. Vuelve a abrir esta pantalla para reintentar.",
+    "zh-Hans": "删除尚未完成。请重新打开此页面以重试。"
   },
   "Could not remove this imported workout.": {
     "ru": "Не удалось удалить эту импортированную тренировку.",
-    "it": "Impossibile rimuovere questo allenamento importato."
+    "it": "Impossibile rimuovere questo allenamento importato.",
+    "es": "No se pudo eliminar este entrenamiento importado.",
+    "zh-Hans": "无法移除此导入的体能训练。"
   },
   "Use at most 200 characters for the title and 10,000 for notes. Nothing was saved.": {
     "ru": "Допустимо не более 200 символов в названии и 10 000 в заметках. Ничего не сохранено.",
-    "it": "Usa al massimo 200 caratteri per il titolo e 10.000 per le note. Non è stato salvato nulla."
+    "it": "Usa al massimo 200 caratteri per il titolo e 10.000 per le note. Non è stato salvato nulla.",
+    "es": "Usa como máximo 200 caracteres en el título y 10 000 en las notas. No se guardó nada.",
+    "zh-Hans": "标题最多 200 个字符，备注最多 10,000 个字符。未保存任何内容。"
   },
   "Could not save the workout note.": {
     "ru": "Не удалось сохранить заметку о тренировке.",
-    "it": "Impossibile salvare la nota dell’allenamento."
+    "it": "Impossibile salvare la nota dell’allenamento.",
+    "es": "No se pudo guardar la nota del entrenamiento.",
+    "zh-Hans": "无法保存训练备注。"
   },
   "Measurements could not be restored yet. Reopen this activity when online.": {
     "ru": "Измерения пока не удалось восстановить. Откройте занятие снова при наличии интернета.",
-    "it": "Le misurazioni non sono ancora state ripristinate. Riapri questa attività quando sei online."
+    "it": "Le misurazioni non sono ancora state ripristinate. Riapri questa attività quando sei online.",
+    "es": "Aún no se pudieron restaurar las mediciones. Vuelve a abrir esta actividad cuando tengas conexión.",
+    "zh-Hans": "暂时无法恢复测量结果。请联网后重新打开此活动。"
   },
   "Imported data deleted": {
     "ru": "Импортированные данные удалены",
-    "it": "Dati importati eliminati"
+    "it": "Dati importati eliminati",
+    "es": "Datos importados eliminados",
+    "zh-Hans": "已删除导入数据"
   },
   "Health cloud access was rejected. Uploading is paused; your local data remains saved.": {
     "ru": "Доступ к облаку «Здоровья» отклонён. Загрузка приостановлена; данные на устройстве сохранены.",
-    "it": "Accesso al cloud Salute rifiutato. Il caricamento è sospeso; i dati locali restano salvati."
+    "it": "Accesso al cloud Salute rifiutato. Il caricamento è sospeso; i dati locali restano salvati.",
+    "es": "Se rechazó el acceso a la nube de Health. Las subidas están en pausa; tus datos locales siguen guardados.",
+    "zh-Hans": "健康数据云端访问被拒绝。上传已暂停，本地数据仍已保存。"
   },
   "Deleted from this iPhone. Cloud deletion is pending; reconnect to finish.": {
     "ru": "Удалено с этого iPhone. Удаление из облака ожидает подключения; восстановите связь для завершения.",
-    "it": "Eliminato da questo iPhone. L’eliminazione dal cloud è in sospeso: riconnettiti per completarla."
+    "it": "Eliminato da questo iPhone. L’eliminazione dal cloud è in sospeso: riconnettiti per completarla.",
+    "es": "Eliminado de este iPhone. La eliminación en la nube está pendiente; vuelve a conectarte para terminar.",
+    "zh-Hans": "已从此 iPhone 删除。云端删除待处理，请重新联网以完成。"
   },
   "Saved on this iPhone. Cloud sync will retry when available.": {
     "ru": "Сохранено на этом iPhone. Синхронизация с облаком повторится при наличии связи.",
-    "it": "Salvato su questo iPhone. La sincronizzazione cloud verrà ritentata quando sarà disponibile."
+    "it": "Salvato su questo iPhone. La sincronizzazione cloud verrà ritentata quando sarà disponibile.",
+    "es": "Guardado en este iPhone. La sincronización con la nube se reintentará cuando esté disponible.",
+    "zh-Hans": "已保存在此 iPhone。云端可用时会重试同步。"
   },
   "Cloud deletion pending": {
     "ru": "Ожидается удаление из облака",
-    "it": "Eliminazione dal cloud in sospeso"
+    "it": "Eliminazione dal cloud in sospeso",
+    "es": "Eliminación en la nube pendiente",
+    "zh-Hans": "云端删除待处理"
   },
   "Understand your nervous system,\none breath at a time.": {
     "ru": "Понимайте свою нервную систему —\nс каждым вдохом.",
-    "it": "Comprendi il tuo sistema nervoso,\nun respiro alla volta."
+    "it": "Comprendi il tuo sistema nervoso,\nun respiro alla volta.",
+    "es": "Comprende tu sistema nervioso,\nuna respiración a la vez.",
+    "zh-Hans": "每一次呼吸，\n更了解你的神经系统。"
   },
   "": {
     "ru": "",
-    "it": ""
+    "it": "",
+    "es": "",
+    "zh-Hans": ""
   },
   "—": {
     "ru": "—",
-    "it": "—"
+    "it": "—",
+    "es": "—",
+    "zh-Hans": "—"
   },
   "POLAR H10": {
     "ru": "POLAR H10",
-    "it": "POLAR H10"
+    "it": "POLAR H10",
+    "es": "POLAR H10",
+    "zh-Hans": "POLAR H10"
   },
   "%lld%%": {
     "ru": "%lld%%",
-    "it": "%lld%%"
+    "it": "%lld%%",
+    "es": "%lld%%",
+    "zh-Hans": "%lld%%"
   },
   "http://your-server:8000": {
     "ru": "http://your-server:8000",
-    "it": "http://your-server:8000"
+    "it": "http://your-server:8000",
+    "es": "http://your-server:8000",
+    "zh-Hans": "http://your-server:8000"
   },
   "%@ · %@": {
     "ru": "%@ · %@",
-    "it": "%@ · %@"
+    "it": "%@ · %@",
+    "es": "%@ · %@",
+    "zh-Hans": "%@ · %@"
   },
   "%@–%@": {
     "ru": "%@–%@",
-    "it": "%@–%@"
+    "it": "%@–%@",
+    "es": "%@–%@",
+    "zh-Hans": "%@–%@"
   },
   "WYTHIN": {
     "ru": "WYTHIN",
-    "it": "WYTHIN"
+    "it": "WYTHIN",
+    "es": "WYTHIN",
+    "zh-Hans": "WYTHIN"
   },
   "Oura Ring": {
     "ru": "Oura Ring",
-    "it": "Oura Ring"
+    "it": "Oura Ring",
+    "es": "Oura Ring",
+    "zh-Hans": "Oura Ring"
   },
   "Whoop": {
     "ru": "Whoop",
-    "it": "Whoop"
+    "it": "Whoop",
+    "es": "Whoop",
+    "zh-Hans": "Whoop"
   },
   "Apple Watch": {
     "ru": "Apple Watch",
-    "it": "Apple Watch"
+    "it": "Apple Watch",
+    "es": "Apple Watch",
+    "zh-Hans": "Apple Watch"
   },
   "Garmin": {
     "ru": "Garmin",
-    "it": "Garmin"
+    "it": "Garmin",
+    "es": "Garmin",
+    "zh-Hans": "Garmin"
   },
   "Fitbit": {
     "ru": "Fitbit",
-    "it": "Fitbit"
+    "it": "Fitbit",
+    "es": "Fitbit",
+    "zh-Hans": "Fitbit"
   },
   "(555) 123-4567": {
     "ru": "(555) 123-4567",
-    "it": "(555) 123-4567"
+    "it": "(555) 123-4567",
+    "es": "(555) 123-4567",
+    "zh-Hans": "(555) 123-4567"
   },
   "you@example.com": {
     "ru": "you@example.com",
-    "it": "you@example.com"
+    "it": "you@example.com",
+    "es": "you@example.com",
+    "zh-Hans": "you@example.com"
   },
   "18–24": {
     "ru": "18–24",
-    "it": "18–24"
+    "it": "18–24",
+    "es": "18–24",
+    "zh-Hans": "18–24"
   },
   "25–34": {
     "ru": "25–34",
-    "it": "25–34"
+    "it": "25–34",
+    "es": "25–34",
+    "zh-Hans": "25–34"
   },
   "35–44": {
     "ru": "35–44",
-    "it": "35–44"
+    "it": "35–44",
+    "es": "35–44",
+    "zh-Hans": "35–44"
   },
   "45–54": {
     "ru": "45–54",
-    "it": "45–54"
+    "it": "45–54",
+    "es": "45–54",
+    "zh-Hans": "45–54"
   },
   "55+": {
     "ru": "55+",
-    "it": "55+"
+    "it": "55+",
+    "es": "55+",
+    "zh-Hans": "55+"
   },
   "American football": {
     "ru": "Американский футбол",
-    "it": "Football americano"
+    "it": "Football americano",
+    "es": "Fútbol americano",
+    "zh-Hans": "美式橄榄球"
   },
   "Archery": {
     "ru": "Стрельба из лука",
-    "it": "Tiro con l’arco"
+    "it": "Tiro con l’arco",
+    "es": "Tiro con arco",
+    "zh-Hans": "射箭"
   },
   "Australian football": {
     "ru": "Австралийский футбол",
-    "it": "Football australiano"
+    "it": "Football australiano",
+    "es": "Fútbol australiano",
+    "zh-Hans": "澳式橄榄球"
   },
   "Badminton": {
     "ru": "Бадминтон",
-    "it": "Badminton"
+    "it": "Badminton",
+    "es": "Bádminton",
+    "zh-Hans": "羽毛球"
   },
   "Baseball": {
     "ru": "Бейсбол",
-    "it": "Baseball"
+    "it": "Baseball",
+    "es": "Béisbol",
+    "zh-Hans": "棒球"
   },
   "Basketball": {
     "ru": "Баскетбол",
-    "it": "Pallacanestro"
+    "it": "Pallacanestro",
+    "es": "Baloncesto",
+    "zh-Hans": "篮球"
   },
   "Bowling": {
     "ru": "Боулинг",
-    "it": "Bowling"
+    "it": "Bowling",
+    "es": "Bolos",
+    "zh-Hans": "保龄球"
   },
   "Boxing": {
     "ru": "Бокс",
-    "it": "Pugilato"
+    "it": "Pugilato",
+    "es": "Boxeo",
+    "zh-Hans": "拳击"
   },
   "Climbing": {
     "ru": "Скалолазание",
-    "it": "Arrampicata"
+    "it": "Arrampicata",
+    "es": "Escalada",
+    "zh-Hans": "攀岩"
   },
   "Cricket": {
     "ru": "Крикет",
-    "it": "Cricket"
+    "it": "Cricket",
+    "es": "Críquet",
+    "zh-Hans": "板球"
   },
   "Cross training": {
     "ru": "Кросс-тренинг",
-    "it": "Allenamento misto"
+    "it": "Allenamento misto",
+    "es": "Entrenamiento cruzado",
+    "zh-Hans": "交叉训练"
   },
   "Curling": {
     "ru": "Кёрлинг",
-    "it": "Curling"
+    "it": "Curling",
+    "es": "Curling",
+    "zh-Hans": "冰壶"
   },
   "Cycling": {
     "ru": "Велосипед",
-    "it": "Ciclismo"
+    "it": "Ciclismo",
+    "es": "Ciclismo",
+    "zh-Hans": "骑行"
   },
   "Dance": {
     "ru": "Танцы",
-    "it": "Danza"
+    "it": "Danza",
+    "es": "Baile",
+    "zh-Hans": "舞蹈"
   },
   "Dance training": {
     "ru": "Танцевальная тренировка",
-    "it": "Allenamento di danza"
+    "it": "Allenamento di danza",
+    "es": "Entrenamiento de baile",
+    "zh-Hans": "舞蹈训练"
   },
   "Elliptical": {
     "ru": "Эллиптический тренажёр",
-    "it": "Ellittica"
+    "it": "Ellittica",
+    "es": "Elíptica",
+    "zh-Hans": "椭圆机"
   },
   "Equestrian sports": {
     "ru": "Конный спорт",
-    "it": "Sport equestri"
+    "it": "Sport equestri",
+    "es": "Deportes ecuestres",
+    "zh-Hans": "马术"
   },
   "Fencing": {
     "ru": "Фехтование",
-    "it": "Scherma"
+    "it": "Scherma",
+    "es": "Esgrima",
+    "zh-Hans": "击剑"
   },
   "Fishing": {
     "ru": "Рыбалка",
-    "it": "Pesca"
+    "it": "Pesca",
+    "es": "Pesca",
+    "zh-Hans": "钓鱼"
   },
   "Functional strength training": {
     "ru": "Функциональная силовая тренировка",
-    "it": "Allenamento di forza funzionale"
+    "it": "Allenamento di forza funzionale",
+    "es": "Entrenamiento de fuerza funcional",
+    "zh-Hans": "功能性力量训练"
   },
   "Golf": {
     "ru": "Гольф",
-    "it": "Golf"
+    "it": "Golf",
+    "es": "Golf",
+    "zh-Hans": "高尔夫"
   },
   "Gymnastics": {
     "ru": "Гимнастика",
-    "it": "Ginnastica"
+    "it": "Ginnastica",
+    "es": "Gimnasia",
+    "zh-Hans": "体操"
   },
   "Handball": {
     "ru": "Гандбол",
-    "it": "Pallamano"
+    "it": "Pallamano",
+    "es": "Balonmano",
+    "zh-Hans": "手球"
   },
   "Hiking": {
     "ru": "Пеший поход",
-    "it": "Escursionismo"
+    "it": "Escursionismo",
+    "es": "Senderismo",
+    "zh-Hans": "徒步"
   },
   "Hockey": {
     "ru": "Хоккей",
-    "it": "Hockey"
+    "it": "Hockey",
+    "es": "Hockey",
+    "zh-Hans": "曲棍球"
   },
   "Hunting": {
     "ru": "Охота",
-    "it": "Caccia"
+    "it": "Caccia",
+    "es": "Caza",
+    "zh-Hans": "狩猎"
   },
   "Lacrosse": {
     "ru": "Лакросс",
-    "it": "Lacrosse"
+    "it": "Lacrosse",
+    "es": "Lacrosse",
+    "zh-Hans": "长曲棍球"
   },
   "Martial arts": {
     "ru": "Боевые искусства",
-    "it": "Arti marziali"
+    "it": "Arti marziali",
+    "es": "Artes marciales",
+    "zh-Hans": "武术"
   },
   "Mind and body": {
     "ru": "Тело и разум",
-    "it": "Mente e corpo"
+    "it": "Mente e corpo",
+    "es": "Mente y cuerpo",
+    "zh-Hans": "身心训练"
   },
   "Mixed cardio": {
     "ru": "Смешанное кардио",
-    "it": "Cardio misto"
+    "it": "Cardio misto",
+    "es": "Cardio mixto",
+    "zh-Hans": "混合有氧"
   },
   "Paddle sports": {
     "ru": "Гребля с веслом",
-    "it": "Sport con pagaia"
+    "it": "Sport con pagaia",
+    "es": "Deportes de remo",
+    "zh-Hans": "桨类运动"
   },
   "Play": {
     "ru": "Подвижные игры",
-    "it": "Gioco"
+    "it": "Gioco",
+    "es": "Juego",
+    "zh-Hans": "玩耍"
   },
   "Preparation and recovery": {
     "ru": "Подготовка и восстановление",
-    "it": "Preparazione e recupero"
+    "it": "Preparazione e recupero",
+    "es": "Preparación y recuperación",
+    "zh-Hans": "准备与恢复"
   },
   "Racquetball": {
     "ru": "Ракетбол",
-    "it": "Racquetball"
+    "it": "Racquetball",
+    "es": "Ráquetbol",
+    "zh-Hans": "美式壁球"
   },
   "Rowing": {
     "ru": "Гребля",
-    "it": "Canottaggio"
+    "it": "Canottaggio",
+    "es": "Remo",
+    "zh-Hans": "划船"
   },
   "Rugby": {
     "ru": "Регби",
-    "it": "Rugby"
+    "it": "Rugby",
+    "es": "Rugby",
+    "zh-Hans": "英式橄榄球"
   },
   "Sailing": {
     "ru": "Парусный спорт",
-    "it": "Vela"
+    "it": "Vela",
+    "es": "Vela",
+    "zh-Hans": "帆船"
   },
   "Skating": {
     "ru": "Катание на коньках",
-    "it": "Pattinaggio"
+    "it": "Pattinaggio",
+    "es": "Patinaje",
+    "zh-Hans": "滑冰"
   },
   "Snow sports": {
     "ru": "Зимние виды спорта",
-    "it": "Sport sulla neve"
+    "it": "Sport sulla neve",
+    "es": "Deportes de nieve",
+    "zh-Hans": "雪上运动"
   },
   "Soccer": {
     "ru": "Футбол",
-    "it": "Calcio"
+    "it": "Calcio",
+    "es": "Fútbol",
+    "zh-Hans": "足球"
   },
   "Softball": {
     "ru": "Софтбол",
-    "it": "Softball"
+    "it": "Softball",
+    "es": "Sóftbol",
+    "zh-Hans": "垒球"
   },
   "Squash": {
     "ru": "Сквош",
-    "it": "Squash"
+    "it": "Squash",
+    "es": "Squash",
+    "zh-Hans": "壁球"
   },
   "Stair climbing": {
     "ru": "Подъём по лестнице",
-    "it": "Salita delle scale"
+    "it": "Salita delle scale",
+    "es": "Subir escaleras",
+    "zh-Hans": "爬楼梯"
   },
   "Surfing": {
     "ru": "Сёрфинг",
-    "it": "Surf"
+    "it": "Surf",
+    "es": "Surf",
+    "zh-Hans": "冲浪"
   },
   "Swimming": {
     "ru": "Плавание",
-    "it": "Nuoto"
+    "it": "Nuoto",
+    "es": "Natación",
+    "zh-Hans": "游泳"
   },
   "Table tennis": {
     "ru": "Настольный теннис",
-    "it": "Tennistavolo"
+    "it": "Tennistavolo",
+    "es": "Tenis de mesa",
+    "zh-Hans": "乒乓球"
   },
   "Tennis": {
     "ru": "Теннис",
-    "it": "Tennis"
+    "it": "Tennis",
+    "es": "Tenis",
+    "zh-Hans": "网球"
   },
   "Track and field": {
     "ru": "Лёгкая атлетика",
-    "it": "Atletica leggera"
+    "it": "Atletica leggera",
+    "es": "Atletismo",
+    "zh-Hans": "田径"
   },
   "Strength training": {
     "ru": "Силовая тренировка",
-    "it": "Allenamento di forza"
+    "it": "Allenamento di forza",
+    "es": "Entrenamiento de fuerza",
+    "zh-Hans": "力量训练"
   },
   "Volleyball": {
     "ru": "Волейбол",
-    "it": "Pallavolo"
+    "it": "Pallavolo",
+    "es": "Voleibol",
+    "zh-Hans": "排球"
   },
   "Water fitness": {
     "ru": "Аквафитнес",
-    "it": "Fitness in acqua"
+    "it": "Fitness in acqua",
+    "es": "Ejercicio acuático",
+    "zh-Hans": "水中健身"
   },
   "Water polo": {
     "ru": "Водное поло",
-    "it": "Pallanuoto"
+    "it": "Pallanuoto",
+    "es": "Waterpolo",
+    "zh-Hans": "水球"
   },
   "Water sports": {
     "ru": "Водные виды спорта",
-    "it": "Sport acquatici"
+    "it": "Sport acquatici",
+    "es": "Deportes acuáticos",
+    "zh-Hans": "水上运动"
   },
   "Wrestling": {
     "ru": "Борьба",
-    "it": "Lotta"
+    "it": "Lotta",
+    "es": "Lucha",
+    "zh-Hans": "摔跤"
   },
   "Barre": {
     "ru": "Барре",
-    "it": "Barre"
+    "it": "Barre",
+    "es": "Barre",
+    "zh-Hans": "芭杆训练"
   },
   "Core training": {
     "ru": "Тренировка мышц корпуса",
-    "it": "Allenamento del core"
+    "it": "Allenamento del core",
+    "es": "Entrenamiento del tronco",
+    "zh-Hans": "核心训练"
   },
   "Cross-country skiing": {
     "ru": "Беговые лыжи",
-    "it": "Sci di fondo"
+    "it": "Sci di fondo",
+    "es": "Esquí de fondo",
+    "zh-Hans": "越野滑雪"
   },
   "Downhill skiing": {
     "ru": "Горные лыжи",
-    "it": "Sci alpino"
+    "it": "Sci alpino",
+    "es": "Esquí alpino",
+    "zh-Hans": "高山滑雪"
   },
   "Flexibility": {
     "ru": "Гибкость",
-    "it": "Flessibilità"
+    "it": "Flessibilità",
+    "es": "Flexibilidad",
+    "zh-Hans": "柔韧性训练"
   },
   "High-intensity interval training": {
     "ru": "Высокоинтенсивная интервальная тренировка",
-    "it": "Allenamento a intervalli ad alta intensità"
+    "it": "Allenamento a intervalli ad alta intensità",
+    "es": "Entrenamiento por intervalos de alta intensidad",
+    "zh-Hans": "高强度间歇训练"
   },
   "Jump rope": {
     "ru": "Скакалка",
-    "it": "Salto della corda"
+    "it": "Salto della corda",
+    "es": "Saltar la cuerda",
+    "zh-Hans": "跳绳"
   },
   "Kickboxing": {
     "ru": "Кикбоксинг",
-    "it": "Kickboxing"
+    "it": "Kickboxing",
+    "es": "Kickboxing",
+    "zh-Hans": "自由搏击"
   },
   "Pilates": {
     "ru": "Пилатес",
-    "it": "Pilates"
+    "it": "Pilates",
+    "es": "Pilates",
+    "zh-Hans": "普拉提"
   },
   "Snowboarding": {
     "ru": "Сноуборд",
-    "it": "Snowboard"
+    "it": "Snowboard",
+    "es": "Snowboard",
+    "zh-Hans": "单板滑雪"
   },
   "Stairs": {
     "ru": "Лестница",
-    "it": "Scale"
+    "it": "Scale",
+    "es": "Escaleras",
+    "zh-Hans": "楼梯"
   },
   "Step training": {
     "ru": "Степ-тренировка",
-    "it": "Allenamento con step"
+    "it": "Allenamento con step",
+    "es": "Entrenamiento con step",
+    "zh-Hans": "踏板训练"
   },
   "Wheelchair walk pace": {
     "ru": "Коляска: прогулочный темп",
-    "it": "Sedia a rotelle, ritmo di camminata"
+    "it": "Sedia a rotelle, ritmo di camminata",
+    "es": "Silla de ruedas a ritmo de paseo",
+    "zh-Hans": "轮椅慢速推进"
   },
   "Wheelchair run pace": {
     "ru": "Коляска: беговой темп",
-    "it": "Sedia a rotelle, ritmo di corsa"
+    "it": "Sedia a rotelle, ritmo di corsa",
+    "es": "Silla de ruedas a ritmo de carrera",
+    "zh-Hans": "轮椅快速推进"
   },
   "Tai chi": {
     "ru": "Тайцзи",
-    "it": "Tai chi"
+    "it": "Tai chi",
+    "es": "Taichí",
+    "zh-Hans": "太极"
   },
   "Hand cycling": {
     "ru": "Ручной велосипед",
-    "it": "Handbike"
+    "it": "Handbike",
+    "es": "Ciclismo de mano",
+    "zh-Hans": "手摇自行车"
   },
   "Disc sports": {
     "ru": "Спорт с летающим диском",
-    "it": "Sport con disco"
+    "it": "Sport con disco",
+    "es": "Deportes de disco",
+    "zh-Hans": "飞盘运动"
   },
   "Fitness gaming": {
     "ru": "Фитнес-игры",
-    "it": "Videogiochi fitness"
+    "it": "Videogiochi fitness",
+    "es": "Videojuegos de ejercicio",
+    "zh-Hans": "健身游戏"
   },
   "Cardio dance": {
     "ru": "Танцевальное кардио",
-    "it": "Danza cardio"
+    "it": "Danza cardio",
+    "es": "Baile cardiovascular",
+    "zh-Hans": "有氧舞蹈"
   },
   "Social dance": {
     "ru": "Социальные танцы",
-    "it": "Ballo sociale"
+    "it": "Ballo sociale",
+    "es": "Baile social",
+    "zh-Hans": "交谊舞"
   },
   "Pickleball": {
     "ru": "Пиклбол",
-    "it": "Pickleball"
+    "it": "Pickleball",
+    "es": "Pickleball",
+    "zh-Hans": "匹克球"
   },
   "Cooldown": {
     "ru": "Заминка",
-    "it": "Defaticamento"
+    "it": "Defaticamento",
+    "es": "Vuelta a la calma",
+    "zh-Hans": "整理放松"
   },
   "Swim, bike, run": {
     "ru": "Плавание, велосипед, бег",
-    "it": "Nuoto, bici, corsa"
+    "it": "Nuoto, bici, corsa",
+    "es": "Nadar, pedalear y correr",
+    "zh-Hans": "游泳、骑行、跑步"
   },
   "Transition": {
     "ru": "Переход",
-    "it": "Transizione"
+    "it": "Transizione",
+    "es": "Transición",
+    "zh-Hans": "转换"
   },
   "Underwater diving": {
     "ru": "Подводное плавание",
-    "it": "Immersioni subacquee"
+    "it": "Immersioni subacquee",
+    "es": "Buceo",
+    "zh-Hans": "潜水"
   },
   "Other workout": {
     "ru": "Другая тренировка",
-    "it": "Altro allenamento"
+    "it": "Altro allenamento",
+    "es": "Otro entrenamiento",
+    "zh-Hans": "其他体能训练"
   }
 }

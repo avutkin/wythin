@@ -6,6 +6,8 @@ enum AppLanguage: String, CaseIterable, Identifiable {
     case english = "en"
     case russian = "ru"
     case italian = "it"
+    case spanish = "es"
+    case simplifiedChinese = "zh-Hans"
 
     static let storageKey = "appLanguage"
     var id: String { rawValue }
@@ -17,7 +19,13 @@ enum AppLanguage: String, CaseIterable, Identifiable {
     func resolved(preferredLanguages: [String] = Locale.preferredLanguages) -> AppLanguage {
         guard self == .system else { return self }
         for identifier in preferredLanguages {
-            let code = Locale(identifier: identifier).language.languageCode?.identifier
+            let locale = Locale(identifier: identifier)
+            let code = locale.language.languageCode?.identifier
+            // Chinese must retain its script: languageCode alone is only "zh".
+            // Foundation infers Hans for zh/CN/SG and Hant for TW/HK/MO.
+            if code == "zh", locale.language.script?.identifier == "Hans" {
+                return .simplifiedChinese
+            }
             if let code, let language = AppLanguage(rawValue: code), language != .system {
                 return language
             }
@@ -37,6 +45,8 @@ enum AppLanguage: String, CaseIterable, Identifiable {
         case .english: return "English"
         case .russian: return "Русский"
         case .italian: return "Italiano"
+        case .spanish: return "Español"
+        case .simplifiedChinese: return "简体中文"
         }
     }
 }
